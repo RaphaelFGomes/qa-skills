@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUTH-042 - Password reset via email link</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #ffffff;
+  color: #1f2937;
+}
+h1 { font-size: 15px; margin: 0 0 4px 0; font-weight: 600; }
+.meta { font-size: 12px; color: #6b7280; margin-bottom: 12px; }
+.toolbar { margin-bottom: 16px; }
+button.action {
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+button.action:hover { background: #f3f4f6; }
+#container { overflow: auto; }
+svg { display: block; }
+.stage { position: relative; }
+.copy-btn {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  color: #6b7280;
+  cursor: pointer;
+  opacity: 0.25;
+  transition: opacity .12s ease;
+}
+.copy-btn:hover, .copy-btn:focus-visible { opacity: 1; background: #f3f4f6; }
+.copy-btn.copied { opacity: 1; color: #fff; background: #2FA36B; border-color: #2FA36B; }
+</style>
+</head>
+<body>
+<h1 id="mindmap-title"></h1>
+<div class="meta" id="mindmap-meta"></div>
+<div class="toolbar">
+  <button class="action" id="downloadPng" type="button">Download PNG</button>
+  <button class="action" id="downloadSvg" type="button">Download SVG</button>
+</div>
+<div id="container"></div>
+<script>
+const DATA = {
+  "name": "AUTH-042 - Password reset via email link",
+  "children": [
+    {
+      "name": "Strategy",
+      "children": [
+        {
+          "name": "1- Cover the reset rules (token expiry, single use, rate limit) with API tests;"
+        },
+        {
+          "name": "2- Cover the user-facing flow (request form, email link, new password form) with Playwright E2E tests;"
+        },
+        {
+          "name": "3- Re-run the existing login and session E2E suites to catch regressions in authentication."
+        }
+      ]
+    },
+    {
+      "name": "Risks",
+      "children": [
+        {
+          "name": "1- Reset tokens that do not expire or can be reused would allow account takeover;"
+        },
+        {
+          "name": "2- Changing the password must invalidate existing sessions, which touches the shared session store."
+        }
+      ]
+    },
+    {
+      "name": "Test data",
+      "children": [
+        {
+          "name": "1- One active user with a verified email, one locked user, one unverified user;"
+        },
+        {
+          "name": "2- A reset token that is valid, one that is expired (older than 30 minutes) and one already used."
+        }
+      ]
+    },
+    {
+      "name": "Environments",
+      "children": [
+        {
+          "name": "DEV"
+        },
+        {
+          "name": "STAGING"
+        }
+      ]
+    },
+    {
+      "name": "Scenarios",
+      "children": [
+        {
+          "name": "Happy path",
+          "children": [
+            {
+              "name": "Forgot password page",
+              "children": [
+                {
+                  "name": "Verify a registered user can request a reset link from the Forgot password page",
+                  "category": "e2e",
+                  "children": [
+                    {
+                      "name": "Expected results:",
+                      "children": [
+                        {
+                          "name": "1- Submitting a registered email shows 'Check your inbox for a reset link';"
+                        },
+                        {
+                          "name": "2- The submit button is disabled until a valid email format is typed."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Reset password API",
+              "children": [
+                {
+                  "name": "Verify a valid token lets the user set a new password",
+                  "category": "api",
+                  "children": [
+                    {
+                      "name": "Expected results:",
+                      "children": [
+                        {
+                          "name": "1- POST /password-reset/confirm with a valid token and a compliant password returns 204;"
+                        },
+                        {
+                          "name": "2- The user can authenticate with the new password and not with the old one;"
+                        },
+                        {
+                          "name": "3- All existing sessions for the user are revoked."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Verify a token expires 30 minutes after it is issued",
+                  "category": "api",
+                  "children": [
+                    {
+                      "name": "Expected results:",
+                      "children": [
+                        {
+                          "name": "1- A token used at 29 minutes is accepted;"
+                        },
+                        {
+                          "name": "2- A token used at 31 minutes returns 410 with error code TOKEN_EXPIRED."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Edge cases",
+          "children": [
+            {
+              "name": "Verify the same response is returned for unregistered emails",
+              "category": "api",
+              "children": [
+                {
+                  "name": "Expected results:",
+                  "children": [
+                    {
+                      "name": "1- Requesting a reset for an unknown email returns 202, exactly like a registered one;"
+                    },
+                    {
+                      "name": "2- No email is sent."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Verify nothing changes when the user closes the reset page without submitting",
+              "category": "e2e-costly",
+              "children": [
+                {
+                  "name": "Expected results:",
+                  "children": [
+                    {
+                      "name": "1- The old password still works."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Verify the reset email renders correctly in common email clients",
+              "category": "manual",
+              "children": [
+                {
+                  "name": "Expected results:",
+                  "children": [
+                    {
+                      "name": "1- Logo, link button and expiry notice are visible in Gmail, Outlook and Apple Mail."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Non-functional",
+          "children": [
+            {
+              "name": "Verify reset requests are rate limited per email",
+              "category": "api",
+              "children": [
+                {
+                  "name": "Expected results:",
+                  "children": [
+                    {
+                      "name": "1- The 6th request within 15 minutes for the same email returns 429."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Open questions",
+      "children": [
+        {
+          "name": "1- Should a locked account be able to reset its password, or must it be unlocked by support first?"
+        }
+      ]
+    }
+  ]
+};
+const TITLE = "AUTH-042 - Password reset via email link";
+
+// Keep in sync with TAGS in scripts/render_mindmap.py (tests enforce it).
+const COLORS = {
+  'e2e':        '#2FA36B',
+  'api':        '#3B82F6',
+  'e2e-costly': '#E5A94A',
+  'unit':       '#8B5CF6',
+  'manual':     '#111827',
+  'default':    '#9CA3AF'
+};
+const LEGEND = [
+  ['e2e',        '[E2E]',        'Automate through the UI'],
+  ['api',        '[API]',        'Automate below the UI (API / service / integration)'],
+  ['e2e-costly', '[E2E-COSTLY]', 'Automatable, but high cost or little value'],
+  ['unit',       '[UNIT]',       'Unit / component level'],
+  ['manual',     '[MANUAL]',     'Needs human verification']
+];
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ROOT_FS = 13, BRANCH_FS = 12, LEAF_FS = 11;
+const LINE_H = 15, PAD_X = 10, PAD_Y = 5, LEVEL_GAP = 36, LEAF_V_GAP = 6, MARGIN = 20;
+
+document.title = TITLE;
+document.getElementById('mindmap-title').textContent = TITLE;
+document.getElementById('mindmap-meta').textContent = summary(DATA);
+
+function summary(root) {
+  const counts = {};
+  (function walk(n) {
+    if (n.category) counts[n.category] = (counts[n.category] || 0) + 1;
+    (n.children || []).forEach(walk);
+  })(root);
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const parts = LEGEND.filter(([k]) => counts[k]).map(([k, label]) => `${label} ${counts[k]}`);
+  return `${total} test case${total === 1 ? '' : 's'}` + (parts.length ? ' · ' + parts.join(' · ') : '');
+}
+
+const FONT = getComputedStyle(document.body).fontFamily;
+const measureCtx = document.createElement('canvas').getContext('2d');
+function textW(text, fs, bold) {
+  measureCtx.font = `${bold ? 600 : 400} ${fs}px ${FONT}`;
+  return measureCtx.measureText(text).width;
+}
+
+function flattenExpected(node) {
+  if (node.children) node.children.forEach(flattenExpected);
+  if (node.name === 'Expected results:' && node.children && node.children.length > 0 &&
+      node.children.every(c => !c.children || c.children.length === 0)) {
+    node.name = ['Expected results:', ...node.children.map(c => c.name)].join('\n');
+    delete node.children;
+  }
+}
+
+function measure(node, depth) {
+  const isRoot = depth === 0;
+  const hasChildren = node.children && node.children.length > 0;
+  const fs = isRoot ? ROOT_FS : (hasChildren ? BRANCH_FS : LEAF_FS);
+  const bold = isRoot || (hasChildren && depth <= 3) || !!node.category;
+  const lines = String(node.name).split('\n');
+  node.fs = fs;
+  node.bold = bold;
+  node.lines = lines;
+  node.w = Math.ceil(Math.max(...lines.map(l => textW(l, fs, bold)))) + PAD_X * 2;
+  node.h = lines.length * LINE_H + PAD_Y * 2;
+}
+
+function layout(node, depth, cursor) {
+  node.depth = depth;
+  measure(node, depth);
+  if (!node.children || node.children.length === 0) {
+    node.yTop = cursor.y;
+    node.yCenter = cursor.y + node.h / 2;
+    cursor.y += node.h + LEAF_V_GAP;
+    return;
+  }
+  for (const c of node.children) layout(c, depth + 1, cursor);
+  const first = node.children[0];
+  const last = node.children[node.children.length - 1];
+  node.yCenter = (first.yCenter + last.yCenter) / 2;
+  node.yTop = node.yCenter - node.h / 2;
+}
+
+// Each node sits right after its own parent (not in a global column), which keeps wide
+// branches from pushing every other branch far to the right.
+function assignX(node, x) {
+  node.x = x;
+  let right = x + node.w;
+  if (node.children) {
+    for (const c of node.children) right = Math.max(right, assignX(c, x + node.w + LEVEL_GAP));
+  }
+  return right;
+}
+
+function setParents(node, parent) {
+  node.parent = parent || null;
+  if (node.children) node.children.forEach(c => setParents(c, node));
+}
+
+function edgeColor(parent, child) {
+  if (child.category) return COLORS[child.category] || COLORS.default;
+  let a = parent;
+  while (a && !a.category) a = a.parent;
+  return a ? (COLORS[a.category] || COLORS.default) : COLORS.default;
+}
+
+function el(name, attrs, parent) {
+  const e = document.createElementNS(SVG_NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// The legend is drawn inside the SVG so it is part of the exported PNG / SVG.
+function drawLegend(svg) {
+  const g = el('g', { transform: `translate(${MARGIN}, ${MARGIN})` }, svg);
+  const rowH = 18;
+  const t = el('text', { x: 0, y: 12, 'font-size': 11, 'font-weight': 600, fill: '#374151' }, g);
+  t.textContent = 'Legend';
+  LEGEND.forEach(([key, label, meaning], i) => {
+    const y = 22 + i * rowH;
+    el('rect', { x: 0, y: y, width: 12, height: 12, rx: 2, fill: COLORS[key] }, g);
+    const tx = el('text', { x: 20, y: y + 10, 'font-size': 11, fill: '#374151' }, g);
+    const b = el('tspan', { 'font-weight': 600 }, tx);
+    b.textContent = label + ' ';
+    const m = el('tspan', {}, tx);
+    m.textContent = meaning;
+  });
+  return 22 + LEGEND.length * rowH + 16;
+}
+
+function render() {
+  flattenExpected(DATA);
+  setParents(DATA, null);
+
+  // The font is set on the SVG itself so the exported PNG / SVG keeps it.
+  const svg = el('svg', { xmlns: SVG_NS, 'font-family': FONT });
+  // White background so the exported SVG is readable on dark viewers too.
+  const bg = el('rect', { x: 0, y: 0, fill: '#ffffff' }, svg);
+  const legendH = drawLegend(svg);
+
+  const cursor = { y: MARGIN + legendH };
+  layout(DATA, 0, cursor);
+  const right = assignX(DATA, MARGIN);
+  const height = Math.max(cursor.y + MARGIN, 300);
+  const width = Math.max(right + MARGIN + 24, 520); // 24 = room for the copy buttons
+  svg.setAttribute('width', width);
+  svg.setAttribute('height', height);
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  bg.setAttribute('width', width);
+  bg.setAttribute('height', height);
+
+  (function edges(n) {
+    if (!n.children) return;
+    for (const c of n.children) {
+      const x1 = n.x + n.w, y1 = n.yCenter, x2 = c.x, y2 = c.yCenter, mx = (x1 + x2) / 2;
+      el('path', {
+        d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`,
+        fill: 'none', 'stroke-width': 1.5, stroke: edgeColor(n, c)
+      }, svg);
+      edges(c);
+    }
+  })(DATA);
+
+  (function nodes(n) {
+    const g = el('g', { transform: `translate(${n.x}, ${n.yTop})` }, svg);
+    if (n.depth === 0) {
+      el('rect', { width: n.w, height: n.h, rx: 8, fill: '#fff', stroke: '#1f2937', 'stroke-width': 1.5 }, g);
+    }
+    // Text stays dark for contrast; the classification colour lives on the edges.
+    const t = el('text', { 'font-size': n.fs, fill: '#1f2937' }, g);
+    if (n.bold) t.setAttribute('font-weight', '600');
+    n.lines.forEach((line, i) => {
+      const ts = el('tspan', { x: PAD_X, y: PAD_Y + LINE_H - 4 + i * LINE_H }, t);
+      ts.textContent = line;
+    });
+    if (n.children) n.children.forEach(nodes);
+  })(DATA);
+
+  const stage = document.createElement('div');
+  stage.className = 'stage';
+  stage.style.width = width + 'px';
+  stage.style.height = height + 'px';
+  stage.appendChild(svg);
+  addCopyButtons(stage);
+  document.getElementById('container').appendChild(stage);
+  return svg;
+}
+
+// Per-line copy buttons: an HTML overlay, so they never appear in the exported PNG / SVG.
+function addCopyButtons(stage) {
+  (function walk(n) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = '⧉';
+    btn.title = 'Copy this line';
+    btn.setAttribute('aria-label', 'Copy: ' + String(n.name).split('\n')[0]);
+    btn.style.left = (n.x + n.w + 4) + 'px';
+    btn.style.top = (n.yCenter - 9) + 'px';
+    btn.addEventListener('click', (e) => { e.stopPropagation(); copyText(String(n.name), btn); });
+    stage.appendChild(btn);
+    if (n.children) n.children.forEach(walk);
+  })(DATA);
+}
+
+function copyText(text, btn) {
+  const flash = () => {
+    const prev = btn.textContent;
+    btn.textContent = '✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(flash).catch(() => fallbackCopy(text, flash));
+  } else {
+    fallbackCopy(text, flash);
+  }
+}
+
+function fallbackCopy(text, flash) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); flash(); } catch (e) { /* clipboard unavailable */ }
+  document.body.removeChild(ta);
+}
+
+const svg = render();
+
+function slug(s) {
+  return String(s).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'mindmap';
+}
+
+function download(blob, ext) {
+  const a = document.createElement('a');
+  a.download = slug(TITLE) + '.' + ext;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+document.getElementById('downloadSvg').onclick = () => {
+  const xml = new XMLSerializer().serializeToString(svg);
+  download(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }), 'svg');
+};
+
+document.getElementById('downloadPng').onclick = () => {
+  const xml = new XMLSerializer().serializeToString(svg);
+  const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+  const img = new Image();
+  img.onload = () => {
+    const w = parseInt(svg.getAttribute('width'), 10);
+    const h = parseInt(svg.getAttribute('height'), 10);
+    const scale = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = w * scale;
+    canvas.height = h * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(b => download(b, 'png'));
+  };
+  img.src = url;
+};
+</script>
+</body>
+</html>

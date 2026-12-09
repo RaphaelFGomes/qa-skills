@@ -1,0 +1,15 @@
+web/src/loans/fees.js
+web/src/loans/renewal.js
+web/src/catalog/search.js
+web/src/util/format.js
+api/src/library/loans.py
+api/src/library/holds.py
+api/src/library/notify.py
+billing/src/main/java/org/example/library/billing/FeeCalculator.java
+billing/src/main/java/org/example/library/billing/InvoiceService.java
+inventory/go.mod
+inventory/internal/stock/stock.go
+inventory/internal/stock/audit.go
+inventory/cmd/stockd/main.go
+desk/src/Library.Desk/CheckoutService.cs
+scanner/src/barcode.c

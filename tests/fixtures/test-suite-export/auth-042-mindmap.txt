@@ -1,0 +1,48 @@
+AUTH-042 - Password reset via email link
+	Strategy
+		1- Cover the reset rules (token expiry, single use, rate limit) with API tests;
+		2- Cover the user-facing flow (request form, email link, new password form) with Playwright E2E tests;
+		3- Re-run the existing login and session E2E suites to catch regressions in authentication.
+	Risks
+		1- Reset tokens that do not expire or can be reused would allow account takeover;
+		2- Changing the password must invalidate existing sessions, which touches the shared session store.
+	Test data
+		1- One active user with a verified email, one locked user, one unverified user;
+		2- A reset token that is valid, one that is expired (older than 30 minutes) and one already used.
+	Environments
+		DEV
+		STAGING
+	Scenarios
+		Happy path
+			Forgot password page
+				[E2E] Verify a registered user can request a reset link from the Forgot password page
+					Expected results:
+						1- Submitting a registered email shows 'Check your inbox for a reset link';
+						2- The submit button is disabled until a valid email format is typed.
+			Reset password API
+				[API] Verify a valid token lets the user set a new password
+					Expected results:
+						1- POST /password-reset/confirm with a valid token and a compliant password returns 204;
+						2- The user can authenticate with the new password and not with the old one;
+						3- All existing sessions for the user are revoked.
+				[API] Verify a token expires 30 minutes after it is issued
+					Expected results:
+						1- A token used at 29 minutes is accepted;
+						2- A token used at 31 minutes returns 410 with error code TOKEN_EXPIRED.
+		Edge cases
+			[API] Verify the same response is returned for unregistered emails
+				Expected results:
+					1- Requesting a reset for an unknown email returns 202, exactly like a registered one;
+					2- No email is sent.
+			[E2E-COSTLY] Verify nothing changes when the user closes the reset page without submitting
+				Expected results:
+					1- The old password still works.
+			[MANUAL] Verify the reset email renders correctly in common email clients
+				Expected results:
+					1- Logo, link button and expiry notice are visible in Gmail, Outlook and Apple Mail.
+		Non-functional
+			[API] Verify reset requests are rate limited per email
+				Expected results:
+					1- The 6th request within 15 minutes for the same email returns 429.
+	Open questions
+		1- Should a locked account be able to reset its password, or must it be unlocked by support first?

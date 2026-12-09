@@ -1,0 +1,8 @@
+{
+  "defects_queried": true,
+  "files": {
+    "src/loans/refund_service.py": {"label": "Refund approval", "why": "Money leaves the system here, it changed in this branch and nothing tests it.", "defects": 4, "test_first": "Approve a refund above the limit and expect a rejection"},
+    "src/loans/renewal.py": {"label": "Loan renewal", "why": "Core lending rule with several past defects.", "defects": 2},
+    "src/loans/delete_account.py": {"label": "Account deletion", "criticality": 0.1, "criticality_reason": "rarely used admin tool", "blast": 0.9, "blast_reason": "irreversible delete"}
+  }
+}

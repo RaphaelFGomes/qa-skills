@@ -1,0 +1,8 @@
+{
+  "title": "Risk-Based Test Priorities",
+  "project": "Library Lending",
+  "scope": "whole repository",
+  "summary_sentence": "The refund path is the one to test first. <!-- REVIEW -->",
+  "recommendation": "Start at the top of the HIGH list; each item is a small, bounded testing task.",
+  "notes": ["Defect counts come from the issue tracker export."]
+}

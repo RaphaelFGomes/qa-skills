@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_TEXT}}</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 32px 24px 48px; background: #ffffff; color: #1f2937; line-height: 1.45;
+}
+main { max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e5e7eb; }
+h3 { font-size: 15px; margin: 20px 0 8px; }
+p, li { font-size: 14px; }
+.subtitle { color: #6b7280; font-size: 13px; margin: 0 0 20px; }
+.verdict { border-radius: 10px; padding: 16px 20px; margin: 0 0 8px; border: 1px solid; }
+.verdict .headline { font-size: 20px; font-weight: 700; }
+.verdict p { margin: 6px 0 0; font-size: 15px; }
+.green { color: #1e8449; } .amber { color: #9a6508; } .red { color: #c0392b; } .grey { color: #4b5563; }
+.bg-green { background: #eafaf1; border-color: #a9dfbf; }
+.bg-amber { background: #fef5e7; border-color: #f5cba7; }
+.bg-red { background: #fdecea; border-color: #f5b7b1; }
+.bg-grey { background: #f3f4f6; border-color: #d1d5db; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0 12px; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+th { background: #f9fafb; font-weight: 600; color: #374151; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+code, .path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.path { word-break: break-all; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid; white-space: nowrap; }
+.bar { display: flex; align-items: center; gap: 8px; min-width: 220px; }
+.bar .track { position: relative; flex: 0 0 120px; height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
+.bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.bar .tick { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #111827; }
+.fill.green { background: #1e8449; } .fill.amber { background: #d68910; } .fill.red { background: #c0392b; } .fill.grey { background: #9ca3af; }
+.bar .label { font-size: 12px; }
+.kpis { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px; }
+.kpi { flex: 1 1 220px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; background: #f9fafb; }
+.kpi .k { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: .03em; }
+.kpi .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
+.kpi .d { font-size: 12px; color: #4b5563; margin-top: 2px; }
+.chart { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; overflow-x: auto; }
+.toolbar { margin: 8px 0 0; }
+button.action { padding: 6px 12px; font-size: 12px; cursor: pointer; border: 1px solid #d1d5db; background: #fff;
+  border-radius: 6px; margin-right: 6px; }
+button.action:hover { background: #f3f4f6; }
+details { margin: 28px 0 0; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 16px 8px; }
+summary { cursor: pointer; font-weight: 700; font-size: 16px; padding: 12px 0; }
+.muted { color: #6b7280; }
+.notes li { color: #4b5563; }
+footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 12px; }
+@media print {
+  body { padding: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { display: none; }
+  details { border: none; padding: 0; }
+  details > * { display: block; }
+  h2 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+.card { border: 1px solid; border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+.card h3 { margin: 0 0 4px; font-size: 16px; }
+.card .why { margin: 4px 0; }
+.card .safety { color: #4b5563; font-size: 13px; margin: 4px 0; }
+.mini { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.mini .m { font-size: 12px; color: #4b5563; min-width: 130px; }
+.mini .m .track { display: block; height: 6px; background: #e5e7eb; border-radius: 3px; margin-top: 3px; position: relative; overflow: hidden; }
+.mini .m .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #6b7280; }
+.strip { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
+.strip .s { flex: 1 1 120px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 12px; background: #f9fafb; }
+.strip .s b { display: block; font-size: 20px; }
+.legend span { margin-right: 14px; font-size: 13px; }
+.dim { opacity: .55; }
+</style>
+</head>
+<body>
+<main>
+{{HEADER}}
+{{BANNER}}
+{{BODY}}
+{{CHART}}
+{{DETAIL}}
+{{FOOTER}}
+</main>
+<script type="application/json" id="report-data">{{DATA_JSON}}</script>
+<script>
+// Reading the report never needs JavaScript. This script only powers the chart downloads.
+(function () {
+  var svg = document.getElementById('risk-chart');
+  if (!svg) return;
+  var data = JSON.parse(document.getElementById('report-data').textContent);
+  function slug(s) {
+    return String(s).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'risk';
+  }
+  function download(blob, ext) {
+    var a = document.createElement('a');
+    a.download = slug(data.file_stem || data.title) + '-chart.' + ext;
+    a.href = URL.createObjectURL(blob);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function xml() { return new XMLSerializer().serializeToString(svg); }
+  var svgBtn = document.getElementById('downloadSvg');
+  var pngBtn = document.getElementById('downloadPng');
+  if (svgBtn) svgBtn.onclick = function () {
+    download(new Blob([xml()], { type: 'image/svg+xml;charset=utf-8' }), 'svg');
+  };
+  if (pngBtn) pngBtn.onclick = function () {
+    var url = URL.createObjectURL(new Blob([xml()], { type: 'image/svg+xml;charset=utf-8' }));
+    var img = new Image();
+    img.onload = function () {
+      var w = parseInt(svg.getAttribute('width'), 10), h = parseInt(svg.getAttribute('height'), 10), scale = 2;
+      var canvas = document.createElement('canvas');
+      canvas.width = w * scale; canvas.height = h * scale;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (b) { download(b, 'png'); });
+    };
+    img.src = url;
+  };
+})();
+</script>
+</body>
+</html>

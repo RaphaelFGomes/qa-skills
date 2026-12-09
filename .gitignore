@@ -1,0 +1,15 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node (examples)
+node_modules/
+
+# Local-only list of terms that must never be committed (see CONTRIBUTING.md)
+.banned-terms.local

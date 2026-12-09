@@ -1,0 +1,30 @@
+{
+  "name": "qa",
+  "version": "0.1.0",
+  "description": "Project-agnostic QA skills for the whole testing workflow: plan what to test, write the automated tests, report coverage, risk and suite shape, measure performance, and file results in your tracker.",
+  "author": {
+    "name": "Raphael Ferreira Gomes"
+  },
+  "homepage": "https://github.com/RaphaelFGomes/qa-skills",
+  "repository": "https://github.com/RaphaelFGomes/qa-skills",
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "test-strategy",
+    "e2e",
+    "cypress",
+    "playwright",
+    "selenium",
+    "test-automation",
+    "quality",
+    "api-testing",
+    "load-testing",
+    "performance",
+    "k6",
+    "locust",
+    "coverage",
+    "gherkin",
+    "bug-report"
+  ]
+}

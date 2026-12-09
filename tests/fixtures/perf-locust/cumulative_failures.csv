@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/books/[id],CatchResponseError('Book not found (404)'),10,2026-12-08T22:24:58Z,2026-12-08T22:25:04Z
+POST,/loans,HTTPError('500 Server Error: Internal Server Error for url: /loans'),1,2026-12-08T22:24:59Z,2026-12-08T22:24:59Z
+GET,/health,"ConnectionError(""HTTPConnectionPool(host='stub.invalid', port=80): Max retries exceeded with url: /health (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x....>: Failed to establish a new connection: [Errno 61] Connection refused'))"")",10,2026-12-08T22:24:57Z,2026-12-08T22:25:03Z
+POST,/loans,HTTPError('503 Server Error: Service Unavailable for url: /loans'),3,2026-12-08T22:24:59Z,2026-12-08T22:25:02Z

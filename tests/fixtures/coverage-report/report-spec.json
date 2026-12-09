@@ -1,0 +1,26 @@
+{
+  "title": "Test Coverage Report",
+  "project": "Library Lending",
+  "scope": "whole repository",
+  "source": {"kind": "cached"},
+  "thresholds": {
+    "web": {"lines": 75, "branches": 55, "source": "web test config"},
+    "billing": {"lines": 100, "source": "build config"}
+  },
+  "areas": {
+    "web": {"label": "Storefront", "meaning": "Late fees and renewals are the weakest part."},
+    "api": {"label": "Lending API"},
+    "billing": {"label": "Billing"},
+    "inv": {"label": "Inventory service"}
+  },
+  "verdict_sentence": "Three of four areas miss their bar; late-fee handling is the main exposure. <!-- REVIEW -->",
+  "working_well": ["Catalog search is exercised by tests: 4 of 5 lines run."],
+  "risks": [{"area": "Billing", "text": "Invoice generation has mostly untested lines, so a wrong invoice could reach a member unnoticed."}],
+  "next_steps": [{"action": "Add tests for the invoice service", "why": "Largest single gap in the repository.", "effort": "Medium"}],
+  "worklist": {"tests": {"billing/src/main/java/org/example/library/billing/InvoiceService.java": {"test": "Unit tests for invoice totals, modelled on the FeeCalculator tests", "effort": "M"}}},
+  "e2e_inventory": [{"suite": "Browser flows", "framework": "Playwright", "specs": 12, "scenarios": 31, "areas": "checkout, loans, holds", "status": "partial"}],
+  "e2e_missing": [{"feature": "Hold expiry", "scenario": "Hold expires after the pickup window", "note": "No spec mentions it"}],
+  "unmeasured": [{"area": "Barcode scanner", "reason": "Needs a device simulator that is not available here."}],
+  "static": {"layers": [{"layer": "Unit presence, web", "unit": "modules", "denominator": ["a.js", "b.js", "c.js", "d.js"], "covered": ["a.js", "b.js", "c.js"], "confidence": "low"}]},
+  "notes": ["The web figures come from the full suite, not the smoke script."]
+}

@@ -1,0 +1,63 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {},
+    "checks": {
+      "status is 2xx": {
+        "name": "status is 2xx",
+        "path": "::status is 2xx",
+        "id": "6a3f1b0c0d2e4f5a8b7c9d0e1f2a3b4c",
+        "passes": 957,
+        "fails": 3
+      }
+    }
+  },
+  "metrics": {
+    "http_req_duration": {
+      "avg": 134.75653467729686,
+      "min": 21.695097052166442,
+      "med": 116.15059212153645,
+      "max": 572.7348950469275,
+      "p(90)": 236.54920514273672,
+      "p(95)": 285.7596049847567,
+      "p(99)": 420.6056467928968,
+      "thresholds": {
+        "p(95)<800": false,
+        "p(99)<1500": false
+      }
+    },
+    "http_req_failed": {
+      "passes": 3,
+      "fails": 957,
+      "value": 0.003125,
+      "thresholds": {
+        "rate<0.01": false
+      }
+    },
+    "http_reqs": {
+      "count": 960,
+      "rate": 3.991683991683992
+    },
+    "iterations": {
+      "count": 960,
+      "rate": 3.991683991683992
+    },
+    "vus": {
+      "value": 4,
+      "min": 1,
+      "max": 4
+    },
+    "vus_max": {
+      "value": 4,
+      "min": 4,
+      "max": 4
+    },
+    "checks": {
+      "passes": 957,
+      "fails": 3,
+      "value": 0.996875
+    }
+  }
+}

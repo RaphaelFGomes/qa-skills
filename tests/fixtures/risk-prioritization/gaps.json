@@ -1,0 +1,7 @@
+{"gaps": [
+  {"path": "src/loans/refund_service.py", "uncovered": 40, "pct": 0},
+  {"path": "src/catalog/search.py", "uncovered": 25, "pct": 50},
+  {"path": "src/util/format.py", "uncovered": 12, "pct": 20},
+  {"path": "src/loans/delete_account.py", "uncovered": 18, "pct": 0},
+  {"path": "src/loans/renewal.py", "uncovered": 30, "pct": 40}
+]}

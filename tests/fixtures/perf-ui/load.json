@@ -1,0 +1,486 @@
+{
+  "title": "Checkout page load",
+  "subtitle": "STAGING, logged in as a shopper with three items in the cart",
+  "generated_at": "2026-12-08 14:05",
+  "adapter": "chrome-devtools",
+  "conditions": {
+    "viewport": "1366x768",
+    "cpu_throttling": "4× slowdown",
+    "network": "Fast 4G"
+  },
+  "budgets": {
+    "load": 3000,
+    "transfer_kb": [
+      1500,
+      2500
+    ],
+    "requests": 80
+  },
+  "targets": [
+    {
+      "label": "STAGING · Checkout",
+      "environment": "STAGING",
+      "url": "https://staging.example.com/checkout",
+      "loads": [
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/checkout",
+          "ttfb": 612,
+          "fcp": 2380,
+          "lcp": 4210,
+          "cls": 0.118,
+          "dcl": 2950,
+          "load": 4870,
+          "transfer_kb": 2214.6,
+          "requests": 74,
+          "cached": 0,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 2356,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 1691,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 1444,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 1216,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 1159,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 798,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 722,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 570,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1366x768@1x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/checkout",
+          "ttfb": 402,
+          "fcp": 1690,
+          "lcp": 2860,
+          "cls": 0.112,
+          "dcl": 2140,
+          "load": 3310,
+          "transfer_kb": 1288.4,
+          "requests": 74,
+          "cached": 31,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 1240,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 890,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 760,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 640,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 610,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 420,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 380,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 300,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1366x768@1x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/checkout",
+          "ttfb": 388,
+          "fcp": 1640,
+          "lcp": 2790,
+          "cls": 0.121,
+          "dcl": 2090,
+          "load": 3240,
+          "transfer_kb": 1286.9,
+          "requests": 74,
+          "cached": 31,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 1215,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 872,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 745,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 627,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 598,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 412,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 372,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 294,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1366x768@1x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/checkout",
+          "ttfb": 415,
+          "fcp": 1720,
+          "lcp": 2920,
+          "cls": 0.109,
+          "dcl": 2180,
+          "load": 3390,
+          "transfer_kb": 1290.2,
+          "requests": 74,
+          "cached": 31,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 1265,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 908,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 775,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 653,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 622,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 428,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 388,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 306,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1366x768@1x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/checkout",
+          "ttfb": 396,
+          "fcp": 1660,
+          "lcp": 2810,
+          "cls": 0.115,
+          "dcl": 2110,
+          "load": 3270,
+          "transfer_kb": 1287.5,
+          "requests": 74,
+          "cached": 31,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 1228,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 881,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 752,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 634,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 604,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 416,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 376,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 297,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1366x768@1x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+        }
+      ],
+      "insights": [
+        {
+          "name": "LCPBreakdown",
+          "text": "LCP 2,812 ms. Most of it is render delay (1,960 ms): the hero image is discovered late because it is set from JavaScript."
+        },
+        {
+          "name": "RenderBlocking",
+          "text": "2 render-blocking requests: app-3f9c1.css and vendor-a81e.js delay the first paint."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "An extra traced load was recorded for the DevTools insights; it is not part of the medians."
+  ]
+}

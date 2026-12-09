@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_TEXT}}</title>
+<style>
+:root {
+  --page: #f9f9f7; --surface: #ffffff; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --series: #2a78d6; --good: #0ca30c; --warning: #fab219; --critical: #d03b3b; --band: #f0efec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--page); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; }
+main { max-width: 1000px; margin: 0 auto; }
+.toolbar { max-width: 1000px; margin: 0 auto 12px auto; display: flex; gap: 8px; }
+button { font: inherit; font-size: 12px; padding: 6px 12px; border: 1px solid var(--axis); border-radius: 6px;
+  background: var(--surface); color: var(--ink); cursor: pointer; }
+button:hover, button:focus-visible { background: var(--page); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+h1 { font-size: 22px; margin: 0 0 4px 0; font-weight: 650; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 12px 0; font-weight: 650; }
+.sub { color: var(--ink-2); margin: 0 0 8px 0; }
+.meta { color: var(--muted); font-size: 12px; margin: 0; }
+.verdict { display: flex; gap: 16px; align-items: flex-start; }
+.verdict .big { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 24px; font-weight: 700; color: #fff; }
+.verdict .label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); font-weight: 650; }
+.verdict .headline { font-size: 16px; line-height: 1.45; margin-top: 2px; }
+.pass-bg { background: var(--good); } .near-bg { background: var(--warning); color: var(--ink) !important; }
+.fail-bg { background: var(--critical); } .na-bg { background: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .k { font-size: 12px; color: var(--ink-2); }
+.tile .v { font-size: 24px; font-weight: 650; margin: 4px 0; }
+.tile .u { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.tile .s { font-size: 12px; color: var(--ink-2); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink); white-space: nowrap; }
+.badge .ico { width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #fff; }
+ul.findings { margin: 0; padding-left: 18px; line-height: 1.55; }
+ul.findings li { margin-bottom: 4px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 13px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; }
+figure { margin: 0; }
+.fig-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.fig-head h2 { margin: 0; }
+.fig-actions { display: flex; gap: 6px; }
+.chart { position: relative; overflow-x: auto; }
+.chart svg { display: block; }
+.tooltip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 8px 10px; font-size: 12px; display: none;
+  min-width: 140px; z-index: 2; }
+.tooltip .t-head { color: var(--ink-2); margin-bottom: 4px; }
+.tooltip .t-row { display: flex; align-items: center; gap: 6px; }
+.tooltip .t-row b { font-weight: 650; }
+.tooltip .key { width: 10px; height: 2px; background: var(--series); display: inline-block; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); font-weight: 650; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; word-break: break-word; }
+.table-wrap { overflow-x: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; display: flex; gap: 8px; align-items: center; }
+.chip b { font-size: 14px; }
+details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+.note { color: var(--ink-2); font-size: 12px; line-height: 1.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--ink-2); }
+footer { color: var(--muted); font-size: 11px; text-align: center; margin: 8px 0 24px 0; }
+@media print {
+  body { background: #fff; padding: 0; } .toolbar, .fig-actions, details summary { display: none; }
+  .card { break-inside: avoid; border-color: #ddd; } details { display: block; } details > * { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar"><button type="button" id="printBtn">Print / Save as PDF</button></div>
+<main id="report"></main>
+<script>
+const DATA = {{DATA_JSON}};
+
+const C = {
+  surface: '#ffffff', ink: '#0b0b0b', ink2: '#52514e', muted: '#898781', grid: '#e1e0d9', axis: '#c3c2b7',
+  series: '#2a78d6', band: '#f0efec', good: '#0ca30c', warning: '#fab219', critical: '#d03b3b'
+};
+const STATUS = {
+  pass: { label: 'Pass', icon: '✓', color: C.good, glyph: '#ffffff' },
+  near: { label: 'Near limit', icon: '!', color: C.warning, glyph: '#0b0b0b' },
+  fail: { label: 'Fail', icon: '✗', color: C.critical, glyph: '#ffffff' },
+  na:   { label: 'No SLO', icon: '–', color: C.muted, glyph: '#ffffff' }
+};
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const D = DATA.diagnosis || {};
+const SLOS = DATA.slos || {};
+const MODEL = DATA.model || 'closed';
+const LOAD_LABEL = MODEL === 'open' ? 'Offered rate (req/s)' : (DATA.tool && DATA.tool.name === 'k6' ? 'VUs' : 'Users');
+
+/* ---------- formatting ---------- */
+function isNum(v) { return typeof v === 'number' && isFinite(v); }
+function nf(v, digits) { return Number(v).toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: 0 }); }
+function fmtMs(v) { return isNum(v) ? (v >= 100 ? nf(v, 0) : nf(v, 1)) + ' ms' : 'n/a'; }
+function fmtPct(v) { return isNum(v) ? (v < 1 ? v.toFixed(2) : nf(v, 1)) + '%' : 'n/a'; }
+function fmtRps(v) { return isNum(v) ? nf(v, 1) + ' req/s' : 'n/a'; }
+function fmtInt(v) { return isNum(v) ? nf(v, 0) : 'n/a'; }
+function fmtX(v) { return isNum(v) ? nf(v, 2) + '×' : 'n/a'; }
+function fmtDur(s) {
+  if (!isNum(s)) return 'n/a';
+  s = Math.round(s);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`;
+}
+function slug(s) { return String(s).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'load-test'; }
+
+/* ---------- DOM helpers (text only: data never becomes HTML) ---------- */
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === 'class') e.className = attrs[k]; else if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    e.appendChild(typeof kid === 'string' || typeof kid === 'number' ? document.createTextNode(String(kid)) : kid);
+  }
+  return e;
+}
+function s(tag, attrs, parent) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const k in (attrs || {})) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function stext(parent, x, y, text, attrs) {
+  const t = s('text', Object.assign({ x, y, 'font-size': 11, fill: C.ink2 }, attrs || {}), parent);
+  t.textContent = text;
+  return t;
+}
+function badge(status) {
+  const st = STATUS[status] || STATUS.na;
+  const ico = h('span', { class: 'ico' }, st.icon);
+  ico.style.background = st.color; ico.style.color = st.glyph;
+  return h('span', { class: 'badge' }, ico, st.label);
+}
+function card(title, ...kids) { return h('section', { class: 'card' }, title ? h('h2', {}, title) : null, ...kids); }
+function table(headers, rows) {
+  const thead = h('thead', {}, h('tr', {}, headers.map(([label, num]) => h('th', { class: num ? 'num' : null }, label))));
+  const tbody = h('tbody', {}, rows.map(r => h('tr', {}, r.map((cell, i) => {
+    const num = headers[i][1];
+    const cls = num ? 'num' : (headers[i][2] || null);
+    return h('td', { class: cls }, cell);
+  }))));
+  return h('div', { class: 'table-wrap' }, h('table', {}, thead, tbody));
+}
+const measureCtx = document.createElement('canvas').getContext('2d');
+function textW(text, size, weight) { measureCtx.font = `${weight || 400} ${size}px ${FONT}`; return measureCtx.measureText(text).width; }
+function ellipsize(text, size, maxW) {
+  text = String(text);
+  if (textW(text, size) <= maxW) return text;
+  while (text.length > 1 && textW(text + '…', size) > maxW) text = text.slice(0, -1);
+  return text + '…';
+}
+
+/* ---------- scales ---------- */
+function niceMax(v) {
+  if (!isNum(v) || v <= 0) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p;
+  return 10 * p;
+}
+function ticks(max) { return [0, max / 4, max / 2, (3 * max) / 4, max]; }
+function tickLabel(v, max) {
+  if (max >= 10000) return nf(v / 1000, 1) + 'K';
+  return max < 5 ? nf(v, 2) : nf(v, 0);
+}
+
+/* ---------- tooltip ---------- */
+function makeTooltip(container) {
+  const tip = h('div', { class: 'tooltip', role: 'status' });
+  container.appendChild(tip);
+  return {
+    show(x, y, head, rows) {
+      tip.textContent = '';
+      tip.appendChild(h('div', { class: 't-head' }, head));
+      rows.forEach(([label, value]) => tip.appendChild(h('div', { class: 't-row' }, h('span', { class: 'key' }), h('b', {}, value), h('span', {}, label))));
+      tip.style.display = 'block';
+      const cw = container.clientWidth;
+      tip.style.left = Math.min(x + 14, Math.max(0, cw - tip.offsetWidth - 4)) + 'px';
+      tip.style.top = Math.max(0, y - 10) + 'px';
+    },
+    hide() { tip.style.display = 'none'; }
+  };
+}
+
+/* ---------- export ---------- */
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.download = name;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportable(svg) {
+  const clone = svg.cloneNode(true);
+  clone.querySelectorAll('[data-hover]').forEach(n => n.remove());
+  return new XMLSerializer().serializeToString(clone);
+}
+function downloadSvg(svg, name) { download(new Blob([exportable(svg)], { type: 'image/svg+xml;charset=utf-8' }), name + '.svg'); }
+function downloadPng(svg, name) {
+  const url = URL.createObjectURL(new Blob([exportable(svg)], { type: 'image/svg+xml;charset=utf-8' }));
+  const img = new Image();
+  img.onload = () => {
+    const w = parseFloat(svg.getAttribute('width')), hgt = parseFloat(svg.getAttribute('height')), k = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = w * k; canvas.height = hgt * k;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = C.surface; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(k, k); ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(b => download(b, name + '.png'));
+  };
+  img.src = url;
+}
+function figure(title, svg, name, extra) {
+  const chart = h('div', { class: 'chart' }, svg);
+  const png = h('button', { type: 'button' }, 'Download PNG');
+  const svgBtn = h('button', { type: 'button' }, 'Download SVG');
+  const base = slug(DATA.title) + '-' + name;
+  png.addEventListener('click', () => downloadPng(svg, base));
+  svgBtn.addEventListener('click', () => downloadSvg(svg, base));
+  const fig = h('figure', { 'data-chart': name }, h('div', { class: 'fig-head' }, h('h2', {}, title), h('div', { class: 'fig-actions' }, png, svgBtn)), chart, extra || null);
+  return { fig, chart };
+}
+function svgRoot(width, height, label) {
+  const svg = s('svg', { xmlns: SVG_NS, width, height, viewBox: `0 0 ${width} ${height}`, 'font-family': FONT, role: 'img', 'aria-label': label });
+  s('rect', { x: 0, y: 0, width, height, fill: C.surface }, svg);
+  return svg;
+}
+function svgTitle(svg, title, subtitle) {
+  stext(svg, 16, 22, title, { 'font-size': 13, 'font-weight': 650, fill: C.ink });
+  if (subtitle) stext(svg, 16, 38, subtitle, { 'font-size': 11, fill: C.ink2 });
+}
+function refLine(g, x1, x2, y, label, color) {
+  s('line', { x1, x2, y1: y, y2: y, stroke: color, 'stroke-width': 1.5 }, g);
+  const t = stext(g, x2, y - 4, label, { 'text-anchor': 'end', 'font-size': 10, fill: C.ink2 });
+  return t;
+}
+function roundedColumn(x, yTop, w, yBase) {
+  const hgt = yBase - yTop, r = Math.min(4, w / 2, Math.max(0, hgt));
+  if (hgt <= 0) return '';
+  return `M ${x} ${yBase} L ${x} ${yTop + r} Q ${x} ${yTop} ${x + r} ${yTop} L ${x + w - r} ${yTop} Q ${x + w} ${yTop} ${x + w} ${yTop + r} L ${x + w} ${yBase} Z`;
+}
+function roundedBar(xBase, y, len, hgt) {
+  const r = Math.min(4, hgt / 2, Math.max(0, len));
+  if (len <= 0) return '';
+  const x2 = xBase + len;
+  return `M ${xBase} ${y} L ${x2 - r} ${y} Q ${x2} ${y} ${x2} ${y + r} L ${x2} ${y + hgt - r} Q ${x2} ${y + hgt} ${x2 - r} ${y + hgt} L ${xBase} ${y + hgt} Z`;
+}
+
+/* ---------- chart: per-stage small multiples ---------- */
+function stagesChart(stages) {
+  const scal = DATA.testType === 'scalability';
+  const panels = [
+    { key: 'p95Ms', title: 'p95 response time (ms)', ref: SLOS.p95Ms, refLabel: isNum(SLOS.p95Ms) ? `SLO ${fmtMs(SLOS.p95Ms)}` : null, fmt: fmtMs },
+    { key: 'rps', title: 'Throughput (req/s)', ref: SLOS.minRps, refLabel: isNum(SLOS.minRps) ? `Floor ${fmtRps(SLOS.minRps)}` : null, fmt: fmtRps },
+    { key: 'errorRatePct', title: 'Error rate (%)', ref: SLOS.errorRatePct, refLabel: isNum(SLOS.errorRatePct) ? `SLO ${fmtPct(SLOS.errorRatePct)}` : null, fmt: fmtPct }
+  ];
+  if (scal) panels.push({ key: 'efficiencyPct', title: 'Scaling efficiency (%)', ref: 85, refLabel: 'Linear ≥ 85%', fmt: v => isNum(v) ? nf(v, 1) + '%' : 'n/a' });
+  const left = 64, right = 24, top = 52, panelH = 120, gap = 34, xBand = 54;
+  const slot = Math.max(56, Math.min(120, 760 / stages.length));
+  const width = Math.max(560, left + right + slot * stages.length);
+  const height = top + panels.length * (panelH + gap) - gap + xBand;
+  const svg = svgRoot(width, height, 'Results per stage');
+  svgTitle(svg, 'Results per stage', `${stages.length} stages · ${LOAD_LABEL.toLowerCase()} per stage on the x-axis`);
+  const plotW = width - left - right;
+  const colW = Math.min(24, slot * 0.5);
+  panels.forEach((p, pi) => {
+    const y0 = top + pi * (panelH + gap) + 14;
+    const g = s('g', {}, svg);
+    stext(g, left, y0 - 6, p.title, { 'font-size': 11, 'font-weight': 600, fill: C.ink });
+    const vals = stages.map(st => st[p.key]);
+    const max = niceMax(Math.max(...vals.filter(isNum), isNum(p.ref) ? p.ref : 0) * 1.1);
+    const yOf = v => y0 + panelH - (v / max) * panelH;
+    ticks(max).forEach(t => {
+      s('line', { x1: left, x2: left + plotW, y1: yOf(t), y2: yOf(t), stroke: t === 0 ? C.axis : C.grid, 'stroke-width': 1 }, g);
+      stext(g, left - 6, yOf(t) + 3.5, tickLabel(t, max), { 'text-anchor': 'end', 'font-size': 10, fill: C.muted });
+    });
+    stages.forEach((st, i) => {
+      const cx = left + slot * i + slot / 2;
+      const v = st[p.key];
+      if (isNum(v)) {
+        const d = roundedColumn(cx - colW / 2, yOf(v), colW, yOf(0));
+        if (d) s('path', { d, fill: C.series }, g);
+      } else {
+        stext(g, cx, yOf(0) - 4, 'n/a', { 'text-anchor': 'middle', 'font-size': 10, fill: C.muted });
+      }
+      const hit = s('rect', { x: cx - slot / 2, y: y0, width: slot, height: panelH, fill: 'transparent', tabindex: 0, 'data-stage': i, 'data-panel': pi }, g);
+      hit.style.outline = 'none';
+    });
+    if (p.refLabel) refLine(g, left, left + plotW, yOf(p.ref), p.refLabel, p.key === 'efficiencyPct' ? C.ink2 : C.critical);
+  });
+  // x labels and status row (bottom only)
+  const yAxis = top + panels.length * (panelH + gap) - gap + 14;
+  stages.forEach((st, i) => {
+    const cx = left + slot * i + slot / 2;
+    stext(svg, cx, yAxis + 6, ellipsize(st.label, 10, slot - 6), { 'text-anchor': 'middle', 'font-size': 10, fill: C.ink2 });
+    const stt = STATUS[st.status] || STATUS.na;
+    s('circle', { cx: cx - 18, cy: yAxis + 22, r: 6, fill: stt.color }, svg);
+    stext(svg, cx - 18, yAxis + 25.5, stt.icon, { 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: stt.glyph });
+    stext(svg, cx - 9, yAxis + 26, stt.label, { 'font-size': 10, fill: C.ink2 });
+  });
+  return { svg, panels, slot, left };
+}
+
+function wireStagesTooltip(chartDiv, svg, stages, panels) {
+  const tip = makeTooltip(chartDiv);
+  svg.querySelectorAll('rect[data-stage]').forEach(r => {
+    const show = (ev) => {
+      const st = stages[+r.getAttribute('data-stage')];
+      const box = chartDiv.getBoundingClientRect();
+      const rb = r.getBoundingClientRect();
+      const x = ev && ev.clientX ? ev.clientX - box.left + chartDiv.scrollLeft : rb.left - box.left + rb.width / 2;
+      const y = ev && ev.clientY ? ev.clientY - box.top : rb.top - box.top;
+      tip.show(x, y, st.label, panels.map(p => [p.title.replace(/ \(.*\)$/, ''), p.fmt(st[p.key])]));
+      r.setAttribute('fill', 'rgba(42,120,214,0.06)');
+    };
+    const hide = () => { tip.hide(); r.setAttribute('fill', 'transparent'); };
+    r.addEventListener('pointermove', show); r.addEventListener('focus', () => show(null));
+    r.addEventListener('pointerleave', hide); r.addEventListener('blur', hide);
+  });
+}
+
+/* ---------- chart: timeline small multiples ---------- */
+function timelineChart(points, phases) {
+  const hasP95 = points.some(p => isNum(p.p95Ms));
+  const panels = [
+    { key: 'users', title: MODEL === 'open' ? 'Active VUs' : LOAD_LABEL, fmt: fmtInt },
+    { key: 'rps', title: 'Throughput (req/s)', fmt: fmtRps, ref: SLOS.minRps, refLabel: isNum(SLOS.minRps) ? `Floor ${fmtRps(SLOS.minRps)}` : null }
+  ];
+  if (hasP95) panels.push({ key: 'p95Ms', title: 'p95 response time (ms)', fmt: fmtMs, ref: SLOS.p95Ms, refLabel: isNum(SLOS.p95Ms) ? `SLO ${fmtMs(SLOS.p95Ms)}` : null });
+  panels.push({ key: 'errorRatePct', title: 'Error rate (%)', fmt: fmtPct, ref: SLOS.errorRatePct, refLabel: isNum(SLOS.errorRatePct) ? `SLO ${fmtPct(SLOS.errorRatePct)}` : null });
+  const width = 920, left = 64, right = 24, top = 52, panelH = 92, gap = 30, xBand = 34;
+  const height = top + panels.length * (panelH + gap) - gap + xBand;
+  const svg = svgRoot(width, height, 'Over time');
+  const interval = (DATA.timeline && DATA.timeline.intervalS) ? ` · one point every ${nf(DATA.timeline.intervalS, 1)} s` : '';
+  svgTitle(svg, 'Over time', `${points.length} points${interval}`);
+  const plotW = width - left - right;
+  const tMax = Math.max(...points.map(p => p.t), 1);
+  const xOf = t => left + (t / tMax) * plotW;
+  const yTop0 = top + 14, yBottom = top + panels.length * (panelH + gap) - gap + 14;
+  // phase bands behind everything
+  (phases || []).forEach(ph => {
+    if (!isNum(ph.fromS) || !isNum(ph.toS)) return;
+    const x1 = xOf(Math.max(0, ph.fromS)), x2 = xOf(Math.min(tMax, ph.toS));
+    if (x2 <= x1) return;
+    s('rect', { x: x1, y: yTop0 - 12, width: x2 - x1, height: yBottom - yTop0 + 12, fill: C.band, opacity: 0.7 }, svg);
+    stext(svg, x1 + 4, yTop0 - 2, ellipsize(ph.label, 10, x2 - x1 - 8), { 'font-size': 10, fill: C.ink2 });
+  });
+  const ys = [];
+  panels.forEach((p, pi) => {
+    const y0 = top + pi * (panelH + gap) + 14;
+    const g = s('g', {}, svg);
+    stext(g, left, y0 - 6, p.title, { 'font-size': 11, 'font-weight': 600, fill: C.ink, dx: pi === 0 && phases && phases.length ? 0 : 0 });
+    const vals = points.map(pt => pt[p.key]).filter(isNum);
+    const max = niceMax(Math.max(...vals, isNum(p.ref) ? p.ref : 0, 0) * 1.1);
+    const yOf = v => y0 + panelH - (v / max) * panelH;
+    ys.push(yOf);
+    ticks(max).filter((_, i) => i % 2 === 0).forEach(t => {
+      s('line', { x1: left, x2: left + plotW, y1: yOf(t), y2: yOf(t), stroke: t === 0 ? C.axis : C.grid, 'stroke-width': 1 }, g);
+      stext(g, left - 6, yOf(t) + 3.5, tickLabel(t, max), { 'text-anchor': 'end', 'font-size': 10, fill: C.muted });
+    });
+    // line + wash, broken where a value is missing
+    let seg = [];
+    const segs = [];
+    points.forEach(pt => { if (isNum(pt[p.key])) seg.push([xOf(pt.t), yOf(pt[p.key])]); else if (seg.length) { segs.push(seg); seg = []; } });
+    if (seg.length) segs.push(seg);
+    segs.forEach(sg => {
+      if (sg.length === 1) { s('circle', { cx: sg[0][0], cy: sg[0][1], r: 3, fill: C.series }, g); return; }
+      const line = sg.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+      s('path', { d: `${line} L ${sg[sg.length - 1][0].toFixed(1)} ${yOf(0)} L ${sg[0][0].toFixed(1)} ${yOf(0)} Z`, fill: C.series, opacity: 0.1 }, g);
+      s('path', { d: line, fill: 'none', stroke: C.series, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, g);
+    });
+    if (p.refLabel) refLine(g, left, left + plotW, yOf(p.ref), p.refLabel, C.critical);
+  });
+  // time axis
+  const yAxis = yBottom + 4;
+  for (let i = 0; i <= 6; i++) {
+    const t = (tMax * i) / 6;
+    stext(svg, xOf(t), yAxis + 12, fmtDur(t), { 'text-anchor': i === 0 ? 'start' : (i === 6 ? 'end' : 'middle'), 'font-size': 10, fill: C.muted });
+  }
+  // hover layer (removed from exports)
+  const cross = s('line', { x1: 0, x2: 0, y1: yTop0 - 12, y2: yBottom, stroke: C.ink2, 'stroke-width': 1, visibility: 'hidden', 'data-hover': 1 }, svg);
+  const hit = s('rect', { x: left, y: yTop0 - 12, width: plotW, height: yBottom - yTop0 + 12, fill: 'transparent', tabindex: 0, 'data-hover': 1 }, svg);
+  return { svg, panels, points, xOf, tMax, cross, hit, left, plotW };
+}
+
+function wireTimelineTooltip(chartDiv, tl) {
+  const tip = makeTooltip(chartDiv);
+  let idx = tl.points.length - 1;
+  const showAt = (i) => {
+    idx = Math.max(0, Math.min(tl.points.length - 1, i));
+    const pt = tl.points[idx];
+    const x = tl.xOf(pt.t);
+    tl.cross.setAttribute('x1', x); tl.cross.setAttribute('x2', x); tl.cross.setAttribute('visibility', 'visible');
+    tip.show(x - chartDiv.scrollLeft, 40, 'At ' + fmtDur(pt.t), tl.panels.map(p => [p.title.replace(/ \(.*\)$/, ''), p.fmt(pt[p.key])]));
+  };
+  const nearest = (clientX) => {
+    const box = tl.svg.getBoundingClientRect();
+    const t = ((clientX - box.left) * (parseFloat(tl.svg.getAttribute('width')) / box.width) - tl.left) / tl.plotW * tl.tMax;
+    let best = 0;
+    tl.points.forEach((p, i) => { if (Math.abs(p.t - t) < Math.abs(tl.points[best].t - t)) best = i; });
+    return best;
+  };
+  tl.hit.addEventListener('pointermove', ev => showAt(nearest(ev.clientX)));
+  tl.hit.addEventListener('focus', () => showAt(idx));
+  tl.hit.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowRight') { showAt(idx + 1); ev.preventDefault(); }
+    if (ev.key === 'ArrowLeft') { showAt(idx - 1); ev.preventDefault(); }
+  });
+  const hide = () => { tip.hide(); tl.cross.setAttribute('visibility', 'hidden'); };
+  tl.hit.addEventListener('pointerleave', hide); tl.hit.addEventListener('blur', hide);
+}
+
+/* ---------- chart: endpoints (horizontal bars) ---------- */
+function endpointsChart(endpoints) {
+  const rows = endpoints.filter(e => isNum(e.p95Ms)).sort((a, b) => b.p95Ms - a.p95Ms).slice(0, 15);
+  if (!rows.length) return null;
+  const labelW = Math.min(300, Math.max(...rows.map(r => textW(r.name, 11))) + 12);
+  const width = 920, top = 56, right = 90, barH = 16, rowH = 30, bottom = 30;
+  const left = 16 + labelW;
+  const height = top + rows.length * rowH + bottom;
+  const svg = svgRoot(width, height, 'p95 response time by endpoint');
+  svgTitle(svg, 'p95 response time by endpoint', rows.length < endpoints.length ? `Slowest ${rows.length} of ${endpoints.length} endpoints` : `${rows.length} endpoint${rows.length === 1 ? '' : 's'}`);
+  const plotW = width - left - right;
+  const max = niceMax(Math.max(...rows.map(r => r.p95Ms), isNum(SLOS.p95Ms) ? SLOS.p95Ms : 0) * 1.05);
+  const xOf = v => left + (v / max) * plotW;
+  ticks(max).forEach(t => {
+    s('line', { x1: xOf(t), x2: xOf(t), y1: top - 6, y2: top + rows.length * rowH, stroke: t === 0 ? C.axis : C.grid, 'stroke-width': 1 }, svg);
+    stext(svg, xOf(t), top + rows.length * rowH + 16, tickLabel(t, max), { 'text-anchor': 'middle', 'font-size': 10, fill: C.muted });
+  });
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + (rowH - barH) / 2;
+    stext(svg, left - 8, y + barH / 2 + 4, ellipsize(r.name, 11, labelW - 8), { 'text-anchor': 'end', 'font-size': 11, fill: C.ink });
+    const d = roundedBar(xOf(0), y, xOf(r.p95Ms) - xOf(0), barH);
+    if (d) s('path', { d, fill: C.series }, svg);
+    stext(svg, xOf(r.p95Ms) + 6, y + barH / 2 + 4, fmtMs(r.p95Ms), { 'font-size': 11, fill: C.ink2 });
+    s('rect', { x: 0, y: top + i * rowH, width, height: rowH, fill: 'transparent', tabindex: 0, 'data-ep': i, 'data-hover-target': 1 }, svg);
+  });
+  if (isNum(SLOS.p95Ms)) {
+    const x = xOf(SLOS.p95Ms);
+    s('line', { x1: x, x2: x, y1: top - 10, y2: top + rows.length * rowH, stroke: C.critical, 'stroke-width': 1.5 }, svg);
+    stext(svg, x, top - 14, `SLO ${fmtMs(SLOS.p95Ms)}`, { 'text-anchor': 'middle', 'font-size': 10, fill: C.ink2 });
+  }
+  return { svg, rows };
+}
+
+function wireEndpointTooltip(chartDiv, svg, rows) {
+  const tip = makeTooltip(chartDiv);
+  svg.querySelectorAll('rect[data-ep]').forEach(r => {
+    const show = (ev) => {
+      const e = rows[+r.getAttribute('data-ep')];
+      const box = chartDiv.getBoundingClientRect(), rb = r.getBoundingClientRect();
+      const x = ev && ev.clientX ? ev.clientX - box.left : box.width / 2;
+      tip.show(x, rb.top - box.top + rb.height, e.name, [['p95', fmtMs(e.p95Ms)], ['p50', fmtMs(e.p50Ms)], ['p99', fmtMs(e.p99Ms)], ['errors', fmtPct(e.errorRatePct)], ['requests', fmtInt(e.requests)]]);
+      r.setAttribute('fill', 'rgba(42,120,214,0.06)');
+    };
+    const hide = () => { tip.hide(); r.setAttribute('fill', 'transparent'); };
+    r.addEventListener('pointermove', show); r.addEventListener('focus', () => show(null));
+    r.addEventListener('pointerleave', hide); r.addEventListener('blur', hide);
+  });
+}
+
+/* ---------- sections ---------- */
+function header() {
+  const tool = DATA.tool || {};
+  const env = DATA.environment || {};
+  const bits = [
+    `${tool.name === 'k6' ? 'k6' : 'Locust'}${tool.version ? ' ' + tool.version : ''}`,
+    `${DATA.testType} test`,
+    env.name ? `Environment: ${env.name}` : null,
+    env.target ? `Target: ${env.target}` : null,
+    MODEL === 'open' ? 'Open model (arrival rate)' : 'Closed model (concurrent users)',
+    DATA.generatedAt ? `Generated ${DATA.generatedAt}` : null
+  ].filter(Boolean);
+  return h('header', { class: 'card' }, h('h1', {}, DATA.title), DATA.subtitle ? h('p', { class: 'sub' }, DATA.subtitle) : null, h('p', { class: 'meta' }, bits.join(' · ')));
+}
+
+function verdictCard() {
+  const st = STATUS[D.verdict] || STATUS.na;
+  const big = h('div', { class: 'big' }, st.icon);
+  big.style.background = st.color; big.style.color = st.glyph;
+  const label = { pass: 'Verdict: pass', near: 'Verdict: near the limit', fail: 'Verdict: fail', na: 'Verdict: not judged' }[D.verdict] || 'Verdict';
+  return h('section', { class: 'card' }, h('div', { class: 'verdict' }, big, h('div', {}, h('div', { class: 'label' }, label), h('div', { class: 'headline' }, D.headline || ''))));
+}
+
+function tiles() {
+  const sm = D.summary || {}, stt = D.statuses || {};
+  const where = D.headlineStage ? ` at ${D.headlineStage}` : '';
+  const defs = [
+    ['p95 response time', fmtMs(sm.p95Ms).replace(' ms', ''), 'ms', stt.p95Ms, isNum(SLOS.p95Ms) ? `SLO ≤ ${fmtMs(SLOS.p95Ms)}` : 'no SLO'],
+    ['p99 response time', fmtMs(sm.p99Ms).replace(' ms', ''), 'ms', stt.p99Ms, isNum(SLOS.p99Ms) ? `SLO ≤ ${fmtMs(SLOS.p99Ms)}` : 'no SLO'],
+    ['Error rate', fmtPct(sm.errorRatePct).replace('%', ''), '%', stt.errorRatePct, isNum(SLOS.errorRatePct) ? `SLO ≤ ${fmtPct(SLOS.errorRatePct)}` : 'no SLO'],
+    ['Throughput', isNum(sm.rps) ? nf(sm.rps, 1) : 'n/a', 'req/s', stt.rps, isNum(SLOS.minRps) ? `floor ${fmtRps(SLOS.minRps)}` : 'informational'],
+    ['Requests', fmtInt(sm.requests), '', null, `${fmtInt(sm.failures)} failed`]
+  ];
+  const wrap = h('div', { class: 'tiles' }, defs.map(([k, v, u, status, sub]) =>
+    h('div', { class: 'tile' }, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v, u && v !== 'n/a' ? h('span', { class: 'u' }, ' ' + u) : null),
+      h('div', { class: 's' }, status ? badge(status) : null, h('span', {}, sub)))));
+  return card('Headline numbers' + where, wrap);
+}
+
+function findingsCard() {
+  const items = (D.findings || []).map(f => h('li', {}, f));
+  return items.length ? card('What the results say', h('ul', { class: 'findings' }, items)) : null;
+}
+
+function planCard() {
+  const prof = DATA.profile || {};
+  const rows = Object.keys(prof).map(k => [k, String(prof[k])]);
+  const slo = [['p95', SLOS.p95Ms, fmtMs], ['p99', SLOS.p99Ms, fmtMs], ['Error rate', SLOS.errorRatePct, fmtPct], ['Min throughput', SLOS.minRps, fmtRps]]
+    .filter(r => isNum(r[1])).map(r => `${r[0]} ${r[0] === 'Min throughput' ? '≥' : '≤'} ${r[2](r[1])}`);
+  if (slo.length) rows.push(['SLOs', slo.join(' · ')]);
+  if (!rows.length) return null;
+  return card('Test plan', h('dl', { class: 'kv' }, rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])));
+}
+
+function stagesSection(stages) {
+  if (!stages || stages.length < 2) return null;
+  const scal = DATA.testType === 'scalability';
+  const out = [];
+  const chart = stagesChart(stages);
+  const { fig, chart: div } = figure('Per stage', chart.svg, 'stages');
+  wireStagesTooltip(div, chart.svg, stages, chart.panels);
+  const headers = [['Stage'], [LOAD_LABEL, 1], ['Requests', 1], ['req/s', 1], ['p50', 1], ['p95', 1], ['p99', 1], ['Errors', 1]];
+  if (scal) headers.push([MODEL === 'open' ? 'Rate ×' : 'Users ×', 1], ['Thpt ×', 1], ['Efficiency', 1]);
+  headers.push(['Status']);
+  const rows = stages.map(st => {
+    const load = MODEL === 'open' && isNum(st.targetRate) ? st.targetRate : st.users;
+    const r = [st.label + (st.approx ? ' ≈' : ''), fmtInt(load), fmtInt(st.requests), isNum(st.rps) ? nf(st.rps, 1) : 'n/a', fmtMs(st.p50Ms), fmtMs(st.p95Ms), fmtMs(st.p99Ms), fmtPct(st.errorRatePct)];
+    if (scal) r.push(fmtX(st.loadFactor), fmtX(st.rpsFactor), isNum(st.efficiencyPct) ? nf(st.efficiencyPct, 1) + '%' : 'n/a');
+    r.push(badge(st.status));
+    return r;
+  });
+  const label = { scalability: 'Scalability: per stage', soak: 'Endurance: start and end windows', spike: 'Spike: baseline, spike and recovery', stress: 'Stress: load stages' }[DATA.testType] || 'Stages';
+  out.push(h('section', { class: 'card' }, fig, h('h2', { style: 'margin-top:16px' }, label), table(headers, rows),
+    stages.some(st => st.approx) ? h('p', { class: 'note' }, '≈ percentiles derived from rolling 10-second windows (approximate).') : null));
+  return out;
+}
+
+function timelineSection() {
+  const tl = DATA.timeline;
+  if (!tl || !tl.points || tl.points.length < 3) return null;
+  const phases = (DATA.stages || []).filter(st => isNum(st.fromS) && isNum(st.toS));
+  const chart = timelineChart(tl.points, phases);
+  const { fig, chart: div } = figure('Over time', chart.svg, 'timeline');
+  wireTimelineTooltip(div, chart);
+  const headers = [['Time'], [LOAD_LABEL, 1], ['req/s', 1], ['p95', 1], ['Errors', 1]];
+  const rows = tl.points.map(p => [fmtDur(p.t), fmtInt(p.users), isNum(p.rps) ? nf(p.rps, 1) : 'n/a', fmtMs(p.p95Ms), fmtPct(p.errorRatePct)]);
+  return h('section', { class: 'card' }, fig, h('details', {}, h('summary', {}, 'Show the data as a table'), table(headers, rows)),
+    tl.p95 === 'cumulative' ? h('p', { class: 'note' }, 'p95 over time was not recorded in rolling windows for this run, so it is not plotted.') : null);
+}
+
+function endpointStageLabel() { return D.headlineStage || null; }
+function endpointsFor() {
+  const lbl = endpointStageLabel();
+  if (lbl) { const st = (DATA.stages || []).find(x => x.label === lbl); if (st && st.endpoints && st.endpoints.length) return st.endpoints; }
+  return DATA.endpoints || [];
+}
+function endpointStatus(e) {
+  const a = isNum(SLOS.p95Ms) && isNum(e.p95Ms) ? (e.p95Ms > SLOS.p95Ms ? 'fail' : (e.p95Ms > SLOS.p95Ms * 0.8 ? 'near' : 'pass')) : 'na';
+  const b = isNum(SLOS.errorRatePct) && isNum(e.errorRatePct) ? (e.errorRatePct > SLOS.errorRatePct ? 'fail' : (SLOS.errorRatePct > 0 && e.errorRatePct > SLOS.errorRatePct * 0.8 ? 'near' : 'pass')) : 'na';
+  const order = { na: 0, pass: 1, near: 2, fail: 3 };
+  return order[a] >= order[b] ? a : b;
+}
+function endpointsSection() {
+  const eps = endpointsFor();
+  if (!eps.length) return null;
+  const where = endpointStageLabel() && (DATA.stages || []).length > 1 ? ` at ${endpointStageLabel()}` : '';
+  const chart = endpointsChart(eps);
+  let figEl = null;
+  if (chart) { const f = figure('Per endpoint' + where, chart.svg, 'endpoints'); wireEndpointTooltip(f.chart, chart.svg, chart.rows); figEl = f.fig; }
+  const headers = [['Endpoint', 0, 'mono'], ['Requests', 1], ['Failed', 1], ['Errors', 1], ['req/s', 1], ['p50', 1], ['p95', 1], ['p99', 1], ['Max', 1], ['Status']];
+  const rows = eps.slice().sort((a, b) => (b.p95Ms || 0) - (a.p95Ms || 0)).map(e => [e.name, fmtInt(e.requests), fmtInt(e.failures), fmtPct(e.errorRatePct), isNum(e.rps) ? nf(e.rps, 1) : 'n/a', fmtMs(e.p50Ms), fmtMs(e.p95Ms), fmtMs(e.p99Ms), fmtMs(e.maxMs), badge(endpointStatus(e))]);
+  return h('section', { class: 'card' }, figEl, h('h2', { style: figEl ? 'margin-top:16px' : null }, 'Endpoints' + where), table(headers, rows));
+}
+
+function errorsSection() {
+  const rollup = D.errorRollup || [];
+  let detail = DATA.errors || [];
+  if (!detail.length) (DATA.stages || []).forEach(st => (st.errors || []).forEach(e => detail.push(Object.assign({ stage: st.label }, e))));
+  if (!rollup.length) {
+    const sm = D.summary || {};
+    if ((sm.failures || 0) > 0) return card('Errors', h('p', { class: 'note' }, `${fmtInt(sm.failures)} requests failed, but the run did not record what failed. Re-run with the tool's detailed output to see the errors.`));
+    return null;
+  }
+  const total = rollup.reduce((a, r) => a + r.count, 0);
+  const chips = h('div', { class: 'chips' }, rollup.slice(0, 8).map(r => h('div', { class: 'chip' }, badge('fail'), h('b', {}, fmtInt(r.count)), h('span', {}, r.label))));
+  const multi = detail.some(e => e.stage);
+  const headers = [['Error'], ['Endpoint', 0, 'mono']].concat(multi ? [['Stage']] : []).concat([['Occurrences', 1]]);
+  const rows = detail.slice().sort((a, b) => (b.occurrences || 0) - (a.occurrences || 0)).map(e => [e.error || '', e.endpoint || '', ...(multi ? [e.stage || ''] : []), fmtInt(e.occurrences)]);
+  return card(`Errors observed: ${fmtInt(total)} failed requests`, chips, table(headers, rows));
+}
+
+function k6Section() {
+  const th = DATA.thresholds || [], ck = DATA.checks || [];
+  if (!th.length && !ck.length) return null;
+  const kids = [];
+  if (th.length) kids.push(h('h2', {}, 'k6 thresholds'), table([['Metric', 0, 'mono'], ['Threshold', 0, 'mono'], ['Result']], th.map(t => [t.metric, t.expression, badge(t.ok ? 'pass' : 'fail')])));
+  if (ck.length) kids.push(h('h2', { style: th.length ? 'margin-top:16px' : null }, 'k6 checks'), table([['Check', 0, 'mono'], ['Passed', 1], ['Failed', 1], ['Pass rate', 1]], ck.map(c => {
+    const tot = (c.passes || 0) + (c.fails || 0);
+    return [c.name, fmtInt(c.passes), fmtInt(c.fails), tot ? fmtPct((c.passes || 0) / tot * 100) : 'n/a'];
+  })));
+  return h('section', { class: 'card' }, ...kids);
+}
+
+function caveatsCard() {
+  const items = (D.caveats || []).map(c => h('li', {}, c));
+  const legend = h('div', { class: 'legend', style: 'margin-top:12px' },
+    h('span', {}, badge('pass'), ' within the SLO, at least 20% headroom'), h('span', {}, badge('near'), ' within the SLO, less than 20% headroom'),
+    h('span', {}, badge('fail'), ' over the SLO'), h('span', {}, badge('na'), ' no SLO set'));
+  return card('Read with care', h('ul', { class: 'findings' }, items), legend);
+}
+
+function render() {
+  const root = document.getElementById('report');
+  const stages = D.stages || [];
+  [header(), verdictCard(), tiles(), findingsCard(), planCard(), stagesSection(stages), timelineSection(), endpointsSection(), errorsSection(), k6Section(), caveatsCard()]
+    .flat().filter(Boolean).forEach(n => root.appendChild(n));
+  document.body.appendChild(h('footer', {}, `Generated by the ${DATA.tool && DATA.tool.name === 'k6' ? 'perf-k6' : 'perf-locust'} skill` + (DATA.generatedAt ? ' · ' + DATA.generatedAt : '')));
+}
+
+render();
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_TEXT}}</title>
+<style>
+:root {
+  --ink: #0b0b0b; --ink2: #52514e; --muted: #898781; --hair: #e1e0d9; --axis: #c3c2b7; --plane: #f9f9f7;
+  --good: #0ca30c; --warn: #fab219; --crit: #d03b3b; --none: #898781;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #ffffff; color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px; line-height: 1.45;
+}
+main { max-width: 1000px; margin: 0 auto; padding: 28px 24px 48px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 17px; margin: 34px 0 10px; }
+h3 { font-size: 14px; margin: 18px 0 6px; }
+.meta { color: var(--ink2); font-size: 13px; }
+.banner { border-left: 4px solid var(--none); border-radius: 6px; padding: 14px 18px; margin-top: 18px; background: #f3f3f1; }
+.banner-red { border-left-color: var(--crit); background: #fbeceb; }
+.banner-amber { border-left-color: var(--warn); background: #fef6e4; }
+.banner-green { border-left-color: var(--good); background: #eaf6ea; }
+.banner .headline { font-size: 16px; font-weight: 600; margin: 8px 0 0; }
+.banner ul { margin: 8px 0 0; padding-left: 20px; }
+.card { border: 1px solid var(--hair); border-radius: 10px; padding: 14px; }
+.svgwrap svg { display: block; max-width: 100%; height: auto; }
+.toolbar { margin: 0 0 10px; }
+.toolbar button {
+  padding: 6px 12px; font-size: 12px; cursor: pointer; border: 1px solid #d1d0ca;
+  background: #fff; border-radius: 6px; margin-right: 6px; color: var(--ink);
+}
+.toolbar button:hover { background: var(--plane); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+th { font-size: 12px; color: var(--ink2); font-weight: 600; }
+.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.num, th.num { text-align: right; }
+.triple { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  border: 1px solid; border-radius: 999px; padding: 1px 9px 1px 3px; font-size: 12px; font-weight: 600;
+}
+.pill .disc {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%; font-size: 10px; color: #fff;
+}
+.pill-red { border-color: var(--crit); background: #fbeceb; } .pill-red .disc { background: var(--crit); }
+.pill-amber { border-color: var(--warn); background: #fef6e4; } .pill-amber .disc { background: var(--warn); color: var(--ink); }
+.pill-green { border-color: var(--good); background: #eaf6ea; } .pill-green .disc { background: var(--good); }
+.pill-grey { border-color: var(--none); background: #f3f3f1; } .pill-grey .disc { background: var(--none); }
+.tag { font-size: 11px; color: var(--ink2); border: 1px solid var(--hair); border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+.flags { margin: 4px 0 0; padding-left: 16px; color: var(--ink2); font-size: 12px; }
+.note { color: var(--ink2); font-size: 12px; margin-top: 2px; }
+.caption { color: var(--ink2); font-size: 12px; margin: 8px 0 0; }
+.candidate { font-size: 12px; color: var(--ink2); font-weight: 400; }
+.muted { color: var(--muted); }
+.strong { font-weight: 600; }
+ul.findings { padding-left: 20px; margin: 6px 0; }
+ul.findings li { margin: 6px 0; }
+details { border: 1px solid var(--hair); border-radius: 10px; padding: 10px 14px; margin-top: 10px; }
+details details { border-radius: 8px; }
+summary { cursor: pointer; font-weight: 600; }
+dl.glossary dt { font-weight: 600; margin-top: 8px; }
+dl.glossary dd { margin: 2px 0 0; color: var(--ink2); }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+  background: var(--plane); border: 1px solid var(--hair); padding: 0 4px; border-radius: 4px; word-break: break-word;
+}
+footer { color: var(--muted); font-size: 12px; margin-top: 40px; border-top: 1px solid var(--hair); padding-top: 12px; }
+@media print { .toolbar { display: none; } details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main id="report"></main>
+<script>
+const DATA = {{DATA_JSON}};
+
+// Layers are ordered (base -> top), so they share one hue stepped dark -> light (validated as an
+// ordinal ramp). Verdicts use the reserved status colours and always carry an icon and a label.
+const LAYER_COLORS = { unit: '#1c5cab', api: '#3987e5', e2e: '#86b6ef' };
+const STATUS = {
+  red:   { color: '#d03b3b', glyph: '✕', ink: '#ffffff', tint: '#fbeceb' },
+  amber: { color: '#fab219', glyph: '!',      ink: '#0b0b0b', tint: '#fef6e4' },
+  green: { color: '#0ca30c', glyph: '✓', ink: '#ffffff', tint: '#eaf6ea' },
+  grey:  { color: '#898781', glyph: '?',      ink: '#ffffff', tint: '#f3f3f1' }
+};
+const INK = '#0b0b0b', INK2 = '#52514e', MUTED = '#898781', HAIR = '#e1e0d9', AXIS = '#c3c2b7';
+const IDEAL_FILL = '#ecebe6', IDEAL_STROKE = '#3d3c39';
+const TOP_DOWN = ['e2e', 'api', 'unit'];
+const LAYER = {};
+DATA.layers.forEach(l => { LAYER[l.id] = l; });
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const FONT = getComputedStyle(document.body).fontFamily;
+const measureCtx = document.createElement('canvas').getContext('2d');
+
+const WHY = {
+  untested: 'No safety net: a regression here reaches users unless someone checks by hand.',
+  hollow: 'Every guarantee rides on the slowest, most brittle layer: a broken rule fails a slow browser test instead of a fast unit test.',
+  inverted: 'Most checks run through the UI: slow CI, flaky failures, and refactors that drag.',
+  'top-heavy': 'The fast base is too thin for the logic the feature holds: E2E tests are doing unit work.',
+  diamond: 'Most checks need wiring or a running service: worth it for a thin service, slow where the feature has real logic.'
+};
+const GLOSSARY = [
+  ['Test pyramid', 'Many fast unit tests at the base, fewer API/integration tests in the middle, and a thin top of E2E tests. The wider the base, the faster and cheaper the feedback.'],
+  ['Unit test [UNIT]', 'Checks one function, class or component on its own, with its collaborators replaced. Runs in milliseconds and points straight at what broke.'],
+  ['API / integration test [API]', 'Checks several parts working together below the user interface: an endpoint, a service with its database, a screen wired to a fake network.'],
+  ['E2E test [E2E]', 'End to end: drives the whole running application through its user interface, as a user would. The most realistic, and the slowest and most brittle.'],
+  ['Healthy', 'Unit is the widest layer and E2E stays a thin top.'],
+  ['Inverted', 'More E2E tests than unit tests: the pyramid stands on its tip. Also called the ice-cream cone.'],
+  ['Hollow', 'Only E2E tests, with no unit or API/integration tests underneath.'],
+  ['Top-heavy', 'Not inverted, but more than ' + DATA.top_heavy_share + '% of the tests are E2E.'],
+  ['Diamond', 'More API/integration tests than unit tests: the middle is the widest layer.'],
+  ['Redundant', 'A healthy balance, but the same scenario seems to be checked at more than one layer.'],
+  ['Untested', 'No active test at any layer.'],
+  ['Unclassified', 'Tests exist, but none could be placed in a layer.'],
+  ['Skipped test', 'Written but switched off (skip, xit, @Disabled and similar). It never runs, so it is not counted.'],
+  ['Shape vs coverage', 'Coverage says how much code runs under test. Shape says at which layer the checks live. A feature can be well covered and still badly shaped.']
+];
+
+// ---------- small helpers ----------
+
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    if (props[k] == null) continue;
+    if (k === 'class') e.className = props[k]; else e.setAttribute(k, props[k]);
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    e.append(kid instanceof Node ? kid : String(kid));
+  }
+  return e;
+}
+function code(s) { return h('code', null, s); }
+function fmt(n) { return Number(n).toLocaleString('en-US'); }
+function pctText(count, pct) { return count > 0 && pct === 0 ? '<1%' : pct + '%'; }
+function plural(n, word) { return fmt(n) + ' ' + (n === 1 ? word : word + 's'); }
+function triple(c) { return fmt(c.unit) + ' / ' + fmt(c.api) + ' / ' + fmt(c.e2e); }
+function pill(light, label) {
+  const s = STATUS[light] || STATUS.grey;
+  return h('span', { class: 'pill pill-' + light }, h('span', { class: 'disc', 'aria-hidden': 'true' }, s.glyph), label);
+}
+function textW(str, size, weight) {
+  measureCtx.font = (weight || 400) + ' ' + size + 'px ' + FONT;
+  return measureCtx.measureText(str).width;
+}
+function fit(str, size, weight, maxW) {
+  if (textW(str, size, weight) <= maxW) return str;
+  let s = str;
+  while (s.length > 1 && textW(s + '…', size, weight) > maxW) s = s.slice(0, -1);
+  return s + '…';
+}
+function wrap(str, size, weight, maxW) {
+  const lines = [];
+  let line = '';
+  for (const word of String(str).split(/\s+/)) {
+    const next = line ? line + ' ' + word : word;
+    if (line && textW(next, size, weight) > maxW) { lines.push(line); line = word; } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function sv(name, attrs, parent) {
+  const e = document.createElementNS(SVG_NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function stext(parent, x, y, str, attrs) {
+  const t = sv('text', Object.assign({ x: x, y: y, 'font-size': 11, fill: INK }, attrs || {}), parent);
+  t.textContent = str;
+  return t;
+}
+function newSvg(width, height, label) {
+  // The font and a white background live on the SVG itself so PNG / SVG exports keep them.
+  const s = sv('svg', { xmlns: SVG_NS, width: width, height: height, viewBox: '0 0 ' + width + ' ' + height,
+    'font-family': FONT, role: 'img', 'aria-label': label });
+  sv('rect', { x: 0, y: 0, width: width, height: height, fill: '#ffffff' }, s);
+  return s;
+}
+
+// ---------- pyramid drawing ----------
+
+function bandWidths(values, maxW, minW) {
+  const max = Math.max(values.unit, values.api, values.e2e);
+  const out = {};
+  for (const k of TOP_DOWN) out[k] = !max || !values[k] ? 0 : Math.max(minW, values[k] / max * maxW);
+  return out;
+}
+function trapezoid(cx, y, hgt, w) {
+  const t = Math.min(w * 0.12, 10);
+  return [[cx - w / 2 + t, y], [cx + w / 2 - t, y], [cx + w / 2, y + hgt], [cx - w / 2, y + hgt]]
+    .map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+}
+// o: { cx, top, bandH, gap, maxW, values, overlay (ideal shares or null), fill: 'layers' | 'ideal', tip(k) }
+function drawPyramid(g, o) {
+  const w = bandWidths(o.values, o.maxW, 8);
+  TOP_DOWN.forEach((k, i) => {
+    const y = o.top + i * (o.bandH + o.gap);
+    if (w[k] > 0) {
+      const poly = sv('polygon', { points: trapezoid(o.cx, y, o.bandH, w[k]),
+        fill: o.fill === 'ideal' ? IDEAL_FILL : LAYER_COLORS[k] }, g);
+      if (o.tip) sv('title', {}, poly).textContent = o.tip(k);
+    } else {
+      // An empty layer is drawn as a short hairline, so it reads as "nothing here", not "forgot to draw".
+      sv('line', { x1: o.cx - 18, x2: o.cx + 18, y1: y + o.bandH / 2, y2: y + o.bandH / 2, stroke: AXIS, 'stroke-width': 1.5 }, g);
+    }
+  });
+  if (o.overlay) {
+    const wi = bandWidths(o.overlay, o.maxW, 8);
+    TOP_DOWN.forEach((k, i) => {
+      if (!wi[k]) return;
+      const y = o.top + i * (o.bandH + o.gap);
+      sv('polygon', { points: trapezoid(o.cx, y, o.bandH, wi[k]), fill: 'none', stroke: IDEAL_STROKE,
+        'stroke-width': 1.25, 'stroke-dasharray': '4 3' }, g);
+    });
+  }
+}
+// Direct labels beside each band: layer name, count, share.
+function bandLabels(g, o) {
+  TOP_DOWN.forEach((k, i) => {
+    const y = o.top + i * (o.bandH + o.gap) + o.bandH / 2 + o.fs * 0.35;
+    stext(g, o.x, y, o.long ? LAYER[k].name : LAYER[k].short, { fill: INK2, 'font-size': o.fs });
+    if (o.counts) stext(g, o.x + o.countAt, y, fmt(o.counts[k]), { 'font-weight': 600, 'text-anchor': 'end', 'font-size': o.fs + 1 });
+    const count = o.counts ? o.counts[k] : o.pct[k];
+    stext(g, o.x + o.countAt + 6, y, pctText(count, o.pct[k]), { fill: MUTED, 'font-size': o.fs });
+  });
+}
+function svgPill(g, x, y, light, label) {
+  const s = STATUS[light] || STATUS.grey;
+  const w = 8 + 14 + 6 + textW(label, 11, 600) + 10;
+  sv('rect', { x: x, y: y, width: w, height: 20, rx: 10, fill: s.tint, stroke: s.color }, g);
+  sv('circle', { cx: x + 3 + 8, cy: y + 10, r: 7, fill: s.color }, g);
+  stext(g, x + 11, y + 13.5, s.glyph, { 'font-size': 10, 'font-weight': 700, fill: s.ink, 'text-anchor': 'middle' });
+  stext(g, x + 24, y + 14, label, { 'font-size': 11, 'font-weight': 600 });
+  return w;
+}
+function tipFor(counts, pct) {
+  return k => LAYER[k].name + ': ' + plural(counts[k], DATA.unit_word) + ' (' + pctText(counts[k], pct[k]) + ')';
+}
+
+function heroSvg() {
+  const RANK = { green: 0, grey: 1, amber: 2, red: 3 }, P = DATA.portfolio;
+  // An average can hide mis-shaped features: say so inside the image, so exports carry it too.
+  const hidden = DATA.features.length > 1 && RANK[P.light] < RANK[DATA.verdict.light];
+  const W = 860, H = hidden ? 344 : 322;
+  const s = newSvg(W, H, 'Ideal test pyramid next to this suite\'s actual shape');
+  stext(s, 20, 26, fit(DATA.project + ': the whole suite against the ideal', 14, 600, W - 40), { 'font-size': 14, 'font-weight': 600 });
+  const panels = [
+    { x: 20, title: 'Ideal shape', values: DATA.ideal, ideal: true },
+    { x: 440, title: DATA.scope.type === 'feature' ? DATA.scope.label : (DATA.scope.type === 'diff' ? 'Changed features' : 'This repo'), values: P.counts, ideal: false }
+  ];
+  panels.forEach(p => {
+    const g = sv('g', {}, s);
+    stext(g, p.x, 60, fit(p.title, 13, 600, 400), { 'font-size': 13, 'font-weight': 600 });
+    if (p.ideal) stext(g, p.x, 80, 'Share of tests per layer', { fill: INK2, 'font-size': 11 });
+    else svgPill(g, p.x, 66, P.light, P.shape_label);
+    const geo = { cx: p.x + 100, top: 98, bandH: 50, gap: 2, maxW: 200 };
+    drawPyramid(g, Object.assign({}, geo, { values: p.values, overlay: DATA.ideal, fill: p.ideal ? 'ideal' : 'layers',
+      tip: p.ideal ? (k => LAYER[k].name + ': ' + DATA.ideal[k] + '% in the ideal shape') : tipFor(P.counts, P.percent) }));
+    bandLabels(g, { x: p.x + 215, top: geo.top, bandH: geo.bandH, gap: geo.gap, fs: 12, long: true,
+      counts: p.ideal ? null : P.counts, pct: p.ideal ? DATA.ideal : P.percent, countAt: p.ideal ? 100 : 150 });
+  });
+  const k = sv('g', {}, s);
+  sv('line', { x1: 20, x2: 44, y1: 280, y2: 280, stroke: IDEAL_STROKE, 'stroke-width': 1.25, 'stroke-dasharray': '4 3' }, k);
+  stext(k, 52, 284, fit('Dashed outline: the ideal shape. Band width is proportional to the number of active ' + DATA.unit_word + 's, scaled to the largest layer.', 11, 400, W - 72), { fill: INK2 });
+  stext(k, 20, 306, fit(fmt(P.total) + ' active ' + DATA.unit_word + 's counted' +
+    (P.skipped ? ' · ' + fmt(P.skipped) + ' skipped, not counted' : '') +
+    (P.unknown ? ' · ' + fmt(P.unknown) + ' not placed in a layer' : '') + ' · ' + DATA.date_text, 11, 400, W - 40), { fill: MUTED });
+  if (hidden) stext(k, 20, 328, fit('The whole suite looks ' + P.shape_label.toLowerCase() + ' on average, but that hides the features below: ' +
+    DATA.verdict.label.toLowerCase() + '.', 12, 600, W - 40), { 'font-size': 12, 'font-weight': 600 });
+  return s;
+}
+
+function gridSvg(features) {
+  const CW = 300, CH = 216, GAP = 12, M = 16;
+  const cols = Math.max(1, Math.min(3, features.length));
+  const rows = Math.ceil(features.length / cols);
+  const W = M * 2 + cols * CW + (cols - 1) * GAP;
+  const key = wrap('Bands from the top: E2E, API / integration, Unit. Width is proportional to active ' + DATA.unit_word +
+    's, scaled to each feature\'s largest layer. Dashed outline: ideal ' + DATA.ideal.unit + ' / ' + DATA.ideal.api + ' / ' +
+    DATA.ideal.e2e + '.', 11, 400, W - 2 * M);
+  const HEAD = 40 + key.length * 15;
+  const H = HEAD + rows * CH + (rows - 1) * GAP + M;
+  const s = newSvg(W, H, 'Test pyramid of every feature');
+  stext(s, M, 26, fit('Test pyramid by feature: ' + DATA.project + ' · ' + DATA.date_text, 14, 600, W - 2 * M), { 'font-size': 14, 'font-weight': 600 });
+  key.forEach((line, i) => stext(s, M, 46 + i * 15, line, { fill: INK2 }));
+  features.forEach((f, i) => {
+    const x = M + (i % cols) * (CW + GAP), y = HEAD + Math.floor(i / cols) * (CH + GAP);
+    const g = sv('g', { transform: 'translate(' + x + ',' + y + ')' }, s);
+    sv('rect', { x: 0.5, y: 0.5, width: CW - 1, height: CH - 1, rx: 8, fill: '#ffffff', stroke: HAIR }, g);
+    const name = stext(g, 14, 24, fit(f.name, 13, 600, CW - 28), { 'font-size': 13, 'font-weight': 600 });
+    sv('title', {}, name).textContent = f.name;
+    let px = 14 + svgPill(g, 14, 34, f.light, f.shape_label) + 8;
+    const tags = [];
+    if (f.kind === 'shared') tags.push('shared');
+    if (f.critical) tags.push('critical');
+    if (tags.length) stext(g, px, 48, tags.join(' · '), { fill: INK2 });
+    const geo = { cx: 14 + 75, top: 66, bandH: 34, gap: 2, maxW: 150 };
+    drawPyramid(g, Object.assign({}, geo, { values: f.counts, overlay: DATA.ideal, fill: 'layers', tip: tipFor(f.counts, f.percent) }));
+    bandLabels(g, { x: 178, top: geo.top, bandH: geo.bandH, gap: geo.gap, fs: 11, counts: f.counts, pct: f.percent, countAt: 68 });
+    let foot = plural(f.total, DATA.unit_word);
+    if (f.skipped) foot += ' · ' + fmt(f.skipped) + ' skipped, not counted';
+    if (f.unknown) foot += ' · ' + fmt(f.unknown) + ' unclassified';
+    stext(g, 14, 198, fit(foot, 11, 400, CW - 28), { fill: MUTED });
+  });
+  return s;
+}
+
+// ---------- export ----------
+
+function slug(s) { return String(s).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'report'; }
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.download = name;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportSvg(svg, base) {
+  const xml = new XMLSerializer().serializeToString(svg);
+  download(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }), base + '.svg');
+}
+function exportPng(svg, base) {
+  const xml = new XMLSerializer().serializeToString(svg);
+  const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+  const img = new Image();
+  img.onload = () => {
+    const w = parseInt(svg.getAttribute('width'), 10), hgt = parseInt(svg.getAttribute('height'), 10), scale = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = w * scale;
+    canvas.height = hgt * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(b => download(b, base + '.png'));
+  };
+  img.src = url;
+}
+function visual(svg, base) {
+  const name = slug('test-pyramid-' + DATA.project + '-' + DATA.date + '-' + base);
+  const png = h('button', { type: 'button' }, 'Download PNG');
+  const svgBtn = h('button', { type: 'button' }, 'Download SVG');
+  png.addEventListener('click', () => exportPng(svg, name));
+  svgBtn.addEventListener('click', () => exportSvg(svg, name));
+  return h('div', { class: 'card' }, h('div', { class: 'toolbar' }, png, svgBtn), h('div', { class: 'svgwrap' }, svg));
+}
+
+// ---------- sections ----------
+
+const FEATURES = DATA.features;
+const SCORED = FEATURES.filter(f => f.kind === 'feature');
+const byShape = shape => SCORED.filter(f => f.shape === shape);
+const P = DATA.portfolio;
+
+function header() {
+  const n = SCORED.length, shared = FEATURES.length - n;
+  const parts = [DATA.date_text, DATA.scope.label + (DATA.scope.base ? ' (compared with ' + DATA.scope.base + ')' : ''),
+    plural(n, 'feature') + (shared ? ' + ' + shared + ' shared' : ''), 'shape analysis, not coverage %',
+    'counted by ' + DATA.unit_word + ', active tests only' + (P.skipped ? ' — ' + fmt(P.skipped) + ' skipped, not counted' : '')];
+  return [h('h1', null, DATA.title), h('div', { class: 'meta' }, parts.join(' · '))];
+}
+
+function banner() {
+  const v = DATA.verdict;
+  const items = v.changes.concat(v.summary);
+  return h('section', { class: 'banner banner-' + v.light },
+    pill(v.light, v.label),
+    h('p', { class: 'headline' }, v.headline),
+    items.length ? h('ul', null, items.map(t => h('li', null, t))) : null);
+}
+
+function glance() {
+  const cols = ['Feature', 'Shape', 'Unit / API / E2E'];
+  if (DATA.show_skipped_column) cols.push('Skipped');
+  if (DATA.show_baseline) cols.push('Before this branch');
+  cols.push('What it means');
+  const rows = FEATURES.map(f => {
+    const cells = [
+      h('td', null, h('span', { class: 'strong' }, f.name), f.kind === 'shared' ? h('span', { class: 'tag' }, 'shared') : null,
+        f.critical ? h('span', { class: 'tag' }, 'critical') : null),
+      h('td', null, pill(f.light, f.shape_label)),
+      h('td', { class: 'triple' }, triple(f.counts))
+    ];
+    if (DATA.show_skipped_column) {
+      cells.push(h('td', { class: 'num' + (f.skipped ? (f.flags.some(x => x.id === 'skipped') ? ' strong' : '') : ' muted') },
+        f.skipped ? fmt(f.skipped) + ' (' + f.skipped_share + '%)' : '0'));
+    }
+    if (DATA.show_baseline) {
+      const b = f.baseline;
+      cells.push(h('td', null, b ? [pill(b.light, b.shape_label), h('div', { class: 'note triple' }, triple(b.counts))] : h('span', { class: 'muted' }, '—')));
+    }
+    cells.push(h('td', null, f.gloss, f.note ? h('div', { class: 'note' }, f.note) : null,
+      f.flags.length ? h('ul', { class: 'flags' }, f.flags.map(x => h('li', null, x.text))) : null));
+    return h('tr', null, cells);
+  });
+  const notes = ['Counts are active ' + DATA.unit_word + 's only' + (P.skipped ? '; ' + fmt(P.skipped) + ' skipped ' + DATA.unit_word + 's are not counted' : '') + '.'];
+  if (DATA.unattributed.total) notes.push(plural(DATA.unattributed.total, DATA.unit_word) + ' could not be attributed to a feature (listed in the appendix).');
+  if (FEATURES.length > SCORED.length) notes.push('Shared code is listed but does not set the verdict.');
+  return [h('h2', null, 'At a glance'),
+    FEATURES.length ? h('table', null, h('thead', null, h('tr', null, cols.map(c => h('th', c === 'Unit / API / E2E' ? { class: 'triple' } : null, c)))), h('tbody', null, rows))
+      : h('p', null, 'No features in scope.'),
+    h('p', { class: 'caption' }, notes.join(' '))];
+}
+
+function ref(list) { return list.map((r, i) => [i ? ', ' : '', code(r)]); }
+
+function misShaped() {
+  const F = DATA.findings, out = [];
+  ['untested', 'hollow', 'inverted', 'top-heavy', 'diamond'].forEach(shape => {
+    const list = byShape(shape);
+    if (list.length) out.push(h('li', null, h('span', { class: 'strong' }, DATA.shapes[shape].label), ' — ',
+      list.map(f => f.name).join(', ') + ': ' + WHY[shape]));
+  });
+  const sections = [h('h2', null, 'Where the suite is mis-shaped'),
+    out.length ? h('ul', { class: 'findings' }, out) : h('p', null, 'No feature has an inverted, hollow, top-heavy, diamond or untested shape.')];
+
+  if (F.permutations.length) sections.push(h('h3', null, 'E2E tests that run one flow over many inputs ', h('span', { class: 'candidate' }, '(candidates: confirm before acting)')),
+    h('ul', { class: 'findings' }, F.permutations.map(p => h('li', null, h('span', { class: 'strong' }, p.feature), ': ',
+      plural(p.cases, 'E2E ' + DATA.unit_word) + (p.share != null ? ' (' + p.share + '% of the feature\'s E2E)' : '') + ' in ', code(p.spec),
+      ' re-run the same flow with different data' + (p.logic ? ', over ' : '.'), p.logic ? code(p.logic) : null,
+      p.logic ? (p.logic_has_unit_test ? ', which already has unit tests.' : ', which has no unit test.') : null,
+      ' Move the permutations to unit tests of that logic and keep 2–3 E2E smoke tests.',
+      p.note ? h('div', { class: 'note' }, p.note) : null))));
+
+  if (F.rule_only_in_e2e.length) sections.push(h('h3', null, 'Business rules checked only through the UI ', h('span', { class: 'candidate' }, '(candidates: confirm before acting)')),
+    h('ul', { class: 'findings' }, F.rule_only_in_e2e.map(r => h('li', null, h('span', { class: 'strong' }, r.feature), ': “' + r.rule + '”',
+      r.source ? [' (', code(r.source), ')'] : null, ' is only checked by ', r.e2e.length ? ref(r.e2e) : 'E2E tests',
+      '. Pull it down to a unit test for fast, precise feedback.', r.note ? h('div', { class: 'note' }, r.note) : null))));
+
+  if (F.redundancy.length) sections.push(h('h3', null, 'The same scenario checked at several layers ', h('span', { class: 'candidate' }, '(candidates: confirm before acting)')),
+    h('ul', { class: 'findings' }, F.redundancy.map(r => {
+      const at = DATA.layers.filter(l => r.layers[l.id].length);
+      return h('li', null, h('span', { class: 'strong' }, r.feature), ': “' + r.scenario + '” is checked at ' + at.map(l => l.name).join(', ') + ' (',
+        at.map((l, i) => [i ? '; ' : '', l.short + ': ', ref(r.layers[l.id])]), ').',
+        r.keep ? ' Keep the ' + LAYER[r.keep].name + ' test and drop the copies above it.' : '', r.note ? h('div', { class: 'note' }, r.note) : null);
+    })));
+
+  const skippy = FEATURES.filter(f => f.flags.some(x => x.id === 'skipped'));
+  const focused = FEATURES.filter(f => f.focused);
+  if (skippy.length || focused.length || P.skipped) {
+    const items = skippy.map(f => h('li', null, h('span', { class: 'strong' }, f.name), ': ' + f.flags.find(x => x.id === 'skipped').text +
+      '. It looks covered, but those tests never run: fix or delete them.'));
+    focused.forEach(f => items.push(h('li', null, h('span', { class: 'strong' }, f.name), ': ' + f.flags.find(x => x.id === 'focused').text +
+      '. A stray focus marker silently switches off the rest of the file, or of the whole run, depending on the runner.')));
+    if (!items.length) items.push(h('li', null, fmt(P.skipped) + ' skipped ' + DATA.unit_word + 's in total, none concentrated enough to flag a feature.'));
+    sections.push(h('h3', null, 'Skipped and disabled tests'), h('ul', { class: 'findings' }, items));
+  }
+
+  if (F.mirrored.length) sections.push(h('h3', null, 'The same E2E suite run more than once'),
+    h('ul', { class: 'findings' }, F.mirrored.map(m => h('li', null, m.description,
+      m.scenarios ? ' (' + plural(m.scenarios, 'scenario') + ' maintained twice)' : '', m.counted ? '. Counted ' + m.counted + '.' : '.',
+      ' Is the second run intentional?', m.note ? h('div', { class: 'note' }, m.note) : null))));
+
+  const gaps = [];
+  if (DATA.unattributed.total) gaps.push(h('li', null, plural(DATA.unattributed.total, DATA.unit_word) + ' in ' + plural(DATA.unattributed.tests.length, 'file') + ' could not be attributed to a feature.'));
+  const unk = FEATURES.filter(f => f.unknown);
+  if (unk.length) gaps.push(h('li', null, 'Not placed in a layer: ' + unk.map(f => f.name + ' (' + fmt(f.unknown) + ')').join(', ') + '.'));
+  const low = FEATURES.filter(f => f.confidence !== 'high');
+  if (low.length) gaps.push(h('li', null, 'Lower confidence in the layer split: ' + low.map(f => f.name + ' (' + f.confidence + ')').join(', ') + '.'));
+  if (gaps.length) sections.push(h('h3', null, 'Blind spots in this analysis'), h('ul', { class: 'findings' }, gaps));
+  return sections;
+}
+
+function wellShaped() {
+  const good = FEATURES.filter(f => f.shape === 'healthy');
+  return [h('h2', null, 'What is well shaped'),
+    good.length ? h('ul', { class: 'findings' }, good.map(f => h('li', null, h('span', { class: 'strong' }, f.name), ' (' + triple(f.counts) + '): ' + f.gloss)))
+      : h('p', null, 'No feature has a healthy shape yet.')];
+}
+
+function rebalancing() {
+  const R = DATA.rebalancing;
+  if (!R.length) return [h('h2', null, 'Recommended rebalancing'), h('p', null, 'No rebalancing moves were proposed.')];
+  return [h('h2', null, 'Recommended rebalancing'),
+    h('table', null, h('thead', null, h('tr', null, ['#', 'Feature', 'Move', 'Why it pays off', 'Effort'].map(c => h('th', null, c)))),
+      h('tbody', null, R.map(r => h('tr', null,
+        h('td', { class: 'num' }, r.priority),
+        h('td', null, r.feature || 'Whole suite'),
+        h('td', null, r.move, r.files.length ? h('div', { class: 'note' }, ref(r.files)) : null),
+        h('td', null, r.why || ''),
+        h('td', { class: 'num' }, r.effort || '—'))))),
+    h('p', { class: 'caption' }, 'Effort: S = hours, M = days, L = a sprint or more. Ranked by payoff: permutation E2E first, then inverted or hollow critical features, then rules checked only in E2E, then skipped tests, then redundancy.')];
+}
+
+function glossary() {
+  return [h('h2', null, 'What the terms mean'), h('dl', { class: 'glossary' }, GLOSSARY.map(([t, d]) => [h('dt', null, t), h('dd', null, d)]))];
+}
+
+function countsRow(name, kind, c, total, pct, skipped, unknown, shape, conf) {
+  return h('tr', null, h('td', null, name), h('td', null, kind),
+    ['unit', 'api', 'e2e'].map(k => h('td', { class: 'num' }, fmt(c[k]))),
+    h('td', { class: 'num' }, fmt(total)), h('td', { class: 'num' }, pct ? pct.unit + ' / ' + pct.api + ' / ' + pct.e2e : '—'),
+    h('td', { class: 'num' }, fmt(skipped)), h('td', { class: 'num' }, fmt(unknown)), h('td', null, shape), h('td', null, conf));
+}
+
+function testTable(tests) {
+  return h('table', null, h('thead', null, h('tr', null, ['File', 'Layer', 'Active', 'Skipped', 'Confidence', 'Note'].map(c => h('th', null, c)))),
+    h('tbody', null, tests.map(t => h('tr', null, h('td', null, code(t.file), t.only ? h('span', { class: 'tag' }, '.only') : null),
+      h('td', null, t.layer === 'unknown' ? 'unknown' : LAYER[t.layer].tag), h('td', { class: 'num' }, fmt(t.cases)),
+      h('td', { class: 'num' }, fmt(t.skipped)), h('td', null, t.confidence), h('td', null, t.note || '')))));
+}
+
+function appendix() {
+  const R = DATA.layer_rule, U = DATA.unattributed;
+  const counts = h('table', null,
+    h('thead', null, h('tr', null, ['Feature', 'Kind', 'Unit', 'API', 'E2E', 'Total', 'U / A / E %', 'Skipped', 'Unclassified', 'Shape', 'Confidence']
+      .map((c, i) => h('th', { class: i >= 2 && i <= 8 ? 'num' : null }, c)))),
+    h('tbody', null,
+      FEATURES.map(f => countsRow(f.name, f.kind + (f.critical ? ', critical' : ''), f.counts, f.total, f.percent, f.skipped, f.unknown, f.shape_label, f.confidence)),
+      U.total || U.skipped ? countsRow('Unattributed', '—', U.counts, U.counts.unit + U.counts.api + U.counts.e2e, null, U.skipped, U.unknown, '—', '—') : null,
+      countsRow('All tests', '—', P.counts, P.total, P.percent, P.skipped, P.unknown, P.shape_label, '—')));
+  const rule = h('dl', { class: 'glossary' },
+    DATA.layers.map(l => [h('dt', null, l.name + ' ' + l.tag), h('dd', null, R[l.id] || 'Not recorded.')]),
+    h('dt', null, 'Confidence'), h('dd', null, R.confidence || 'Not recorded.'),
+    R.notes.length ? [h('dt', null, 'Notes'), h('dd', null, h('ul', { class: 'flags' }, R.notes.map(n => h('li', null, n))))] : null);
+  const settings = h('ul', { class: 'flags' },
+    h('li', null, 'Counting unit: ' + DATA.unit_word + 's, active only.'),
+    h('li', null, 'Ideal ratio (unit / API / E2E): ' + DATA.ideal.unit + ' / ' + DATA.ideal.api + ' / ' + DATA.ideal.e2e + '.'),
+    h('li', null, 'Top-heavy above ' + DATA.top_heavy_share + '% E2E. A feature is flagged for skips at 20% of its written tests.'),
+    h('li', null, 'Scope: ' + DATA.scope.label + (DATA.scope.base ? ', compared with ' + DATA.scope.base : '') + '.'));
+  const mapping = h('table', null, h('thead', null, h('tr', null, ['Feature', 'Mapped from', 'Note'].map(c => h('th', null, c)))),
+    h('tbody', null, FEATURES.map(f => h('tr', null, h('td', null, f.name), h('td', null, f.paths.length ? ref(f.paths) : h('span', { class: 'muted' }, 'not recorded')), h('td', null, f.note || '')))));
+  const inventory = FEATURES.filter(f => f.tests.length).map(f => h('details', null, h('summary', null, f.name + ' — ' + plural(f.tests.length, 'file')), testTable(f.tests)));
+  if (U.tests.length) inventory.push(h('details', null, h('summary', null, 'Unattributed — ' + plural(U.tests.length, 'file')), testTable(U.tests)));
+  const d = h('details', DATA.scope.type === 'feature' ? { open: '' } : null, h('summary', null, 'Technical appendix (for engineers)'),
+    h('h3', null, 'Per-feature layer counts'), counts,
+    h('h3', null, 'How each layer was classified'), rule,
+    h('h3', null, 'Settings used'), settings,
+    h('h3', null, 'Feature mapping'), mapping,
+    DATA.attribution_notes.length ? [h('h3', null, 'Attribution notes'), h('ul', { class: 'flags' }, DATA.attribution_notes.map(n => h('li', null, n)))] : null,
+    h('h3', null, 'Test inventory'), inventory.length ? inventory : h('p', null, 'No test files in scope.'));
+  return [h('h2', null, 'Technical appendix'), d];
+}
+
+function render() {
+  const root = document.getElementById('report');
+  document.title = DATA.title;
+  root.append(...header(), banner());
+  root.append(h('h2', null, 'The whole suite'), visual(heroSvg(), 'overview'));
+  root.append(...glance());
+  if (FEATURES.length) root.append(h('h2', null, 'The pyramids'), visual(gridSvg(FEATURES), 'features'));
+  root.append(...misShaped(), ...wellShaped(), ...rebalancing(), ...glossary(), ...appendix());
+  root.append(h('footer', null, 'Generated by the test-pyramid skill on ' + DATA.date_text + '. Layer classification and cross-layer redundancy are heuristics ' +
+    'from file locations, imports and test titles: confirm the candidates before acting. This report measures shape, not coverage.'));
+}
+
+render();
+</script>
+</body>
+</html>

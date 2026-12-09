@@ -1,0 +1,26 @@
+{
+  "kicker": "Library loans · Borrowing",
+  "title": "Loan limit per member",
+  "subtitle": "A member can **borrow up to 5 items** at once, and only with no overdue fines.",
+  "note": "Rule LB-12",
+  "order_hint": "Evaluated in order",
+  "entry": [
+    {"badge": "DESK", "kind": "actor", "name": "Librarian at the desk", "detail": "Scans the member card", "code": "LoanService.checkout()"},
+    {"badge": "SELF", "kind": "actor", "name": "Self-service kiosk", "detail": "Member scans items"},
+    {"badge": "BULK", "kind": "batch", "name": "Class set loan", "detail": "Many items, one member"},
+    {"badge": "SYNC", "kind": "integration", "name": "Partner library import", "detail": "Nightly job"}
+  ],
+  "conditions": [
+    {"tag": "Limit", "name": "Active loans", "text": "Active loans plus new items must be **at most 5**.", "pills_label": "Skipped when", "pills": [{"text": "Staff card", "state": "skip"}, {"text": "Class set", "state": "skip"}]},
+    {"tag": "Fines", "name": "Overdue fines", "text": "The member must have **no unpaid overdue fine**.", "pills": [{"text": "Fine under 1.00 is ignored", "state": "info"}]},
+    {"tag": "Card", "name": "Membership", "text": "The membership must be **active** on the loan date.", "pills": [{"text": "Expired: renew first", "state": "warn"}]}
+  ],
+  "outcomes": [
+    {"state": "pass", "name": "Loan recorded", "detail": "Due date set to 21 days", "badges": ["DESK", "SELF", "BULK", "SYNC"]},
+    {"separator": "Any condition fails"},
+    {"state": "block", "name": "Loan refused", "detail": "Reason shown to the member", "badges": ["DESK", "SELF"]},
+    {"state": "warn", "name": "Partial import", "detail": "Rejected rows listed in the log", "badges": ["BULK", "SYNC"]}
+  ],
+  "footer": "Fines are checked **before** the limit when both fail, so the member sees the fine first.",
+  "legend": {"pass": "Loan allowed", "block": "Refused", "warn": "Partial"}
+}

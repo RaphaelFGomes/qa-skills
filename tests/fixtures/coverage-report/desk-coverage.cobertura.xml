@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<coverage line-rate="0.5555" branch-rate="0.5" version="1.9" timestamp="1765185200" lines-covered="10" lines-valid="18" branches-covered="3" branches-valid="6">
+  <sources>
+    <source>/home/runner/work/library/library/desk/</source>
+  </sources>
+  <packages>
+    <package name="Library.Desk" line-rate="0.5555" branch-rate="0.5" complexity="9">
+      <classes>
+        <class name="Library.Desk.CheckoutService" filename="src/Library.Desk/CheckoutService.cs" line-rate="0.6923" branch-rate="0.5" complexity="6">
+          <methods>
+            <method name="CanCheckout" signature="(Library.Desk.Member,Library.Desk.Item)" line-rate="1" branch-rate="0.5" complexity="4">
+              <lines>
+                <line number="12" hits="4" branch="False" />
+                <line number="13" hits="4" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="7" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="14" hits="0" branch="False" />
+                <line number="15" hits="4" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="21" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="16" hits="4" branch="False" />
+              </lines>
+            </method>
+            <method name="Checkout" signature="(Library.Desk.Member,Library.Desk.Item)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="20" hits="3" branch="False" />
+                <line number="21" hits="3" branch="False" />
+                <line number="22" hits="3" branch="False" />
+              </lines>
+            </method>
+            <method name="ForceReturn" signature="(Library.Desk.Item)" line-rate="0" branch-rate="0" complexity="1">
+              <lines>
+                <line number="26" hits="0" branch="False" />
+                <line number="27" hits="0" branch="False" />
+                <line number="28" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="12" hits="4" branch="False" />
+            <line number="13" hits="4" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="7" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="14" hits="0" branch="False" />
+            <line number="15" hits="4" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="21" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="16" hits="4" branch="False" />
+            <line number="20" hits="3" branch="False" />
+            <line number="21" hits="3" branch="False" />
+            <line number="22" hits="3" branch="False" />
+            <line number="26" hits="0" branch="False" />
+            <line number="27" hits="0" branch="False" />
+            <line number="28" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="Library.Desk.CheckoutService/&lt;NotifyAsync&gt;d__4" filename="src/Library.Desk/CheckoutService.cs" line-rate="0.4285" branch-rate="0.5" complexity="3">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="0.4285" branch-rate="0.5" complexity="3">
+              <lines>
+                <line number="31" hits="2" branch="False" />
+                <line number="32" hits="2" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="40" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="33" hits="0" branch="False" />
+                <line number="34" hits="0" branch="False" />
+                <line number="35" hits="2" branch="False" />
+                <line number="36" hits="0" branch="False" />
+                <line number="37" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="31" hits="2" branch="False" />
+            <line number="32" hits="2" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="40" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="33" hits="0" branch="False" />
+            <line number="34" hits="0" branch="False" />
+            <line number="35" hits="2" branch="False" />
+            <line number="36" hits="0" branch="False" />
+            <line number="37" hits="0" branch="False" />
+          </lines>
+        </class>
+      </classes>
+    </package>
+  </packages>
+</coverage>

@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/books/[id],CatchResponseError('Book not found (404)'),61,2026-12-08T22:25:31Z,2026-12-08T22:25:46Z
+POST,/loans,HTTPError('500 Server Error: Internal Server Error for url: /loans'),5,2026-12-08T22:25:35Z,2026-12-08T22:25:42Z
+POST,/loans,HTTPError('503 Server Error: Service Unavailable for url: /loans'),11,2026-12-08T22:25:32Z,2026-12-08T22:25:43Z

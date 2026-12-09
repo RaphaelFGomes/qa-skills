@@ -1,0 +1,744 @@
+{
+  "title": "Apply a coupon at checkout",
+  "subtitle": "STAGING, cart with three items, coupon SAVE10",
+  "generated_at": "2026-12-08 15:40",
+  "adapter": "safari",
+  "conditions": {
+    "viewport": "1440x900"
+  },
+  "targets": [
+    {
+      "label": "STAGING · Cart",
+      "environment": "STAGING",
+      "url": "https://staging.example.com/cart",
+      "loads": [
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/cart",
+          "ttfb": 520,
+          "fcp": 1210,
+          "lcp": 1830,
+          "cls": null,
+          "dcl": 1480,
+          "load": 2210,
+          "transfer_kb": 980.2,
+          "requests": 41,
+          "cached": 0,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 744,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 534,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 456,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 384,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 366,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 252,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 228,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 180,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": false,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1440x900@2x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/cart",
+          "ttfb": 310,
+          "fcp": 840,
+          "lcp": 1260,
+          "cls": null,
+          "dcl": 1030,
+          "load": 1490,
+          "transfer_kb": 612.7,
+          "requests": 41,
+          "cached": 22,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 744,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 534,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 456,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 384,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 366,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 252,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 228,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 180,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": false,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1440x900@2x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/cart",
+          "ttfb": 298,
+          "fcp": 820,
+          "lcp": 1240,
+          "cls": null,
+          "dcl": 1010,
+          "load": 1460,
+          "transfer_kb": 611.9,
+          "requests": 41,
+          "cached": 22,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 744,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 534,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 456,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 384,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 366,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 252,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 228,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 180,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": false,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1440x900@2x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/cart",
+          "ttfb": 322,
+          "fcp": 860,
+          "lcp": 1290,
+          "cls": null,
+          "dcl": 1050,
+          "load": 1510,
+          "transfer_kb": 613.4,
+          "requests": 41,
+          "cached": 22,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 744,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 534,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 456,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 384,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 366,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 252,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 228,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 180,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": false,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1440x900@2x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "https://staging.example.com/cart",
+          "ttfb": 305,
+          "fcp": 835,
+          "lcp": 1255,
+          "cls": null,
+          "dcl": 1022,
+          "load": 1478,
+          "transfer_kb": 612.1,
+          "requests": 41,
+          "cached": 22,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.js",
+              "type": "script",
+              "ms": 744,
+              "start_ms": 40,
+              "size_kb": 412.6,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/cart",
+              "type": "fetch",
+              "ms": 534,
+              "start_ms": 75,
+              "size_kb": 3.1,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/vendor-a81e.js",
+              "type": "script",
+              "ms": 456,
+              "start_ms": 110,
+              "size_kb": 288.0,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/images/hero-1600.webp",
+              "type": "img",
+              "ms": 384,
+              "start_ms": 145,
+              "size_kb": 184.2,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/api/recommendations",
+              "type": "fetch",
+              "ms": 366,
+              "start_ms": 180,
+              "size_kb": 12.4,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/assets/app-3f9c1.css",
+              "type": "link",
+              "ms": 252,
+              "start_ms": 215,
+              "size_kb": 61.3,
+              "status": 200
+            },
+            {
+              "name": "https://staging.example.com/fonts/inter-var.woff2",
+              "type": "css",
+              "ms": 228,
+              "start_ms": 250,
+              "size_kb": 0.0,
+              "status": null
+            },
+            {
+              "name": "https://analytics.example.net/collect",
+              "type": "beacon",
+              "ms": 180,
+              "start_ms": 285,
+              "size_kb": 0.0,
+              "status": null
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": false,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1440x900@2x",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+        }
+      ],
+      "flow": {
+        "name": "Apply a coupon",
+        "steps": [
+          "Open the cart drawer",
+          "Apply coupon SAVE10",
+          "Remove one item"
+        ],
+        "runs": [
+          [
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 248,
+              "dom_ms": 230,
+              "latency_ms": 56,
+              "api_ms": 0,
+              "requests": [],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 1310,
+              "dom_ms": 1292,
+              "latency_ms": 64,
+              "api_ms": 980,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/coupons/validate",
+                  "ms": 610,
+                  "start_ms": 12,
+                  "status": 200
+                },
+                {
+                  "url": "https://staging.example.com/api/cart",
+                  "ms": 340,
+                  "start_ms": 628,
+                  "status": 200
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 402,
+              "dom_ms": 384,
+              "latency_ms": 48,
+              "api_ms": 190,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/cart/items/42",
+                  "ms": 190,
+                  "start_ms": 9,
+                  "status": 204
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            }
+          ],
+          [
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 142,
+              "dom_ms": 124,
+              "latency_ms": 40,
+              "api_ms": 0,
+              "requests": [],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 702,
+              "dom_ms": 684,
+              "latency_ms": 48,
+              "api_ms": 466,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/coupons/validate",
+                  "ms": 281,
+                  "start_ms": 12,
+                  "status": 200
+                },
+                {
+                  "url": "https://staging.example.com/api/cart",
+                  "ms": 158,
+                  "start_ms": 299,
+                  "status": 200
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 268,
+              "dom_ms": 250,
+              "latency_ms": 40,
+              "api_ms": 151,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/cart/items/42",
+                  "ms": 151,
+                  "start_ms": 8,
+                  "status": 204
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            }
+          ],
+          [
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 138,
+              "dom_ms": 120,
+              "latency_ms": 40,
+              "api_ms": 0,
+              "requests": [],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 688,
+              "dom_ms": 670,
+              "latency_ms": 40,
+              "api_ms": 455,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/coupons/validate",
+                  "ms": 276,
+                  "start_ms": 12,
+                  "status": 200
+                },
+                {
+                  "url": "https://staging.example.com/api/cart",
+                  "ms": 152,
+                  "start_ms": 294,
+                  "status": 200
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 259,
+              "dom_ms": 241,
+              "latency_ms": 32,
+              "api_ms": 144,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/cart/items/42",
+                  "ms": 144,
+                  "start_ms": 8,
+                  "status": 204
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            }
+          ],
+          [
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 151,
+              "dom_ms": 133,
+              "latency_ms": 48,
+              "api_ms": 0,
+              "requests": [],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 731,
+              "dom_ms": 713,
+              "latency_ms": 56,
+              "api_ms": 489,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/coupons/validate",
+                  "ms": 296,
+                  "start_ms": 12,
+                  "status": 200
+                },
+                {
+                  "url": "https://staging.example.com/api/cart",
+                  "ms": 165,
+                  "start_ms": 314,
+                  "status": 200
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 281,
+              "dom_ms": 263,
+              "latency_ms": 40,
+              "api_ms": 160,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/cart/items/42",
+                  "ms": 160,
+                  "start_ms": 9,
+                  "status": 204
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            }
+          ],
+          [
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 145,
+              "dom_ms": 127,
+              "latency_ms": 40,
+              "api_ms": 0,
+              "requests": [],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": 695,
+              "dom_ms": 677,
+              "latency_ms": 48,
+              "api_ms": 460,
+              "requests": [
+                {
+                  "url": "https://staging.example.com/api/coupons/validate",
+                  "ms": 279,
+                  "start_ms": 12,
+                  "status": 200
+                },
+                {
+                  "url": "https://staging.example.com/api/cart",
+                  "ms": 154,
+                  "start_ms": 297,
+                  "status": 200
+                }
+              ],
+              "trusted": true,
+              "timed_out": false,
+              "hidden": false
+            },
+            {
+              "collector": "perf-ui/flow-probe@1",
+              "result_ms": null,
+              "dom_ms": null,
+              "latency_ms": null,
+              "api_ms": null,
+              "requests": [],
+              "trusted": true,
+              "timed_out": true,
+              "hidden": false
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Each run started from a fresh cart restored through the cart reset link; the coupon was removed between runs."
+  ]
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_TEXT}}</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+.toolbar { max-width: 1280px; margin: 0 auto 12px auto; display: flex; align-items: center; gap: 6px; }
+.toolbar .hint { font-size: 12px; color: #6b7280; margin-left: 8px; }
+button.action {
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 6px;
+}
+button.action:hover { background: #f3f4f6; }
+#stage { max-width: 1280px; margin: 0 auto; box-shadow: 0 2px 12px rgba(0, 0, 0, .15); border-radius: 12px; overflow: hidden; }
+#stage svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="action" id="downloadPng" type="button">Download PNG</button>
+  <button class="action" id="downloadSvg" type="button">Download SVG</button>
+  <span class="hint">PNG is exported at 2x (2560 x 1440 for a standard slide).</span>
+</div>
+<div id="stage"></div>
+<script>
+const SPEC = {{SPEC_JSON}};
+const THEME = {{THEME_JSON}};
+const STEM = {{FILE_STEM_JSON}};
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const W = 1280, BASE_H = 720, M = 48, GUT = 36, PAD = 14, GAP = 10;
+const C = THEME.colors;
+const STATE_GLYPH = { pass: 'pass', block: 'block', warn: 'warn', skip: 'skip' };
+
+// ---------- helpers ----------
+function el(name, attrs, parent) {
+  const e = document.createElementNS(SVG_NS, name);
+  for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+function parseHex(h) {
+  let s = h.slice(1);
+  if (s.length === 3) s = s.split('').map(c => c + c).join('');
+  const n = i => parseInt(s.slice(i, i + 2), 16);
+  return { r: n(0), g: n(2), b: n(4), a: s.length === 8 ? n(6) / 255 : 1 };
+}
+function css(h) {
+  const c = parseHex(h);
+  return c.a === 1 ? `rgb(${c.r},${c.g},${c.b})` : `rgba(${c.r},${c.g},${c.b},${+c.a.toFixed(3)})`;
+}
+function lum(h) {
+  const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const c = parseHex(h);
+  return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+}
+// Dark glyph on a light state colour, white glyph on a dark one.
+function onColor(h) { return lum(h) > 0.4 ? '#0F172A' : '#FFFFFF'; }
+
+const ctx = document.createElement('canvas').getContext('2d');
+function tw(text, size, weight, mono) {
+  ctx.font = `${weight} ${size}px ${mono ? THEME.font_mono : THEME.font}`;
+  return ctx.measureText(text).width;
+}
+
+function text(parent, x, y, str, o) {
+  const t = el('text', {
+    x, y, 'font-size': o.size, 'font-weight': o.weight || 400, fill: css(o.fill),
+    'font-family': o.mono ? THEME.font_mono : THEME.font
+  }, parent);
+  if (o.anchor) t.setAttribute('text-anchor', o.anchor);
+  if (o.spacing) t.setAttribute('letter-spacing', o.spacing);
+  t.textContent = str;
+  return t;
+}
+
+// Wrap text that may contain **highlighted** phrases. Returns lines of segments.
+function wrapRich(str, maxW, size, weight, mono) {
+  const words = [];
+  let cur = null;
+  str.split('**').forEach((run, i) => {
+    const hl = i % 2 === 1;
+    (run.match(/\s+|\S+/g) || []).forEach(tok => {
+      if (/^\s+$/.test(tok)) { cur = null; return; }
+      if (!cur) { cur = { segs: [] }; words.push(cur); }
+      cur.segs.push({ t: tok, hl });
+    });
+  });
+  const wordW = w => w.segs.reduce((a, s) => a + tw(s.t, size, s.hl ? 700 : weight, mono), 0);
+  const space = tw(' ', size, weight, mono);
+  const lines = [];
+  let line = [], width = 0;
+  words.forEach(w => {
+    const ww = wordW(w);
+    if (line.length && width + space + ww > maxW) { lines.push(line); line = []; width = 0; }
+    width += (line.length ? space : 0) + ww;
+    line.push(w);
+  });
+  if (line.length) lines.push(line);
+  return { lines, space };
+}
+
+// A block of wrapped text: { h, draw(g, x, y) } with y the block's top.
+function block(str, maxW, o) {
+  const size = o.size, weight = o.weight || 400, lh = Math.round(size * 1.35);
+  const { lines, space } = wrapRich(str, maxW, size, weight, o.mono);
+  return {
+    h: lines.length * lh,
+    draw(g, x, y) {
+      lines.forEach((line, li) => {
+        let cx = x;
+        line.forEach((w, wi) => {
+          if (wi) cx += space;
+          w.segs.forEach(s => {
+            const hl = s.hl && o.highlight;
+            const wt = s.hl ? 700 : weight;
+            text(g, cx, y + li * lh + size, s.t, { size, weight: wt, fill: hl ? C.accent : o.fill, mono: o.mono });
+            cx += tw(s.t, size, wt, o.mono);
+          });
+        });
+      });
+    }
+  };
+}
+
+function pill(g, x, y, label, o) {
+  const size = o.size || 12, h = 20;
+  const w = Math.ceil(tw(label, size, 700, o.mono)) + 16;
+  el('rect', { x, y, width: w, height: h, rx: h / 2, fill: css(o.color), 'fill-opacity': o.solid ? 1 : 0.14,
+    stroke: css(o.color), 'stroke-width': 1 }, g);
+  text(g, x + w / 2, y + h / 2 + size * 0.36, label, { size, weight: 700, fill: o.solid ? o.textColor : o.color, anchor: 'middle', mono: o.mono });
+  return w;
+}
+function pillWidth(label, size, mono) { return Math.ceil(tw(label, size || 12, 700, mono)) + 16; }
+
+function glyph(g, cx, cy, r, state) {
+  const color = C[state];
+  const fg = onColor(color);
+  el('circle', { cx, cy, r, fill: css(color) }, g);
+  const k = r * 0.42;
+  const s = { fill: 'none', stroke: css(fg), 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+  if (state === 'pass') el('path', Object.assign({ d: `M ${cx - k} ${cy + 0.1 * k} L ${cx - 0.3 * k} ${cy + 0.8 * k} L ${cx + k} ${cy - 0.7 * k}` }, s), g);
+  else if (state === 'block') el('path', Object.assign({ d: `M ${cx - k * 0.8} ${cy - k * 0.8} L ${cx + k * 0.8} ${cy + k * 0.8} M ${cx + k * 0.8} ${cy - k * 0.8} L ${cx - k * 0.8} ${cy + k * 0.8}` }, s), g);
+  else if (state === 'warn') {
+    el('path', { d: `M ${cx} ${cy - r * 0.55} A ${r * 0.55} ${r * 0.55} 0 0 1 ${cx} ${cy + r * 0.55} Z`, fill: css(fg) }, g);
+    el('circle', { cx, cy, r: r * 0.55, fill: 'none', stroke: css(fg), 'stroke-width': 1.8 }, g);
+  } else el('path', Object.assign({ d: `M ${cx - k * 0.7} ${cy - k} L ${cx - k * 0.7} ${cy + k} M ${cx + k * 0.7} ${cy - k} L ${cx + k * 0.7} ${cy + k}` }, s), g);
+}
+
+// ---------- cards ----------
+// Every card is { h, draw(g, x, y, w, h) }; h is the natural height.
+const KIND_COLOR = { actor: C.actor, batch: C.batch, integration: C.integration };
+const badgeKind = {};
+SPEC.entry.forEach(e => { badgeKind[e.badge] = e.kind; });
+
+function cardBox(g, x, y, w, h, stroke, strokeOpacity) {
+  el('rect', { x, y, width: w, height: h, rx: 12, fill: css(C.surface), stroke: css(stroke || C.border), 'stroke-width': 1,
+    'stroke-opacity': strokeOpacity || 1 }, g);
+}
+
+function entryCard(e, w) {
+  const inner = w - 2 * PAD;
+  const name = block(e.name, inner, { size: 16, weight: 700, fill: C.text });
+  const detail = e.detail ? block(e.detail, inner, { size: 13, fill: C.muted }) : null;
+  let codeSize = 12;
+  while (e.code && codeSize > 9 && tw(e.code, codeSize, 400, true) > inner) codeSize--;
+  const h = PAD + 20 + 6 + name.h + (detail ? 4 + detail.h : 0) + (e.code ? 6 + 14 : 0) + PAD;
+  return {
+    h,
+    draw(g, x, y, cw, ch) {
+      cardBox(g, x, y, cw, ch);
+      let cy = y + (ch - h) / 2 + PAD;
+      pill(g, x + PAD, cy, e.badge, { color: KIND_COLOR[e.kind], solid: true, textColor: onColor(KIND_COLOR[e.kind]) });
+      cy += 26;
+      name.draw(g, x + PAD, cy); cy += name.h;
+      if (detail) { cy += 4; detail.draw(g, x + PAD, cy); cy += detail.h; }
+      if (e.code) {
+        cy += 6;
+        text(g, x + PAD, cy + codeSize, e.code, { size: codeSize, fill: C.muted, mono: true });
+      }
+    }
+  };
+}
+
+function conditionCard(c, n, w) {
+  const inner = w - 2 * PAD;
+  const tagW = c.tag ? pillWidth(c.tag.toUpperCase(), 11) + 8 : 0;
+  const name = block(c.name, inner - 30 - tagW, { size: 16, weight: 700, fill: C.text });
+  const sentence = block(c.text, inner, { size: 16, fill: C.text, highlight: true });
+  // Lay out pills in rows.
+  const rows = [];
+  let row = [], rowW = 0;
+  const labelW = c.pills_label ? Math.ceil(tw(c.pills_label, 11, 700)) + 10 : 0;
+  c.pills.forEach(p => {
+    const pw = pillWidth(p.text, 12);
+    const startW = rows.length === 0 ? labelW : 0;
+    if (row.length && rowW + 6 + pw > inner - startW) { rows.push(row); row = []; rowW = 0; }
+    row.push({ p, pw });
+    rowW += (row.length > 1 ? 6 : 0) + pw;
+  });
+  if (row.length) rows.push(row);
+  const headH = Math.max(24, name.h);
+  const h = PAD + headH + 8 + sentence.h + (rows.length ? 10 + rows.length * 26 - 6 : 0) + PAD;
+  return {
+    h,
+    draw(g, x, y, cw, ch) {
+      cardBox(g, x, y, cw, ch);
+      let cy = y + (ch - h) / 2 + PAD;
+      el('circle', { cx: x + PAD + 12, cy: cy + 12, r: 12, fill: css(C.accent) }, g);
+      text(g, x + PAD + 12, cy + 17, String(n), { size: 13, weight: 700, fill: onColor(C.accent), anchor: 'middle' });
+      name.draw(g, x + PAD + 30, cy + (headH - name.h) / 2);
+      if (c.tag) pill(g, x + cw - PAD - tagW + 8, cy + 2, c.tag.toUpperCase(), { color: C.accent, size: 11 });
+      cy += headH + 8;
+      sentence.draw(g, x + PAD, cy); cy += sentence.h;
+      if (rows.length) {
+        cy += 10;
+        rows.forEach((r, ri) => {
+          let px = x + PAD;
+          if (ri === 0 && c.pills_label) {
+            text(g, px, cy + 14, c.pills_label, { size: 11, weight: 700, fill: C.muted });
+            px += labelW;
+          }
+          r.forEach(({ p, pw }) => {
+            pill(g, px, cy, p.text, { color: p.state === 'info' ? C.muted : C[p.state], size: 12 });
+            px += pw + 6;
+          });
+          cy += 26;
+        });
+      }
+    }
+  };
+}
+
+function outcomeCard(o, w) {
+  const color = C[o.state];
+  const inner = w - 2 * PAD - 8;
+  const badgesW = o.badges.reduce((a, b) => a + pillWidth(b, 11) + 4, 0);
+  const nameW = inner - 32 - badgesW;
+  const name = block(o.name, nameW, { size: 16, weight: 700, fill: C.text });
+  const detail = o.detail ? block(o.detail, inner - 32, { size: 13, fill: C.muted }) : null;
+  const headH = Math.max(24, name.h);
+  const h = PAD + headH + (detail ? 4 + detail.h : 0) + PAD;
+  return {
+    h,
+    draw(g, x, y, cw, ch) {
+      el('rect', { x, y, width: cw, height: ch, rx: 12, fill: css(C.surface) }, g);
+      el('rect', { x, y, width: cw, height: ch, rx: 12, fill: css(color), 'fill-opacity': 0.1, stroke: css(color), 'stroke-opacity': 0.7 }, g);
+      el('rect', { x: x + 1, y: y + 10, width: 4, height: ch - 20, rx: 2, fill: css(color) }, g);
+      let cy = y + (ch - h) / 2 + PAD;
+      const left = x + PAD + 8;
+      glyph(g, left + 12, cy + 12, 12, o.state);
+      name.draw(g, left + 32, cy + (headH - name.h) / 2);
+      let bx = x + cw - PAD;
+      o.badges.slice().reverse().forEach(b => {
+        const bw = pillWidth(b, 11);
+        bx -= bw;
+        const col = KIND_COLOR[badgeKind[b]] || C.actor;
+        pill(g, bx, cy + 2, b, { color: col, solid: true, textColor: onColor(col), size: 11 });
+        bx -= 4;
+      });
+      cy += headH;
+      if (detail) { cy += 4; detail.draw(g, left + 32, cy); }
+    }
+  };
+}
+
+function separatorCard(label, w) {
+  return {
+    h: 26, sep: true,
+    draw(g, x, y, cw) {
+      const mid = y + 13, tw2 = tw(label, 12, 700) + 16;
+      const cx = x + cw / 2;
+      el('line', { x1: x, y1: mid, x2: cx - tw2 / 2, y2: mid, stroke: css(C.border), 'stroke-width': 1.5 }, g);
+      el('line', { x1: cx + tw2 / 2, y1: mid, x2: x + cw, y2: mid, stroke: css(C.border), 'stroke-width': 1.5 }, g);
+      text(g, cx, mid + 4, label, { size: 12, weight: 700, fill: C.muted, anchor: 'middle' });
+    }
+  };
+}
+
+// ---------- slide ----------
+function build() {
+  const hasEntry = SPEC.entry.length > 0;
+  const inner = W - 2 * M;
+  const widths = hasEntry ? [300, 480, 332] : [0, inner - GUT - 428, 428];
+  const xs = [M, 0, 0];
+  if (hasEntry) { xs[1] = xs[0] + widths[0] + GUT; xs[2] = xs[1] + widths[1] + GUT; }
+  else { xs[1] = M; xs[2] = M + widths[1] + GUT; }
+
+  const lanes = [];
+  if (hasEntry) lanes.push({ key: 'entry', x: xs[0], w: widths[0], cards: SPEC.entry.map(e => entryCard(e, widths[0])), color: C.actor });
+  lanes.push({ key: 'conditions', x: xs[1], w: widths[1], cards: SPEC.conditions.map((c, i) => conditionCard(c, i + 1, widths[1])), color: C.accent, hint: SPEC.order_hint });
+  lanes.push({ key: 'outcomes', x: xs[2], w: widths[2], cards: SPEC.outcomes.map(o => o.separator !== undefined ? separatorCard(o.separator, widths[2]) : outcomeCard(o, widths[2])), color: C.pass });
+
+  const footerH = (SPEC.footer ? 24 : 0) + (SPEC.legend.length ? 24 : 0) + (SPEC.footer || SPEC.legend.length ? 14 : 0);
+  const laneTop = 160, bodyTop = laneTop + 34;
+  const need = Math.max(...lanes.map(l => l.cards.reduce((a, c) => a + c.h, 0) + GAP * (l.cards.length - 1)));
+  const avail = BASE_H - footerH - 12 - bodyTop;
+  const H = need > avail ? BASE_H + Math.ceil(need - avail) : BASE_H;
+  const bodyH = H - footerH - 12 - bodyTop;
+
+  const svg = el('svg', { xmlns: SVG_NS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': THEME.font, role: 'img' });
+  el('title', {}, svg).textContent = SPEC.title.replace(/\*\*/g, '');
+  el('desc', {}, svg).textContent = SPEC.subtitle.replace(/\*\*/g, '');
+
+  // Background.
+  const defs = el('defs', {}, svg);
+  let fill = css(C.background);
+  if (C.background_end) {
+    const lg = el('linearGradient', { id: 'bg', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+    el('stop', { offset: '0%', 'stop-color': css(C.background) }, lg);
+    el('stop', { offset: '100%', 'stop-color': css(C.background_end) }, lg);
+    fill = 'url(#bg)';
+  }
+  el('rect', { x: 0, y: 0, width: W, height: H, fill: css(C.background) }, svg);
+  el('rect', { x: 0, y: 0, width: W, height: H, fill }, svg);
+
+  // Header.
+  if (SPEC.kicker) text(svg, M, 54, SPEC.kicker.toUpperCase(), { size: 14, weight: 700, fill: C.accent, spacing: 2 });
+  let rightY = 54;
+  if (THEME.logo_text) { text(svg, W - M, rightY, THEME.logo_text, { size: 16, weight: 700, fill: C.text, anchor: 'end' }); rightY += 20; }
+  if (SPEC.note) text(svg, W - M, THEME.logo_text ? rightY - 2 : 54, SPEC.note, { size: 13, fill: C.muted, anchor: 'end' });
+  let tSize = 36;
+  while (tSize > 22 && tw(SPEC.title, tSize, 700) > inner) tSize--;
+  text(svg, M, 98, SPEC.title, { size: tSize, weight: 700, fill: C.text });
+  if (SPEC.subtitle) block(SPEC.subtitle, inner, { size: 18, fill: C.muted, highlight: true }).draw(svg, M, 112);
+
+  // Lanes.
+  lanes.forEach((lane, li) => {
+    const g = el('g', {}, svg);
+    el('circle', { cx: lane.x + 6, cy: laneTop + 14, r: 5, fill: css(lane.color) }, g);
+    text(g, lane.x + 18, laneTop + 19, SPEC.lanes[lane.key].toUpperCase(), { size: 12, weight: 700, fill: C.muted, spacing: 1.5 });
+    if (lane.hint) {
+      const pw = pillWidth(lane.hint, 11);
+      pill(g, lane.x + lane.w - pw, laneTop + 4, lane.hint, { color: C.accent, size: 11 });
+    }
+    const total = lane.cards.reduce((a, c) => a + c.h, 0) + GAP * (lane.cards.length - 1);
+    const nCards = lane.cards.filter(c => !c.sep).length;
+    const extra = Math.max(0, Math.min((bodyH - total) / Math.max(nCards, 1), 36));
+    const used = total + extra * nCards;
+    let y = bodyTop + Math.max(0, (bodyH - used) / 2);
+    lane.cards.forEach(c => {
+      const ch = c.sep ? c.h : c.h + extra;
+      c.draw(g, lane.x, y, lane.w, ch);
+      y += ch + GAP;
+    });
+    if (li < lanes.length - 1) {
+      const gx = lane.x + lane.w + GUT / 2, gy = bodyTop + bodyH / 2;
+      el('path', { d: `M ${gx - 5} ${gy - 10} L ${gx + 5} ${gy} L ${gx - 5} ${gy + 10}`, fill: 'none', stroke: css(C.muted),
+        'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    }
+  });
+
+  // Footer: note line, then the legend.
+  if (footerH) {
+    const top = H - footerH;
+    el('line', { x1: M, y1: top, x2: W - M, y2: top, stroke: css(C.border), 'stroke-width': 1 }, svg);
+    let fy = top + 10;
+    if (SPEC.footer) {
+      block(SPEC.footer, inner, { size: 14, fill: C.text, highlight: true }).draw(svg, M, fy);
+      fy += 24;
+    }
+    if (SPEC.legend.length) {
+      let lx = M;
+      SPEC.legend.forEach(item => {
+        el('rect', { x: lx, y: fy + 3, width: 12, height: 12, rx: 3, fill: css(C[item.state]) }, svg);
+        text(svg, lx + 18, fy + 13, item.label, { size: 12, fill: C.muted });
+        lx += 18 + tw(item.label, 12, 400) + 22;
+      });
+    }
+  }
+  return svg;
+}
+
+const svg = build();
+document.getElementById('stage').appendChild(svg);
+
+function download(blob, ext) {
+  const a = document.createElement('a');
+  a.download = STEM + '.' + ext;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function serialised() { return new XMLSerializer().serializeToString(svg); }
+
+document.getElementById('downloadSvg').onclick = () => {
+  download(new Blob([serialised()], { type: 'image/svg+xml;charset=utf-8' }), 'svg');
+};
+document.getElementById('downloadPng').onclick = () => {
+  const url = URL.createObjectURL(new Blob([serialised()], { type: 'image/svg+xml;charset=utf-8' }));
+  const img = new Image();
+  img.onload = () => {
+    const w = parseInt(svg.getAttribute('width'), 10), h = parseInt(svg.getAttribute('height'), 10);
+    const canvas = document.createElement('canvas');
+    canvas.width = w * 2;
+    canvas.height = h * 2;
+    const c2 = canvas.getContext('2d');
+    c2.scale(2, 2);
+    c2.drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(b => download(b, 'png'));
+  };
+  img.src = url;
+};
+</script>
+</body>
+</html>

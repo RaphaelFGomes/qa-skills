@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_TEXT}}</title>
+<style>
+:root {
+  --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --track: #f0efec; --border: rgba(11, 11, 11, 0.10);
+  --api: #2a78d6; --browser: #eb6834;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b; --neutral: #c3c2b7;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 24px; background: #ffffff; color: var(--ink); line-height: 1.45;
+}
+main { max-width: 940px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px 0; letter-spacing: -0.2px; }
+h2 { font-size: 16px; margin: 32px 0 2px 0; }
+h3 { font-size: 13px; margin: 0; font-weight: 600; }
+.sub { color: var(--ink-2); font-size: 13px; margin: 0 0 6px 0; }
+.meta { color: var(--muted); font-size: 12px; margin: 0 0 4px 0; }
+.url { color: var(--muted); font-size: 12px; word-break: break-all; margin: 0 0 12px 0; }
+.toolbar { margin: 12px 0 20px 0; }
+button.action {
+  padding: 6px 12px; font-size: 12px; cursor: pointer; border: 1px solid #d1d5db;
+  background: #fff; border-radius: 6px; margin-right: 6px; color: var(--ink);
+}
+button.action:hover { background: #f3f4f6; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.chart { overflow-x: auto; }
+.chart svg { display: block; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.runs { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 11.5px; min-width: 170px; }
+td.res { word-break: break-all; color: var(--ink-2); font-size: 11.5px; }
+tfoot td { border-top: 2px solid var(--ink); border-bottom: none; font-weight: 600; }
+.small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+.status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--ink-2); }
+.status i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.diag { border: 1px solid var(--border); border-left-width: 5px; border-radius: 10px; padding: 14px 16px; margin: 10px 0; background: var(--surface); }
+.diag.good { border-left-color: var(--good); }
+.diag.warn { border-left-color: var(--warning); }
+.diag.bad { border-left-color: var(--critical); }
+.diag.neutral { border-left-color: var(--neutral); }
+.diag-head { font-size: 15px; font-weight: 600; margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px; }
+.diag-lead { font-size: 13.5px; margin: 0 0 10px 0; }
+.diag ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.split { margin: 6px 0 12px 0; }
+.split-bar { display: flex; gap: 2px; height: 28px; }
+.split-bar div { border-radius: 4px; color: #fff; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; padding-left: 8px; white-space: nowrap; overflow: visible; }
+.split-key { display: flex; gap: 18px; margin-top: 6px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
+.split-key i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.insights li { margin-bottom: 6px; font-size: 12.5px; }
+.caveats { font-size: 12px; color: var(--ink-2); padding-left: 18px; }
+footer { color: var(--muted); font-size: 11px; margin: 24px 0 0 0; }
+#tip {
+  position: fixed; pointer-events: none; display: none; max-width: 360px; z-index: 10;
+  background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10); font-size: 12px; color: var(--ink-2);
+}
+#tip b { color: var(--ink); display: block; font-size: 13px; }
+@media print {
+  body { padding: 0; }
+  .toolbar, .chart-actions { display: none; }
+  .card, .diag { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main id="report"></main>
+<div id="tip" role="tooltip"></div>
+<script>
+const DATA = {{DATA_JSON}};
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const FONT = getComputedStyle(document.body).fontFamily;
+const C = {
+  surface: '#fcfcfb', ink: '#0b0b0b', ink2: '#52514e', muted: '#898781', grid: '#e1e0d9',
+  axis: '#c3c2b7', track: '#f0efec', api: '#2a78d6', browser: '#eb6834', neutral: '#c3c2b7',
+  good: '#0ca30c', warning: '#fab219', critical: '#d03b3b'
+};
+const STATUS = {
+  pass: { label: 'Pass', icon: '✓', color: C.good },
+  warn: { label: 'Warn', icon: '!', color: C.warning },
+  fail: { label: 'Fail', icon: '✕', color: C.critical },
+  na:   { label: 'n/a', icon: '–', color: C.neutral },
+  none: { label: 'No budget', icon: '', color: null }
+};
+const COND_LABELS = { viewport: 'Viewport', cpu_throttling: 'CPU', network: 'Network', color_scheme: 'Color scheme', reduced_motion: 'Reduced motion', cache: 'Cache' };
+
+// ---------- helpers ----------
+function fmt(v, unit) {
+  if (v === null || v === undefined) return '—';
+  if (unit === 'KB') return v >= 10000 ? (v / 1024).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MB'
+    : v.toLocaleString('en-US', { maximumFractionDigits: v >= 100 ? 0 : 1 }) + ' KB';
+  if (unit === 'ms') return Math.round(v).toLocaleString('en-US') + ' ms';
+  if (!Number.isInteger(v)) return v < 10 ? String(Number(v.toFixed(3))) : v.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  return v.toLocaleString('en-US');
+}
+// Raw samples in one unit (the unit of the median), so a column never mixes KB and MB.
+function runsText(runs, unit) {
+  const nums = (runs || []).filter(v => v !== null);
+  const mb = unit === 'KB' && nums.length && Math.max(...nums) >= 10000;
+  const one = v => mb ? (v / 1024).toLocaleString('en-US', { maximumFractionDigits: 2 })
+    : unit === 'KB' ? v.toLocaleString('en-US', { maximumFractionDigits: 1 }) : fmt(v, unit).replace(/ ms$/, '');
+  return (runs || []).map(v => v === null ? '—' : one(v)).join(' · ') + (nums.length ? (unit === 'ms' ? ' ms' : unit === 'KB' ? (mb ? ' MB' : ' KB') : '') : '');
+}
+function h(tag, attrs, ...children) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    if (k === 'class') e.className = attrs[k]; else if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]);
+  }
+  for (const c of children) if (c !== null && c !== undefined && c !== false) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  return e;
+}
+function s(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const ctx2d = document.createElement('canvas').getContext('2d');
+function textW(t, size, weight) { ctx2d.font = `${weight || 400} ${size}px ${FONT}`; return ctx2d.measureText(t).width; }
+function fit(t, size, max, weight) {
+  if (textW(t, size, weight) <= max) return t;
+  let out = t;
+  while (out.length > 1 && textW(out + '…', size, weight) > max) out = out.slice(0, -1);
+  return out + '…';
+}
+function statusEl(st) {
+  const d = STATUS[st] || STATUS.na;
+  return h('span', { class: 'status' }, d.color ? h('i', { style: 'background:' + d.color }) : null, (d.icon ? d.icon + ' ' : '') + d.label);
+}
+// Rounded data end, square at the baseline.
+function barPath(x, y, w, hgt, r) {
+  if (w <= 0) return '';
+  r = Math.min(r, w, hgt / 2);
+  return `M${x},${y} H${x + w - r} A${r},${r} 0 0 1 ${x + w},${y + r} V${y + hgt - r} A${r},${r} 0 0 1 ${x + w - r},${y + hgt} H${x} Z`;
+}
+function niceMax(v) {
+  if (!v || v <= 0) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p;
+  return 10 * p;
+}
+
+// ---------- tooltip (HTML overlay: never part of an export) ----------
+const tip = document.getElementById('tip');
+function attachTip(node, title, lines) {
+  node.setAttribute('tabindex', '0');
+  node.setAttribute('aria-label', [title].concat(lines).join('. '));
+  const show = (x, y) => {
+    tip.textContent = '';
+    tip.appendChild(h('b', {}, title));
+    lines.forEach(l => tip.appendChild(h('div', {}, l)));
+    tip.style.display = 'block';
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(x + 14, innerWidth - r.width - 8) + 'px';
+    tip.style.top = Math.min(y + 14, innerHeight - r.height - 8) + 'px';
+  };
+  node.addEventListener('pointermove', e => show(e.clientX, e.clientY));
+  node.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+  node.addEventListener('focus', () => { const r = node.getBoundingClientRect(); show(r.left + 40, r.top); });
+  node.addEventListener('blur', () => { tip.style.display = 'none'; });
+}
+
+// ---------- export ----------
+function slug(t) { return String(t).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'perf-ui'; }
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.download = name;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportButtons(svg, name) {
+  const png = h('button', { class: 'action', type: 'button' }, 'Download PNG');
+  const sv = h('button', { class: 'action', type: 'button' }, 'Download SVG');
+  sv.onclick = () => download(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' }), name + '.svg');
+  png.onclick = () => {
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' }));
+    const img = new Image();
+    img.onload = () => {
+      const w = +svg.getAttribute('width'), hh = +svg.getAttribute('height'), scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = w * scale; canvas.height = hh * scale;
+      const g = canvas.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, canvas.width, canvas.height);
+      g.scale(scale, scale); g.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(b => download(b, name + '.png'));
+    };
+    img.src = url;
+  };
+  return h('div', { class: 'chart-actions' }, png, sv);
+}
+function svgRoot(width, height) {
+  const svg = s('svg', { xmlns: SVG_NS, width, height, viewBox: `0 0 ${width} ${height}`, 'font-family': FONT, role: 'img' });
+  s('rect', { x: 0, y: 0, width, height, fill: C.surface }, svg);
+  return svg;
+}
+function svgHeader(svg, title, subtitle, legend) {
+  s('text', { x: 20, y: 28, 'font-size': 14, 'font-weight': 600, fill: C.ink }, svg, title);
+  s('text', { x: 20, y: 46, 'font-size': 11.5, fill: C.ink2 }, svg, subtitle);
+  let x = 20;
+  legend.forEach(item => {
+    if (item.kind === 'rect') s('rect', { x, y: 59, width: 12, height: 12, rx: 2, fill: item.color }, svg);
+    if (item.kind === 'dot') s('circle', { cx: x + 6, cy: 65, r: 4, fill: item.hollow ? C.surface : C.ink2, stroke: item.hollow ? C.ink2 : C.surface, 'stroke-width': 2 }, svg);
+    if (item.kind === 'tick') s('line', { x1: x + 6, x2: x + 6, y1: 58, y2: 72, stroke: item.color, 'stroke-width': item.width || 1.5 }, svg);
+    s('text', { x: x + 18, y: 69, 'font-size': 11, fill: C.ink2 }, svg, item.label);
+    x += 18 + textW(item.label, 11) + 18;
+  });
+}
+
+// ---------- page-load chart: one meter row per metric, against its own budget ----------
+// One scale per metric row, shared by every target, so two targets' charts compare at a glance.
+function rowScales() {
+  const out = {};
+  DATA.targets.forEach(t => (t.load ? t.load.metrics : []).forEach(m => {
+    const vals = (m.runs || []).filter(v => v !== null).concat(m.median === null ? [] : [m.median]);
+    const limit = m.budget ? m.budget[1] * 1.08 : 0;
+    out[m.key] = Math.max(out[m.key] || 0, limit, ...vals.map(v => v * 1.06));
+  }));
+  return out;
+}
+function loadChart(target) {
+  const metrics = target.load.metrics;
+  const scales = rowScales();
+  const W = 880, top = 92, rowH = 36, H = top + metrics.length * rowH + 34;
+  const svg = svgRoot(W, H);
+  const anyStatus = st => metrics.some(m => m.status === st);
+  const legend = [];
+  ['pass', 'warn', 'fail'].forEach(st => { if (anyStatus(st)) legend.push({ kind: 'rect', color: STATUS[st].color, label: STATUS[st].label + ' (median)' }); });
+  if (anyStatus('none')) legend.push({ kind: 'rect', color: C.muted, label: 'Median, no budget' });
+  legend.push({ kind: 'dot', label: 'Run' }, { kind: 'dot', hollow: true, label: 'Run 1 (first load)' },
+    { kind: 'tick', color: C.ink, label: 'Budget' }, { kind: 'tick', color: C.muted, width: 1, label: 'Poor threshold' });
+  svgHeader(svg, 'Page load vs budget: ' + target.label,
+    `Median of ${DATA.runs} runs · ${DATA.browser || 'browser unknown'} · ${conditionsText() || 'no emulation'}`, legend);
+  const X0 = 250, X1 = 660;
+  metrics.forEach((m, i) => {
+    const y = top + i * rowH, mid = y + rowH / 2;
+    if (i > 0) s('line', { x1: 20, x2: W - 20, y1: y, y2: y, stroke: C.grid, 'stroke-width': 1 }, svg);
+    s('text', { x: 20, y: mid + 4, 'font-size': 12, fill: C.ink }, svg, fit(m.label, 12, X0 - 36));
+    const maxV = scales[m.key] || 1;
+    const sx = v => X0 + Math.min(1, v / maxV) * (X1 - X0);
+    s('rect', { x: X0, y: mid - 4, width: X1 - X0, height: 8, rx: 4, fill: C.track }, svg);
+    const st = STATUS[m.status] || STATUS.na;
+    if (m.median !== null) s('path', { d: barPath(X0, mid - 4, sx(m.median) - X0, 8, 4), fill: st.color || C.muted }, svg);
+    if (m.budget) {
+      s('line', { x1: sx(m.budget[0]), x2: sx(m.budget[0]), y1: mid - 10, y2: mid + 10, stroke: C.ink, 'stroke-width': 1.5 }, svg);
+      s('line', { x1: sx(m.budget[1]), x2: sx(m.budget[1]), y1: mid - 8, y2: mid + 8, stroke: C.muted, 'stroke-width': 1 }, svg);
+    }
+    (m.runs || []).forEach((v, ri) => {
+      if (v === null) return;
+      if (ri === 0) s('circle', { cx: sx(v), cy: mid, r: 4, fill: C.surface, stroke: C.ink2, 'stroke-width': 2 }, svg);
+      else s('circle', { cx: sx(v), cy: mid, r: 4, fill: C.ink2, stroke: C.surface, 'stroke-width': 2 }, svg);
+    });
+    const valueText = m.median === null ? (m.unsupported ? 'not available' : '—') : fmt(m.median, m.unit);
+    s('text', { x: X1 + 18, y: mid + 4, 'font-size': 12.5, 'font-weight': 600, fill: m.median === null ? C.muted : C.ink }, svg, valueText);
+    if (st.color) s('circle', { cx: X1 + 118, cy: mid, r: 5, fill: st.color }, svg);
+    s('text', { x: X1 + (st.color ? 128 : 112), y: mid + 4, 'font-size': 11.5, fill: C.ink2 }, svg, (st.icon ? st.icon + ' ' : '') + st.label);
+    const hit = s('rect', { x: 0, y, width: W, height: rowH, fill: 'transparent' }, svg);
+    attachTip(hit, m.label, [
+      'Median ' + valueText + (m.unsupported ? ' (not supported by this browser)' : ''),
+      'Runs: ' + runsText(m.runs, m.unit),
+      m.budget ? `Budget ${fmt(m.budget[0], m.unit)}, poor above ${fmt(m.budget[1], m.unit)}` : 'No budget set',
+      'Status: ' + st.label
+    ]);
+  });
+  s('text', { x: 20, y: H - 12, 'font-size': 10.5, fill: C.muted }, svg,
+    `Lab data from ${DATA.adapter}. Each row has its own scale, ending past its poor threshold${DATA.targets.length > 1 ? ' and shared by both targets' : ''}. Generated ${DATA.generated_at}.`);
+  return svg;
+}
+
+// ---------- flow chart: where the time goes, per step ----------
+function flowChart(target) {
+  const f = target.flow, steps = f.steps;
+  const W = 880, top = 92, rowH = 34, axisH = 28, H = top + steps.length * rowH + axisH + 30;
+  const svg = svgRoot(W, H);
+  const needNeutral = steps.some(st => st.result.median !== null && st.api_ms === null);
+  const legend = [{ kind: 'rect', color: C.api, label: 'Waiting for the API' }, { kind: 'rect', color: C.browser, label: 'Browser work (JS + rendering)' }];
+  if (needNeutral) legend.push({ kind: 'rect', color: C.neutral, label: 'Not attributed' });
+  const total = f.total ? ` · total app time ${fmt(f.total.median, 'ms')}` : '';
+  svgHeader(svg, 'Where the time goes: ' + f.name, `Median time from input to painted result, per step · ${f.runs} runs${total}`, legend);
+  const X0 = 290, X1 = 790;
+  const maxV = niceMax(Math.max(...steps.map(st => st.result.median || 0)) * 1.05);
+  const sx = v => X0 + (v / maxV) * (X1 - X0);
+  const plotBottom = top + steps.length * rowH;
+  for (let k = 0; k <= 4; k++) {
+    const v = maxV * k / 4, x = sx(v);
+    s('line', { x1: x, x2: x, y1: top - 4, y2: plotBottom, stroke: k === 0 ? C.axis : C.grid, 'stroke-width': 1 }, svg);
+    s('text', { x, y: plotBottom + 16, 'font-size': 10.5, fill: C.muted, 'text-anchor': k === 0 ? 'start' : 'middle' }, svg, k === 0 ? '0' : fmt(v, 'ms'));
+  }
+  steps.forEach((st, i) => {
+    const y = top + i * rowH, mid = y + rowH / 2;
+    s('text', { x: 20, y: mid + 4, 'font-size': 12, fill: C.ink }, svg, fit((i + 1) + '. ' + st.label, 12, X0 - 36));
+    const res = st.result.median;
+    if (res === null) {
+      s('text', { x: X0 + 8, y: mid + 4, 'font-size': 11.5, fill: C.muted }, svg, 'inconclusive: the result never appeared');
+    } else {
+      const bh = 16, by = mid - bh / 2;
+      if (st.api_ms === null) {
+        s('path', { d: barPath(X0, by, sx(res) - X0, bh, 4), fill: C.neutral }, svg);
+      } else {
+        const wApi = sx(st.api_ms) - X0, wAll = sx(res) - X0;
+        const wBrowser = wAll - wApi;
+        if (wBrowser > 3) {
+          if (wApi > 0) s('rect', { x: X0, y: by, width: wApi, height: bh, fill: C.api }, svg);
+          s('path', { d: barPath(X0 + wApi + (wApi > 0 ? 2 : 0), by, wBrowser - (wApi > 0 ? 2 : 0), bh, 4), fill: C.browser }, svg);
+        } else {
+          s('path', { d: barPath(X0, by, wAll, bh, 4), fill: C.api }, svg);
+        }
+      }
+      s('text', { x: sx(res) + 6, y: mid + 4, 'font-size': 11.5, 'font-weight': 600, fill: C.ink }, svg, fmt(res, 'ms'));
+    }
+    const hit = s('rect', { x: 0, y, width: W, height: rowH, fill: 'transparent' }, svg);
+    attachTip(hit, st.label, [
+      'Time to result (median): ' + fmt(res, 'ms'),
+      'API: ' + fmt(st.api_ms, 'ms') + ' · browser: ' + fmt(st.browser_ms, 'ms'),
+      'Interaction latency: ' + (st.latency.median === null ? (st.synthetic ? 'not measured (synthetic input)' : '—') : fmt(st.latency.median, 'ms')),
+      'Runs: ' + runsText(st.result.runs, 'ms')
+    ]);
+  });
+  s('text', { x: 20, y: H - 12, 'font-size': 10.5, fill: C.muted }, svg,
+    `Lab data from ${DATA.adapter} · ${DATA.browser || 'browser unknown'}. API = span of the step's fetch/XHR calls; browser work = the rest of the wait.`);
+  return svg;
+}
+
+// ---------- tables (the table view of every chart) ----------
+function loadTable(target) {
+  const t = h('table', {});
+  t.appendChild(h('thead', {}, h('tr', {}, h('th', {}, 'Metric'), h('th', { class: 'num' }, 'Median'),
+    h('th', {}, 'Runs (first → last)'), h('th', {}, 'Budget'), h('th', {}, 'Status'))));
+  const tb = h('tbody', {});
+  target.load.metrics.forEach(m => {
+    const budget = m.budget ? `${fmt(m.budget[0], m.unit)} · poor > ${fmt(m.budget[1], m.unit)}` : '—';
+    tb.appendChild(h('tr', {},
+      h('td', {}, m.label, m.unsupported ? h('span', { class: 'small' }, 'not supported by this browser') : null),
+      h('td', { class: 'num' }, fmt(m.median, m.unit)),
+      h('td', { class: 'runs' }, runsText(m.runs, m.unit)),
+      h('td', {}, budget, m.budget_source === 'config' && m.budget ? h('span', { class: 'small' }, 'from your config') : null),
+      h('td', {}, statusEl(m.status))));
+  });
+  t.appendChild(tb);
+  return t;
+}
+function requestsTable(rows) {
+  const t = h('table', {});
+  t.appendChild(h('thead', {}, h('tr', {}, h('th', { class: 'num' }, '#'), h('th', {}, 'Resource'), h('th', {}, 'Type'),
+    h('th', { class: 'num' }, 'Duration'), h('th', { class: 'num' }, 'Transferred'), h('th', { class: 'num' }, 'Status'))));
+  const tb = h('tbody', {});
+  rows.forEach((r, i) => tb.appendChild(h('tr', {}, h('td', { class: 'num' }, String(i + 1)), h('td', { class: 'res' }, String(r.name || '')),
+    h('td', {}, String(r.type || '')), h('td', { class: 'num' }, fmt(r.ms, 'ms')), h('td', { class: 'num' }, fmt(r.size_kb, 'KB')),
+    h('td', { class: 'num' }, r.status === null || r.status === undefined ? '—' : String(r.status)))));
+  t.appendChild(tb);
+  return t;
+}
+function flowTable(f) {
+  const t = h('table', {});
+  t.appendChild(h('thead', {}, h('tr', {}, h('th', { class: 'num' }, '#'), h('th', {}, 'Step'), h('th', { class: 'num' }, 'Time to result'),
+    h('th', { class: 'num' }, 'API'), h('th', { class: 'num' }, 'Browser'), h('th', { class: 'num' }, 'Interaction latency'),
+    h('th', { class: 'num' }, 'Calls'), h('th', {}, 'Runs (first → last)'))));
+  const tb = h('tbody', {});
+  f.steps.forEach((st, i) => {
+    const notes = [];
+    if (st.inconclusive) notes.push(`${st.inconclusive} of ${f.runs} runs inconclusive`);
+    if (st.synthetic) notes.push('synthetic input: no interaction latency');
+    if (st.requests && st.requests.length) notes.push(st.requests.map(q => `${q.url} (${fmt(q.ms, 'ms')}${q.status ? ', ' + q.status : ''})`).join('; '));
+    tb.appendChild(h('tr', {}, h('td', { class: 'num' }, String(i + 1)),
+      h('td', {}, st.label, notes.length ? h('span', { class: 'small' }, notes.join(' · ')) : null),
+      h('td', { class: 'num' }, fmt(st.result.median, 'ms')), h('td', { class: 'num' }, fmt(st.api_ms, 'ms')),
+      h('td', { class: 'num' }, fmt(st.browser_ms, 'ms')),
+      h('td', { class: 'num' }, fmt(st.latency.median, 'ms'), st.latency.status !== 'none' && st.latency.median !== null ? h('span', { class: 'small' }, (STATUS[st.latency.status] || STATUS.na).label) : null),
+      h('td', { class: 'num' }, st.request_count === null ? '—' : fmt(st.request_count, '')),
+      h('td', { class: 'runs' }, runsText(st.result.runs, 'ms'))));
+  });
+  t.appendChild(tb);
+  if (f.total) {
+    t.appendChild(h('tfoot', {}, h('tr', {}, h('td', {}, ''),
+      h('td', {}, 'Total app time', h('span', { class: 'small' }, 'median of whole runs, not the sum of step medians')),
+      h('td', { class: 'num' }, fmt(f.total.median, 'ms')), h('td', { class: 'num' }, fmt(f.total.api_ms, 'ms')),
+      h('td', { class: 'num' }, fmt(f.total.browser_ms, 'ms')),
+      h('td', { class: 'num' }, fmt(f.inp.median, 'ms'), h('span', { class: 'small' }, 'worst step')),
+      h('td', { class: 'num' }, ''), h('td', { class: 'runs' }, runsText(f.total.runs, 'ms')))));
+  }
+  return t;
+}
+function compareTable(rows, a, b) {
+  const words = { worse: ['Worse', C.critical], better: ['Better', C.good], same: ['About the same', C.neutral], na: ['n/a', C.neutral] };
+  const t = h('table', {});
+  t.appendChild(h('thead', {}, h('tr', {}, h('th', {}, 'Measure'), h('th', { class: 'num' }, a), h('th', { class: 'num' }, b),
+    h('th', { class: 'num' }, 'Change'), h('th', {}, 'Verdict'))));
+  const tb = h('tbody', {});
+  rows.forEach(r => {
+    const [word, color] = words[r.verdict] || words.na;
+    const change = r.delta === null ? '—' : (r.delta > 0 ? '+' : '') + fmt(r.delta, r.unit) + (r.pct === null ? '' : ` (${r.pct > 0 ? '+' : ''}${Math.round(r.pct)}%)`);
+    tb.appendChild(h('tr', {}, h('td', {}, r.label), h('td', { class: 'num' }, fmt(r.a, r.unit)), h('td', { class: 'num' }, fmt(r.b, r.unit)),
+      h('td', { class: 'num' }, change),
+      h('td', {}, h('span', { class: 'status' }, h('i', { style: 'background:' + color }), word),
+        r.verdict !== 'same' && r.verdict !== 'na' && r.within_spread ? h('span', { class: 'small' }, 'within the run-to-run spread') : null)));
+  });
+  t.appendChild(tb);
+  return t;
+}
+
+// ---------- diagnosis ----------
+function diagnosisBlock(d) {
+  const box = h('section', { class: 'diag ' + d.tone });
+  const icon = { good: '✓', warn: '!', bad: '✕', neutral: '–' }[d.tone] || '';
+  const head = d.headline.replace(/^Diagnosis: /, '');
+  box.appendChild(h('p', { class: 'diag-head' }, icon + ' ' + head.charAt(0).toUpperCase() + head.slice(1)));
+  box.appendChild(h('p', { class: 'diag-lead' }, d.lead));
+  if (d.split) {
+    const bar = h('div', { class: 'split-bar', role: 'img', 'aria-label': `API ${d.split.api_pct}%, browser ${d.split.browser_pct}%` });
+    const seg = (pct, color, label) => {
+      const el = h('div', { style: `width:${pct}%;background:${color}` });
+      if (pct >= 14) el.textContent = label + ' ' + pct + '%';
+      return el;
+    };
+    if (d.split.api_pct > 0) bar.appendChild(seg(d.split.api_pct, C.api, 'API'));
+    if (d.split.browser_pct > 0) bar.appendChild(seg(d.split.browser_pct, C.browser, 'Browser'));
+    box.appendChild(h('div', { class: 'split' }, bar, h('div', { class: 'split-key' },
+      h('span', {}, h('i', { style: 'background:' + C.api }), `Waiting for the API: ${fmt(d.split.api_ms, 'ms')} (${d.split.api_pct}%)`),
+      h('span', {}, h('i', { style: 'background:' + C.browser }), `Browser work: ${fmt(d.split.browser_ms, 'ms')} (${d.split.browser_pct}%)`))));
+  }
+  if (d.points.length) box.appendChild(h('ul', {}, ...d.points.map(p => h('li', {}, p))));
+  return box;
+}
+
+function conditionsText() {
+  return Object.entries(DATA.conditions || {}).map(([k, v]) => `${COND_LABELS[k] || k.replace(/_/g, ' ')} ${v}`).join(' · ');
+}
+
+function card(title, svg, exportName, ...rest) {
+  const c = h('section', { class: 'card' });
+  c.appendChild(h('div', { class: 'card-head' }, h('h3', {}, title), svg ? exportButtons(svg, exportName) : null));
+  if (svg) c.appendChild(h('div', { class: 'chart' }, svg));
+  rest.forEach(r => r && c.appendChild(r));
+  return c;
+}
+
+// ---------- page ----------
+function render() {
+  const root = document.getElementById('report');
+  root.appendChild(h('h1', {}, DATA.title));
+  if (DATA.subtitle) root.appendChild(h('p', { class: 'sub' }, DATA.subtitle));
+  const modeWord = { load: 'Page load', flow: 'User flow', compare: 'Comparison' }[DATA.mode] || DATA.mode;
+  root.appendChild(h('p', { class: 'meta' }, [modeWord, 'lab measurement', DATA.adapter, DATA.browser,
+    `${DATA.runs} runs per target (median reported)`, DATA.generated_at].filter(Boolean).join(' · ')));
+  const cond = conditionsText();
+  root.appendChild(h('p', { class: 'meta' }, 'Conditions: ' + (cond || 'no emulation, no throttling')));
+  const print = h('button', { class: 'action', type: 'button' }, 'Print / Save as PDF');
+  print.onclick = () => window.print();
+  root.appendChild(h('div', { class: 'toolbar' }, print));
+
+  DATA.diagnosis.forEach(d => root.appendChild(diagnosisBlock(d)));
+
+  if (DATA.compare && DATA.targets.length === 2) {
+    root.appendChild(h('h2', {}, 'Comparison'));
+    root.appendChild(h('p', { class: 'url' }, `${DATA.targets[0].label} → ${DATA.targets[1].label}, medians`));
+    root.appendChild(card('Median change', null, null, compareTable(DATA.compare, DATA.targets[0].label, DATA.targets[1].label)));
+  }
+
+  DATA.targets.forEach(t => {
+    root.appendChild(h('h2', {}, t.label));
+    if (t.url) root.appendChild(h('p', { class: 'url' }, t.url));
+    if (t.flow) {
+      const svg = flowChart(t);
+      root.appendChild(card('User flow: ' + t.flow.name, svg, slug(DATA.title + '-' + t.label + '-flow'), flowTable(t.flow)));
+    }
+    if (t.load) {
+      const svg = loadChart(t);
+      root.appendChild(card('Page load', svg, slug(DATA.title + '-' + t.label + '-load'), loadTable(t)));
+      if (t.load.top_requests.length) root.appendChild(card('Slowest requests (median run)', null, null, requestsTable(t.load.top_requests)));
+    }
+    if (t.insights && t.insights.length) {
+      const ul = h('ul', { class: 'insights' }, ...t.insights.map(i => h('li', {}, h('b', {}, i.name + ': '), i.text)));
+      root.appendChild(card('DevTools insights (one extra traced load, not part of the medians)', null, null, ul));
+    }
+  });
+
+  root.appendChild(h('h2', {}, 'Caveats'));
+  root.appendChild(h('ul', { class: 'caveats' }, ...DATA.caveats.map(c => h('li', {}, c))));
+  root.appendChild(h('footer', {}, 'Generated by perf-ui from lab measurements. Every number above was returned by the browser; values it could not measure are shown as “—”.'));
+}
+render();
+</script>
+</body>
+</html>

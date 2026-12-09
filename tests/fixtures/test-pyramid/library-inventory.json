@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "project": "Library app",
+  "date": "2026-12-08",
+  "scope": {"type": "repo", "label": "Whole repo"},
+  "counting_unit": "case",
+  "ideal": {"unit": 70, "api": 20, "e2e": 10},
+  "top_heavy_share": 40,
+  "layer_rule": {
+    "unit": "Vitest files under web/src whose subject is one function, hook or component rendered alone, with collaborators mocked; pytest files under api/tests/unit.",
+    "api": "Vitest files that render a whole screen through renderWithProviders with the MSW server; pytest files under api/tests/integration that call the app through TestClient with the PostgreSQL test container.",
+    "e2e": "Playwright specs under e2e/mocked that drive the browser through the page fixture. e2e/pages and e2e/fixtures hold page objects and helpers, not tests.",
+    "confidence": "medium",
+    "notes": [
+      "Unit and API/integration tests share the Vitest runner in web/: the split is by what a test renders and mocks, not by folder.",
+      "e2e/live mirrors e2e/mocked against a live backend; its scenarios are counted once, from e2e/mocked."
+    ]
+  },
+  "summary": [
+    "Catalog search and Reservations lean on slow browser tests, and Fines has no fast tests at all.",
+    "64 of the 72 Catalog search E2E tests re-run one filter flow with different inputs: moving them to unit tests is the biggest single win.",
+    "14 Reservations E2E tests are skipped, and one spec has a stray .only."
+  ],
+  "features": [
+    {"name": "Catalog search", "paths": ["web/src/catalog/**", "api/app/catalog/**", "e2e/mocked/catalog/**"]},
+    {"name": "Loans", "critical": true, "paths": ["web/src/loans/**", "api/app/loans/**", "e2e/mocked/loans/**"]},
+    {"name": "Reservations", "paths": ["web/src/reservations/**", "api/app/reservations/**", "e2e/mocked/reservations/**"]},
+    {"name": "Fines", "critical": true, "paths": ["web/src/fines/**", "api/app/fines/**", "e2e/mocked/fines/**"]},
+    {"name": "Password reset", "paths": ["web/src/account/reset/**", "api/app/auth/reset/**", "e2e/mocked/account/**"], "note": "The E2E folder is called account; it is rolled up with the reset modules."},
+    {"name": "Notifications", "paths": ["web/src/notifications/**", "api/app/notifications/**", "e2e/mocked/notifications/**"]},
+    {"name": "Member profile", "paths": ["web/src/profile/**", "api/app/profile/**"]},
+    {"name": "Shared UI and utilities", "kind": "shared", "paths": ["web/src/ui/**", "web/src/utils/**", "api/app/common/**"]}
+  ],
+  "tests": [
+    {"file": "web/src/catalog/filters/parseParams.test.ts", "feature": "Catalog search", "layer": "unit", "cases": 7},
+    {"file": "web/src/catalog/SearchBox.test.tsx", "feature": "Catalog search", "layer": "unit", "cases": 5},
+    {"file": "web/src/catalog/useCatalogQuery.test.ts", "feature": "Catalog search", "layer": "unit", "cases": 6},
+    {"file": "web/src/catalog/CatalogPage.test.tsx", "feature": "Catalog search", "layer": "api", "cases": 4, "confidence": "medium", "note": "renderWithProviders + MSW"},
+    {"file": "web/src/catalog/catalog.contract.test.ts", "feature": "Catalog search", "layer": "unknown", "cases": 2, "confidence": "low", "note": "imports a generated client; unit or API is unclear"},
+    {"file": "api/tests/integration/test_catalog_search.py", "feature": "Catalog search", "layer": "api", "cases": 2},
+    {"file": "e2e/mocked/catalog/filter-catalog.spec.ts", "feature": "Catalog search", "layer": "e2e", "cases": 64, "note": "one test per row of filter-catalog.json"},
+    {"file": "e2e/mocked/catalog/search.spec.ts", "feature": "Catalog search", "layer": "e2e", "cases": 6},
+    {"file": "e2e/mocked/catalog/book-details.spec.ts", "feature": "Catalog search", "layer": "e2e", "cases": 2},
+
+    {"file": "web/src/loans/dueDate.test.ts", "feature": "Loans", "layer": "unit", "cases": 14},
+    {"file": "web/src/loans/loanLimit.test.ts", "feature": "Loans", "layer": "unit", "cases": 9},
+    {"file": "web/src/loans/RenewButton.test.tsx", "feature": "Loans", "layer": "unit", "cases": 5},
+    {"file": "api/tests/unit/test_loan_rules.py", "feature": "Loans", "layer": "unit", "cases": 18},
+    {"file": "api/tests/integration/test_loans_api.py", "feature": "Loans", "layer": "api", "cases": 15},
+    {"file": "web/src/loans/LoansPage.test.tsx", "feature": "Loans", "layer": "api", "cases": 6, "confidence": "medium", "note": "renderWithProviders + MSW"},
+    {"file": "e2e/mocked/loans/borrow.spec.ts", "feature": "Loans", "layer": "e2e", "cases": 5},
+    {"file": "e2e/mocked/loans/renew.spec.ts", "feature": "Loans", "layer": "e2e", "cases": 4},
+
+    {"file": "web/src/reservations/queuePosition.test.ts", "feature": "Reservations", "layer": "unit", "cases": 3},
+    {"file": "api/tests/integration/test_reservations_api.py", "feature": "Reservations", "layer": "api", "cases": 2},
+    {"file": "e2e/mocked/reservations/place-hold.spec.ts", "feature": "Reservations", "layer": "e2e", "cases": 7},
+    {"file": "e2e/mocked/reservations/cancel-hold.spec.ts", "feature": "Reservations", "layer": "e2e", "cases": 4, "only": true},
+    {"file": "e2e/mocked/reservations/hold-expiry.spec.ts", "feature": "Reservations", "layer": "e2e", "cases": 0, "skipped": 14, "note": "whole file under test.describe.skip"},
+
+    {"file": "e2e/mocked/fines/pay-fine.spec.ts", "feature": "Fines", "layer": "e2e", "cases": 5},
+    {"file": "e2e/mocked/fines/fine-history.spec.ts", "feature": "Fines", "layer": "e2e", "cases": 2},
+
+    {"file": "web/src/account/reset/passwordStrength.test.ts", "feature": "Password reset", "layer": "unit", "cases": 8},
+    {"file": "api/tests/unit/test_reset_token.py", "feature": "Password reset", "layer": "unit", "cases": 4},
+    {"file": "api/tests/integration/test_password_reset_api.py", "feature": "Password reset", "layer": "api", "cases": 11},
+    {"file": "web/src/account/reset/ResetForm.test.tsx", "feature": "Password reset", "layer": "api", "cases": 4, "confidence": "medium", "note": "renderWithProviders + MSW"},
+    {"file": "e2e/mocked/account/password-reset.spec.ts", "feature": "Password reset", "layer": "e2e", "cases": 4},
+
+    {"file": "api/tests/unit/test_reminder_schedule.py", "feature": "Notifications", "layer": "unit", "cases": 5},
+    {"file": "api/tests/integration/test_notifications_api.py", "feature": "Notifications", "layer": "api", "cases": 1},
+    {"file": "e2e/mocked/notifications/reminders.spec.ts", "feature": "Notifications", "layer": "e2e", "cases": 5},
+
+    {"file": "web/src/ui/Button.test.tsx", "feature": "Shared UI and utilities", "layer": "unit", "cases": 9},
+    {"file": "web/src/ui/DatePicker.test.tsx", "feature": "Shared UI and utilities", "layer": "unit", "cases": 14},
+    {"file": "web/src/utils/formatDate.test.ts", "feature": "Shared UI and utilities", "layer": "unit", "cases": 21},
+    {"file": "web/src/utils/money.test.ts", "feature": "Shared UI and utilities", "layer": "unit", "cases": 12},
+    {"file": "api/tests/unit/test_pagination.py", "feature": "Shared UI and utilities", "layer": "unit", "cases": 8},
+
+    {"file": "web/src/legacy/migrateStorage.test.ts", "feature": null, "layer": "unit", "cases": 3, "note": "web/src/legacy is not mapped to a feature"},
+    {"file": "api/tests/test_smoke.py", "feature": null, "layer": "api", "cases": 2, "note": "health check, no feature"}
+  ],
+  "findings": {
+    "permutations": [
+      {"feature": "Catalog search", "spec": "e2e/mocked/catalog/filter-catalog.spec.ts", "cases": 64, "logic": "web/src/catalog/filters/buildQuery.ts", "logic_has_unit_test": false}
+    ],
+    "rule_only_in_e2e": [
+      {"feature": "Fines", "rule": "A late fee never exceeds the item's replacement price", "source": "api/app/fines/rules.py", "e2e": ["e2e/mocked/fines/pay-fine.spec.ts › caps the late fee at the replacement price"]}
+    ],
+    "redundancy": [
+      {"feature": "Loans", "scenario": "A member cannot borrow past the loan limit", "layers": {
+        "unit": ["web/src/loans/loanLimit.test.ts › blocks the loan above the limit"],
+        "api": ["api/tests/integration/test_loans_api.py::test_borrow_over_limit_returns_409"],
+        "e2e": ["e2e/mocked/loans/borrow.spec.ts › shows an error when the loan limit is reached"]
+      }, "keep": "api", "note": "The E2E can stay if it only checks the message the page shows."}
+    ],
+    "mirrored": [
+      {"description": "e2e/live re-runs the specs of e2e/mocked against a live backend", "scenarios": 108, "counted": "once, from e2e/mocked"}
+    ]
+  },
+  "rebalancing": [
+    {"priority": 1, "feature": "Catalog search", "move": "Unit-test buildQuery for every filter and sort combination, then cut filter-catalog.spec.ts from 64 tests to 3 smoke tests.", "why": "Removes about 60 browser tests from every CI run and gives precise failures for the search rules.", "effort": "M", "files": ["web/src/catalog/filters/buildQuery.ts", "e2e/mocked/catalog/filter-catalog.spec.ts"]},
+    {"priority": 2, "feature": "Fines", "move": "Add unit tests for the late-fee rules and API tests for paying a fine; keep 2 E2E tests for the payment flow.", "why": "Fines move money and are checked only through the browser today.", "effort": "M", "files": ["api/app/fines/rules.py"]},
+    {"priority": 3, "feature": "Reservations", "move": "Fix or delete the 14 skipped hold-expiry tests and remove the .only in cancel-hold.spec.ts.", "why": "Half of the written E2E never runs, and the focus marker hides the rest of its file.", "effort": "S", "files": ["e2e/mocked/reservations/hold-expiry.spec.ts", "e2e/mocked/reservations/cancel-hold.spec.ts"]},
+    {"priority": 4, "feature": "Loans", "move": "Keep the API test for the loan limit and reduce the E2E copy to the error message.", "why": "One rule, three tests: a wording change breaks all of them.", "effort": "S", "files": ["e2e/mocked/loans/borrow.spec.ts"]},
+    {"priority": 5, "feature": "Member profile", "move": "Start with unit tests for the profile form validation and one API test for the update endpoint.", "why": "The feature has no automated check at any layer.", "effort": "S"}
+  ],
+  "attribution_notes": [
+    "e2e/mocked/account is rolled up into Password reset, matching web/src/account/reset and api/app/auth/reset.",
+    "Shared UI and utilities holds web/src/ui, web/src/utils and api/app/common: unit-only is expected there."
+  ]
+}

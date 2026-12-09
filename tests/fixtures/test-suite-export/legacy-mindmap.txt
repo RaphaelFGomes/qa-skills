@@ -1,0 +1,16 @@
+Library loans - renewals
+	Data mass
+		1- One member with 2 active loans
+	Environment
+		DEV
+	Outlines
+		Verify a loan cannot be renewed twice
+			Expected results:
+				1- The second renewal is refused with the message 'Renewal limit reached'.
+			Data mass
+				1- A loan already renewed once
+			Steps
+				1- Open the loan
+				2- Press Renew
+	Non function requirements
+		N/A

@@ -12,23 +12,30 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - name: Validate skills
         env:
           QA_SKILLS_BANNED_TERMS: ${{ secrets.QA_SKILLS_BANNED_TERMS }}
         run: python3 scripts/validate_skills.py
 
   test-scripts:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.9", "3.13"]   # oldest supported and newest
+        include:
+          # Oldest supported: macOS still ships Python 3.9 as /usr/bin/python3. The newest Ubuntu
+          # runner no longer has 3.9, so this job pins the previous LTS image.
+          - python-version: "3.9"
+            os: ubuntu-24.04
+          - python-version: "3.15"   # newest stable
+            os: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Test bundled scripts

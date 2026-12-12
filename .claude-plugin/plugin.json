@@ -1,6 +1,6 @@
 {
   "name": "qa",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Project-agnostic QA skills for the whole testing workflow: plan what to test, write the automated tests, report coverage, risk and suite shape, measure performance, and file results in your tracker.",
   "author": {
     "name": "Raphael Ferreira Gomes"

@@ -6,6 +6,44 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
+### Added
+
+- `skill-security-auditor`: fail-closed security audit of Agent Skills (folders, archives, Git
+  repositories, pasted text) with a binary APPROVED or REJECTED verdict bound to the content hash.
+  66 declarative checks in 14 categories, each mapped to catalogue IDs verified in the owners'
+  official data (MITRE ATT&CK 20.1, ATLAS 2026.11, CWE 5.0, CAPEC 3.9, OWASP LLM Top 10 2026,
+  OWASP Agentic Top 10 2026, OWASP ASVS 5.0, OWASP Top 10 2025, NIST SP 800-53 Rev 5, NIST SSDF
+  1.1, NIST AI RMF 1.0, CIS Controls v8.0). Static analysis only, dependency audit against the
+  GitHub Advisory Database and the CISA KEV catalogue, a recorded semantic stage with verified
+  evidence, a stricter-only policy, self-audit and self-review, and reports in Markdown, HTML and
+  JSON in English and Brazilian Portuguese. Its README, check texts and reports are bilingual by
+  design (the documented exception to the English-only rule).
+
+### Changed
+
+- Every other skill now passes `skill-security-auditor` (structure, static and dependency stages):
+  - The E2E and API skills run Node tools with `npx --no-install`, so a missing tool fails instead
+    of being downloaded: in a non-interactive shell, such as an agent's, plain `npx` installs a
+    missing package without asking.
+  - Greenfield installs pin exact versions: Cypress 16.5.1, Playwright 1.66.0, TypeScript 7.0.2,
+    `@types/node` 26.6.12, `@types/k6` 2.4.1 and Locust 2.48.0. The Playwright installs now include
+    TypeScript, which the type-check step needs.
+  - `bug-report`, `test-suite-export` and `qa-setup` name in their README every host they can
+    contact, and what they send there.
+  - `perf-ui` shows the MCP server setup for the user to apply, and never changes the agent's MCP
+    configuration itself.
+- `e2e-playwright` and `api-playwright` target Playwright 1.66: project-level `webServer`, `getByLabel`
+  on form-associated custom elements, and the 1.66 behaviour changes (aria snapshots with
+  `[required]` and option labels, `locator.waitForFunction` awaiting async predicates, the default
+  path of cookies added with a `url`). Suite-wide switches such as `locateOnlyVisible` and
+  conditional retries are mirrored from the repo, never turned on by the skills.
+- Repository: CI runs the tests on Python 3.9 (ubuntu-24.04) and 3.15 (ubuntu-latest), and the
+  skill validator no longer checks links inside test fixtures.
+
+## [0.1.0] - 2026-12-09
+
 ### Added
 
 - `test-strategy-mindmap`: requirement → test-strategy mindmap in `.txt`, `.html` and `.mm`.
@@ -59,36 +97,7 @@ All notable changes to this project are documented here. The format follows
 - `test-suite-export`: mindmap → step-by-step test cases as CSV and Markdown (bundled
   `mindmap_to_cases.py`), or a suite created in Azure Test Plans or Qase; import files for TestRail,
   Xray and Zephyr Scale.
-- `skill-security-auditor`: fail-closed security audit of Agent Skills (folders, archives, Git
-  repositories, pasted text) with a binary APPROVED or REJECTED verdict bound to the content hash.
-  66 declarative checks in 14 categories, each mapped to catalogue IDs verified in the owners'
-  official data (MITRE ATT&CK 20.1, ATLAS 2026.11, CWE 5.0, CAPEC 3.9, OWASP LLM Top 10 2026,
-  OWASP Agentic Top 10 2026, OWASP ASVS 5.0, OWASP Top 10 2025, NIST SP 800-53 Rev 5, NIST SSDF
-  1.1, NIST AI RMF 1.0, CIS Controls v8.0). Static analysis only, dependency audit against the
-  GitHub Advisory Database and the CISA KEV catalogue, a recorded semantic stage with verified
-  evidence, a stricter-only policy, self-audit and self-review, and reports in Markdown, HTML and
-  JSON in English and Brazilian Portuguese. Its README, check texts and reports are bilingual by
-  design (the documented exception to the English-only rule).
 - `qa-setup`: discovers the stack (frameworks with their installed versions, CI, tracker, OpenAPI
   files) with a bundled script and writes a commented `.qa-skills.yml`.
 - Shared `.qa-skills.yml` configuration, conventions doc, skill validator and CI. The validator keeps
   files shared by several skills identical.
-
-### Changed
-
-- Every other skill now passes `skill-security-auditor` (structure, static and dependency stages):
-  - The E2E and API skills run Node tools with `npx --no-install`, so a missing tool fails instead
-    of being downloaded: in a non-interactive shell, such as an agent's, plain `npx` installs a
-    missing package without asking.
-  - Greenfield installs pin exact versions: Cypress 16.5.1, Playwright 1.66.0, TypeScript 7.0.2,
-    `@types/node` 26.6.12, `@types/k6` 2.4.1 and Locust 2.48.0. The Playwright installs now include
-    TypeScript, which the type-check step needs.
-  - `bug-report`, `test-suite-export` and `qa-setup` name in their README every host they can
-    contact, and what they send there.
-  - `perf-ui` shows the MCP server setup for the user to apply, and never changes the agent's MCP
-    configuration itself.
-- `e2e-playwright` and `api-playwright` target Playwright 1.66: project-level `webServer`, `getByLabel`
-  on form-associated custom elements, and the 1.66 behaviour changes (aria snapshots with
-  `[required]` and option labels, `locator.waitForFunction` awaiting async predicates, the default
-  path of cookies added with a `url`). Suite-wide switches such as `locateOnlyVisible` and
-  conditional retries are mirrored from the repo, never turned on by the skills.

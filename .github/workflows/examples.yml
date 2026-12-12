@@ -1,0 +1,88 @@
+name: examples
+
+# Runs the demo app and every example that needs it running (smoke test today; the E2E, API, load
+# and UI performance examples join as they are generated). Results go to the examples-data branch so
+# they can be read without signing in to GitHub.
+
+on:
+  push:
+    branches: [main, phase-2-examples]
+    paths:
+      - "examples/**"
+      - ".github/workflows/examples.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: examples-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Demo-only values for an in-memory app that lives for one CI job. Not secrets.
+  DEMO_MEMBER_PASSWORD: demo-member-password
+  DEMO_LIBRARIAN_PASSWORD: demo-librarian-password
+  API_TOKEN_LIBRARIAN: demo-librarian-token
+  API_TOKEN_MEMBER: demo-member-token
+  DEMO_TEST_MODE: "1"
+  BASE_URL: http://127.0.0.1:3000
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Unit tests with coverage
+        run: npm run test:coverage
+      - name: Start the app
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf "$BASE_URL/health" && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/app.log"; exit 1
+      - name: Smoke test over HTTP
+        run: node ../ci/smoke.mjs "$BASE_URL" "$RUNNER_TEMP/smoke.json"
+      - name: Collect results
+        if: always()
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/results/app"
+          cp -r coverage "$GITHUB_WORKSPACE/results/app/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/smoke.json" "$RUNNER_TEMP/app.log" "$GITHUB_WORKSPACE/results/app/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: app
+          path: results/app
+
+  publish-results:
+    if: always() && github.event_name != 'pull_request'
+    needs: [app]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: results
+      - name: Push the results to the examples-data branch
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          TOKEN: ${{ github.token }}
+        run: |
+          cd results
+          printf '%s\n' "$NEEDS" > jobs.json
+          printf '{"run_id": "%s", "sha": "%s", "ref": "%s", "url": "%s/%s/actions/runs/%s", "finished": "%s"}\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" \
+            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > run.json
+          git init -q -b examples-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Example results: run $GITHUB_RUN_ID ($GITHUB_REF_NAME, ${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" examples-data

@@ -1,0 +1,52 @@
+:root {
+  --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa;
+  --accent: #0b5cad; --accent-fg: #ffffff; --ok: #1a7f37; --warn-bg: #fff8c5; --bad: #b42318; --bad-bg: #ffebe9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+header.site { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--fg); }
+header nav { display: flex; gap: 1rem; }
+header nav a[aria-current="page"] { font-weight: 600; text-decoration-thickness: 2px; }
+.account { margin-left: auto; display: flex; gap: .75rem; align-items: center; color: var(--muted); }
+main { max-width: 62rem; margin: 0 auto; padding: 1.25rem; }
+h1 { font-size: 1.75rem; margin: .5rem 0 1rem; }
+.messages p { margin: 0 0 1rem; padding: .6rem .8rem; border-radius: 6px; }
+.toast { background: #e6f4ea; color: var(--ok); }
+.alert { background: var(--bad-bg); color: var(--bad); }
+.notice { background: var(--warn-bg); padding: .6rem .8rem; border-radius: 6px; }
+form.filters { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end; margin-bottom: 1rem; }
+form.filters label, form.login label { display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; color: var(--muted); }
+form.filters label.check { flex-direction: row; align-items: center; gap: .4rem; }
+input, select, button { font: inherit; }
+input[type="search"], input[type="email"], input[type="password"], select { padding: .4rem .5rem; border: 1px solid var(--line); border-radius: 6px; min-width: 12rem; }
+button { padding: .4rem .9rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.link { background: none; border: none; color: var(--accent); padding: 0; text-decoration: underline; }
+.count { color: var(--muted); }
+ul.books { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+li.book { border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+li.book h2 { font-size: 1.05rem; margin: 0; }
+li.book .meta { margin: 0; color: var(--muted); font-size: .9rem; }
+.availability { margin: 0; color: var(--ok); }
+.availability.none { color: var(--bad); }
+li.book button, li.book a[data-testid="login-to-borrow"] { align-self: flex-start; margin-top: auto; }
+nav.pages { display: flex; gap: 1rem; align-items: center; justify-content: center; margin: 1.5rem 0; }
+nav.pages span[aria-disabled="true"] { color: var(--muted); }
+.book-detail dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+.book-detail dt { color: var(--muted); }
+.book-detail dd { margin: 0; }
+form.login { display: flex; flex-direction: column; gap: .9rem; max-width: 22rem; }
+form.login button { align-self: flex-start; }
+.today { color: var(--muted); }
+section.fines { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1.5rem; }
+section.fines h2 { font-size: 1.1rem; margin: 0 0 .25rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.actions { white-space: nowrap; display: flex; gap: .5rem; }
+.badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: #e6f4ea; color: var(--ok); font-size: .85rem; }
+.badge.overdue { background: var(--bad-bg); color: var(--bad); }

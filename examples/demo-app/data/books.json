@@ -1,0 +1,1214 @@
+{
+  "genres": [
+    "fiction",
+    "mystery",
+    "science",
+    "history",
+    "poetry",
+    "children",
+    "travel",
+    "cooking"
+  ],
+  "books": [
+    {
+      "id": "bk-0001",
+      "isbn": "9785142614698",
+      "title": "A Kitchen of Golden Things",
+      "author": "Amara Penhallow",
+      "genre": "fiction",
+      "year": 2004,
+      "pages": 254,
+      "copies": 2
+    },
+    {
+      "id": "bk-0002",
+      "isbn": "9784554635086",
+      "title": "The Painted Archive",
+      "author": "Rufus Marrow",
+      "genre": "history",
+      "year": 1976,
+      "pages": 114,
+      "copies": 2
+    },
+    {
+      "id": "bk-0003",
+      "isbn": "9788219832568",
+      "title": "Under the Glass Bridge",
+      "author": "Tobin Moss",
+      "genre": "science",
+      "year": 1975,
+      "pages": 244,
+      "copies": 1
+    },
+    {
+      "id": "bk-0004",
+      "isbn": "9786063256738",
+      "title": "Notes from the Sleeping Season",
+      "author": "Bram Penhallow",
+      "genre": "history",
+      "year": 1966,
+      "pages": 350,
+      "copies": 4
+    },
+    {
+      "id": "bk-0005",
+      "isbn": "9786142327434",
+      "title": "Notes from the Quiet Library",
+      "author": "Bram Calloway",
+      "genre": "children",
+      "year": 2019,
+      "pages": 511,
+      "copies": 4
+    },
+    {
+      "id": "bk-0006",
+      "isbn": "9782626461021",
+      "title": "Under the Borrowed Meadow",
+      "author": "Lio Whitlock",
+      "genre": "children",
+      "year": 1976,
+      "pages": 526,
+      "copies": 3
+    },
+    {
+      "id": "bk-0007",
+      "isbn": "9784813928164",
+      "title": "A Orchard of Second Things",
+      "author": "Lio Okafor-Lyle",
+      "genre": "travel",
+      "year": 2015,
+      "pages": 442,
+      "copies": 1
+    },
+    {
+      "id": "bk-0008",
+      "isbn": "9787302220459",
+      "title": "The Glass Season Cookbook",
+      "author": "Hollis Ferrant",
+      "genre": "cooking",
+      "year": 1995,
+      "pages": 208,
+      "copies": 1
+    },
+    {
+      "id": "bk-0009",
+      "isbn": "9787892331245",
+      "title": "Notes from the Sleeping Workshop",
+      "author": "Bram Castellane",
+      "genre": "fiction",
+      "year": 1959,
+      "pages": 601,
+      "copies": 1
+    },
+    {
+      "id": "bk-0010",
+      "isbn": "9788323314677",
+      "title": "The Borrowed Bridge Cookbook",
+      "author": "Corwin Ferrant",
+      "genre": "cooking",
+      "year": 2009,
+      "pages": 101,
+      "copies": 1
+    },
+    {
+      "id": "bk-0011",
+      "isbn": "9785993772738",
+      "title": "Notes from the Salt River",
+      "author": "Zadie Thistlewood",
+      "genre": "science",
+      "year": 1968,
+      "pages": 562,
+      "copies": 3
+    },
+    {
+      "id": "bk-0012",
+      "isbn": "9787865810791",
+      "title": "A Short History of the Workshop",
+      "author": "Ilse Underhill",
+      "genre": "history",
+      "year": 1984,
+      "pages": 321,
+      "copies": 4
+    },
+    {
+      "id": "bk-0013",
+      "isbn": "9783250360360",
+      "title": "The Hidden Notebook",
+      "author": "Nadia Marrow",
+      "genre": "poetry",
+      "year": 2001,
+      "pages": 621,
+      "copies": 4
+    },
+    {
+      "id": "bk-0014",
+      "isbn": "9789214411826",
+      "title": "A Workshop of Second Things",
+      "author": "Rufus Quillfeather",
+      "genre": "poetry",
+      "year": 1978,
+      "pages": 180,
+      "copies": 1
+    },
+    {
+      "id": "bk-0015",
+      "isbn": "9783953597803",
+      "title": "Glass Garden",
+      "author": "Teodor Rook",
+      "genre": "science",
+      "year": 1954,
+      "pages": 314,
+      "copies": 3
+    },
+    {
+      "id": "bk-0016",
+      "isbn": "9785429197890",
+      "title": "Notes from the Distant Island",
+      "author": "Anselm Whitlock",
+      "genre": "history",
+      "year": 1960,
+      "pages": 383,
+      "copies": 2
+    },
+    {
+      "id": "bk-0017",
+      "isbn": "9786554020015",
+      "title": "Under the Painted Library",
+      "author": "Nadia Fairweather",
+      "genre": "fiction",
+      "year": 1974,
+      "pages": 535,
+      "copies": 1
+    },
+    {
+      "id": "bk-0018",
+      "isbn": "9785182600033",
+      "title": "The Meadow Keeper",
+      "author": "Rufus Castellane",
+      "genre": "travel",
+      "year": 2016,
+      "pages": 498,
+      "copies": 2
+    },
+    {
+      "id": "bk-0019",
+      "isbn": "9783891918036",
+      "title": "A Station of Salt Things",
+      "author": "Priya Lindqvist-Hale",
+      "genre": "science",
+      "year": 1951,
+      "pages": 646,
+      "copies": 2
+    },
+    {
+      "id": "bk-0020",
+      "isbn": "9789622313194",
+      "title": "Lantern Map",
+      "author": "Teodor Ferrant",
+      "genre": "children",
+      "year": 2003,
+      "pages": 282,
+      "copies": 3
+    },
+    {
+      "id": "bk-0021",
+      "isbn": "9781037035456",
+      "title": "The Paper Kitchen",
+      "author": "Sela Whitlock",
+      "genre": "poetry",
+      "year": 1992,
+      "pages": 587,
+      "copies": 2
+    },
+    {
+      "id": "bk-0022",
+      "isbn": "9785403686587",
+      "title": "Lantern Observatory",
+      "author": "Bram Rook",
+      "genre": "children",
+      "year": 1951,
+      "pages": 249,
+      "copies": 1
+    },
+    {
+      "id": "bk-0023",
+      "isbn": "9785767254828",
+      "title": "Notes from the Paper Orchard",
+      "author": "Juno Rook",
+      "genre": "travel",
+      "year": 1987,
+      "pages": 468,
+      "copies": 4
+    },
+    {
+      "id": "bk-0024",
+      "isbn": "9783258835303",
+      "title": "Notes from the Painted Atlas",
+      "author": "Odile Lindqvist-Hale",
+      "genre": "mystery",
+      "year": 1972,
+      "pages": 212,
+      "copies": 2
+    },
+    {
+      "id": "bk-0025",
+      "isbn": "9784737441565",
+      "title": "The Patient Bridge",
+      "author": "Nadia Penhallow",
+      "genre": "fiction",
+      "year": 1991,
+      "pages": 116,
+      "copies": 4
+    },
+    {
+      "id": "bk-0026",
+      "isbn": "9789322104351",
+      "title": "Notes from the Sleeping Meadow",
+      "author": "Amara Thistlewood",
+      "genre": "cooking",
+      "year": 1976,
+      "pages": 488,
+      "copies": 2
+    },
+    {
+      "id": "bk-0027",
+      "isbn": "9782094845255",
+      "title": "Winter Bridge",
+      "author": "Anselm Whitlock",
+      "genre": "science",
+      "year": 1989,
+      "pages": 327,
+      "copies": 3
+    },
+    {
+      "id": "bk-0028",
+      "isbn": "9781860087691",
+      "title": "A Station of Borrowed Things",
+      "author": "Zadie Fairweather",
+      "genre": "science",
+      "year": 1953,
+      "pages": 372,
+      "copies": 1
+    },
+    {
+      "id": "bk-0029",
+      "isbn": "9782554117090",
+      "title": "Hollow Atlas",
+      "author": "Wren Fairweather",
+      "genre": "poetry",
+      "year": 2004,
+      "pages": 364,
+      "copies": 2
+    },
+    {
+      "id": "bk-0030",
+      "isbn": "9789660418271",
+      "title": "The Painted Lighthouse",
+      "author": "Odile Castellane",
+      "genre": "children",
+      "year": 1985,
+      "pages": 645,
+      "copies": 1
+    },
+    {
+      "id": "bk-0031",
+      "isbn": "9781425665173",
+      "title": "Under the Copper Valley",
+      "author": "Priya Lindqvist-Hale",
+      "genre": "travel",
+      "year": 1985,
+      "pages": 105,
+      "copies": 3
+    },
+    {
+      "id": "bk-0032",
+      "isbn": "9788262168768",
+      "title": "The Wandering Bridge Cookbook",
+      "author": "Ewan Castellane",
+      "genre": "cooking",
+      "year": 2000,
+      "pages": 386,
+      "copies": 2
+    },
+    {
+      "id": "bk-0033",
+      "isbn": "9789011093386",
+      "title": "The Second Garden",
+      "author": "Amara Ashdown",
+      "genre": "mystery",
+      "year": 2003,
+      "pages": 201,
+      "copies": 2
+    },
+    {
+      "id": "bk-0034",
+      "isbn": "9785836078416",
+      "title": "The Map Keeper",
+      "author": "Anselm Ashdown",
+      "genre": "mystery",
+      "year": 1969,
+      "pages": 191,
+      "copies": 4
+    },
+    {
+      "id": "bk-0035",
+      "isbn": "9783951511375",
+      "title": "Under the Hollow Orchard",
+      "author": "Corwin Moss",
+      "genre": "science",
+      "year": 2009,
+      "pages": 419,
+      "copies": 3
+    },
+    {
+      "id": "bk-0036",
+      "isbn": "9782252129524",
+      "title": "Under the Sleeping Orchard",
+      "author": "Bram Fairweather",
+      "genre": "science",
+      "year": 1997,
+      "pages": 451,
+      "copies": 1
+    },
+    {
+      "id": "bk-0037",
+      "isbn": "9782284722823",
+      "title": "Under the Copper Compass",
+      "author": "Anselm Lindqvist-Hale",
+      "genre": "poetry",
+      "year": 1988,
+      "pages": 409,
+      "copies": 2
+    },
+    {
+      "id": "bk-0038",
+      "isbn": "9787698724982",
+      "title": "Golden Orchard",
+      "author": "Odile Calloway",
+      "genre": "children",
+      "year": 1994,
+      "pages": 390,
+      "copies": 4
+    },
+    {
+      "id": "bk-0039",
+      "isbn": "9788139215960",
+      "title": "The Wandering Station",
+      "author": "Hollis Fairweather",
+      "genre": "travel",
+      "year": 2007,
+      "pages": 650,
+      "copies": 3
+    },
+    {
+      "id": "bk-0040",
+      "isbn": "9783015843756",
+      "title": "Glass Atlas",
+      "author": "Bram Quillfeather",
+      "genre": "mystery",
+      "year": 2006,
+      "pages": 128,
+      "copies": 1
+    },
+    {
+      "id": "bk-0041",
+      "isbn": "9787377907606",
+      "title": "A Archive of Borrowed Things",
+      "author": "Priya Hartigan",
+      "genre": "mystery",
+      "year": 1961,
+      "pages": 312,
+      "copies": 4
+    },
+    {
+      "id": "bk-0042",
+      "isbn": "9781507600566",
+      "title": "The Compass Keeper",
+      "author": "Juno Okafor-Lyle",
+      "genre": "poetry",
+      "year": 2007,
+      "pages": 349,
+      "copies": 2
+    },
+    {
+      "id": "bk-0043",
+      "isbn": "9784010052884",
+      "title": "Golden Archive",
+      "author": "Kip Lindqvist-Hale",
+      "genre": "poetry",
+      "year": 2010,
+      "pages": 445,
+      "copies": 2
+    },
+    {
+      "id": "bk-0044",
+      "isbn": "9781229563507",
+      "title": "A Short History of the Compass",
+      "author": "Corwin Castellane",
+      "genre": "history",
+      "year": 1997,
+      "pages": 222,
+      "copies": 3
+    },
+    {
+      "id": "bk-0045",
+      "isbn": "9785600229457",
+      "title": "The Winter Island",
+      "author": "Zadie Vale",
+      "genre": "poetry",
+      "year": 1982,
+      "pages": 124,
+      "copies": 1
+    },
+    {
+      "id": "bk-0046",
+      "isbn": "9782853015646",
+      "title": "Notes from the Northern Season",
+      "author": "Bram Marrow",
+      "genre": "children",
+      "year": 1976,
+      "pages": 629,
+      "copies": 1
+    },
+    {
+      "id": "bk-0047",
+      "isbn": "9780239057778",
+      "title": "Under the Golden Map",
+      "author": "Kip Quillfeather",
+      "genre": "travel",
+      "year": 1972,
+      "pages": 324,
+      "copies": 4
+    },
+    {
+      "id": "bk-0048",
+      "isbn": "9781522551102",
+      "title": "Salt Meadow",
+      "author": "Mara Okafor-Lyle",
+      "genre": "poetry",
+      "year": 1985,
+      "pages": 452,
+      "copies": 4
+    },
+    {
+      "id": "bk-0049",
+      "isbn": "9780592478944",
+      "title": "The Atlas Keeper",
+      "author": "Lio Quillfeather",
+      "genre": "science",
+      "year": 1969,
+      "pages": 226,
+      "copies": 4
+    },
+    {
+      "id": "bk-0050",
+      "isbn": "9786817766889",
+      "title": "Under the Painted River",
+      "author": "Hollis Thistlewood",
+      "genre": "mystery",
+      "year": 2017,
+      "pages": 526,
+      "copies": 3
+    },
+    {
+      "id": "bk-0051",
+      "isbn": "9789549989359",
+      "title": "The Last Meadow",
+      "author": "Ewan Lindqvist-Hale",
+      "genre": "travel",
+      "year": 1997,
+      "pages": 153,
+      "copies": 2
+    },
+    {
+      "id": "bk-0052",
+      "isbn": "9788694033245",
+      "title": "A Short History of the Meadow",
+      "author": "Amara Rook",
+      "genre": "history",
+      "year": 1976,
+      "pages": 199,
+      "copies": 1
+    },
+    {
+      "id": "bk-0053",
+      "isbn": "9785001232612",
+      "title": "Salt Workshop",
+      "author": "Zadie Ashdown",
+      "genre": "poetry",
+      "year": 1989,
+      "pages": 137,
+      "copies": 4
+    },
+    {
+      "id": "bk-0054",
+      "isbn": "9783230807458",
+      "title": "The Hollow Observatory",
+      "author": "Bram Ashdown",
+      "genre": "children",
+      "year": 1986,
+      "pages": 314,
+      "copies": 3
+    },
+    {
+      "id": "bk-0055",
+      "isbn": "9780514033329",
+      "title": "The Orchard Keeper",
+      "author": "Bram Brennick",
+      "genre": "travel",
+      "year": 1999,
+      "pages": 443,
+      "copies": 2
+    },
+    {
+      "id": "bk-0056",
+      "isbn": "9783202227000",
+      "title": "The Library Keeper",
+      "author": "Rufus Vale",
+      "genre": "cooking",
+      "year": 1972,
+      "pages": 418,
+      "copies": 4
+    },
+    {
+      "id": "bk-0057",
+      "isbn": "9782762887075",
+      "title": "Hollow Map",
+      "author": "Mara Penhallow",
+      "genre": "fiction",
+      "year": 1997,
+      "pages": 266,
+      "copies": 3
+    },
+    {
+      "id": "bk-0058",
+      "isbn": "9781305717602",
+      "title": "Notes from the Patient Harbor",
+      "author": "Anselm Hartigan",
+      "genre": "mystery",
+      "year": 2022,
+      "pages": 487,
+      "copies": 4
+    },
+    {
+      "id": "bk-0059",
+      "isbn": "9788234459337",
+      "title": "A Kitchen of Lantern Things",
+      "author": "Lio Fairweather",
+      "genre": "science",
+      "year": 1968,
+      "pages": 275,
+      "copies": 3
+    },
+    {
+      "id": "bk-0060",
+      "isbn": "9786695067238",
+      "title": "The Lantern Atlas",
+      "author": "Mara Okafor-Lyle",
+      "genre": "history",
+      "year": 1994,
+      "pages": 298,
+      "copies": 3
+    },
+    {
+      "id": "bk-0061",
+      "isbn": "9789691764934",
+      "title": "Under the Borrowed Station",
+      "author": "Kip Amberley",
+      "genre": "mystery",
+      "year": 1956,
+      "pages": 639,
+      "copies": 2
+    },
+    {
+      "id": "bk-0062",
+      "isbn": "9785411289367",
+      "title": "Under the Copper Season",
+      "author": "Juno Quillfeather",
+      "genre": "children",
+      "year": 2022,
+      "pages": 527,
+      "copies": 4
+    },
+    {
+      "id": "bk-0063",
+      "isbn": "9785391772187",
+      "title": "The Hollow Garden Cookbook",
+      "author": "Wren Rook",
+      "genre": "cooking",
+      "year": 1964,
+      "pages": 503,
+      "copies": 3
+    },
+    {
+      "id": "bk-0064",
+      "isbn": "9781056114224",
+      "title": "The Painted Atlas Cookbook",
+      "author": "Wren Ferrant",
+      "genre": "cooking",
+      "year": 1954,
+      "pages": 397,
+      "copies": 4
+    },
+    {
+      "id": "bk-0065",
+      "isbn": "9782783489104",
+      "title": "Under the Salt Season",
+      "author": "Sela Hartigan",
+      "genre": "fiction",
+      "year": 1975,
+      "pages": 649,
+      "copies": 3
+    },
+    {
+      "id": "bk-0066",
+      "isbn": "9785095612314",
+      "title": "The Quiet Bridge",
+      "author": "Tobin Moss",
+      "genre": "mystery",
+      "year": 1973,
+      "pages": 450,
+      "copies": 1
+    },
+    {
+      "id": "bk-0067",
+      "isbn": "9787403123536",
+      "title": "The Salt Kitchen",
+      "author": "Ewan Ferrant",
+      "genre": "science",
+      "year": 2015,
+      "pages": 194,
+      "copies": 4
+    },
+    {
+      "id": "bk-0068",
+      "isbn": "9783809780083",
+      "title": "A Short History of the Bridge",
+      "author": "Ilse Quillfeather",
+      "genre": "history",
+      "year": 2011,
+      "pages": 157,
+      "copies": 1
+    },
+    {
+      "id": "bk-0069",
+      "isbn": "9782768949401",
+      "title": "Silent River",
+      "author": "Teodor Rook",
+      "genre": "poetry",
+      "year": 1963,
+      "pages": 148,
+      "copies": 2
+    },
+    {
+      "id": "bk-0070",
+      "isbn": "9788386438358",
+      "title": "Notes from the Quiet Meadow",
+      "author": "Anselm Sorensby",
+      "genre": "children",
+      "year": 1999,
+      "pages": 114,
+      "copies": 1
+    },
+    {
+      "id": "bk-0071",
+      "isbn": "9781428378643",
+      "title": "A Map of Salt Things",
+      "author": "Hollis Lindqvist-Hale",
+      "genre": "travel",
+      "year": 1983,
+      "pages": 390,
+      "copies": 2
+    },
+    {
+      "id": "bk-0072",
+      "isbn": "9787464764112",
+      "title": "The Last Valley Cookbook",
+      "author": "Lio Moss",
+      "genre": "cooking",
+      "year": 1995,
+      "pages": 249,
+      "copies": 2
+    },
+    {
+      "id": "bk-0073",
+      "isbn": "9789198095005",
+      "title": "A Orchard of Quiet Things",
+      "author": "Odile Marrow",
+      "genre": "fiction",
+      "year": 2011,
+      "pages": 587,
+      "copies": 2
+    },
+    {
+      "id": "bk-0074",
+      "isbn": "9789367545072",
+      "title": "The Salt Atlas",
+      "author": "Sela Brennick",
+      "genre": "mystery",
+      "year": 2018,
+      "pages": 255,
+      "copies": 3
+    },
+    {
+      "id": "bk-0075",
+      "isbn": "9784498770911",
+      "title": "A Atlas of Distant Things",
+      "author": "Mara Whitlock",
+      "genre": "science",
+      "year": 1991,
+      "pages": 133,
+      "copies": 1
+    },
+    {
+      "id": "bk-0076",
+      "isbn": "9782703164005",
+      "title": "Last Compass",
+      "author": "Lio Rook",
+      "genre": "mystery",
+      "year": 2023,
+      "pages": 174,
+      "copies": 1
+    },
+    {
+      "id": "bk-0077",
+      "isbn": "9781827672342",
+      "title": "Notes from the Silent River",
+      "author": "Sela Penhallow",
+      "genre": "poetry",
+      "year": 2010,
+      "pages": 264,
+      "copies": 2
+    },
+    {
+      "id": "bk-0078",
+      "isbn": "9783862915002",
+      "title": "A Garden of Salt Things",
+      "author": "Anselm Hartigan",
+      "genre": "children",
+      "year": 1998,
+      "pages": 283,
+      "copies": 4
+    },
+    {
+      "id": "bk-0079",
+      "isbn": "9788209802618",
+      "title": "Under the Salt Library",
+      "author": "Lio Rook",
+      "genre": "travel",
+      "year": 1976,
+      "pages": 477,
+      "copies": 2
+    },
+    {
+      "id": "bk-0080",
+      "isbn": "9780930675448",
+      "title": "The Hollow Season Cookbook",
+      "author": "Teodor Marrow",
+      "genre": "cooking",
+      "year": 1997,
+      "pages": 383,
+      "copies": 2
+    },
+    {
+      "id": "bk-0081",
+      "isbn": "9789563623819",
+      "title": "Painted Bridge",
+      "author": "Wren Lindqvist-Hale",
+      "genre": "travel",
+      "year": 2014,
+      "pages": 475,
+      "copies": 2
+    },
+    {
+      "id": "bk-0082",
+      "isbn": "9781558827714",
+      "title": "Paper Kitchen",
+      "author": "Hollis Ashdown",
+      "genre": "poetry",
+      "year": 1988,
+      "pages": 236,
+      "copies": 3
+    },
+    {
+      "id": "bk-0083",
+      "isbn": "9781038694409",
+      "title": "The Golden River",
+      "author": "Tobin Underhill",
+      "genre": "science",
+      "year": 1994,
+      "pages": 581,
+      "copies": 2
+    },
+    {
+      "id": "bk-0084",
+      "isbn": "9780779934751",
+      "title": "A Short History of the River",
+      "author": "Bram Marrow",
+      "genre": "history",
+      "year": 1999,
+      "pages": 642,
+      "copies": 2
+    },
+    {
+      "id": "bk-0085",
+      "isbn": "9787882502785",
+      "title": "Notes from the Winter Valley",
+      "author": "Priya Rook",
+      "genre": "poetry",
+      "year": 1962,
+      "pages": 608,
+      "copies": 2
+    },
+    {
+      "id": "bk-0086",
+      "isbn": "9780432663332",
+      "title": "Sleeping Orchard",
+      "author": "Rufus Marrow",
+      "genre": "fiction",
+      "year": 1969,
+      "pages": 650,
+      "copies": 1
+    },
+    {
+      "id": "bk-0087",
+      "isbn": "9789205135830",
+      "title": "Borrowed Season",
+      "author": "Anselm Sorensby",
+      "genre": "travel",
+      "year": 2001,
+      "pages": 461,
+      "copies": 3
+    },
+    {
+      "id": "bk-0088",
+      "isbn": "9788029190261",
+      "title": "The Hidden Observatory",
+      "author": "Nadia Penhallow",
+      "genre": "cooking",
+      "year": 1964,
+      "pages": 410,
+      "copies": 1
+    },
+    {
+      "id": "bk-0089",
+      "isbn": "9785364388346",
+      "title": "Notes from the Last Season",
+      "author": "Rufus Lindqvist-Hale",
+      "genre": "fiction",
+      "year": 1954,
+      "pages": 191,
+      "copies": 1
+    },
+    {
+      "id": "bk-0090",
+      "isbn": "9785799364410",
+      "title": "Notes from the Northern Island",
+      "author": "Sela Ashdown",
+      "genre": "travel",
+      "year": 2009,
+      "pages": 487,
+      "copies": 1
+    },
+    {
+      "id": "bk-0091",
+      "isbn": "9781795541060",
+      "title": "Notes from the Lantern Garden",
+      "author": "Mara Marrow",
+      "genre": "science",
+      "year": 1997,
+      "pages": 306,
+      "copies": 2
+    },
+    {
+      "id": "bk-0092",
+      "isbn": "9783892620242",
+      "title": "A Short History of the Garden",
+      "author": "Ilse Castellane",
+      "genre": "history",
+      "year": 2000,
+      "pages": 605,
+      "copies": 2
+    },
+    {
+      "id": "bk-0093",
+      "isbn": "9781284738537",
+      "title": "The Copper Valley",
+      "author": "Ilse Whitlock",
+      "genre": "cooking",
+      "year": 1992,
+      "pages": 145,
+      "copies": 1
+    },
+    {
+      "id": "bk-0094",
+      "isbn": "9780480732417",
+      "title": "A Season of Painted Things",
+      "author": "Sela Brennick",
+      "genre": "fiction",
+      "year": 2000,
+      "pages": 625,
+      "copies": 1
+    },
+    {
+      "id": "bk-0095",
+      "isbn": "9789355958709",
+      "title": "Second Valley",
+      "author": "Nadia Penhallow",
+      "genre": "travel",
+      "year": 1978,
+      "pages": 543,
+      "copies": 4
+    },
+    {
+      "id": "bk-0096",
+      "isbn": "9783866206250",
+      "title": "The Silent Orchard Cookbook",
+      "author": "Ilse Rook",
+      "genre": "cooking",
+      "year": 2005,
+      "pages": 159,
+      "copies": 4
+    },
+    {
+      "id": "bk-0097",
+      "isbn": "9789469703035",
+      "title": "The Silent Orchard",
+      "author": "Mara Thistlewood",
+      "genre": "fiction",
+      "year": 1966,
+      "pages": 533,
+      "copies": 3
+    },
+    {
+      "id": "bk-0098",
+      "isbn": "9783350014637",
+      "title": "The Observatory Keeper",
+      "author": "Bram Amberley",
+      "genre": "science",
+      "year": 2016,
+      "pages": 409,
+      "copies": 4
+    },
+    {
+      "id": "bk-0099",
+      "isbn": "9785855709216",
+      "title": "The Notebook Keeper",
+      "author": "Bram Castellane",
+      "genre": "science",
+      "year": 1998,
+      "pages": 465,
+      "copies": 4
+    },
+    {
+      "id": "bk-0100",
+      "isbn": "9786591293250",
+      "title": "The Second Season",
+      "author": "Priya Okafor-Lyle",
+      "genre": "history",
+      "year": 1997,
+      "pages": 333,
+      "copies": 3
+    },
+    {
+      "id": "bk-0101",
+      "isbn": "9782359828535",
+      "title": "Under the Sleeping Season",
+      "author": "Sela Thistlewood",
+      "genre": "poetry",
+      "year": 2021,
+      "pages": 493,
+      "copies": 3
+    },
+    {
+      "id": "bk-0102",
+      "isbn": "9785219661846",
+      "title": "Notes from the Hollow River",
+      "author": "Priya Marrow",
+      "genre": "children",
+      "year": 2022,
+      "pages": 496,
+      "copies": 4
+    },
+    {
+      "id": "bk-0103",
+      "isbn": "9781408618615",
+      "title": "Notes from the Copper Compass",
+      "author": "Odile Brennick",
+      "genre": "poetry",
+      "year": 1993,
+      "pages": 184,
+      "copies": 4
+    },
+    {
+      "id": "bk-0104",
+      "isbn": "9789331986344",
+      "title": "A Harbor of Second Things",
+      "author": "Sela Moss",
+      "genre": "cooking",
+      "year": 1981,
+      "pages": 288,
+      "copies": 3
+    },
+    {
+      "id": "bk-0105",
+      "isbn": "9786476330353",
+      "title": "The Station Keeper",
+      "author": "Mara Hartigan",
+      "genre": "travel",
+      "year": 1998,
+      "pages": 261,
+      "copies": 4
+    },
+    {
+      "id": "bk-0106",
+      "isbn": "9788471519122",
+      "title": "Hollow River",
+      "author": "Odile Penhallow",
+      "genre": "mystery",
+      "year": 2013,
+      "pages": 160,
+      "copies": 4
+    },
+    {
+      "id": "bk-0107",
+      "isbn": "9780922168675",
+      "title": "The Salt Workshop",
+      "author": "Juno Underhill",
+      "genre": "science",
+      "year": 2009,
+      "pages": 208,
+      "copies": 3
+    },
+    {
+      "id": "bk-0108",
+      "isbn": "9782839603867",
+      "title": "A Short History of the Observatory",
+      "author": "Juno Quillfeather",
+      "genre": "history",
+      "year": 1998,
+      "pages": 113,
+      "copies": 4
+    },
+    {
+      "id": "bk-0109",
+      "isbn": "9783459735129",
+      "title": "Notes from the Last Kitchen",
+      "author": "Odile Penhallow",
+      "genre": "poetry",
+      "year": 2022,
+      "pages": 566,
+      "copies": 4
+    },
+    {
+      "id": "bk-0110",
+      "isbn": "9788307481746",
+      "title": "Under the Lantern Atlas",
+      "author": "Ilse Thistlewood",
+      "genre": "fiction",
+      "year": 2023,
+      "pages": 337,
+      "copies": 1
+    },
+    {
+      "id": "bk-0111",
+      "isbn": "9781766326863",
+      "title": "Under the Borrowed Workshop",
+      "author": "Sela Moss",
+      "genre": "travel",
+      "year": 1966,
+      "pages": 622,
+      "copies": 4
+    },
+    {
+      "id": "bk-0112",
+      "isbn": "9787904039688",
+      "title": "Notes from the Sleeping Library",
+      "author": "Juno Fairweather",
+      "genre": "cooking",
+      "year": 1968,
+      "pages": 311,
+      "copies": 1
+    },
+    {
+      "id": "bk-0113",
+      "isbn": "9785355061470",
+      "title": "A Island of Painted Things",
+      "author": "Anselm Ashdown",
+      "genre": "mystery",
+      "year": 1983,
+      "pages": 160,
+      "copies": 3
+    },
+    {
+      "id": "bk-0114",
+      "isbn": "9787938818624",
+      "title": "A Orchard of Copper Things",
+      "author": "Zadie Okafor-Lyle",
+      "genre": "mystery",
+      "year": 1962,
+      "pages": 202,
+      "copies": 3
+    },
+    {
+      "id": "bk-0115",
+      "isbn": "9787953183561",
+      "title": "Sleeping Atlas",
+      "author": "Amara Fairweather",
+      "genre": "poetry",
+      "year": 1973,
+      "pages": 185,
+      "copies": 2
+    },
+    {
+      "id": "bk-0116",
+      "isbn": "9789136249460",
+      "title": "Notes from the Golden Valley",
+      "author": "Corwin Quillfeather",
+      "genre": "poetry",
+      "year": 1962,
+      "pages": 545,
+      "copies": 3
+    },
+    {
+      "id": "bk-0117",
+      "isbn": "9789653146266",
+      "title": "A Season of Winter Things",
+      "author": "Rufus Brennick",
+      "genre": "children",
+      "year": 1958,
+      "pages": 483,
+      "copies": 1
+    },
+    {
+      "id": "bk-0118",
+      "isbn": "9781001200088",
+      "title": "The Harbor Keeper",
+      "author": "Corwin Whitlock",
+      "genre": "children",
+      "year": 1958,
+      "pages": 648,
+      "copies": 1
+    },
+    {
+      "id": "bk-0119",
+      "isbn": "9785250347273",
+      "title": "The Last Island",
+      "author": "Lio Moss",
+      "genre": "fiction",
+      "year": 2002,
+      "pages": 187,
+      "copies": 4
+    },
+    {
+      "id": "bk-0120",
+      "isbn": "9782822541398",
+      "title": "Winter Lighthouse",
+      "author": "Sela Quillfeather",
+      "genre": "cooking",
+      "year": 1998,
+      "pages": 583,
+      "copies": 3
+    }
+  ]
+}

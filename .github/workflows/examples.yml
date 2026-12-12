@@ -52,6 +52,7 @@ jobs:
         if: always()
         run: |
           mkdir -p "$GITHUB_WORKSPACE/results/app"
+          echo "${{ job.status }}" > "$GITHUB_WORKSPACE/results/app/status.txt"
           cp -r coverage "$GITHUB_WORKSPACE/results/app/" 2>/dev/null || true
           cp "$RUNNER_TEMP/smoke.json" "$RUNNER_TEMP/app.log" "$GITHUB_WORKSPACE/results/app/" 2>/dev/null || true
       - uses: actions/upload-artifact@v7
@@ -75,7 +76,7 @@ jobs:
           NEEDS: ${{ toJSON(needs) }}
           TOKEN: ${{ github.token }}
         run: |
-          cd results
+          mkdir -p results && cd results
           printf '%s\n' "$NEEDS" > jobs.json
           printf '{"run_id": "%s", "sha": "%s", "ref": "%s", "url": "%s/%s/actions/runs/%s", "finished": "%s"}\n' \
             "$GITHUB_RUN_ID" "$GITHUB_SHA" "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" \

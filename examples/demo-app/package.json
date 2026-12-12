@@ -11,6 +11,6 @@
   "scripts": {
     "start": "node server.js",
     "test:unit": "node --test \"test/unit/**/*.test.js\"",
-    "test:coverage": "node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout \"test/unit/**/*.test.js\""
+    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage', { recursive: true })\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout \"test/unit/**/*.test.js\""
   }
 }

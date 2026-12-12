@@ -54,30 +54,136 @@ any third-party skill ─► skill-security-auditor ─► APPROVED / REJECTED
 
 ## Install
 
-### As a Claude Code plugin (recommended)
+The same skills work in any repo. Pick the way that fits how you work; every way gives you the
+same skills, `skill-security-auditor` included.
+
+| Way | Best for | Updates |
+|---|---|---|
+| [Plugin, for yourself](#plugin-for-yourself) | One person, any number of projects | From the `/plugin` menu |
+| [Plugin, for a whole team](#plugin-for-a-whole-team) | Everyone who works on one repo | From the `/plugin` menu |
+| [Copied folders](#copied-folders) | One or a few skills, no plugin system | Copy again from a newer release |
+| [Your organization's copy](#your-organizations-copy) | One standard set, with your own rules | You choose when to take upstream changes |
+
+### Plugin, for yourself
 
 ```
 /plugin marketplace add RaphaelFGomes/qa-skills
 /plugin install qa@qa-skills
 ```
 
-Skills are then available as `/qa:<skill>`, for example `/qa:test-strategy-mindmap`. You can also
-describe what you want in plain words: each skill's description tells the agent when to use it.
+Skills are then available in every project as `/qa:<skill>`, for example `/qa:test-strategy-mindmap`
+or `/qa:skill-security-auditor`. You can also describe what you want in plain words: each skill's
+description tells the agent when to use it.
 
-### By copying folders
+To update, open `/plugin`, select `qa` and choose **Update now**. What changed is in
+[CHANGELOG.md](CHANGELOG.md).
 
-```bash
-git clone https://github.com/RaphaelFGomes/qa-skills.git
+### Plugin, for a whole team
 
-# for one project (commit it so the whole team gets it)
-mkdir -p .claude/skills && cp -R qa-skills/skills/* .claude/skills/
+Commit this as `.claude/settings.json` in the repo, or add the two keys to the one you have:
 
-# or for every project on your machine
-mkdir -p ~/.claude/skills && cp -R qa-skills/skills/* ~/.claude/skills/
+```json
+{
+  "extraKnownMarketplaces": {
+    "qa-skills": {
+      "source": { "source": "github", "repo": "RaphaelFGomes/qa-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "qa@qa-skills": true
+  }
+}
 ```
 
-Copied skills are invoked without the prefix: `/test-strategy-mindmap`. Copy only the folders you
-want; each skill is self-contained.
+When a teammate opens the project and trusts the folder, Claude Code prompts them to install the
+marketplace and the plugin, so everyone gets the same skills without typing a command.
+
+### Copied folders
+
+Each skill is a self-contained folder (material that several skills share is duplicated, not
+linked), so you can copy all of them or only the ones you need:
+
+```bash
+# a release tag, so you know exactly what you copied
+src=$(mktemp -d) && git clone --depth 1 --branch v0.2.0 https://github.com/RaphaelFGomes/qa-skills.git "$src"
+
+# every skill, for one project (commit them so the whole team gets them)
+mkdir -p .claude/skills && cp -R "$src"/skills/* .claude/skills/
+
+# every skill, for every project on your machine
+mkdir -p ~/.claude/skills && cp -R "$src"/skills/* ~/.claude/skills/
+
+# or one skill, for example the security auditor
+mkdir -p .claude/skills && cp -R "$src"/skills/skill-security-auditor .claude/skills/
+```
+
+Copied skills are invoked without the prefix: `/test-strategy-mindmap`, `/skill-security-auditor`.
+Copies don't update themselves: to upgrade, read the [changelog](CHANGELOG.md) and copy again from
+a newer release tag. Keep a copy of [LICENSE](LICENSE) with them; the MIT license asks for its
+notice to travel with the code.
+
+### Your organization's copy
+
+To give many repos one standard set, with rules of your own:
+
+1. Fork or mirror this repository to your organization's Git host, for example
+   `https://git.example.com/qa/qa-skills.git`.
+2. Teams install from your copy instead of this one:
+   `/plugin marketplace add https://git.example.com/qa/qa-skills.git`, then
+   `/plugin install qa@qa-skills`. In the team settings above, use
+   `"source": { "source": "git", "url": "https://git.example.com/qa/qa-skills.git" }`.
+3. Tighten `skill-security-auditor` for your organization ([below](#skill-security-auditor-in-another-project)).
+   Keep `scripts/` and `tests/` in your copy, and run `python3 scripts/validate_skills.py` and
+   `python3 -m unittest discover -s tests` after every change, as this repo's CI does.
+4. Take upstream changes when you choose, then bump `version` in `.claude-plugin/plugin.json` so
+   installed copies pick them up.
+
+If your organization's managed settings restrict marketplaces (`strictKnownMarketplaces`), ask
+your administrators to allow this one or your copy.
+
+### What each project needs
+
+- **Claude Code.** The skills follow the open Agent Skills format, so other agents that support it
+  can load them, but they are written and tested for Claude Code.
+- **Python 3.9 or newer** for the bundled scripts. They use only the standard library, so there is
+  nothing to install. Skills that have a manual fallback say so and continue without Python;
+  `skill-security-auditor` cannot give a verdict without it, because its scripts make the decision.
+- **Network access only where a skill needs it.** `skill-security-auditor` queries
+  `api.github.com` (GitHub Advisory Database) and `raw.githubusercontent.com` (CISA KEV catalogue)
+  for its dependency checks; offline they are inconclusive, so a skill with dependencies is
+  rejected. The other skills contact only the trackers and environments you configure.
+
+### Set up each project
+
+Run `/qa:qa-setup` once per repo. It discovers the stack and writes a commented `.qa-skills.yml`
+for you to review; commit it so the whole team shares the same settings. It never contains
+secrets. Details in [Configuration](#configuration).
+
+### `skill-security-auditor` in another project
+
+It works the same in any repo. A few things are worth deciding up front:
+
+- **Where reports go:** `security_audit.reports_dir` in `.qa-skills.yml` (default
+  `<paths.reports>/skill-audits`).
+- **A stricter policy**, for example rejecting medium-severity findings too. Point
+  `security_audit.policy` at a file like this one; the auditor refuses any file that would loosen
+  its bundled rules:
+
+  ```json
+  { "schema": "policy/1", "version": "1.0.0", "reject_severities": ["CRITICAL", "HIGH", "MEDIUM"] }
+  ```
+
+- **Checks of your own**, written as data, not code: see
+  [ADDING-CHECKS.md](skills/skill-security-auditor/docs/ADDING-CHECKS.md). The skill's
+  `scripts/validate_checks.py` validates them.
+- **Fresh catalogues:** vulnerability data is queried live, but the catalogue IDs the checks cite
+  (ATT&CK, OWASP, CWE…) ship with the skill. Its self-review flags them after 90 days and proposes
+  updates. With the plugin or your organization's copy you update in one place; with copied
+  folders, in every project.
+- **A habit worth adopting:** audit any third-party skill before you add it to a project, for
+  example `/qa:skill-security-auditor ./downloads/report-helper`.
+
+More in the skill's [README](skills/skill-security-auditor/README.md).
 
 ---
 

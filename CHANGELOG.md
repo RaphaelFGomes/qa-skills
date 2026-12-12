@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README: how to use the skills in other projects, as a plugin for yourself or for a whole team,
+  as copied folders, or as your organization's own copy, and how to set up `skill-security-auditor`
+  there (reports folder, stricter policy, checks of your own).
+
 ## [0.2.0] - 2026-12-12
 
 ### Added

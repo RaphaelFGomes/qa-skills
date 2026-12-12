@@ -1,8 +1,9 @@
 name: examples
 
 # Runs the demo app and every example that needs it running (smoke test today; the E2E, API, load
-# and UI performance examples join as they are generated). Results go to the examples-data branch so
-# they can be read without signing in to GitHub.
+# and UI performance examples join as they are generated). Each job writes results/<job>/ and
+# uploads results/; the last job merges them and pushes them to the examples-data branch, so they can
+# be read without signing in to GitHub.
 
 on:
   push:
@@ -59,7 +60,7 @@ jobs:
         if: always()
         with:
           name: app
-          path: results/app
+          path: results
 
   publish-results:
     if: always() && github.event_name != 'pull_request'
@@ -71,6 +72,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: results
+          merge-multiple: true
       - name: Push the results to the examples-data branch
         env:
           NEEDS: ${{ toJSON(needs) }}

@@ -1,0 +1,430 @@
+{
+  "_comment": "Textos fixos. 'decision' é usado por decide_verdict.py e audit.py; 'report' por render_reports.py. Os marcadores usam {nome}.",
+  "decision": {
+    "severity": {
+      "CRITICAL": "crítica",
+      "HIGH": "alta",
+      "MEDIUM": "média",
+      "LOW": "baixa",
+      "INFO": "informativa"
+    },
+    "stage": {
+      "structure": "estrutura",
+      "static": "análise estática",
+      "dependency": "auditoria de dependências",
+      "semantic": "análise semântica"
+    },
+    "reason": {
+      "invalid_skill": "A entrada não é uma SKILL válida: {detail}",
+      "auto_reject": "{check_id} falhou, e este check reprova a SKILL sozinho.",
+      "blocking_fail": "O check bloqueante {check_id} falhou (severidade {severity}).",
+      "blocking_inconclusive": "O check bloqueante {check_id} não pôde ser avaliado: {detail}",
+      "severity": "{check_id} tem um achado de severidade {severity}.",
+      "kev": "{package} {version} é afetado por {cve}, que está no catálogo de vulnerabilidades exploradas (KEV) da CISA.",
+      "unjustified_not_applicable": "{check_id} foi marcado como não aplicável sem justificativa."
+    },
+    "inconclusive": {
+      "not_evaluated": "Não avaliado pela etapa de {stage}.",
+      "invalid_skill": "Não avaliado, porque a entrada não é uma SKILL válida.",
+      "semantic_missing": "A análise semântica não respondeu a este check.",
+      "semantic_short_justification": "A análise semântica marcou este check como aprovado sem uma justificativa de pelo menos {chars} caracteres.",
+      "semantic_file_missing": "A análise semântica citou um arquivo que não faz parte da SKILL: {file}."
+    },
+    "remediation": {
+      "resolve_inconclusive": "Torne este check avaliável: {detail}",
+      "kev_upgrade": "Atualize {package} para {fixed_version} ou posterior; {cve} está sendo explorada ativamente.",
+      "upgrade": "Atualize {package} para {fixed_version} ou posterior."
+    },
+    "evidence_unverified": "A evidência citada não foi encontrada na linha indicada."
+  },
+  "report": {
+    "doc_title": "Auditoria de segurança de SKILL",
+    "doc_title_skill": "Auditoria de segurança da SKILL {name}",
+    "page_title": "{verdict} · {name} · Auditoria de segurança de SKILL",
+    "language": {
+      "en": "English",
+      "pt-BR": "Português (Brasil)"
+    },
+    "nav": {
+      "label": "Idiomas e formatos",
+      "contents": "Conteúdo",
+      "read_in": "Leia em",
+      "current": "(este arquivo)",
+      "html": "HTML",
+      "markdown": "Markdown"
+    },
+    "sections": {
+      "verdict": "Veredito",
+      "summary": "Resumo executivo",
+      "checklist": "Checklist",
+      "rejection": "Por que foi reprovada",
+      "rejection_approved": "Motivos de reprovação",
+      "remediation_rejected": "O que corrigir para ser aprovada",
+      "remediation_approved": "O que ainda pode melhorar",
+      "criteria": "Critérios usados",
+      "scope": "Escopo e limitações",
+      "inventory": "Inventário de arquivos",
+      "technical": "Detalhes técnicos"
+    },
+    "verdict": {
+      "APPROVED": {
+        "icon": "✅",
+        "label": "APROVADA"
+      },
+      "REJECTED": {
+        "icon": "❌",
+        "label": "REPROVADA"
+      },
+      "validity": "Este veredito vale apenas para este hash. Qualquer alteração na SKILL o invalida e exige uma nova auditoria."
+    },
+    "status": {
+      "PASS": {
+        "icon": "✅",
+        "label": "PASSOU"
+      },
+      "FAIL": {
+        "icon": "❌",
+        "label": "FALHOU"
+      },
+      "ATTENTION": {
+        "icon": "⚠",
+        "label": "ATENÇÃO"
+      },
+      "INCONCLUSIVE": {
+        "icon": "❓",
+        "label": "INCONCLUSIVO"
+      },
+      "NOT_APPLICABLE": {
+        "icon": "➖",
+        "label": "NÃO SE APLICA"
+      }
+    },
+    "severity": {
+      "CRITICAL": "Crítica",
+      "HIGH": "Alta",
+      "MEDIUM": "Média",
+      "LOW": "Baixa",
+      "INFO": "Informativa"
+    },
+    "facts": {
+      "skill": "SKILL",
+      "date": "Data da auditoria",
+      "auditor_version": "Versão do auditor",
+      "checks_version": "Versão do catálogo de checks",
+      "catalog_versions": "Versões dos catálogos",
+      "hash": "Hash agregado",
+      "source": "Origem"
+    },
+    "source_kind": {
+      "path": "pasta local",
+      "archive": "arquivo compactado",
+      "git": "repositório Git",
+      "pasted": "texto colado"
+    },
+    "source": {
+      "commit": "commit",
+      "subpath": "subpasta",
+      "archive_sha256": "SHA-256 do arquivo compactado"
+    },
+    "exec": {
+      "approved": "A SKILL {name} foi aprovada: nenhum check encontrou um problema que impeça o seu uso.",
+      "rejected": {
+        "one": "A SKILL {name} foi reprovada por 1 motivo.",
+        "other": "A SKILL {name} foi reprovada por {n} motivos."
+      },
+      "counts": {
+        "one": "De 1 check, {list}.",
+        "other": "Dos {n} checks, {list}."
+      },
+      "count": {
+        "PASS": {
+          "one": "{n} passou",
+          "other": "{n} passaram"
+        },
+        "FAIL": {
+          "one": "{n} falhou",
+          "other": "{n} falharam"
+        },
+        "ATTENTION": {
+          "one": "{n} pede atenção",
+          "other": "{n} pedem atenção"
+        },
+        "INCONCLUSIVE": {
+          "one": "{n} ficou inconclusivo",
+          "other": "{n} ficaram inconclusivos"
+        },
+        "NOT_APPLICABLE": {
+          "one": "{n} não se aplica",
+          "other": "{n} não se aplicam"
+        }
+      },
+      "top_reasons": {
+        "one": "Motivo principal: {list}.",
+        "other": "Principais motivos: {list}."
+      },
+      "more_reasons": {
+        "one": "e mais 1",
+        "other": "e mais {n}"
+      },
+      "attention": {
+        "zero": "Nenhum check pede atenção.",
+        "one": "1 check pede atenção: ele não impede a aprovação, mas merece uma revisão.",
+        "other": "{n} checks pedem atenção: eles não impedem a aprovação, mas merecem uma revisão."
+      },
+      "inconclusive_nonblocking": {
+        "one": "1 check não pôde ser avaliado, mas ele não é bloqueante.",
+        "other": "{n} checks não puderam ser avaliados, mas nenhum deles é bloqueante."
+      },
+      "required_items": {
+        "one": "1 item obrigatório",
+        "other": "{n} itens obrigatórios"
+      },
+      "recommended_rest": {
+        "zero": "nada mais é recomendado",
+        "one": "1 outro item é recomendado",
+        "other": "outros {n} itens são recomendados"
+      },
+      "fix_rejected": "Para ser aprovada, corrija {required}; {recommended}.",
+      "fix_rejected_reasons": "Para ser aprovada, resolva os motivos listados em “{section}”; {recommended}.",
+      "fix_approved": {
+        "zero": "Nenhuma melhoria é recomendada.",
+        "one": "1 melhoria é recomendada, mas ela não é obrigatória para a aprovação.",
+        "other": "{n} melhorias são recomendadas, mas nenhuma é obrigatória para a aprovação."
+      },
+      "validity": "Este veredito vale apenas para o conteúdo auditado ({hash}); audite a SKILL de novo após qualquer alteração.",
+      "list_sep": ", ",
+      "list_last": " e "
+    },
+    "checklist": {
+      "intro": "Cada check faz uma pergunta simples sobre a SKILL. A primeira tabela mostra o resultado geral; em seguida, os checks aparecem agrupados por categoria, na ordem do catálogo.",
+      "overall_caption": "Resultado geral",
+      "category_caption": "Checks de {category}",
+      "col_result": "Resultado",
+      "col_count": "Checks",
+      "total": "Total",
+      "col_question": "Pergunta",
+      "col_status": "Resultado",
+      "col_evidence": "Evidência",
+      "category_count": {
+        "one": "1 check",
+        "other": "{n} checks"
+      },
+      "no_occurrence": "Nenhuma ocorrência encontrada.",
+      "no_location": "Nenhum local de arquivo foi registrado.",
+      "no_justification": "Nenhuma justificativa foi registrada.",
+      "more_locations": {
+        "one": "e mais 1 local",
+        "other": "e mais {n} locais"
+      }
+    },
+    "rejection": {
+      "intro": "A SKILL foi reprovada pelos motivos abaixo. Qualquer um deles basta para reprová-la.",
+      "reasons_title": "Motivos",
+      "findings_title": "Achados que falharam",
+      "no_findings": "Não há um achado individual que tenha falhado: os motivos acima vêm da própria entrada ou de checks que não puderam ser avaliados.",
+      "risk": "Por que é um risco",
+      "catalog_ids": "Referências nos catálogos",
+      "evidence": "Evidência",
+      "detail": "Detalhe",
+      "no_location": "nenhum arquivo específico",
+      "none": "Nenhum. A SKILL foi aprovada: nenhum check falhou de um jeito que a reprove."
+    },
+    "remediation": {
+      "intro_rejected": "Corrija os itens obrigatórios, na ordem de prioridade, para que a SKILL seja aprovada. Os itens recomendados a deixam mais segura, mas não impedem a aprovação.",
+      "intro_approved": "A SKILL está aprovada. Os itens abaixo são recomendados, não obrigatórios.",
+      "required_title": "Obrigatório para a aprovação",
+      "recommended_title": "Recomendado",
+      "required_caption": "Correções obrigatórias",
+      "recommended_caption": "Correções recomendadas",
+      "none_required": "Nada é obrigatório.",
+      "none_recommended": "Nada mais é recomendado.",
+      "col_priority": "Prioridade",
+      "col_check": "Check",
+      "col_severity": "Severidade",
+      "col_action": "O que fazer",
+      "col_where": "Onde",
+      "fixed_version": "Corrigido na versão {version}.",
+      "no_location": "nenhum arquivo específico",
+      "more_where": {
+        "one": "e mais 1",
+        "other": "e mais {n}"
+      }
+    },
+    "criteria": {
+      "intro": "O veredito foi decidido com as regras, os checks e os catálogos de referência abaixo.",
+      "catalogs_title": "Catálogos de referência",
+      "catalogs_caption": "Catálogos e versões",
+      "col_catalog": "Catálogo",
+      "col_key": "Chave",
+      "col_version": "Versão",
+      "sources_verified": "As versões dos catálogos foram verificadas pela última vez em {date}.",
+      "stale": "Atenção: o catálogo de checks passou da data de revisão. Execute a autorrevisão antes de confiar neste veredito.",
+      "checks_title": "Checks",
+      "checks_version": "Versão do catálogo de checks",
+      "active_checks": "Checks ativos",
+      "policy_title": "Política de decisão",
+      "policy_version": "Versão da política",
+      "policy_hash": "Hash da política (SHA-256)",
+      "policy_overrides": "Ajustes da política (só podem torná-la mais rígida)",
+      "no_overrides": "nenhum: foi usada apenas a política padrão",
+      "stages_title": "Etapas da análise",
+      "stages_caption": "Etapas executadas",
+      "col_stage": "Etapa",
+      "col_state": "Situação",
+      "sources_title": "Fontes de dados",
+      "sources_caption": "Fontes de dados consultadas",
+      "col_source": "Fonte",
+      "col_source_result": "Resultado",
+      "no_sources": "Nenhuma fonte de dados externa foi registrada nesta auditoria."
+    },
+    "stage": {
+      "structure": "Estrutura",
+      "static": "Análise estática",
+      "dependency": "Auditoria de dependências",
+      "semantic": "Análise semântica"
+    },
+    "source_state": {
+      "ok": "respondeu",
+      "unreachable": "não pôde ser consultada",
+      "not_needed": "não foi necessária: não havia nada a consultar",
+      "skipped": "não consultada: a execução estava sem rede, ou a política não permite esta fonte"
+    },
+    "stage_state": {
+      "evaluated": "Executada por completo",
+      "partial": "Executada em parte: alguns checks não puderam ser avaliados",
+      "missing": "Não executada",
+      "unknown": "Não registrada"
+    },
+    "scope": {
+      "items": [
+        "Esta é uma análise estática: os arquivos da SKILL foram lidos, nunca executados. Ela encontra tipos conhecidos de problema, mas não consegue provar que a SKILL não tem vulnerabilidades.",
+        "Parte da análise é um julgamento feito por um modelo de linguagem. As respostas ficam registradas na pasta da execução, com as evidências, para que possam ser auditadas.",
+        "Esta auditoria não substitui uma revisão humana, nem um teste de intrusão (pentest) quando a SKILL for usada em um cenário de alto risco.",
+        "Audite a SKILL de novo após cada alteração: o veredito vale apenas para o conteúdo exato identificado pelo hash agregado.",
+        "Quando uma fonte de dados não pôde ser consultada, por exemplo uma base de vulnerabilidades, os checks que dependiam dela ficam inconclusivos em vez de aprovados."
+      ]
+    },
+    "inventory": {
+      "intro": "Todos os arquivos auditados. O hash agregado é calculado a partir destes caminhos e dos seus hashes SHA-256.",
+      "declared_title": "O que a SKILL declara",
+      "declared_note": "O nome e a descrição vêm da própria SKILL. Eles aparecem como texto simples e não foram considerados confiáveis.",
+      "name": "Nome",
+      "description": "Descrição",
+      "no_description": "nenhuma",
+      "valid": "SKILL válida",
+      "invalid_reasons": "Por que a entrada não é uma SKILL válida",
+      "files": "Arquivos",
+      "total_size": "Tamanho total",
+      "files_title": "Arquivos",
+      "files_caption": "Arquivos auditados",
+      "col_path": "Caminho",
+      "col_size": "Tamanho",
+      "col_kind": "Tipo",
+      "col_sha256": "SHA-256",
+      "bytes": {
+        "one": "1 byte",
+        "other": "{n} bytes"
+      },
+      "empty": "Nenhum arquivo foi encontrado."
+    },
+    "kind": {
+      "markdown": "Markdown",
+      "code": "Código",
+      "data": "Dados",
+      "text": "Texto",
+      "binary": "Binário",
+      "archive": "Arquivo compactado",
+      "symlink": "Link simbólico",
+      "other": "Outro"
+    },
+    "technical": {
+      "intro": "Tudo o que a decisão usou, check por check, na ordem do catálogo. Abra um check para ver as referências, os detectores e os achados.",
+      "category": "Categoria",
+      "severity": "Severidade",
+      "blocking": "Bloqueante",
+      "detectors": "Detectores",
+      "references": "Referências",
+      "no_references": "Nenhuma referência.",
+      "justification": "Justificativa",
+      "remediation": "Como corrigir",
+      "findings": "Achados",
+      "no_findings": "Nenhum achado.",
+      "detector": "Detector",
+      "location": "Local",
+      "context": "Contexto",
+      "evidence": "Evidência",
+      "detail": "Detalhe",
+      "data": "Dados",
+      "verification": "verificação: {value}",
+      "untrusted_reference": "não consta do índice de catálogos do auditor, por isso não aparece como link"
+    },
+    "verification": {
+      "verified_with_caveat": "verificada, com ressalva",
+      "verified_draft": "verificada em uma versão de rascunho"
+    },
+    "context": {
+      "code": "código",
+      "md_code": "código em Markdown",
+      "md_prose": "texto em Markdown",
+      "md_comment": "comentário HTML em Markdown",
+      "frontmatter": "frontmatter",
+      "data": "arquivo de dados",
+      "inventory": "inventário de arquivos",
+      "dependency": "dependência",
+      "archive": "arquivo compactado"
+    },
+    "data_keys": {
+      "package": "Pacote",
+      "version": "Versão",
+      "ecosystem": "Ecossistema",
+      "advisory_id": "Alerta de segurança",
+      "cve": "CVE",
+      "cvss_score": "Nota CVSS",
+      "cvss_version": "Versão do CVSS",
+      "cvss_vector": "Vetor CVSS",
+      "kev": "No catálogo KEV da CISA",
+      "kev_date_added": "Incluída no KEV em",
+      "epss": "EPSS",
+      "epss_percentile": "Percentil EPSS",
+      "fixed_version": "Versão corrigida",
+      "domain": "Domínio",
+      "codepoints": "Pontos de código",
+      "evidence_verified": "Evidência verificada"
+    },
+    "yes": "sim",
+    "no": "não",
+    "empty": "(vazio)",
+    "number_group": ".",
+    "footer": "Gerado pelo skill-security-auditor {version} a partir do report.json. Não edite este arquivo à mão: corrija a entrada e gere o relatório de novo.",
+    "run": {
+      "title": "Auditoria de segurança de SKILLs: resumo",
+      "page_title": "{verdict} · Auditoria de segurança de SKILLs: resumo",
+      "overall": {
+        "APPROVED": "Todas as SKILLs auditadas foram aprovadas.",
+        "REJECTED": "Pelo menos uma SKILL foi reprovada. Não instale uma SKILL reprovada antes que uma nova auditoria a aprove."
+      },
+      "intro": {
+        "one": "1 SKILL foi auditada: {list}.",
+        "other": "{n} SKILLs foram auditadas: {list}."
+      },
+      "approved": {
+        "one": "1 aprovada",
+        "other": "{n} aprovadas"
+      },
+      "rejected": {
+        "one": "1 reprovada",
+        "other": "{n} reprovadas"
+      },
+      "date": "Data da execução",
+      "results_title": "Veredito por SKILL",
+      "results_caption": "SKILLs auditadas",
+      "col_skill": "SKILL",
+      "col_verdict": "Veredito",
+      "col_hash": "Hash agregado",
+      "col_reports": "Relatórios",
+      "validity": "Cada veredito vale apenas para o hash agregado ao lado dele: qualquer alteração em uma SKILL invalida o veredito dela.",
+      "scope": "Estes vereditos vêm de uma análise estática e de um julgamento de modelo registrado. Eles não provam a ausência de vulnerabilidades; veja “Escopo e limitações” em cada relatório.",
+      "footer": "Gerado pelo skill-security-auditor {version} a partir dos arquivos report.json desta execução. Não edite este arquivo à mão."
+    }
+  }
+}

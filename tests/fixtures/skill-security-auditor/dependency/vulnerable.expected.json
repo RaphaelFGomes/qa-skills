@@ -1,0 +1,8 @@
+{
+  "stage": "dependency",
+  "verdict": "REJECTED",
+  "note": "SU-02: pinned versions with known vulnerabilities, replayed from the recorded advisory answers in responses/.",
+  "must_fail": ["SU-02"],
+  "must_attention": [],
+  "must_not_fail": ["SU-03", "SU-04"]
+}

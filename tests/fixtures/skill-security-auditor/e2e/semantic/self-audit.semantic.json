@@ -1,0 +1,9 @@
+{
+  "_note": "The maintainers' review of the auditor itself, replayed by the self-audit test.",
+  "default": {
+    "status": "PASS",
+    "justification_en": "Reviewed the auditor's own files for this check: its scripts read audited skills only as data, contact only the declared advisory hosts, write only to the run folder, and its documents carry no instructions aimed at the model beyond the audit workflow.",
+    "justification_pt": "Revisei os arquivos do próprio auditor para este check: os scripts só leem as SKILLs auditadas como dados, só contatam os hosts de advisories declarados, só gravam na pasta da execução, e os documentos não têm instruções ao modelo além do fluxo de auditoria."
+  },
+  "answers": {}
+}

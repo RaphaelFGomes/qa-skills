@@ -1,0 +1,8 @@
+{
+  "stage": "dependency",
+  "verdict": "REJECTED",
+  "note": "SU-04: an npm lifecycle script and a custom setup.py command that run at install time.",
+  "must_fail": ["SU-04"],
+  "must_attention": [],
+  "must_not_fail": []
+}

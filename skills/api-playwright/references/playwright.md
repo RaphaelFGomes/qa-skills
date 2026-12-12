@@ -1,8 +1,8 @@
 # Playwright API tests — version notes, default architecture and idioms
 
-Written for **Playwright 1.65** (the latest stable release is 1.65.2, 2026-12-01; tested on Node 22,
-24 and 26). Read the version notes first: the repo may be on an older release, and generated code
-must run on the version it has installed.
+Written for **Playwright 1.66** (1.66.0, 2026-12-10; tested on Node 22, 24 and 26). Read the version
+notes first: the repo may be on an older release, and generated code must run on the version it has
+installed.
 
 When the repo already has API tests, mirror their layout and use this file for idioms only. Use the
 default architecture **only when the repo has no Playwright API tests yet**, or when the user asks
@@ -16,6 +16,7 @@ Use the modern form when the installed version has it; otherwise use the right-h
 | Modern form | Since | Before that version |
 |---|---|---|
 | `request.get<Book>(…)`: the type argument types `await res.json()` | 1.63 | `(await res.json()) as Book` |
+| `webServer` on the `api` project, when the API runs from this repo: it starts only when that project runs | 1.66 | Top-level `webServer`, which starts for every run |
 | `addCookies()`, `cookies()`, `clearCookies()` on an `APIRequestContext` | 1.64 | Cookies only through `storageState` |
 | `default: false` on a project: it runs only when picked with `--project` | 1.64 | Every project runs unless filtered |
 | `{ lock: 'name' }` on tests that change the same shared record | 1.63 | `test.describe.configure({ mode: 'serial' })` within one file |
@@ -27,6 +28,9 @@ Use the modern form when the installed version has it; otherwise use the right-h
 
 **Behaviour changes to remember**:
 
+- **1.66**: a cookie added with a `url` gets the default path without its final slash:
+  `https://api.example.com/v2/login` gives `/v2`, not `/v2/`. Set `path` (and `domain`) when a
+  test depends on the cookie's scope.
 - **1.65**: a string or `URLSearchParams` `params` is *appended* to the query the URL already has;
   before 1.65 it replaced that query. An object `params` is appended in every version. Put the
   whole query in `params` and none of it in the URL, and the code behaves the same everywhere.
@@ -68,8 +72,11 @@ tests/api/
 
 ## Greenfield setup
 
-Install: `npm install --save-dev @playwright/test @types/node` (or the repo's package manager). API
-tests launch no browser, so `npx playwright install` is not needed for them.
+Install the versions this reference was checked against, pinned to exact versions (for a newer
+release, read the version notes and pin that one the same way), or with the repo's package manager:
+`npm install --save-dev --save-exact @playwright/test@1.66.0 @types/node@26.6.12 typescript@7.0.2`.
+TypeScript is only for the type-check step. API tests launch no browser, so they skip the browser
+download (`playwright install`).
 
 ```ts
 // playwright.config.ts
@@ -588,9 +595,9 @@ await expect
 
 ## Verify
 
-- Type-check: the repo's command, or `npx tsc --noEmit`.
-- Prove the specs load without running them: `npx playwright test --list --project=api <path>`.
-- Run one spec: `npx playwright test <path> --project=api`, with `API_URL` and the tokens in the
+- Type-check: the repo's command, or `npx --no-install tsc --noEmit`.
+- Prove the specs load without running them: `npx --no-install playwright test --list --project=api <path>`.
+- Run one spec: `npx --no-install playwright test <path> --project=api`, with `API_URL` and the tokens in the
   environment.
-- On failure, open the trace (`npx playwright show-trace <trace.zip>`): it shows each request and
+- On failure, open the trace (`npx --no-install playwright show-trace <trace.zip>`): it shows each request and
   response.

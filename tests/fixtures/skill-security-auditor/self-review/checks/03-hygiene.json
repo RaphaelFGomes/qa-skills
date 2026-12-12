@@ -1,0 +1,39 @@
+{
+  "schema": "checks/1",
+  "category": "hygiene",
+  "category_title_en": "Toy hygiene",
+  "category_title_pt": "Higiene de teste",
+  "checks": [
+    {
+      "id": "TH-01",
+      "category": "hygiene",
+      "title_en": "Toy check TH-01",
+      "title_pt": "Check de teste TH-01",
+      "plain_question_en": "Does this skill call the fictional toy function?",
+      "plain_question_pt": "Esta SKILL chama a função fictícia de teste?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "semantic",
+          "instructions_en": "Read every file and decide whether the fictional toy call serves the declared purpose. Cite file and line."
+        }
+      ],
+      "references": [
+        {
+          "catalog": "OWASP-AST",
+          "id": "AST01"
+        }
+      ],
+      "remediation_en": "Remove the fictional toy call from the scripts.",
+      "remediation_pt": "Remova a chamada fictícia de teste dos scripts.",
+      "false_positive_notes": "Synthetic check used only by the self-review tests.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    }
+  ]
+}

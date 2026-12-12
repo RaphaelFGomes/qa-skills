@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "{\n  \"catalog\": {\n    \"uuid\": \"d3880008-f544-4620-8f66-aaa4dfeb1202\",\n    \"metadata\": {\n      \"title\": \"Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures\",\n      \"last-modified\": \"2026-10-22T11:30:00.00000-00:00\",\n      \"version\": \"5.2.0\",\n      \"oscal-version\": \"1.2.3\",\n      \"revisions\": [\n        {\n          \"title\": \"Electronic Version of NIST SP 800-53 Rev 5 Controls and SP 800-53A Rev 5 Assessment Procedures\",\n          \"last-modified\": \"2023-10-12T00:00:00.000000-04:00\",\n          \"version\": \"5.1.1\",\n          \"oscal-version\": \"1.1.1\",\n          \"links\": [\n            {\n              \"href\": \"#5a5ffcb9-2272-484e-8d47-4483a0585dec\",\n              \"rel\": \"version-history\"\n            }\n          ],\n        },\n        {\n          \"title\": \"Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures\",\n          \"last-modified\": \"2023-11-14T00:00:00.000000-04:00\",\n          \"version\": \"5.1.1+u1\",\n          \"oscal-version\": \"1.1.1\",\n          \"links\": [\n            {\n              \"href\": \"#5a5ffcb9-2272-484e-8d47-4483a0585dec\",\n              \"rel\": \"version-history\"\n            }\n          ],\n        },\n        {\n          \"title\": \"Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures\",\n          \"last-modified\": \"2023-12-04T13:16:10.000000-04:00\",\n          \"version\": \"5.1.1+u2\",\n          \"oscal-version\": \"1.1.1\",\n          \"links\": [\n            {\n              \"href\": \"#1f2fcda3-408f-422c-aecd-b1717c3f7843\",\n              \"rel\": \"version-history\"\n            }\n"
+}

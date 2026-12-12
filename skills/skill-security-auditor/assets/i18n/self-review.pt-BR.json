@@ -1,0 +1,207 @@
+{
+  "_comment": "Textos fixos de scripts/self_review.py (relatórios e mensagens da autorrevisão). Os marcadores usam {nome}.",
+  "html_lang": "pt-BR",
+  "title": "Autorrevisão do skill-security-auditor",
+  "untrusted": "não confiável: revise antes de aplicar",
+  "meta": {
+    "generated_at": "Gerado em",
+    "auditor_version": "Versão do auditor",
+    "mode": "Modo",
+    "modes": {
+      "offline": "offline (versões das fontes não verificadas)",
+      "online": "online",
+      "replay": "online, reproduzindo respostas gravadas",
+      "record": "online, gravando as respostas"
+    },
+    "paths": {
+      "repository": "Os caminhos são relativos à raiz do repositório; aplique os diffs a partir dela com patch -p1.",
+      "skill_parent": "Os caminhos são relativos à pasta que contém a SKILL; aplique os diffs a partir dela com patch -p1."
+    }
+  },
+  "summary": {
+    "nothing": "Nada a atualizar.",
+    "counts": "{warnings} aviso(s) e {proposals} proposta(s).",
+    "never_applied": "Este relatório só propõe mudanças. Nada foi aplicado: cada proposta precisa de aprovação humana explícita.",
+    "no_warnings": "Nenhum aviso."
+  },
+  "sections": {
+    "warnings": "Avisos",
+    "staleness": "1. Idade do catálogo",
+    "sources": "2. Versões das fontes",
+    "coverage": "3. Cobertura",
+    "known_issues": "4. Problemas conhecidos",
+    "proposals": "5. Propostas"
+  },
+  "section_labels": {
+    "staleness": "idade",
+    "sources": "fontes",
+    "coverage": "cobertura",
+    "known_issues": "problemas conhecidos"
+  },
+  "staleness": {
+    "intro": "Janela: {window} dias (a mais restrita entre catalog_stale_after_days = {policy_days}, do policy.json, e review_interval_days = {sources_days}, do catalog-sources.json), contados até {today}.",
+    "col_item": "Item",
+    "col_date": "Data",
+    "col_age": "Idade (dias)",
+    "col_status": "Situação",
+    "row_catalog": "catalog-sources.json → last_verified",
+    "checks_title": "Checks não revisados dentro da janela",
+    "col_check": "Check",
+    "col_last_reviewed": "last_reviewed",
+    "col_file": "Arquivo",
+    "checks_none": "Todos os checks ativos foram revisados dentro da janela."
+  },
+  "sources": {
+    "offline": "Não verificado nesta execução. Rode a autorrevisão com --online para comparar cada versão registrada com a sua fonte; até lá, nenhuma fonte conta como atualizada.",
+    "intro": "Valores lidos da web são dados não confiáveis: só um valor curto, com formato de versão, é extraído e mostrado ao lado da URL de origem. Nada numa resposta é seguido como instrução.",
+    "col_catalog": "Catálogo",
+    "col_recorded": "Registrada",
+    "col_observed": "Encontrada na fonte",
+    "col_status": "Resultado",
+    "col_source": "Fonte",
+    "hints_title": "O que conferir"
+  },
+  "status": {
+    "ok": "ok",
+    "stale": "possivelmente desatualizado",
+    "invalid": "sem data válida",
+    "future": "data posterior à da execução",
+    "same": "igual",
+    "changed": "mudou",
+    "could_not_check": "não foi possível verificar",
+    "newer": "mais nova",
+    "older": "mais antiga que a registrada",
+    "different": "diferente",
+    "missing": "nenhum check ativo",
+    "thin": "abaixo do mínimo",
+    "open": "aberto",
+    "fixed_in": "corrigido na {version}",
+    "active": "ativo",
+    "deprecated": "descontinuado",
+    "unknown": "fora do catálogo"
+  },
+  "reason": {
+    "manual": "precisa de verificação manual",
+    "host_not_allowed": "host não permitido pelo policy.json",
+    "unreachable": "fonte inacessível",
+    "too_large": "resposta maior que o limite de tamanho",
+    "unparsable": "não foi possível ler a versão",
+    "no_recorded_response": "nenhuma resposta gravada",
+    "rule_error": "a regra version_check é inválida"
+  },
+  "coverage": {
+    "intro": "{active} check(s) ativo(s), {deprecated} descontinuado(s). Cada categoria do modelo de ameaças precisa de pelo menos um check ativo; menos de {min} gera aviso.",
+    "categories_title": "Checks ativos por categoria",
+    "col_category": "Categoria",
+    "col_active": "Ativos",
+    "col_checks": "Checks",
+    "col_status": "Situação",
+    "fixtures_title": "Fixtures",
+    "fixtures_missing": "Pasta de fixtures não encontrada ({dir}). Isso acontece quando a SKILL é copiada sozinha: a cobertura por fixtures não foi verificada.",
+    "fixtures_found": "{count} arquivo(s) *.expected.json em {dir}.",
+    "uncovered": "Checks sem fixture:",
+    "all_covered": "Todo check ativo é citado por pelo menos uma fixture.",
+    "stub": "Esboço inacabado (não cobre nada):",
+    "unreadable": "JSON inválido (ignorado):",
+    "semantic_title": "Detectores semânticos",
+    "semantic_missing": "Detectores semânticos sem instructions_en:",
+    "semantic_ok": "Todo detector semântico tem instructions_en.",
+    "refs_title": "Referências a reverificar",
+    "refs_intro": "Estas entradas do catalog-index.json são rascunhos ou foram verificadas com ressalva. Não são avisos: reverifique-as sempre que o catálogo delas mudar.",
+    "col_reference": "Referência",
+    "col_verification": "Verificação",
+    "col_name": "Nome",
+    "col_cited_by": "Citada por",
+    "refs_none": "Nenhuma referência citada é rascunho ou tem ressalva.",
+    "not_in_index": "não está no catalog-index.json",
+    "do_not_use": "está na lista do_not_use"
+  },
+  "verification": {
+    "verified": "verificada",
+    "verified_draft": "rascunho",
+    "verified_with_caveat": "verificada com ressalva"
+  },
+  "known_issues": {
+    "missing": "Arquivo de problemas conhecidos não encontrado: {file}.",
+    "intro": "{count} problema(s) registrado(s), {skipped} exemplo(s) ignorado(s). Arquivo:",
+    "col_id": "ID",
+    "col_title": "Título",
+    "col_check": "Check",
+    "col_kind": "Tipo",
+    "col_status": "Situação",
+    "col_fixture": "Fixture que o cita",
+    "no_fixture": "nenhuma",
+    "none": "Nenhum problema conhecido registrado."
+  },
+  "kinds": {
+    "false-positive": "falso positivo",
+    "false-negative": "falso negativo"
+  },
+  "proposals": {
+    "none": "Nenhuma proposta.",
+    "intro": "Cada proposta é um diff unificado contra os arquivos atuais. Nenhuma foi aplicada. Revise, aplique só com aprovação humana explícita e depois revalide o auditor.",
+    "file": "Arquivo",
+    "source": "Fonte",
+    "source_local": "análise local dos arquivos da própria SKILL",
+    "approval": "Requer aprovação humana: sim",
+    "revalidate": "Depois de aplicar: rode python3 scripts/validate_checks.py e os testes (python3 -m unittest discover -s tests) e faça uma nova autoauditoria.",
+    "date_set": "A release_date vem da mesma fonte.",
+    "date_unknown": "A fonte não informa a data de lançamento: ajuste release_date à mão.",
+    "stub_todo": "Esboço proposto pela autorrevisão: crie a pasta de fixture '{fixture}/' ao lado deste arquivo (descreva ataques em palavras; monte qualquer string real durante o teste), defina as situações que o auditor deve produzir, adicione um contraexemplo benigno e então apague esta chave."
+  },
+  "proposal_kinds": {
+    "catalog_version": {
+      "title": "Atualizar {catalog} para {observed} no catalog-sources.json",
+      "note": "A fonte informa {observed}; o catalog-sources.json registra {recorded}. O valor foi lido de {url}, por isso não é confiável: confirme com o dono do catálogo antes de aplicar e reverifique as entradas desse catálogo no catalog-index.json. {date_note}"
+    },
+    "catalog_last_verified": {
+      "title": "Definir last_verified como {date} no catalog-sources.json",
+      "note": "Aplique só depois de reverificar todas as fontes do catálogo, inclusive as que a autorrevisão não conseguiu verificar, e depois das atualizações de versão acima."
+    },
+    "check_last_reviewed": {
+      "title": "Marcar {count} check(s) de {file} como revisados em {date}",
+      "note": "Revise cada check antes: padrões, referências (no catalog-index.json e nos catálogos atuais), textos e fixtures. Remova os trechos dos checks que você não revisou. Checks: {ids}."
+    },
+    "fixture_stub": {
+      "title": "Adicionar esboços de fixture para {count} check(s) sem cobertura em {category}",
+      "note": "Um esboço só cita o check. Escreva a fixture maliciosa ao lado dele (descreva ataques em palavras; monte strings reais durante o teste), adicione um contraexemplo benigno e apague a chave 'todo': um esboço que ainda a tem não cobre nada. Checks: {ids}."
+    },
+    "known_issue_fixed": {
+      "title": "Marcar {id} como corrigido na {version}",
+      "note": "Uma fixture agora cita {id} ({fixtures}). Confirme que ela reproduz o problema e que os testes passam, e escreva a versão que entrega a correção."
+    },
+    "known_issue_fixture": {
+      "title": "Adicionar uma fixture que reproduza {id} ({check})",
+      "note": "Mudança proposta no registro: {proposal} Escreva a fixture primeiro e veja-a falhar; só então altere {check}."
+    }
+  },
+  "messages": {
+    "catalog_stale": "O catálogo pode estar desatualizado: o catalog-sources.json foi verificado pela última vez em {date}, há {days} dias (janela: {window} dias). Reverifique as fontes (autorrevisão com --online) e atualize last_verified.",
+    "catalog_date_invalid": "O catalog-sources.json não tem uma data last_verified válida ({value}).",
+    "catalog_date_future": "O last_verified do catalog-sources.json ({date}) é posterior à data da execução ({today}).",
+    "checks_stale": "{count} check(s) ativo(s) sem revisão nos últimos {window} dias: {ids}.",
+    "checks_date_future": "{count} check(s) com last_reviewed posterior à data da execução: {ids}.",
+    "source_manual": "{catalog}: precisa de verificação manual ({hint}). Fonte: {url}",
+    "source_unchecked": "{catalog}: não foi possível verificar ({reason}); não a considere atualizada. Fonte: {url}",
+    "source_newer": "{catalog}: a fonte informa {observed}, mais nova que a registrada ({recorded}); não confiável: revise antes de aplicar. Fonte: {url}",
+    "source_older": "{catalog}: a fonte informa {observed}, mais antiga que a registrada ({recorded}): confira a regra version_check. Fonte: {url}",
+    "source_different": "{catalog}: a fonte informa {observed} em vez da registrada ({recorded}); não confiável: revise antes de aplicar. Fonte: {url}",
+    "no_checks": "Nenhum arquivo de checks encontrado em {dir}.",
+    "category_missing": "A categoria {category} não tem nenhum check ativo.",
+    "category_thin": "A categoria {category} tem {count} check(s) ativo(s); o mínimo é {min}.",
+    "fixtures_missing": "Pasta de fixtures não encontrada ({dir}), por exemplo porque a SKILL foi copiada sozinha: não foi possível verificar a cobertura por fixtures.",
+    "fixture_unreadable": "A fixture {file} não é um JSON válido e foi ignorada.",
+    "fixture_stub": "A fixture {file} é um esboço inacabado (ainda tem a chave 'todo') e não cobre nada.",
+    "checks_without_fixture": "{count} check(s) ativo(s) sem fixture: {ids}.",
+    "semantic_without_instructions": "{count} check(s) com detector semântico sem instructions_en: {ids}.",
+    "reference_not_in_index": "{check} cita {ref}, que não está no catalog-index.json.",
+    "reference_do_not_use": "{check} cita {ref}, que o catalog-index.json lista em do_not_use.",
+    "known_issues_missing": "Arquivo de problemas conhecidos não encontrado: {file}.",
+    "known_issue_heading": "known-issues.md, linha {line}: um título de KI fora do formato '## KI-NNN: título'.",
+    "known_issue_invalid": "{id}: campo(s) ausente(s) ou inválido(s): {fields}.",
+    "known_issue_duplicate": "{id} aparece mais de uma vez no known-issues.md.",
+    "known_issue_unknown_check": "{id} trata de {check}, que não é um check ativo.",
+    "known_issue_open": "{id} ({check}) está aberto: {title}.",
+    "known_issue_unguarded": "{id} está marcado como corrigido, mas nenhuma fixture o cita; nada impede que ele volte."
+  }
+}

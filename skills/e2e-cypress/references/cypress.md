@@ -1,6 +1,6 @@
 # Cypress — version notes, default architecture and idioms
 
-Written for **Cypress 16.5** (the latest stable release, 2026-12-01; Node 22, 24 or 26+). Read the
+Written for **Cypress 16.5** (latest stable release 16.5.1, 2026-12-08; Node 22, 24 or 26+). Read the
 version notes first: the repo may be on an older release, and generated code must run on the
 version it has installed.
 
@@ -69,8 +69,10 @@ cypress/
 
 ## Greenfield setup
 
-Install: `npm install --save-dev cypress typescript @types/node` (or the repo's package manager).
-Cypress 15+ needs TypeScript 5.0 or later.
+Install the versions this reference was checked against, pinned to exact versions (for a newer
+release, read the version notes and pin that one the same way), or with the repo's package manager:
+`npm install --save-dev --save-exact cypress@16.5.1 typescript@7.0.2 @types/node@26.6.12`.
+Cypress 15+ needs TypeScript 5.0 or later; 7.x is supported since 15.19.
 
 ```ts
 // cypress.config.ts
@@ -372,8 +374,8 @@ Assert on content, never on the filename alone.
 
 ## Verify
 
-- Type-check: the repo's command, or `npx tsc --noEmit -p cypress/tsconfig.json`.
-- Run one spec: `npx cypress run --spec <path> --browser chrome` (or the browser CI uses), with
+- Type-check: the repo's command, or `npx --no-install tsc --noEmit -p cypress/tsconfig.json`.
+- Run one spec: `npx --no-install cypress run --spec <path> --browser chrome` (or the browser CI uses), with
   the repo's `--expose` values and `CYPRESS_*` secrets from the environment (see `package.json`
   scripts and the CI config).
 - On failure, read the error, the screenshot in `cypress/screenshots/` and the command log.

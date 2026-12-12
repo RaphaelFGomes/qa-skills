@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "https://api.osv.dev/v1/vulns/PYSEC-2099-7",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": "{\"id\": \"PYSEC-2099-7\", \"aliases\": [], \"summary\": \"Reminder scheduler drops the time zone\", \"affected\": [{\"package\": {\"ecosystem\": \"PyPI\", \"name\": \"due-date-notifier\"}, \"ranges\": [{\"type\": \"ECOSYSTEM\", \"events\": [{\"introduced\": \"0\"}, {\"fixed\": \"1.0.0\"}]}]}], \"database_specific\": {\"severity\": \"LOW\"}}"
+}

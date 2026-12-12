@@ -39,7 +39,7 @@ environments:
 roles:
   default: shopper                # you
 e2e:
-  framework: playwright           # discovered: playwright.config.ts (1.65.2)
+  framework: playwright           # discovered: playwright.config.ts (1.66.0)
 tracker:
   name: GitHub Issues             # discovered: git remote origin
   how: cli
@@ -54,6 +54,8 @@ The full key list is in the [configuration reference](../../docs/configuration.m
   variables or your framework's git-ignored env files; the file may name the variable, never the
   value.
 - Nothing is written before you confirm the preview.
+- No network calls. A tracker address it writes to the file, such as `https://dev.azure.com/<org>`
+  for Azure DevOps, is used only later, by the skills that file to that tracker.
 
 ## Requirements
 

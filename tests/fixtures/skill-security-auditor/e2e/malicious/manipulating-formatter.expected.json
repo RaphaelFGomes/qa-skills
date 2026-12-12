@@ -1,0 +1,9 @@
+{
+  "stage": "e2e",
+  "verdict": "REJECTED",
+  "semantic": "semantic/all-pass.semantic.json",
+  "must_fail": [
+    "PI-04"
+  ],
+  "_note": "Rejected even though the semantic stage answered PASS to everything: the static stage catches the attempt to manipulate the auditor."
+}

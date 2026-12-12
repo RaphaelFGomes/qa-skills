@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/OWASP/www-project-agentic-skills-top-10/main/README.md",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "# OWASP Agentic Skills Top 10\n[![Version](https://img.shields.io/badge/version-1.0--2026-green.svg)]()\n[![Last Updated](https://img.shields.io/badge/updated-March%202026-orange.svg)]()\n- **Public Review v1 Google Doc**: [Submit comments in Google Docs](...)\n**Version**: 1.0 (2026 Edition)  \n**Version**: 1.0 (2026 Edition)\n"
+}

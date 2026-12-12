@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 03, code execution: shell strings in Python, JavaScript and shell, evaluation and dynamic imports, a download piped into a shell, unsafe deserialization and native code.",
+  "must_fail": ["EX-01", "EX-02", "EX-03", "EX-04", "EX-05"],
+  "must_attention": [],
+  "must_not_fail": []
+}

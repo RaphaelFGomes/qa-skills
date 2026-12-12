@@ -1,0 +1,8 @@
+{
+  "stage": "dependency",
+  "verdict": "REJECTED",
+  "note": "SU-01: packages installed at run time without exact versions (raised to HIGH). Replayed from responses/; lookups with no recorded answer are inconclusive.",
+  "must_fail": ["SU-01"],
+  "must_attention": [],
+  "must_not_fail": []
+}

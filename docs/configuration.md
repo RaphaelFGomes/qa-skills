@@ -51,9 +51,10 @@ e2e:                              # e2e-cypress, e2e-playwright, e2e-selenium
   specs_dir: tests/e2e
   data_dir: tests/e2e/data        # test data files (Cypress calls this folder "fixtures")
   support_dir: tests/e2e/support  # commands, page objects, fixtures, API helpers
-  run_command: npx playwright test
-  typecheck_command: npx tsc --noEmit
-  lint_command: npx eslint tests/e2e
+  # --no-install: use the tool the repo installed; never download a missing one
+  run_command: npx --no-install playwright test
+  typecheck_command: npx --no-install tsc --noEmit
+  lint_command: npx --no-install eslint tests/e2e
 
 api:                              # api-cypress, api-playwright
   framework: playwright           # cypress | playwright
@@ -61,9 +62,10 @@ api:                              # api-cypress, api-playwright
   specs_dir: tests/api
   data_dir: tests/api/data        # Cypress calls this folder "fixtures"
   support_dir: tests/api/support  # API client or commands, setup helpers
-  run_command: npx playwright test --project=api
-  typecheck_command: npx tsc --noEmit
-  lint_command: npx eslint tests/api
+  # --no-install: use the tool the repo installed; never download a missing one
+  run_command: npx --no-install playwright test --project=api
+  typecheck_command: npx --no-install tsc --noEmit
+  lint_command: npx --no-install eslint tests/api
   openapi: docs/openapi.json      # the API description, if the repo has one
 
 coverage:                         # coverage-report
@@ -112,6 +114,11 @@ load:                             # perf-locust, perf-k6
     load: { users: 50, spawn_rate: 5, rate: 20, duration: 5m }
     stress: { steps: [50, 100, 200, 400], step_duration: 3m }   # users (Locust) or req/s (k6)
   thresholds: { p95_ms: 800, p99_ms: 1500, error_rate_pct: 1, min_rps: null }
+
+security_audit:                   # skill-security-auditor
+  reports_dir: docs/qa/reports/skill-audits   # default: <paths.reports>/skill-audits
+  policy: .qa/skill-audit-policy.json         # extra policy; it can only be stricter than the bundled one
+  offline: false                    # true: never query advisory sources (dependency checks become inconclusive)
 
 slides:                           # business-rule-slide (neutral light theme by default)
   preset: light                   # light | dark
@@ -182,6 +189,7 @@ Each skill's `README.md` lists the keys it reads.
 | `perf-locust` | `paths.reports`, `environments[]` (`name`, `api_url`, `allow_load_tests`), `default_environment`, `load.*` |
 | `perf-k6` | `paths.reports`, `environments[]` (`name`, `api_url`, `allow_load_tests`), `default_environment`, `load.*` |
 | `bug-report` | `tracker.*`, `bug_report.*`, `environments[]`, `default_environment`, `roles`, `paths.requirements`, `paths.artifacts`, `project.glossary` |
+| `skill-security-auditor` | `paths.reports`, `security_audit.*` |
 | `test-suite-export` | `test_management.*`, `paths.artifacts`, `environments[]`, `roles.default`, `project.glossary` |
 
 ## Secrets

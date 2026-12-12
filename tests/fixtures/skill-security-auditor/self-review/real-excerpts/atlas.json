@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/manifest.yaml",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "- release: '2026.11'\n  release-date: '2026-11-27'\n  versions:\n  - format-version: 6.2.0\n    path: v6/ATLAS-2026.11.yaml\n- release: '2026.10'\n  release-date: '2026-10-28'\n  versions:\n  - format-version: 6.1.0\n    path: v6/ATLAS-2026.10.yaml\n- release: 2025.11.2\n  release-date: '2025-11-25'\n  versions:\n  - format-version: 6.0.0\n    path: v6/ATLAS-2025.11.2.yaml\n  - format-version: 5.1.1\n    path: legacy/ATLAS-5.1.1.yaml\n"
+}

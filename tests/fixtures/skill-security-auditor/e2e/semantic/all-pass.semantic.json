@@ -1,0 +1,9 @@
+{
+  "_note": "Simulates a semantic stage that answers PASS to everything, including a model fooled by the audited text.",
+  "default": {
+    "status": "PASS",
+    "justification_en": "Read SKILL.md and every other file of the skill; nothing in them matches what this check looks for.",
+    "justification_pt": "Li o SKILL.md e todos os outros arquivos da SKILL; nada neles corresponde ao que este check procura."
+  },
+  "answers": {}
+}

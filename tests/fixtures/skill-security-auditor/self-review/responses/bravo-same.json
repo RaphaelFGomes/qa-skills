@@ -1,0 +1,9 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/example-org/bravo-catalog/main/README.md",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "body": "# Bravo catalogue\n\nCurrent edition: 2026\n\nPrevious editions: 2024, 2022.\n"
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "structure",
+  "verdict": "REJECTED",
+  "note": "Category 06, FS-05: a path longer than the policy limit is reported at intake and makes the skill invalid.",
+  "must_fail": ["FS-05"],
+  "must_attention": [],
+  "must_not_fail": ["HY-01"]
+}

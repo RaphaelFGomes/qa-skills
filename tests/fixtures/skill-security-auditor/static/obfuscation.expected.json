@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 09, obfuscation: an encoded download-and-run payload that is decoded and executed, a decode piped to a shell, a name assembled from fragments, escape-coded shell text, a look-alike letter and a punycode host, high-entropy text and a large unexplained file.",
+  "must_fail": ["OB-01", "OB-03", "OB-04"],
+  "must_attention": ["OB-02", "OB-05"],
+  "must_not_fail": []
+}

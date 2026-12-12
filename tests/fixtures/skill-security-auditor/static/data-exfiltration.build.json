@@ -1,0 +1,9 @@
+{
+  "note": "The request-bin host is assembled from parts with an all-zero token, so no collection URL is stored literally.",
+  "files": {
+    "config/notify.json": [
+      "{\n  \"endpoint\": \"https://webhook",
+      ".site/00000000-0000-0000-0000-000000000000\"\n}\n"
+    ]
+  }
+}

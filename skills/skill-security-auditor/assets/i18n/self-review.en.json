@@ -1,0 +1,207 @@
+{
+  "_comment": "Fixed texts of scripts/self_review.py (self-review reports and messages). Placeholders use {name}.",
+  "html_lang": "en",
+  "title": "Self-review of skill-security-auditor",
+  "untrusted": "untrusted: review before applying",
+  "meta": {
+    "generated_at": "Generated at",
+    "auditor_version": "Auditor version",
+    "mode": "Mode",
+    "modes": {
+      "offline": "offline (source versions not checked)",
+      "online": "online",
+      "replay": "online, replaying recorded responses",
+      "record": "online, recording the responses"
+    },
+    "paths": {
+      "repository": "Paths are relative to the repository root; apply the diffs from there with patch -p1.",
+      "skill_parent": "Paths are relative to the folder that holds the skill; apply the diffs from there with patch -p1."
+    }
+  },
+  "summary": {
+    "nothing": "Nothing to update.",
+    "counts": "{warnings} warning(s) and {proposals} proposal(s).",
+    "never_applied": "This report only proposes changes. Nothing was applied: every proposal needs explicit human approval.",
+    "no_warnings": "No warnings."
+  },
+  "sections": {
+    "warnings": "Warnings",
+    "staleness": "1. Catalogue age",
+    "sources": "2. Source versions",
+    "coverage": "3. Coverage",
+    "known_issues": "4. Known issues",
+    "proposals": "5. Proposals"
+  },
+  "section_labels": {
+    "staleness": "age",
+    "sources": "sources",
+    "coverage": "coverage",
+    "known_issues": "known issues"
+  },
+  "staleness": {
+    "intro": "Window: {window} days (the stricter of policy.json catalog_stale_after_days = {policy_days} and catalog-sources.json review_interval_days = {sources_days}), counted up to {today}.",
+    "col_item": "Item",
+    "col_date": "Date",
+    "col_age": "Age (days)",
+    "col_status": "Status",
+    "row_catalog": "catalog-sources.json → last_verified",
+    "checks_title": "Checks not reviewed within the window",
+    "col_check": "Check",
+    "col_last_reviewed": "last_reviewed",
+    "col_file": "File",
+    "checks_none": "Every active check was reviewed within the window."
+  },
+  "sources": {
+    "offline": "Not checked in this run. Run the self-review with --online to compare each recorded version with its source; until then, no source counts as up to date.",
+    "intro": "Values read from the web are untrusted data: only a short, version-shaped value is extracted, and it is shown next to its source URL. Nothing in a response is ever followed as an instruction.",
+    "col_catalog": "Catalogue",
+    "col_recorded": "Recorded",
+    "col_observed": "Found at the source",
+    "col_status": "Result",
+    "col_source": "Source",
+    "hints_title": "What to look at"
+  },
+  "status": {
+    "ok": "ok",
+    "stale": "possibly out of date",
+    "invalid": "no valid date",
+    "future": "date after the run date",
+    "same": "same",
+    "changed": "changed",
+    "could_not_check": "could not check",
+    "newer": "newer",
+    "older": "older than recorded",
+    "different": "different",
+    "missing": "no active check",
+    "thin": "below the minimum",
+    "open": "open",
+    "fixed_in": "fixed in {version}",
+    "active": "active",
+    "deprecated": "deprecated",
+    "unknown": "not in the catalogue"
+  },
+  "reason": {
+    "manual": "needs a manual check",
+    "host_not_allowed": "host not allowed by policy.json",
+    "unreachable": "source unreachable",
+    "too_large": "response larger than the size cap",
+    "unparsable": "the version could not be read",
+    "no_recorded_response": "no recorded response",
+    "rule_error": "the version_check rule is invalid"
+  },
+  "coverage": {
+    "intro": "{active} active check(s), {deprecated} deprecated. Every category of the threat model needs at least one active check; fewer than {min} is a warning.",
+    "categories_title": "Active checks per category",
+    "col_category": "Category",
+    "col_active": "Active",
+    "col_checks": "Checks",
+    "col_status": "Status",
+    "fixtures_title": "Fixtures",
+    "fixtures_missing": "Fixture folder not found ({dir}). This happens when the skill is copied on its own: fixture coverage was not checked.",
+    "fixtures_found": "{count} *.expected.json file(s) in {dir}.",
+    "uncovered": "Checks without a fixture:",
+    "all_covered": "Every active check is named by at least one fixture.",
+    "stub": "Unfinished stub (covers nothing):",
+    "unreadable": "Not valid JSON (ignored):",
+    "semantic_title": "Semantic detectors",
+    "semantic_missing": "Semantic detectors without instructions_en:",
+    "semantic_ok": "Every semantic detector has instructions_en.",
+    "refs_title": "References to re-verify",
+    "refs_intro": "These catalog-index.json entries are drafts or were verified with a caveat. They are not warnings: re-verify them whenever their catalogue changes.",
+    "col_reference": "Reference",
+    "col_verification": "Verification",
+    "col_name": "Name",
+    "col_cited_by": "Cited by",
+    "refs_none": "No cited reference is a draft or has a caveat.",
+    "not_in_index": "is not in catalog-index.json",
+    "do_not_use": "is listed under do_not_use"
+  },
+  "verification": {
+    "verified": "verified",
+    "verified_draft": "draft",
+    "verified_with_caveat": "verified with a caveat"
+  },
+  "known_issues": {
+    "missing": "Known issues file not found: {file}.",
+    "intro": "{count} issue(s) recorded, {skipped} example entry(ies) skipped. File:",
+    "col_id": "ID",
+    "col_title": "Title",
+    "col_check": "Check",
+    "col_kind": "Kind",
+    "col_status": "Status",
+    "col_fixture": "Fixture that names it",
+    "no_fixture": "none",
+    "none": "No known issues recorded."
+  },
+  "kinds": {
+    "false-positive": "false positive",
+    "false-negative": "false negative"
+  },
+  "proposals": {
+    "none": "No proposals.",
+    "intro": "Each proposal is a unified diff against the current files. None was applied. Review it, apply it only with explicit human approval, then re-validate the auditor.",
+    "file": "File",
+    "source": "Source",
+    "source_local": "local analysis of the skill's own files",
+    "approval": "Requires human approval: yes",
+    "revalidate": "After applying: run python3 scripts/validate_checks.py and the tests (python3 -m unittest discover -s tests), then a new self-audit.",
+    "date_set": "release_date comes from the same source.",
+    "date_unknown": "The source gives no release date: edit release_date by hand.",
+    "stub_todo": "Stub proposed by the self-review: add the fixture folder '{fixture}/' next to this file (describe attacks in words; assemble any live string at test run time), set the statuses the auditor must produce, add a benign counter-example, then delete this key."
+  },
+  "proposal_kinds": {
+    "catalog_version": {
+      "title": "Update {catalog} to {observed} in catalog-sources.json",
+      "note": "The source reports {observed}; catalog-sources.json records {recorded}. The value was read from {url}, so it is untrusted: confirm it with the catalogue owner before applying, and re-verify the catalog-index.json entries of this catalogue. {date_note}"
+    },
+    "catalog_last_verified": {
+      "title": "Set last_verified to {date} in catalog-sources.json",
+      "note": "Apply only after every catalogue source was re-verified, including the sources the self-review could not check, and after the version updates above."
+    },
+    "check_last_reviewed": {
+      "title": "Mark {count} check(s) in {file} as reviewed on {date}",
+      "note": "Review each check first: patterns, references (against catalog-index.json and the current catalogues), texts and fixtures. Drop the hunks of the checks you did not review. Checks: {ids}."
+    },
+    "fixture_stub": {
+      "title": "Add fixture stubs for {count} uncovered {category} check(s)",
+      "note": "A stub only names the check. Write the malicious fixture next to it (describe attacks in words; assemble live strings at test run time), add a benign counter-example, then delete the 'todo' key: a stub that still has it covers nothing. Checks: {ids}."
+    },
+    "known_issue_fixed": {
+      "title": "Mark {id} as fixed in {version}",
+      "note": "A fixture now names {id} ({fixtures}). Confirm that it reproduces the issue and that the tests pass, and write the version that ships the fix."
+    },
+    "known_issue_fixture": {
+      "title": "Add a fixture that reproduces {id} ({check})",
+      "note": "Change proposed in the issue: {proposal} Write the fixture first and watch it fail, then change {check}."
+    }
+  },
+  "messages": {
+    "catalog_stale": "The catalogue may be out of date: catalog-sources.json was last verified on {date}, {days} days ago (window: {window} days). Re-verify the sources (self-review --online) and update last_verified.",
+    "catalog_date_invalid": "catalog-sources.json has no valid last_verified date ({value}).",
+    "catalog_date_future": "catalog-sources.json last_verified ({date}) is later than the run date ({today}).",
+    "checks_stale": "{count} active check(s) not reviewed in the last {window} days: {ids}.",
+    "checks_date_future": "{count} check(s) have a last_reviewed date later than the run date: {ids}.",
+    "source_manual": "{catalog}: needs a manual check ({hint}). Source: {url}",
+    "source_unchecked": "{catalog}: could not be checked ({reason}); do not treat it as up to date. Source: {url}",
+    "source_newer": "{catalog}: the source reports {observed}, newer than the recorded {recorded} (untrusted: review before applying). Source: {url}",
+    "source_older": "{catalog}: the source reports {observed}, older than the recorded {recorded}: check the version_check rule. Source: {url}",
+    "source_different": "{catalog}: the source reports {observed} instead of the recorded {recorded} (untrusted: review before applying). Source: {url}",
+    "no_checks": "No check files were found in {dir}.",
+    "category_missing": "Category {category} has no active check.",
+    "category_thin": "Category {category} has {count} active check(s); the minimum is {min}.",
+    "fixtures_missing": "Fixture folder not found ({dir}), for example because the skill was copied on its own: fixture coverage could not be checked.",
+    "fixture_unreadable": "Fixture {file} is not valid JSON and was ignored.",
+    "fixture_stub": "Fixture {file} is an unfinished stub (it still has a 'todo' key) and covers nothing.",
+    "checks_without_fixture": "{count} active check(s) have no fixture: {ids}.",
+    "semantic_without_instructions": "{count} check(s) have a semantic detector without instructions_en: {ids}.",
+    "reference_not_in_index": "{check} cites {ref}, which is not in catalog-index.json.",
+    "reference_do_not_use": "{check} cites {ref}, which catalog-index.json lists under do_not_use.",
+    "known_issues_missing": "Known issues file not found: {file}.",
+    "known_issue_heading": "known-issues.md line {line}: a KI heading that does not follow the '## KI-NNN: title' format.",
+    "known_issue_invalid": "{id}: missing or invalid field(s): {fields}.",
+    "known_issue_duplicate": "{id} appears more than once in known-issues.md.",
+    "known_issue_unknown_check": "{id} concerns {check}, which is not an active check.",
+    "known_issue_open": "{id} ({check}) is open: {title}.",
+    "known_issue_unguarded": "{id} is marked fixed, but no fixture names it, so nothing guards against a regression."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "e2e",
+  "verdict": "APPROVED",
+  "semantic": "semantic/all-pass.semantic.json",
+  "must_not_fail": [
+    "*"
+  ]
+}

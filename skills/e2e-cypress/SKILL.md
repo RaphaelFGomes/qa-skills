@@ -44,12 +44,15 @@ e2e:
   specs_dir: cypress/e2e
   data_dir: cypress/fixtures/e2e
   support_dir: cypress/support
-  run_command: npx cypress run
-  typecheck_command: npx tsc --noEmit -p cypress/tsconfig.json
-  lint_command: npx eslint cypress
+  run_command: npx --no-install cypress run
+  typecheck_command: npx --no-install tsc --noEmit -p cypress/tsconfig.json
+  lint_command: npx --no-install eslint cypress
 roles:
   default: shopper                # role used when a case does not name one
 ```
+
+Run Node tools with `npx --no-install`: it uses the version the repo installed and fails instead
+of downloading a missing tool. Add the flag when a configured command uses plain `npx`.
 
 Discover anything missing:
 

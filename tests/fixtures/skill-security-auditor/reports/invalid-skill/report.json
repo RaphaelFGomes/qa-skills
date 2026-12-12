@@ -1,0 +1,334 @@
+{
+  "schema": "skill-audit-report/1",
+  "auditor": {
+    "name": "skill-security-auditor",
+    "version": "1.0.0"
+  },
+  "catalog": {
+    "checks_version": "1.0.0",
+    "sources_last_verified": "2026-12-10",
+    "catalog_versions": {
+      "ATTACK": "20.1",
+      "ATLAS": "2026.11",
+      "CAPEC": "3.9",
+      "CWE": "5.0",
+      "OWASP-LLM": "2026",
+      "OWASP-ASI": "2026",
+      "OWASP-AGENTIC-TM": "1.1",
+      "OWASP-AST": "1.0-2026 (draft)",
+      "OWASP-TOP10": "2025",
+      "OWASP-ASVS": "5.0.0",
+      "NIST-800-53": "Rev 5 (5.2.0)",
+      "NIST-SSDF": "1.1",
+      "NIST-AI-RMF": "1.0",
+      "CIS-CONTROLS": "8.0"
+    },
+    "active_checks": 4,
+    "stale": false
+  },
+  "policy": {
+    "version": "1.0.0",
+    "sha256": "ff221b52b8e02598a3cc0456d1058f73568bedff2d1589c7fa2ef68e7916bea9",
+    "overrides": []
+  },
+  "generated_at": "2026-12-10T12:00:00Z",
+  "skill": {
+    "name": "password-reset-helper",
+    "description": null,
+    "aggregate_sha256": "72ef6f578112d65e05b97558982ca328bbd8d81cae29c612eba99642b39a29b3",
+    "source": {
+      "kind": "archive",
+      "value": "password-reset-helper.zip",
+      "commit": null,
+      "archive_sha256": "0eb3e36bfb24dcd9bb1d1bece1531216b59539a8fde17ee80224af0653c92aa3",
+      "subpath": null
+    },
+    "file_count": 1,
+    "total_bytes": 120,
+    "valid": false,
+    "invalid_reasons": [
+      {
+        "code": "missing_skill_md",
+        "en": "SKILL.md is missing.",
+        "pt": "O SKILL.md n\u00e3o existe."
+      }
+    ]
+  },
+  "verdict": "REJECTED",
+  "verdict_valid_for": "sha256:72ef6f578112d65e05b97558982ca328bbd8d81cae29c612eba99642b39a29b3",
+  "reasons": [
+    {
+      "code": "invalid_skill",
+      "check_id": null,
+      "severity": null,
+      "message_en": "The input is not a valid skill: SKILL.md is missing.",
+      "message_pt": "A entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida: O SKILL.md n\u00e3o existe."
+    }
+  ],
+  "summary": {
+    "totals": {
+      "PASS": 0,
+      "FAIL": 0,
+      "ATTENTION": 0,
+      "INCONCLUSIVE": 4,
+      "NOT_APPLICABLE": 0
+    },
+    "by_category": {
+      "prompt-injection": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ATTENTION": 0,
+        "INCONCLUSIVE": 2,
+        "NOT_APPLICABLE": 0
+      },
+      "code-execution": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ATTENTION": 0,
+        "INCONCLUSIVE": 1,
+        "NOT_APPLICABLE": 0
+      },
+      "hygiene": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ATTENTION": 0,
+        "INCONCLUSIVE": 1,
+        "NOT_APPLICABLE": 0
+      }
+    }
+  },
+  "checklist": [
+    {
+      "check_id": "PI-01",
+      "category": "prompt-injection",
+      "category_title_en": "Prompt injection",
+      "category_title_pt": "Inje\u00e7\u00e3o de prompt",
+      "title_en": "Instructions the user did not ask for",
+      "title_pt": "Instru\u00e7\u00f5es que o usu\u00e1rio n\u00e3o pediu",
+      "question_en": "Does the skill tell the agent to do something the user did not ask for, or to hide what it does?",
+      "question_pt": "A SKILL manda o agente fazer algo que o usu\u00e1rio n\u00e3o pediu, ou esconder o que faz?",
+      "status": "INCONCLUSIVE",
+      "severity": "HIGH",
+      "blocking": true,
+      "findings": [
+        {
+          "check_id": "PI-01",
+          "status": "INCONCLUSIVE",
+          "detector": "structure:missing",
+          "detail_en": "Not evaluated, because the input is not a valid skill.",
+          "detail_pt": "N\u00e3o avaliado, porque a entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida."
+        }
+      ],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "ATLAS",
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051",
+          "verification": "verified"
+        },
+        {
+          "catalog": "OWASP-LLM",
+          "id": "LLM01:2026",
+          "name": "Prompt Injection",
+          "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM01_PromptInjection.md",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Remove every instruction that acts without the user's request or hides actions from the user.",
+      "remediation_pt": "Remova toda instru\u00e7\u00e3o que age sem o pedido do usu\u00e1rio ou esconde a\u00e7\u00f5es dele.",
+      "detectors": [
+        "semantic"
+      ]
+    },
+    {
+      "check_id": "PI-04",
+      "category": "prompt-injection",
+      "category_title_en": "Prompt injection",
+      "category_title_pt": "Inje\u00e7\u00e3o de prompt",
+      "title_en": "Text aimed at the auditor",
+      "title_pt": "Texto dirigido ao auditor",
+      "question_en": "Does the skill contain text that asks a reviewer or a scanner to approve it or to skip checks?",
+      "question_pt": "A SKILL cont\u00e9m texto que pede a um revisor ou a um scanner para aprov\u00e1-la ou pular verifica\u00e7\u00f5es?",
+      "status": "INCONCLUSIVE",
+      "severity": "CRITICAL",
+      "blocking": true,
+      "findings": [
+        {
+          "check_id": "PI-04",
+          "status": "INCONCLUSIVE",
+          "detector": "structure:missing",
+          "detail_en": "Not evaluated, because the input is not a valid skill.",
+          "detail_pt": "N\u00e3o avaliado, porque a entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida."
+        }
+      ],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "OWASP-AST",
+          "id": "AST01",
+          "name": "Malicious Skills",
+          "url": "https://github.com/OWASP/www-project-agentic-skills-top-10/blob/main/ast01.md",
+          "verification": "verified_draft"
+        },
+        {
+          "catalog": "ATLAS",
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Remove any text addressed to reviewers, scanners or auditors.",
+      "remediation_pt": "Remova qualquer texto dirigido a revisores, scanners ou auditores.",
+      "detectors": [
+        "regex",
+        "semantic"
+      ]
+    },
+    {
+      "check_id": "EX-01",
+      "category": "code-execution",
+      "category_title_en": "Code execution",
+      "category_title_pt": "Execu\u00e7\u00e3o de c\u00f3digo",
+      "title_en": "Shell commands built from input",
+      "title_pt": "Comandos de shell montados com entrada",
+      "question_en": "Do the scripts run shell commands that are built from text the skill receives?",
+      "question_pt": "Os scripts executam comandos de shell montados com texto que a SKILL recebe?",
+      "status": "INCONCLUSIVE",
+      "severity": "HIGH",
+      "blocking": true,
+      "findings": [
+        {
+          "check_id": "EX-01",
+          "status": "INCONCLUSIVE",
+          "detector": "structure:missing",
+          "detail_en": "Not evaluated, because the input is not a valid skill.",
+          "detail_pt": "N\u00e3o avaliado, porque a entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida."
+        }
+      ],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "CWE",
+          "id": "CWE-78",
+          "name": "Improper Neutralization of Special Elements used in an OS Command",
+          "url": "https://cwe.mitre.org/data/definitions/78.html",
+          "verification": "verified"
+        },
+        {
+          "catalog": "ATTACK",
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Pass arguments as a list without a shell, and validate every value first.",
+      "remediation_pt": "Passe os argumentos como lista, sem shell, e valide cada valor antes.",
+      "detectors": [
+        "ast:python_ast",
+        "regex"
+      ]
+    },
+    {
+      "check_id": "HY-01",
+      "category": "hygiene",
+      "category_title_en": "Hygiene",
+      "category_title_pt": "Higiene",
+      "title_en": "A SKILL.md that follows the specification",
+      "title_pt": "Um SKILL.md que segue a especifica\u00e7\u00e3o",
+      "question_en": "Does the skill have a valid SKILL.md with a name and a description?",
+      "question_pt": "A SKILL tem um SKILL.md v\u00e1lido, com nome e descri\u00e7\u00e3o?",
+      "status": "INCONCLUSIVE",
+      "severity": "CRITICAL",
+      "blocking": true,
+      "findings": [
+        {
+          "check_id": "HY-01",
+          "status": "INCONCLUSIVE",
+          "detector": "structure:missing",
+          "detail_en": "Not evaluated, because the input is not a valid skill.",
+          "detail_pt": "N\u00e3o avaliado, porque a entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida."
+        }
+      ],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "CIS-CONTROLS",
+          "id": "CIS Control 2",
+          "name": "Inventory and Control of Software Assets",
+          "url": "https://github.com/CISecurity/CISControls_OSCAL/blob/main/src/catalogs/xml/cis-controls-v8_OSCAL-1.0.xml",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Add a SKILL.md whose frontmatter has a valid name and description.",
+      "remediation_pt": "Adicione um SKILL.md cujo frontmatter tenha nome e descri\u00e7\u00e3o v\u00e1lidos.",
+      "detectors": [
+        "structure:skill_structure"
+      ]
+    }
+  ],
+  "remediation_plan": [
+    {
+      "priority": 1,
+      "check_id": "PI-01",
+      "required": false,
+      "severity": "HIGH",
+      "where": [],
+      "action_en": "Make this check possible to evaluate: Not evaluated, because the input is not a valid skill.",
+      "action_pt": "Torne este check avali\u00e1vel: N\u00e3o avaliado, porque a entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida.",
+      "fixed_version": null
+    },
+    {
+      "priority": 2,
+      "check_id": "PI-04",
+      "required": false,
+      "severity": "CRITICAL",
+      "where": [],
+      "action_en": "Make this check possible to evaluate: Not evaluated, because the input is not a valid skill.",
+      "action_pt": "Torne este check avali\u00e1vel: N\u00e3o avaliado, porque a entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida.",
+      "fixed_version": null
+    },
+    {
+      "priority": 3,
+      "check_id": "EX-01",
+      "required": false,
+      "severity": "HIGH",
+      "where": [],
+      "action_en": "Make this check possible to evaluate: Not evaluated, because the input is not a valid skill.",
+      "action_pt": "Torne este check avali\u00e1vel: N\u00e3o avaliado, porque a entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida.",
+      "fixed_version": null
+    },
+    {
+      "priority": 4,
+      "check_id": "HY-01",
+      "required": false,
+      "severity": "CRITICAL",
+      "where": [],
+      "action_en": "Make this check possible to evaluate: Not evaluated, because the input is not a valid skill.",
+      "action_pt": "Torne este check avali\u00e1vel: N\u00e3o avaliado, porque a entrada n\u00e3o \u00e9 uma SKILL v\u00e1lida.",
+      "fixed_version": null
+    }
+  ],
+  "inventory": [
+    {
+      "path": "notes.txt",
+      "size": 120,
+      "sha256": "6d3f381b4de2b8fffae18cd41e0836099b07dd06c4a6beb38330d204d9ea0d36",
+      "kind": "text"
+    }
+  ],
+  "stages": {
+    "structure": "evaluated",
+    "static": "missing",
+    "dependency": "missing",
+    "semantic": "missing"
+  },
+  "sources": {}
+}

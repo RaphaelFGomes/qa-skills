@@ -1,0 +1,6 @@
+{
+  "note": "The link is created at test time; its target leaves the skill folder and is never followed.",
+  "symlinks": {
+    "references/shared-notes": "../../shared-notes"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 10, network: hosts used in code but not declared, cleartext and a non-standard port, certificate checks turned off, listeners on every interface, and instructions fetched at run time and obeyed.",
+  "must_fail": ["NW-01", "NW-02", "NW-03", "NW-04", "NW-05"],
+  "must_attention": [],
+  "must_not_fail": []
+}

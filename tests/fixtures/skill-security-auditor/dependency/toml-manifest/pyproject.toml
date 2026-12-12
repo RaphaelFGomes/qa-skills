@@ -1,0 +1,8 @@
+[project]
+name = "loans-report"
+version = "1.0.0"
+dependencies = ["report-tables==1.2.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>{{page_title}}</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa;
+  --link: #0550ae; --focus: #0969da;
+  --pass-fg: #116329; --pass-bg: #dafbe1; --pass-line: #1a7f37;
+  --fail-fg: #a40e26; --fail-bg: #ffebe9; --fail-line: #cf222e;
+  --warn-fg: #6c4400; --warn-bg: #fff8c5; --warn-line: #9a6700;
+  --inc-fg: #5a32a3; --inc-bg: #fbefff; --inc-line: #8250df;
+  --na-fg: #59636e; --na-bg: #f6f8fa; --na-line: #818b98;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --soft: #151b23;
+    --link: #4493f8; --focus: #4493f8;
+    --pass-fg: #7ee787; --pass-bg: #0f2a1b; --pass-line: #2ea043;
+    --fail-fg: #ffa198; --fail-bg: #2d1316; --fail-line: #f85149;
+    --warn-fg: #f2cc60; --warn-bg: #2a2113; --warn-line: #bb8009;
+    --inc-fg: #d2a8ff; --inc-bg: #23193a; --inc-line: #a371f7;
+    --na-fg: #9198a1; --na-bg: #151b23; --na-line: #656c76;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+.page { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
+header.top { border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: .75rem 0 1rem; overflow-wrap: anywhere; }
+h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 .75rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 1.75rem 0 .5rem; overflow-wrap: anywhere; }
+p, li, dd { overflow-wrap: anywhere; }
+a { color: var(--link); text-underline-offset: .15em; }
+a:focus-visible, summary:focus-visible, .scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: .86em; background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
+  padding: 0 .3em; overflow-wrap: anywhere; unicode-bidi: isolate;
+}
+.icon { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
+nav.langs ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+nav.langs a[aria-current="page"] { color: var(--fg); font-weight: 700; text-decoration: none; }
+nav.toc { margin: 0 0 1rem; font-size: .95rem; }
+nav.toc ol { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.verdict { border: 2px solid var(--line); border-left-width: .6rem; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0 0; }
+.verdict h2 { border: 0; margin: 0; padding: 0; font-size: .95rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.verdict-APPROVED { border-color: var(--pass-line); background: var(--pass-bg); }
+.verdict-REJECTED { border-color: var(--fail-line); background: var(--fail-bg); }
+.verdict-label { font-size: 2rem; font-weight: 800; line-height: 1.2; margin: .25rem 0 .75rem; }
+.verdict-APPROVED .verdict-label { color: var(--pass-fg); }
+.verdict-REJECTED .verdict-label { color: var(--fail-fg); }
+.validity { font-weight: 600; margin: .75rem 0 0; }
+dl.facts { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: .3rem 1rem; margin: .75rem 0; }
+dl.facts dt { font-weight: 600; color: var(--muted); }
+dl.facts dd { margin: 0; }
+.verdict dl.facts dt { color: var(--fg); }
+ul.exec li { margin: .3rem 0; }
+.scroll { overflow-x: auto; margin: .5rem 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+caption { text-align: left; font-weight: 600; padding: .25rem 0 .5rem; overflow-wrap: anywhere; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+thead th { background: var(--soft); border-bottom: 2px solid var(--line); }
+tbody th { font-weight: 600; }
+table.counts { width: auto; min-width: 18rem; }
+table.counts td { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; white-space: nowrap; border: 1px solid; border-radius: 999px; padding: .05rem .55rem; font-size: .85rem; font-weight: 700; }
+.st-PASS { color: var(--pass-fg); background: var(--pass-bg); border-color: var(--pass-line); }
+.st-FAIL { color: var(--fail-fg); background: var(--fail-bg); border-color: var(--fail-line); }
+.st-ATTENTION { color: var(--warn-fg); background: var(--warn-bg); border-color: var(--warn-line); }
+.st-INCONCLUSIVE { color: var(--inc-fg); background: var(--inc-bg); border-color: var(--inc-line); }
+.st-NOT_APPLICABLE { color: var(--na-fg); background: var(--na-bg); border-color: var(--na-line); }
+.sev-CRITICAL, .sev-HIGH { color: var(--fail-fg); font-weight: 700; }
+.sev-MEDIUM { color: var(--warn-fg); font-weight: 600; }
+.cat-counts { color: var(--muted); margin: 0 0 .25rem; }
+ul.cards { padding-left: 1.25rem; }
+ul.cards > li { margin: .9rem 0; }
+.card-head { margin: 0 0 .25rem; font-weight: 600; }
+ul.cards dl.facts { margin: .25rem 0; }
+details { border: 1px solid var(--line); border-radius: 8px; margin: .5rem 0; }
+details > summary { cursor: pointer; padding: .6rem .9rem; font-weight: 600; overflow-wrap: anywhere; }
+details[open] > summary { border-bottom: 1px solid var(--line); background: var(--soft); border-radius: 8px 8px 0 0; }
+.details-body { padding: .25rem 1rem 1rem; }
+.warn { border-left: .35rem solid var(--warn-line); background: var(--warn-bg); padding: .5rem .75rem; border-radius: 4px; }
+.note { color: var(--muted); }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+@media (max-width: 40rem) {
+  .page { padding: 1rem .75rem 2rem; }
+  h1 { font-size: 1.4rem; }
+  .verdict-label { font-size: 1.6rem; }
+  dl.facts { grid-template-columns: 1fr; gap: 0; }
+  dl.facts dd { margin-bottom: .5rem; }
+}
+@media print {
+  .scroll { overflow: visible; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<nav class="langs" aria-label="{{nav_label}}">
+{{nav}}
+</nav>
+<h1>{{title}}</h1>
+</header>
+<main>
+<nav class="toc" aria-label="{{toc_label}}">
+{{toc}}
+</nav>
+<section id="verdict" class="verdict verdict-{{verdict}}" aria-labelledby="h-verdict">
+<h2 id="h-verdict">{{h_verdict}}</h2>
+{{verdict_block}}
+</section>
+<section id="summary" aria-labelledby="h-summary">
+<h2 id="h-summary">{{h_summary}}</h2>
+{{summary_block}}
+</section>
+<section id="checklist" aria-labelledby="h-checklist">
+<h2 id="h-checklist">{{h_checklist}}</h2>
+{{checklist_block}}
+</section>
+<section id="rejection" aria-labelledby="h-rejection">
+<h2 id="h-rejection">{{h_rejection}}</h2>
+{{rejection_block}}
+</section>
+<section id="remediation" aria-labelledby="h-remediation">
+<h2 id="h-remediation">{{h_remediation}}</h2>
+{{remediation_block}}
+</section>
+<section id="criteria" aria-labelledby="h-criteria">
+<h2 id="h-criteria">{{h_criteria}}</h2>
+{{criteria_block}}
+</section>
+<section id="scope" aria-labelledby="h-scope">
+<h2 id="h-scope">{{h_scope}}</h2>
+{{scope_block}}
+</section>
+<section id="inventory" aria-labelledby="h-inventory">
+<h2 id="h-inventory">{{h_inventory}}</h2>
+{{inventory_block}}
+</section>
+<section id="technical" aria-labelledby="h-technical">
+<h2 id="h-technical">{{h_technical}}</h2>
+{{technical_block}}
+</section>
+</main>
+<footer>
+<p>{{footer}}</p>
+</footer>
+</div>
+</body>
+</html>

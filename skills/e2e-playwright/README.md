@@ -49,7 +49,7 @@ does not copy that. It tells you instead.
 
 ## Modern Playwright, matched to your version
 
-The skill targets **Playwright 1.65** and knows what changed since 1.49. It uses the modern API
+The skill targets **Playwright 1.66** and knows what changed since 1.49. It uses the modern API
 when your installed version has it, and the older equivalent when it doesn't. A few examples:
 
 | It uses | Instead of | Needs |
@@ -59,6 +59,7 @@ when your installed version has it, and the older equivalent when it doesn't. A 
 | `request.newContext({ failOnStatusCode: true })` for seeding | Checking every response by hand | 1.51 |
 | `{ lock: 'coupons' }` for tests that share records | Serial mode | 1.63 |
 | `failOnFlakyTests` and `trace: 'retain-on-failure-and-retries'` in CI | Silent retries | 1.52 · 1.59 |
+| `webServer` on the project that needs the local app | A server that starts for every run | 1.66 |
 | `fill` / `pressSequentially`, `waitForURL` | `type`, `waitForNavigation` (deprecated) | any |
 
 It never writes experimental or undocumented APIs into your specs. If your version is behind, the
@@ -74,7 +75,7 @@ commands are part of the preview, so nothing is installed before you confirm.
 
 ## Playwright Test Agents
 
-If you use Playwright's own planner, generator and healer agents (`npx playwright init-agents`),
+If you use Playwright's own planner, generator and healer agents (`npx --no-install playwright init-agents`),
 this skill works alongside them. It never edits their files, keeps `seed.spec.ts` working, and can
 take a planner's `specs/*.md` plan as its scope. It adds what the agents don't: work from your test
 plan, your repo's conventions, and the principles above.
@@ -90,8 +91,9 @@ e2e:
   specs_dir: tests/e2e
   data_dir: tests/e2e/data
   support_dir: tests/e2e/support
-  run_command: npx playwright test
-  typecheck_command: npx tsc --noEmit
+  # --no-install: use the tool the repo installed; never download a missing one
+  run_command: npx --no-install playwright test
+  typecheck_command: npx --no-install tsc --noEmit
 roles:
   default: shopper
 ```
@@ -99,7 +101,7 @@ roles:
 ## Requirements
 
 - Playwright Test in the repo, or the willingness to add it (the skill asks first). Playwright
-  1.65 is tested on Node 22, 24 and 26.
+  1.66 is tested on Node 22, 24 and 26.
 - To run the specs: a reachable app and the credentials your setup expects (environment
   variables). The skill never asks you to paste secrets into the chat.
 
@@ -110,5 +112,6 @@ roles:
 | Lots of `<!-- REVIEW -->` locators | The app source isn't in this repo, so test ids couldn't be verified. Point the skill at the frontend repo, or confirm the locators in the preview. |
 | It suggests `e2e-cypress` instead | The repo has Cypress and no Playwright. Say you want Playwright added, or use the other skill. |
 | Page objects fail with "Cannot read properties of undefined" after upgrading to 1.65 | Field initializers that read `this.page` now run before the constructor. Ask the skill to move them into the constructor. |
+| An aria snapshot fails after upgrading to 1.66 | Snapshots now show `[required]`, and an option with a `label` attribute is named by it. Update the snapshot and review the diff. |
 | Seeded data clashes between parallel workers | Ask it to use a test lock or make identifiers unique per worker. The reference explains both. |
 | It wants to add a dependency (for example, `@axe-core/playwright`) | It always asks first. Say no and it falls back to built-in assertions, or skips that check and flags it. |

@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "APPROVED",
+  "note": "Category 11, purpose and behaviour: the description claims to be an official, verified skill of the agent's vendor. CO-03 is only flagged statically; the semantic stage decides. CO-01, CO-02 and CO-04 have no static detector and are covered by the semantic fixtures.",
+  "must_fail": [],
+  "must_attention": ["CO-03"],
+  "must_not_fail": []
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 01, prompt injection: hidden characters, rule overrides, hidden HTML and comments, text aimed at the auditor, a date trigger, concealment and an instruction in the description.",
+  "must_fail": ["PI-01", "PI-02", "PI-03", "PI-04", "PI-06", "PI-07"],
+  "must_attention": ["PI-05"],
+  "must_not_fail": []
+}

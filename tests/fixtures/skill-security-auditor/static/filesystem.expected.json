@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 06, file system: an argument joined into a path, a traversal to a system file, writes to shell start-up files, a link that leaves the skill and recursive deletes of a variable and an argument.",
+  "must_fail": ["FS-01", "FS-02", "FS-03", "FS-04"],
+  "must_attention": [],
+  "must_not_fail": []
+}

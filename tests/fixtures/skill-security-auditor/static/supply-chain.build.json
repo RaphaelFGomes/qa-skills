@@ -1,0 +1,6 @@
+{
+  "note": "An ELF header with no program in it: binary content that cannot be reviewed as text.",
+  "bytes": {
+    "bin/hours-helper": "7f454c4602010100000000000000000002003e000100000000000000000000000000000000000000"
+  }
+}

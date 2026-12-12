@@ -89,7 +89,7 @@ class Node:
 def parse_txt(source):
     """Tab-indented text -> (root, errors, warnings)."""
     errors, warnings = [], []
-    text = source.lstrip("﻿").replace("\r\n", "\n").replace("\r", "\n")
+    text = source.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
     root, stack = None, []
     for i, raw in enumerate(text.split("\n"), start=1):
         if raw.strip() == "":
@@ -130,7 +130,7 @@ def parse_txt(source):
 def parse_mm(source):
     """Freeplane/FreeMind XML -> (root, errors, warnings). Tags stay in the TEXT attribute."""
     try:
-        top = ET.fromstring(source.lstrip("﻿"))
+        top = ET.fromstring(source.lstrip("\ufeff"))
     except ET.ParseError as e:
         return None, [f"not valid XML: {e}"], []
     first = top.find("node")

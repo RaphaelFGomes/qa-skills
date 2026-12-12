@@ -65,7 +65,7 @@ does not copy that. It tells you instead.
 
 ## Modern Playwright, matched to your version
 
-The skill targets **Playwright 1.65** and uses the modern API when your installed version has it,
+The skill targets **Playwright 1.66** and uses the modern API when your installed version has it,
 and the older equivalent when it doesn't. A few examples:
 
 | It uses | Instead of | Needs |
@@ -74,6 +74,7 @@ and the older equivalent when it doesn't. A few examples:
 | `failOnStatusCode` and `maxRedirects` on `request.newContext()` | Per-request options | 1.51 · 1.52 |
 | `addCookies()` and `cookies()` on the request context | Storage state files only | 1.64 |
 | `{ lock: 'name' }` for tests that change a shared record | Serial mode | 1.63 |
+| `webServer` on the `api` project, when the API runs from the repo | A server that starts for every run | 1.66 |
 
 It never writes experimental or undocumented APIs. If your version is behind, the report lists what
 an upgrade would unlock. It never upgrades anything on its own. Details:
@@ -99,9 +100,10 @@ api:
   specs_dir: tests/api
   data_dir: tests/api/data
   support_dir: tests/api/support
-  run_command: npx playwright test --project=api
-  typecheck_command: npx tsc --noEmit
-  lint_command: npx eslint tests/api
+  # --no-install: use the tool the repo installed; never download a missing one
+  run_command: npx --no-install playwright test --project=api
+  typecheck_command: npx --no-install tsc --noEmit
+  lint_command: npx --no-install eslint tests/api
   openapi: docs/openapi.json
 environments:
   - name: STAGING
@@ -116,7 +118,7 @@ The skill reads the `api` keys only when `api.framework` is `playwright` or unse
 ## Requirements
 
 - Playwright Test in the repo, or the willingness to add it (the skill asks first). Playwright
-  1.65 is tested on Node 22, 24 and 26. API tests need no browser download.
+  1.66 is tested on Node 22, 24 and 26. API tests need no browser download.
 - To run the specs: a reachable API, an environment you are allowed to create and delete data in,
   and the credentials your setup expects (environment variables). The skill never asks you to paste
   secrets into the chat, and never points a data-creating run at production on its own.
@@ -129,5 +131,6 @@ The skill reads the `api` keys only when `api.framework` is `playwright` or unse
 | It suggests `api-cypress` instead | The repo has Cypress and no Playwright. Say you want Playwright added, or use the other skill. |
 | Requests go to the wrong path | `baseURL` needs a trailing slash when the API has a base path, and request paths need no leading slash. The reference explains it. |
 | A query parameter seems to be added twice on Playwright 1.65 | From 1.65, a string `params` is appended to the URL's query instead of replacing it. Keep the whole query in `params`. |
+| A cookie's path lost its final slash after upgrading to 1.66 | Cookies added with a `url` now get the RFC 6265 default path (`/v2`, not `/v2/`). Set `path` explicitly when a test depends on it. |
 | Seeded data clashes between parallel workers | Ask it to use a test lock or make identifiers unique per worker. |
 | It wants to add a dependency (for example, `ajv`) | It always asks first. Say no and it asserts required fields and types with built-in matchers. |

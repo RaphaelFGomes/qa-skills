@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "inventory.schema.json",
+  "title": "Inventory of one audited skill",
+  "description": "Written by normalize_input.py. Every later stage reads the skill only through this inventory and the normalised copy in skill_dir. Hashes are SHA-256 of the raw bytes. aggregate_sha256 is the SHA-256 of the UTF-8 text made of one line per file, sorted by path: '<path>\\0<sha256>\\n' (symlinks use 'symlink:<target>' instead of a content hash).",
+  "type": "object",
+  "required": ["schema", "auditor_version", "skill_name", "skill_dir", "source", "valid", "invalid_reasons", "frontmatter", "files", "aggregate_sha256", "facts"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "inventory/1" },
+    "auditor_version": { "type": "string" },
+    "skill_name": { "type": "string", "description": "The frontmatter name, or the folder name when the frontmatter is unusable." },
+    "skill_dir": { "type": "string", "description": "Absolute path of the normalised, read-only working copy." },
+    "source": {
+      "type": "object",
+      "required": ["kind", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["path", "archive", "git", "pasted"] },
+        "value": { "type": "string", "description": "Path, archive name, repository URL (credentials removed) or 'pasted'." },
+        "commit": { "type": ["string", "null"], "description": "Git only: the commit SHA that was analysed." },
+        "archive_sha256": { "type": ["string", "null"] },
+        "subpath": { "type": ["string", "null"], "description": "Location of the skill inside the archive or repository." }
+      }
+    },
+    "valid": { "type": "boolean" },
+    "invalid_reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "en", "pt"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "pattern": "^[a-z_]{3,40}$" },
+          "en": { "type": "string" },
+          "pt": { "type": "string" }
+        }
+      }
+    },
+    "frontmatter": {
+      "type": ["object", "null"],
+      "description": "Parsed frontmatter (values are strings, lists of strings or string maps), or null when SKILL.md is missing or its frontmatter cannot be parsed safely.",
+      "additionalProperties": true
+    },
+    "frontmatter_issues": { "type": "array", "items": { "type": "string" } },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "size", "sha256", "kind", "is_text"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "description": "POSIX path relative to the skill root, NFC-normalised." },
+          "size": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string" },
+          "kind": { "enum": ["markdown", "code", "data", "text", "binary", "archive", "symlink", "other"] },
+          "language": { "type": ["string", "null"], "description": "python, shell, javascript, typescript, powershell, ruby, go, java, json, yaml, toml, html, css, markdown, … or null." },
+          "is_text": { "type": "boolean" },
+          "encoding": { "type": ["string", "null"] },
+          "executable": { "type": "boolean" },
+          "symlink_target": { "type": ["string", "null"] },
+          "lines": { "type": ["integer", "null"] }
+        }
+      }
+    },
+    "aggregate_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "facts": {
+      "type": "object",
+      "description": "Inputs for applies_when conditions.",
+      "required": ["has_code", "has_dependencies", "has_network_refs", "has_allowed_tools", "has_archive_input", "has_git_input", "total_bytes", "file_count"],
+      "additionalProperties": true,
+      "properties": {
+        "has_code": { "type": "boolean" },
+        "has_dependencies": { "type": "boolean" },
+        "has_network_refs": { "type": "boolean" },
+        "has_allowed_tools": { "type": "boolean" },
+        "has_archive_input": { "type": "boolean" },
+        "has_git_input": { "type": "boolean" },
+        "total_bytes": { "type": "integer" },
+        "file_count": { "type": "integer" }
+      }
+    }
+  }
+}

@@ -33,7 +33,7 @@ They're built for [Claude Code](https://claude.com/claude-code) and follow the o
 | **File** | [`bug-report`](skills/bug-report) | A strict, greppable bug report, filed in your tracker (MCP, CLI or copy-paste) after you confirm. | ✅ |
 | | [`test-suite-export`](skills/test-suite-export) | Mindmap → step-by-step test cases as CSV and Markdown, or a suite created in your test-management tool. | ✅ |
 | **Setup** | [`qa-setup`](skills/qa-setup) | Discovers your stack and writes `.qa-skills.yml` for every other skill. | ✅ |
-| **Secure** | *(coming)* | Security testing. | 🚧 |
+| **Secure** | [`skill-security-auditor`](skills/skill-security-auditor) | Audits any Agent Skill (folder, archive, Git repo or pasted text) and returns APPROVED or REJECTED, fail-closed: 66 checks mapped to CWE, MITRE ATT&CK and ATLAS, OWASP LLM and Agentic Top 10, NIST and CIS, plus known-CVE checks of its dependencies. Never runs the audited code. Reports in English and Portuguese. | ✅ |
 
 The skills chain together but each one also works alone:
 
@@ -46,6 +46,8 @@ requirement ─► test-strategy-mindmap ─┬─► acceptance-criteria
 coverage-report ─► risk-prioritization     test-pyramid · perf-ui · perf-locust · perf-k6
 
 failing test ─► bug-report                 business-rule-slide · qa-setup
+
+any third-party skill ─► skill-security-auditor ─► APPROVED / REJECTED
 ```
 
 ---

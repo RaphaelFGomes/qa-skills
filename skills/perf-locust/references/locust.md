@@ -46,7 +46,8 @@ tests/load/
 └── locust.conf        defaults shared by every run
 ```
 
-Install: `pip install locust` (or `uv tool install locust`), in the repo's usual way. Ask first.
+Install the release this reference was checked against, pinned, in the repo's usual way:
+`pip install "locust==2.48.0"` (or `uv tool install "locust==2.48.0"`). Ask first.
 
 ### locustfile.py
 

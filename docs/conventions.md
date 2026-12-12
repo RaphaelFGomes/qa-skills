@@ -12,7 +12,7 @@ must work even when copied on its own.
 | No fabrication | Every output item traces to a source: the requirement, the repo, a tool's output. IDs, selectors, endpoints, metrics and file paths are read or discovered, never made up. A gap becomes a question. |
 | Flag guesses | Anything inferred gets `<!-- REVIEW -->` next to it in the preview, plus a "Needs your review" list above the result. Markers never reach saved files. |
 | No secrets | Credentials come from environment variables or the framework's env files. Never ask the user to paste a secret into the chat. Never write one to disk. |
-| English output | Deliverables are in English whatever the input language. Glossary terms (`project.glossary`) stay verbatim. |
+| English output | Deliverables are in English whatever the input language. Glossary terms (`project.glossary`) stay verbatim. One deliberate exception: `skill-security-auditor` writes its reports in English **and** Brazilian Portuguese, and ships a Portuguese README and guide, because its readers include non-specialists who must understand why a skill was rejected. |
 | Honest reporting | Failures are reported as failures, with the output. Skipped steps are said to be skipped. |
 
 ## 2. Settings resolution

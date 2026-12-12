@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://api.github.com/repos/GenAI-Security-Project/GenAI-Security-Corpus/contents/corpus/agentic-top10/companions?ref=main",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "[\n  {\n    \"name\": \"Agentic-AI-Agent-Name-Service-ANS-v1.0.pdf\",\n    \"path\": \"corpus/agentic-top10/companions/Agentic-AI-Agent-Name-Service-ANS-v1.0.pdf\",\n    \"size\": 1782197,\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"Agentic-AI-MAS-Threat-Modelling-Guide-v1.0.pdf\",\n    \"path\": \"corpus/agentic-top10/companions/Agentic-AI-MAS-Threat-Modelling-Guide-v1.0.pdf\",\n    \"size\": 2399450,\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"Agentic-AI-Threats-and-Mitigations-1.1.pdf\",\n    \"path\": \"corpus/agentic-top10/companions/Agentic-AI-Threats-and-Mitigations-1.1.pdf\",\n    \"size\": 2398898,\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"OWASP-Top10-for-Agentic-Applications-AIUC-1-Crosswalk.pdf\",\n    \"path\": \"corpus/agentic-top10/companions/OWASP-Top10-for-Agentic-Applications-AIUC-1-Crosswalk.pdf\",\n    \"size\": 1516325,\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"Securing-Agentic-Applications-Guide-1.0.pdf\",\n    \"path\": \"corpus/agentic-top10/companions/Securing-Agentic-Applications-Guide-1.0.pdf\",\n    \"size\": 1828332,\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"Securing-Agentic-Applications-Guide-2.0.pdf\",\n    \"path\": \"corpus/agentic-top10/companions/Securing-Agentic-Applications-Guide-2.0.pdf\",\n    \"size\": 3650249,\n    \"type\": \"file\"\n  }\n]"
+}

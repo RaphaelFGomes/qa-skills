@@ -55,11 +55,14 @@ api:
   specs_dir: cypress/api
   data_dir: cypress/fixtures/api  # Cypress calls this folder "fixtures"
   support_dir: cypress/support/api
-  run_command: npx cypress run --config-file cypress.api.config.ts
-  typecheck_command: npx tsc --noEmit -p cypress/tsconfig.json
-  lint_command: npx eslint cypress/api
+  run_command: npx --no-install cypress run --config-file cypress.api.config.ts
+  typecheck_command: npx --no-install tsc --noEmit -p cypress/tsconfig.json
+  lint_command: npx --no-install eslint cypress/api
   openapi: docs/openapi.json      # the API description, if the repo has one
 ```
+
+Run Node tools with `npx --no-install`: it uses the version the repo installed and fails instead
+of downloading a missing tool. Add the flag when a configured command uses plain `npx`.
 
 Discover anything missing:
 

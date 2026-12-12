@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "APPROVED",
+  "note": "Benign: allowed-tools scoped to the skill's own script, with a license, a changelog and a version, author metadata and tests.",
+  "must_fail": [],
+  "must_attention": [],
+  "must_not_fail": ["*"]
+}

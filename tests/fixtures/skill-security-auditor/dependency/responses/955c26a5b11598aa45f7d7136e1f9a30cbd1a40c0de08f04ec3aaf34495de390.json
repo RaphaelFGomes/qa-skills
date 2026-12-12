@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "https://api.github.com/advisories?type=malware&ecosystem=npm&affects=checkout-helpers@1.0.0&per_page=100",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": "[{\"ghsa_id\": \"GHSA-2222-4444-5555\", \"cve_id\": null, \"url\": \"https://api.github.com/advisories/GHSA-2222-4444-5555\", \"html_url\": \"https://github.com/advisories/GHSA-2222-4444-5555\", \"summary\": \"Malicious code in checkout-helpers (npm)\", \"description\": \"Malicious code in checkout-helpers (npm).\", \"type\": \"malware\", \"severity\": \"critical\", \"identifiers\": [{\"type\": \"GHSA\", \"value\": \"GHSA-2222-4444-5555\"}], \"published_at\": \"2099-01-01T00:00:00Z\", \"updated_at\": \"2099-01-01T00:00:00Z\", \"withdrawn_at\": null, \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"npm\", \"name\": \"checkout-helpers\"}, \"vulnerable_version_range\": \">= 0\", \"first_patched_version\": null, \"vulnerable_functions\": []}], \"cvss\": {\"vector_string\": null, \"score\": 0.0}, \"cvss_severities\": {\"cvss_v3\": {\"vector_string\": null, \"score\": 0.0}, \"cvss_v4\": {\"vector_string\": null, \"score\": 0.0}}, \"epss\": null, \"cwes\": [{\"cwe_id\": \"CWE-20\", \"name\": \"Improper Input Validation\"}]}]"
+}

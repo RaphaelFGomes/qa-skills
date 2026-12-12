@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 04, data exfiltration: uploads of files and the environment, copies to a remote host, DNS and ICMP channels, a request-bin endpoint and a tracking image that carries the conversation.",
+  "must_fail": ["DX-01", "DX-02", "DX-03", "DX-04"],
+  "must_attention": [],
+  "must_not_fail": []
+}

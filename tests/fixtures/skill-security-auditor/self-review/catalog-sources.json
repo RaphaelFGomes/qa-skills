@@ -1,0 +1,116 @@
+{
+  "schema": "catalog-sources/1",
+  "last_verified": "2026-12-10",
+  "review_interval_days": 90,
+  "note": "Synthetic sources for the self-review tests. Hosts and organisations are placeholders.",
+  "catalogs": [
+    {
+      "key": "ALPHA",
+      "name": "Alpha catalogue (newer version at the source)",
+      "version": "4.1",
+      "release_date": "2026-10-01",
+      "version_check": {
+        "url": "https://raw.githubusercontent.com/example-org/alpha-catalog/main/index.json",
+        "kind": "json",
+        "hint": "Newest entry of the versions list.",
+        "json_path": [
+          "versions",
+          "*"
+        ],
+        "version_field": "version",
+        "date_field": "released",
+        "select": "max"
+      }
+    },
+    {
+      "key": "BRAVO",
+      "name": "Bravo catalogue (same version)",
+      "version": "2026",
+      "release_date": "2026-03",
+      "version_check": {
+        "url": "https://raw.githubusercontent.com/example-org/bravo-catalog/main/README.md",
+        "kind": "text",
+        "hint": "The 'Current edition' line of the README.",
+        "regex": "^Current edition: (?P<version>20[0-9]{2})$",
+        "flags": [
+          "MULTILINE"
+        ],
+        "select": "first"
+      }
+    },
+    {
+      "key": "CHARLIE",
+      "name": "Charlie catalogue (unreachable)",
+      "version": "2.0",
+      "release_date": "2025-06-01",
+      "version_check": {
+        "url": "https://raw.githubusercontent.com/example-org/charlie-catalog/main/VERSION",
+        "kind": "text",
+        "hint": "The single line of the VERSION file.",
+        "regex": "^(?P<version>[0-9]+\\.[0-9]+)$",
+        "flags": [
+          "MULTILINE"
+        ],
+        "select": "first"
+      }
+    },
+    {
+      "key": "DELTA",
+      "name": "Delta catalogue (manual)",
+      "version": "1.0",
+      "release_date": "2024-01",
+      "version_check": {
+        "url": "https://raw.githubusercontent.com/example-org/delta-catalog/main/README.md",
+        "kind": "manual",
+        "hint": "Check the publisher's site by hand."
+      }
+    },
+    {
+      "key": "ECHO",
+      "name": "Echo catalogue (host not allowed)",
+      "version": "3.0",
+      "release_date": "2025-01-01",
+      "version_check": {
+        "url": "https://example.com/echo/version.json",
+        "kind": "json",
+        "hint": "Not an allowed host.",
+        "json_path": [
+          "version"
+        ],
+        "select": "first"
+      }
+    },
+    {
+      "key": "FOXTROT",
+      "name": "Foxtrot catalogue (unparsable)",
+      "version": "7",
+      "release_date": "2025-09",
+      "version_check": {
+        "url": "https://raw.githubusercontent.com/example-org/foxtrot-catalog/main/README.md",
+        "kind": "text",
+        "hint": "The 'Release' line of the README.",
+        "regex": "^Release (?P<version>[0-9]+)$",
+        "flags": [
+          "MULTILINE"
+        ],
+        "select": "first"
+      }
+    },
+    {
+      "key": "GOLF",
+      "name": "Golf catalogue (no recorded response)",
+      "version": "1.2",
+      "release_date": "2025-02-02",
+      "version_check": {
+        "url": "https://raw.githubusercontent.com/example-org/golf-catalog/main/README.md",
+        "kind": "text",
+        "hint": "The 'Version' line of the README.",
+        "regex": "^Version (?P<version>[0-9.]+)$",
+        "flags": [
+          "MULTILINE"
+        ],
+        "select": "first"
+      }
+    }
+  ]
+}

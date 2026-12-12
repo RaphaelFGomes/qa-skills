@@ -37,6 +37,12 @@ Rules that follow from the matrix:
 - Trace insights come from Chrome only. They go in `insights`, as text, and are not part of the
   medians.
 
+## Setup is the user's step
+
+When no adapter is connected, show the user the setup for the one they want and where it goes.
+They add the server to their MCP client themselves and restart the session. Never add, change or
+remove MCP servers, or any other setting, in the agent's configuration yourself.
+
 ## How tool calls map
 
 All adapters: the collector is the full text of the file in `assets/collectors/`, passed
@@ -50,8 +56,8 @@ Project: `ChromeDevTools/chrome-devtools-mcp`. Setup (MCP client config):
 { "mcpServers": { "chrome-devtools": { "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest"] } } }
 ```
 
-Requirements per the README: Node.js LTS, current stable Chrome, npm. For Claude Code the client
-configuration guide in the project covers `claude mcp add`.
+Requirements per the README: Node.js LTS, current stable Chrome, npm. The project's README shows
+where this goes in each MCP client, Claude Code included.
 
 Most tools take a `pageId` from `list_pages` or `new_page`.
 
@@ -115,10 +121,11 @@ Per the announcement the server exposes 16 tools. The ones this skill uses:
 
 Setup, per the announcement: use a Safari build that includes the MCP server (a beta or Safari
 Technology Preview); in Safari settings enable "Show features for web developers" under Advanced,
-then "Allow remote automation and external agents" under Developer; register the server:
+then "Allow remote automation and external agents" under Developer. The server runs from Safari's
+own `safaridriver` (MCP client config):
 
-```bash
-claude mcp add safari-mcp -- "/Applications/Safari.app/Contents/MacOS/safaridriver" --mcp
+```json
+{ "mcpServers": { "safari": { "command": "/Applications/Safari.app/Contents/MacOS/safaridriver", "args": ["--mcp"] } } }
 ```
 
 (for Technology Preview use the `safaridriver` inside that app), then restart the session or run

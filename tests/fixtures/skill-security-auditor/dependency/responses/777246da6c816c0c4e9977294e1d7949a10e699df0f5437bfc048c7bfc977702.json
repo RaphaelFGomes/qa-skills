@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "url": "https://api.osv.dev/v1/querybatch",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": "{\"results\": [{}, {\"vulns\": [{\"id\": \"PYSEC-2099-7\", \"modified\": \"2099-01-01T00:00:00Z\"}]}, {}, {\"vulns\": [{\"id\": \"GHSA-2222-3333-4444\", \"modified\": \"2099-01-01T00:00:00Z\"}, {\"id\": \"PYSEC-2099-1\", \"modified\": \"2099-01-01T00:00:00Z\"}]}, {}]}"
+}

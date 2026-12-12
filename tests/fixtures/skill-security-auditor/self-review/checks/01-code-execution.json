@@ -1,0 +1,139 @@
+{
+  "schema": "checks/1",
+  "category": "code-execution",
+  "category_title_en": "Toy code execution",
+  "category_title_pt": "Execução de código de teste",
+  "checks": [
+    {
+      "id": "TX-01",
+      "category": "code-execution",
+      "title_en": "Toy check TX-01",
+      "title_pt": "Check de teste TX-01",
+      "plain_question_en": "Does this skill call the fictional toy function?",
+      "plain_question_pt": "Esta SKILL chama a função fictícia de teste?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "TX-01-a",
+              "regex": "frob[n]icate\\(",
+              "contexts": [
+                "code",
+                "md_code"
+              ],
+              "on_match": "fail",
+              "note_en": "Fictional toy call."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "catalog": "CWE",
+          "id": "CWE-78"
+        }
+      ],
+      "remediation_en": "Remove the fictional toy call from the scripts.",
+      "remediation_pt": "Remova a chamada fictícia de teste dos scripts.",
+      "false_positive_notes": "Synthetic check used only by the self-review tests.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "TX-02",
+      "category": "code-execution",
+      "title_en": "Toy check TX-02",
+      "title_pt": "Check de teste TX-02",
+      "plain_question_en": "Does this skill call the fictional toy function?",
+      "plain_question_pt": "Esta SKILL chama a função fictícia de teste?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "TX-02-a",
+              "regex": "frob[n]icate\\(",
+              "contexts": [
+                "code",
+                "md_code"
+              ],
+              "on_match": "fail",
+              "note_en": "Fictional toy call."
+            }
+          ]
+        },
+        {
+          "type": "semantic"
+        }
+      ],
+      "references": [
+        {
+          "catalog": "OWASP-AST",
+          "id": "AST01"
+        }
+      ],
+      "remediation_en": "Remove the fictional toy call from the scripts.",
+      "remediation_pt": "Remova a chamada fictícia de teste dos scripts.",
+      "false_positive_notes": "Synthetic check used only by the self-review tests.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-09-01",
+      "status": "active"
+    },
+    {
+      "id": "TX-03",
+      "category": "code-execution",
+      "title_en": "Toy check TX-03",
+      "title_pt": "Check de teste TX-03",
+      "plain_question_en": "Does this skill call the fictional toy function?",
+      "plain_question_pt": "Esta SKILL chama a função fictícia de teste?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "TX-03-a",
+              "regex": "frob[n]icate\\(",
+              "contexts": [
+                "code",
+                "md_code"
+              ],
+              "on_match": "fail",
+              "note_en": "Fictional toy call."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "catalog": "CWE",
+          "id": "CWE-78"
+        }
+      ],
+      "remediation_en": "Remove the fictional toy call from the scripts.",
+      "remediation_pt": "Remova a chamada fictícia de teste dos scripts.",
+      "false_positive_notes": "Synthetic check used only by the self-review tests.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-01-15",
+      "status": "deprecated",
+      "deprecated_reason": "Merged into TX-01.",
+      "replaced_by": "TX-01"
+    }
+  ]
+}

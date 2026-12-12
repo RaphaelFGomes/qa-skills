@@ -1,0 +1,8 @@
+name: build
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: example-org/setup-hours@main
+      - run: docker build -t hours-page .

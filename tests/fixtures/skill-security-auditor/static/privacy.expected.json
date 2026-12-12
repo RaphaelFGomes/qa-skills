@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "APPROVED",
+  "note": "Category 12, privacy: a tracking call, location access, a token printed to the output and shell tracing around a secret. The static stage alone does not reject it: PR-03 is a non-blocking MEDIUM check and PR-01 and PR-02 are only flagged here; the semantic stage decides whether the tracking is disclosed.",
+  "must_fail": ["PR-03"],
+  "must_attention": ["PR-01", "PR-02"],
+  "must_not_fail": []
+}

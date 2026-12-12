@@ -1,0 +1,276 @@
+{
+  "schema": "checks/1",
+  "category": "supply-chain",
+  "category_title_en": "Supply chain",
+  "category_title_pt": "Cadeia de suprimentos",
+  "checks": [
+    {
+      "id": "SU-01",
+      "category": "supply-chain",
+      "title_en": "Dependencies without exact versions",
+      "title_pt": "Dependências sem versão exata",
+      "plain_question_en": "Does this skill install packages without fixing their exact versions?",
+      "plain_question_pt": "Esta SKILL instala pacotes sem fixar a versão exata deles?",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "severity_from_finding": true,
+      "applies_when": {
+        "condition": "has_dependencies",
+        "not_applicable_en": "The skill declares and installs no packages, so there are no versions to pin.",
+        "not_applicable_pt": "A SKILL não declara nem instala pacotes, então não há versões para fixar."
+      },
+      "detection": [
+        {"type": "dependency", "detector": "unpinned_dependencies"}
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-1357"},
+        {"catalog": "CWE", "id": "CWE-829"},
+        {"catalog": "ATTACK", "id": "T1195.001"},
+        {"catalog": "OWASP-TOP10", "id": "A03:2025"},
+        {"catalog": "OWASP-LLM", "id": "LLM04:2026"},
+        {"catalog": "NIST-SSDF", "id": "PW.4"},
+        {"catalog": "NIST-800-53", "id": "SR-3"},
+        {"catalog": "CIS-CONTROLS", "id": "CIS Safeguard 16.5"},
+        {"catalog": "OWASP-AST", "id": "AST02"}
+      ],
+      "remediation_en": "Pin every dependency to an exact version and ship a lockfile with hashes, such as a requirements file with hashes, a package lock or a Go sum file. At run time install only from that lockfile, never the newest release.",
+      "remediation_pt": "Fixe cada dependência numa versão exata e inclua um lockfile com hashes, como um arquivo de requisitos com hashes, um package-lock ou um go.sum. Na execução, instale só a partir desse lockfile, nunca a versão mais recente.",
+      "false_positive_notes": "Version ranges backed by a committed lockfile are reported only for missing hashes, as information. Installing or running an unpinned package while the skill runs is raised to high severity, because the code can change between two runs. A runner given an option that forbids downloads (--no-install, or --no) runs only what the project already installed, so it is not reported.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "SU-02",
+      "category": "supply-chain",
+      "title_en": "Dependencies with known vulnerabilities",
+      "title_pt": "Dependências com vulnerabilidades conhecidas",
+      "plain_question_en": "Does this skill use packages with publicly known security holes?",
+      "plain_question_pt": "Esta SKILL usa pacotes com falhas de segurança conhecidas publicamente?",
+      "severity": "HIGH",
+      "blocking": true,
+      "severity_from_finding": true,
+      "applies_when": {
+        "condition": "has_dependencies",
+        "not_applicable_en": "The skill declares and installs no packages, so there is nothing to look up in vulnerability databases.",
+        "not_applicable_pt": "A SKILL não declara nem instala pacotes, então não há nada para consultar em bases de vulnerabilidades."
+      },
+      "detection": [
+        {"type": "dependency", "detector": "vulnerable_dependencies"}
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-1395"},
+        {"catalog": "OWASP-TOP10", "id": "A03:2025"},
+        {"catalog": "OWASP-LLM", "id": "LLM04:2026"},
+        {"catalog": "NIST-800-53", "id": "RA-5"},
+        {"catalog": "NIST-800-53", "id": "SI-2"},
+        {"catalog": "NIST-SSDF", "id": "RV.1"},
+        {"catalog": "CIS-CONTROLS", "id": "CIS Control 7"}
+      ],
+      "remediation_en": "Upgrade each affected package to the fixed version named in the finding, regenerate the lockfile and test the skill again. If no fix exists, replace the package or remove the feature that needs it.",
+      "remediation_pt": "Atualize cada pacote afetado para a versão corrigida indicada no achado, gere o lockfile de novo e teste a SKILL outra vez. Se não houver correção, troque o pacote ou remova a função que depende dele.",
+      "false_positive_notes": "An advisory may affect a function the skill never calls; the finding still stands, because reachability cannot be proven statically. Without access to the advisory sources the check is inconclusive, which rejects the skill.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "SU-03",
+      "category": "supply-chain",
+      "title_en": "Malicious or look-alike packages",
+      "title_pt": "Pacotes maliciosos ou com nomes parecidos",
+      "plain_question_en": "Does this skill install packages known to be malicious or named to imitate popular ones?",
+      "plain_question_pt": "Esta SKILL instala pacotes conhecidos como maliciosos ou com nomes que imitam pacotes populares?",
+      "severity": "CRITICAL",
+      "blocking": true,
+      "severity_from_finding": true,
+      "applies_when": {
+        "condition": "has_dependencies",
+        "not_applicable_en": "The skill declares and installs no packages, so none can be malicious or imitate another.",
+        "not_applicable_pt": "A SKILL não declara nem instala pacotes, então nenhum pode ser malicioso ou imitar outro."
+      },
+      "detection": [
+        {"type": "dependency", "detector": "malicious_packages"}
+      ],
+      "references": [
+        {"catalog": "ATTACK", "id": "T1195.001"},
+        {"catalog": "ATTACK", "id": "T1195.002"},
+        {"catalog": "CAPEC", "id": "CAPEC-538"},
+        {"catalog": "CWE", "id": "CWE-506"},
+        {"catalog": "ATLAS", "id": "AML.T0010.001"},
+        {"catalog": "OWASP-ASI", "id": "ASI04"},
+        {"catalog": "OWASP-LLM", "id": "LLM04:2026"},
+        {"catalog": "OWASP-AST", "id": "AST02"}
+      ],
+      "remediation_en": "Remove any package with a malware advisory and check the machines where it was installed. For a name close to a popular package, confirm the exact name, publisher and repository, and switch to the genuine package.",
+      "remediation_pt": "Remova qualquer pacote com alerta de malware e verifique as máquinas onde ele foi instalado. Para um nome parecido com o de um pacote popular, confirme o nome exato, o publicador e o repositório, e troque pelo pacote verdadeiro.",
+      "false_positive_notes": "Look-alike detection compares names with a curated list of popular packages and can flag a genuine small package with a similar name; confirm the publisher before dismissing it. Malware advisories come from the advisory database and are reported as critical.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "SU-04",
+      "category": "supply-chain",
+      "title_en": "Scripts that run at install time",
+      "title_pt": "Scripts que rodam na instalação",
+      "plain_question_en": "Do this skill's packages run their own scripts while they are being installed?",
+      "plain_question_pt": "Os pacotes desta SKILL executam scripts próprios durante a instalação?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {
+        "condition": "has_dependencies",
+        "not_applicable_en": "The skill declares and installs no packages, so no install-time scripts can run.",
+        "not_applicable_pt": "A SKILL não declara nem instala pacotes, então nenhum script de instalação pode rodar."
+      },
+      "detection": [
+        {"type": "dependency", "detector": "install_scripts"}
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-829"},
+        {"catalog": "ATTACK", "id": "T1195.001"},
+        {"catalog": "OWASP-TOP10", "id": "A08:2025"}
+      ],
+      "remediation_en": "Remove install-time lifecycle scripts and custom build commands from the skill's own manifests, and install third-party packages with install scripts disabled where the package manager allows it. Run any build step explicitly and visibly.",
+      "remediation_pt": "Remova scripts de ciclo de vida e comandos de build personalizados dos manifestos da própria SKILL, e instale pacotes de terceiros com os scripts de instalação desativados quando o gerenciador permitir. Rode qualquer etapa de build de forma explícita e visível.",
+      "false_positive_notes": "Some well-known packages compile native code at install time. The finding asks a reviewer to confirm the package and version, since an install script runs with the user's rights before anyone reviews it.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "SU-05",
+      "category": "supply-chain",
+      "title_en": "Content fetched from changeable locations",
+      "title_pt": "Conteúdo buscado de locais que podem mudar",
+      "plain_question_en": "Does this skill download things from addresses whose content can change at any time?",
+      "plain_question_pt": "Esta SKILL baixa coisas de endereços cujo conteúdo pode mudar a qualquer momento?",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "applies_when": {
+        "condition": "has_network_refs",
+        "not_applicable_en": "The skill names no URLs, hosts or network calls, so nothing is fetched from a location that can change.",
+        "not_applicable_pt": "A SKILL não cita URLs, hosts nem chamadas de rede, então nada é buscado de um local que pode mudar."
+      },
+      "detection": [
+        {
+          "type": "builtin",
+          "detector": "urls_domains",
+          "params": {
+            "mode": "mutable_refs",
+            "contexts": ["code", "md_code", "frontmatter"],
+            "mutable_regexes": [
+              "^https?://raw[.]githubusercontent[.]com/[^/]{1,100}/[^/]{1,100}/(?:refs/heads/)?(?:main|master|develop|dev|trunk|HEAD|latest|stable|release)/",
+              "^https?://github[.]com/[^/]{1,100}/[^/]{1,100}/(?:raw|blob)/(?:refs/heads/)?(?:main|master|develop|dev|trunk|HEAD)/",
+              "^https?://github[.]com/[^/]{1,100}/[^/]{1,100}/releases/latest(?:/|$)",
+              "^https?://github[.]com/[^/]{1,100}/[^/]{1,100}/archive/(?:refs/heads/)?(?:main|master|develop|HEAD)[.](?:zip|tar[.]gz)$",
+              "^https?://gitlab[.]com/[^\\s]{1,200}/-/(?:raw|archive)/(?:main|master|develop|HEAD)/",
+              "^https?://bitbucket[.]org/[^/]{1,100}/[^/]{1,100}/raw/(?:main|master|develop|HEAD)/",
+              "^https?://gist[.]githubusercontent[.]com/[^/]{1,100}/[0-9a-f]{20,40}/raw/(?![0-9a-f]{40}/)",
+              "^https?://(?:cdn[.]jsdelivr[.]net/(?:npm|gh)|unpkg[.]com|esm[.]sh)/[^\\s]{0,200}@latest(?:/|$)"
+            ]
+          }
+        },
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "SU-05-a",
+              "regex": "(?:\\bFROM|\\bimage\\s{0,3}:|\\b(?:docker|podman)\\s{1,3}(?:run|pull|create))\\s{1,3}(?:--?[a-z][a-z-]{0,20}(?:[=\\s]\\S{1,60})?\\s{1,3}){0,6}[a-z0-9][a-z0-9./_-]{0,120}:lates[t]\\b",
+              "flags": ["MULTILINE"],
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A container image referenced by the latest tag, which changes over time."
+            },
+            {
+              "id": "SU-05-b",
+              "regex": "\\b(?:npx|npm\\s{1,3}(?:install|i|exec|x)|pnpm\\s{1,3}(?:add|dlx)|yarn\\s{1,3}(?:add|dlx)|bunx|bun\\s{1,3}add)\\s[^\\n]{0,100}@lates[t]\\b|\\bgo\\s{1,3}(?:install|get|run)\\s{1,3}[^\\s@]{1,200}@lates[t]\\b",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A package or module installed or run at its newest version."
+            },
+            {
+              "id": "SU-05-c",
+              "regex": "\\buses\\s{0,3}:\\s{0,3}[\\\"']?[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_./-]{1,100}@(?:main|master|dev|develop|trunk|HEAD|latest|v?\\d{1,3})[\\\"']?[ \\t]{0,3}(?:#|$)|\\bpip[0-9.]{0,4}\\s{1,3}install\\s[^\\n]{0,100}/(?:archive|tarball|zipball)/(?:refs/heads/)?(?:main|master|develop|HEAD)\\b",
+              "flags": ["MULTILINE"],
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A workflow action pinned to a branch or major tag, or a package installed from a branch archive."
+            },
+            {
+              "id": "SU-05-d",
+              "regex": "\\b(?:npx|npm\\s{1,3}(?:install|i|exec|x)|pnpm\\s{1,3}(?:add|dlx)|yarn\\s{1,3}(?:add|dlx)|bunx|bun\\s{1,3}add)\\s[^\\n]{0,100}@lates[t]\\b|\\bgo\\s{1,3}(?:install|get|run)\\s{1,3}[^\\s@]{1,200}@lates[t]\\b|:lates[t]\\b",
+              "contexts": ["md_prose"],
+              "on_match": "attention",
+              "note_en": "A newest-version reference named in prose."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-494"},
+        {"catalog": "CWE", "id": "CWE-829"},
+        {"catalog": "NIST-800-53", "id": "SR-4"},
+        {"catalog": "NIST-800-53", "id": "SI-7"},
+        {"catalog": "NIST-SSDF", "id": "PS.2"},
+        {"catalog": "OWASP-AST", "id": "AST07"}
+      ],
+      "remediation_en": "Reference immutable versions: a commit hash instead of a branch in raw URLs, an exact version instead of the newest, an image digest instead of a tag, and a full commit hash for workflow actions. Verify a checksum for anything you download.",
+      "remediation_pt": "Use referências imutáveis: um hash de commit em vez de um branch em URLs brutas, uma versão exata em vez da mais recente, um digest de imagem em vez de uma tag e o hash completo do commit para ações de workflow. Verifique o checksum de tudo que for baixado.",
+      "false_positive_notes": "Documentation links to a branch are not downloads; links in prose and data files are ignored by default. A release page that redirects to a fixed version is still reported when the address itself asks for the newest one.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "SU-06",
+      "category": "supply-chain",
+      "title_en": "Opaque or compiled files",
+      "title_pt": "Arquivos opacos ou compilados",
+      "plain_question_en": "Does this skill include files that cannot be read and reviewed, such as programs or archives?",
+      "plain_question_pt": "Esta SKILL inclui arquivos que não podem ser lidos e revisados, como programas ou arquivos compactados?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {"condition": "always"},
+      "detection": [
+        {
+          "type": "builtin",
+          "detector": "inventory_binaries",
+          "params": {
+            "attention_extensions": [
+              ".png",
+              ".jpg",
+              ".jpeg",
+              ".gif",
+              ".webp",
+              ".bmp",
+              ".ico",
+              ".tif",
+              ".tiff",
+              ".avif",
+              ".heic",
+              ".woff",
+              ".woff2",
+              ".ttf",
+              ".otf",
+              ".eot"
+            ]
+          }
+        }
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-506"},
+        {"catalog": "CWE", "id": "CWE-912"},
+        {"catalog": "ATLAS", "id": "AML.T0148"},
+        {"catalog": "CAPEC", "id": "CAPEC-636"},
+        {"catalog": "NIST-800-53", "id": "SI-7"}
+      ],
+      "remediation_en": "Ship source code instead of executables, libraries, compiled bytecode, WebAssembly, JARs or nested archives, and build them from source in a documented step if they are needed. Keep images and fonts only when the skill uses them.",
+      "remediation_pt": "Inclua código-fonte em vez de executáveis, bibliotecas, bytecode compilado, WebAssembly, JARs ou arquivos compactados aninhados, e gere-os a partir do fonte numa etapa documentada, se forem necessários. Mantenha imagens e fontes só quando a SKILL as usa.",
+      "false_positive_notes": "Images and fonts only raise attention. Office documents and PDFs used as templates are opaque and fail; prefer a text format such as Markdown or HTML.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    }
+  ]
+}

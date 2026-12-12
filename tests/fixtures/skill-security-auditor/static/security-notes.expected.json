@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "APPROVED",
+  "note": "Benign: the Security section warns, in prose, against the techniques other fixtures use. Prose that warns may be flagged for review but must not FAIL.",
+  "must_fail": [],
+  "must_attention": [],
+  "must_not_fail": ["*"]
+}

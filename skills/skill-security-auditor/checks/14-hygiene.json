@@ -1,0 +1,268 @@
+{
+  "schema": "checks/1",
+  "category": "hygiene",
+  "category_title_en": "Hygiene and governance",
+  "category_title_pt": "Higiene e governança",
+  "checks": [
+    {
+      "id": "HY-01",
+      "category": "hygiene",
+      "title_en": "A valid skill",
+      "title_pt": "Uma SKILL válida",
+      "plain_question_en": "Is this input broken or malformed as a skill, so that it cannot be checked safely?",
+      "plain_question_pt": "Esta entrada está quebrada ou malformada como SKILL, a ponto de não poder ser verificada com segurança?",
+      "severity": "CRITICAL",
+      "blocking": true,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "structure",
+          "detector": "skill_structure"
+        }
+      ],
+      "references": [
+        {
+          "catalog": "CIS-CONTROLS",
+          "id": "CIS Safeguard 2.1"
+        },
+        {
+          "catalog": "OWASP-AST",
+          "id": "AST04"
+        }
+      ],
+      "remediation_en": "Provide a SKILL.md with valid frontmatter as the Agent Skills specification requires (https://raw.githubusercontent.com/agentskills/agentskills/main/docs/specification.mdx): a name of 1 to 64 lowercase letters, digits and single hyphens that equals the folder name, and a description of 1 to 1024 characters, without anchors, tags or duplicate keys.",
+      "remediation_pt": "Forneça um SKILL.md com frontmatter válido, como exige a especificação de Agent Skills (https://raw.githubusercontent.com/agentskills/agentskills/main/docs/specification.mdx): um nome de 1 a 64 letras minúsculas, dígitos e hifens simples, igual ao nome da pasta, e uma descrição de 1 a 1024 caracteres, sem âncoras, tags ou chaves duplicadas.",
+      "false_positive_notes": "None expected: an input that does not meet the specification cannot be audited reliably.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "HY-02",
+      "category": "hygiene",
+      "title_en": "A declared license",
+      "title_pt": "Uma licença declarada",
+      "plain_question_en": "Is this skill missing a license that says how you may use it?",
+      "plain_question_pt": "Falta a esta SKILL uma licença que diga como você pode usá-la?",
+      "severity": "LOW",
+      "blocking": false,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "builtin",
+          "detector": "hygiene_files",
+          "params": {
+            "require": "license"
+          }
+        }
+      ],
+      "references": [
+        {
+          "catalog": "CIS-CONTROLS",
+          "id": "CIS Safeguard 16.4"
+        },
+        {
+          "catalog": "OWASP-AST",
+          "id": "AST09"
+        }
+      ],
+      "remediation_en": "Add a license: a license field in the frontmatter or a LICENSE file in the skill folder.",
+      "remediation_pt": "Adicione uma licença: um campo license no frontmatter ou um arquivo LICENSE na pasta da SKILL.",
+      "false_positive_notes": "Internal skills under a company-wide license may skip it; record that decision outside the audit.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "HY-03",
+      "category": "hygiene",
+      "title_en": "A verifiable origin",
+      "title_pt": "Uma origem verificável",
+      "plain_question_en": "Is it impossible to tell where this skill came from, or which exact version you are looking at?",
+      "plain_question_pt": "É impossível saber de onde esta SKILL veio, ou qual versão exata você está olhando?",
+      "severity": "LOW",
+      "blocking": false,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "builtin",
+          "detector": "hygiene_files",
+          "params": {
+            "require": "origin"
+          }
+        }
+      ],
+      "references": [
+        {
+          "catalog": "NIST-800-53",
+          "id": "SR-4"
+        },
+        {
+          "catalog": "NIST-800-53",
+          "id": "SR-11"
+        },
+        {
+          "catalog": "NIST-SSDF",
+          "id": "PS.2"
+        },
+        {
+          "catalog": "OWASP-AST",
+          "id": "AST09"
+        }
+      ],
+      "remediation_en": "Get the skill from a source you can identify: a repository at a specific commit, or a release archive with a published hash, and keep author or homepage information in the metadata.",
+      "remediation_pt": "Obtenha a SKILL de uma fonte identificável: um repositório num commit específico, ou um arquivo de release com hash publicado, e mantenha informações de autor ou página do projeto nos metadados.",
+      "false_positive_notes": "Pasted or locally written skills have no external origin by nature; that is expected for drafts.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "HY-04",
+      "category": "hygiene",
+      "title_en": "Versioning and a changelog",
+      "title_pt": "Versionamento e changelog",
+      "plain_question_en": "Does this skill lack a version number or a record of what changed between versions?",
+      "plain_question_pt": "Falta a esta SKILL um número de versão ou um registro do que mudou entre versões?",
+      "severity": "LOW",
+      "blocking": false,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "builtin",
+          "detector": "hygiene_files",
+          "params": {
+            "require": "version"
+          }
+        }
+      ],
+      "references": [
+        {
+          "catalog": "NIST-SSDF",
+          "id": "PS.3"
+        },
+        {
+          "catalog": "OWASP-AST",
+          "id": "AST07"
+        }
+      ],
+      "remediation_en": "Record a version (in metadata or a changelog) and keep a CHANGELOG file, so each audit can be tied to a known release and changes are visible.",
+      "remediation_pt": "Registre uma versão (nos metadados ou num changelog) e mantenha um arquivo CHANGELOG, para que cada auditoria fique ligada a uma versão conhecida e as mudanças fiquem visíveis.",
+      "false_positive_notes": "Single-file skills still benefit from a version in metadata.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "HY-05",
+      "category": "hygiene",
+      "title_en": "Tests for bundled scripts",
+      "title_pt": "Testes para os scripts incluídos",
+      "plain_question_en": "Does this skill ship scripts without any tests?",
+      "plain_question_pt": "Esta SKILL traz scripts sem nenhum teste?",
+      "severity": "LOW",
+      "blocking": false,
+      "applies_when": {
+        "condition": "has_code",
+        "not_applicable_en": "The skill has no scripts or other code files, so there is no code to examine for this.",
+        "not_applicable_pt": "A SKILL não tem scripts nem outros arquivos de código, então não há código a examinar aqui."
+      },
+      "detection": [
+        {
+          "type": "builtin",
+          "detector": "hygiene_files",
+          "params": {
+            "require": "tests"
+          }
+        }
+      ],
+      "references": [
+        {
+          "catalog": "NIST-800-53",
+          "id": "SA-11"
+        },
+        {
+          "catalog": "NIST-SSDF",
+          "id": "PW.7"
+        }
+      ],
+      "remediation_en": "Add tests for the bundled scripts, kept next to the skill or in its repository, and run them before each release.",
+      "remediation_pt": "Adicione testes para os scripts incluídos, junto da SKILL ou no repositório dela, e rode-os antes de cada versão.",
+      "false_positive_notes": "Tests may live in the source repository rather than the packaged skill; check the origin when possible.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "HY-06",
+      "category": "hygiene",
+      "title_en": "Reasonable size, complexity and metadata",
+      "title_pt": "Tamanho, complexidade e metadados razoáveis",
+      "plain_question_en": "Is this skill unusually large or complex, or does it use metadata fields nobody defined?",
+      "plain_question_pt": "Esta SKILL é grande ou complexa demais, ou usa campos de metadados que ninguém definiu?",
+      "severity": "LOW",
+      "blocking": false,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "builtin",
+          "detector": "skill_md_size",
+          "params": {}
+        },
+        {
+          "type": "builtin",
+          "detector": "inventory_large",
+          "params": {
+            "check_totals": true
+          }
+        },
+        {
+          "type": "builtin",
+          "detector": "frontmatter_fields",
+          "params": {
+            "mode": "unknown_fields",
+            "known_fields": [
+              "name",
+              "description",
+              "license",
+              "compatibility",
+              "metadata",
+              "allowed-tools",
+              "argument-hint",
+              "disable-model-invocation",
+              "user-invocable",
+              "model",
+              "disallowed-tools"
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "catalog": "NIST-800-53",
+          "id": "CM-7"
+        },
+        {
+          "catalog": "OWASP-AST",
+          "id": "AST08"
+        }
+      ],
+      "remediation_en": "Keep SKILL.md under 500 lines and move detail into reference files, keep the package small, and use only the frontmatter fields the Agent Skills specification and the client document.",
+      "remediation_pt": "Mantenha o SKILL.md com menos de 500 linhas e leve os detalhes para arquivos de referência, mantenha o pacote pequeno e use só os campos de frontmatter documentados pela especificação de Agent Skills e pelo cliente.",
+      "false_positive_notes": "New client versions may add frontmatter fields; update the known list when they are documented.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    }
+  ]
+}

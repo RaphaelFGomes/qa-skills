@@ -1,8 +1,8 @@
 # Playwright — version notes, default architecture and idioms
 
-Written for **Playwright 1.65** (the latest stable release is 1.65.2, 2026-12-01; Node 22, 24 or
-26). Read the version notes first: the repo may be on an older release, and generated code must run
-on the version it has installed.
+Written for **Playwright 1.66** (1.66.0, 2026-12-10; Node 22, 24 or 26). Read the version notes
+first: the repo may be on an older release, and generated code must run on the version it has
+installed.
 
 When the repo already has specs, mirror their layout and use this file for idioms only. Use the
 default architecture **only when the repo has no Playwright UI specs yet**, or when the user asks to
@@ -16,6 +16,8 @@ Use the modern form when the installed version has it; otherwise use the right-h
 | Modern form | Since | Before that version |
 |---|---|---|
 | Page-object locators assigned **in the constructor** | 1.65 requires it | Field initializers worked; constructor assignment works in every version, so always generate it |
+| `webServer` on a project: it starts only when that project, or one that depends on it, runs | 1.66 | Top-level `webServer`, which starts for every run |
+| `getByLabel` on a form-associated custom element (a custom date picker with a `<label>`) | 1.66 | `getByRole` with the accessible name, or the test id |
 | `locator.describe('Coupon code input')`: a readable name in traces and reports | 1.53 | Leave it out |
 | `request.newContext({ failOnStatusCode: true })` | 1.51 | Check `res.ok()` after every call |
 | `locator.filter({ visible: true })` | 1.51 | `locator.locator('visible=true')` |
@@ -42,14 +44,28 @@ actions (`page.click('#id')`), `frameLocator().first()/last()/nth()` (use
 **Not in generated specs** (experimental or undocumented): `use.reuseContext`, `page.webmcp`,
 `page.perform` / `--run-agents`.
 
-**Behaviour changes to remember**: actions wait until the element is not `inert` (1.65); text the
-browser does not render is no longer part of accessible names or aria snapshots (1.65); the API
-`params` option is appended to the URL's existing query (1.65); elements inside hidden iframes
-count as hidden (1.64).
+**Suite-wide switches** (1.66), only when the repo already uses them: `locateOnlyVisible`, which
+makes every locator, and `first()` / `last()` / `nth()`, match visible elements only; `retries` as
+a list of rules by error message; `retryStrategy: 'deferred'`. Mirror the repo's settings and never
+turn them on in generated code. With `locateOnlyVisible` on, leave out `filter({ visible: true })`.
+
+**Behaviour changes to remember**:
+
+- **1.66**: aria snapshots show `[required]` on required controls, and an `<option>` or
+  `<optgroup>` is named by its `label` attribute when it has one. A template that leaves an
+  attribute out still matches; a snapshot that names such an option by its text needs updating.
+- **1.66**: `locator.waitForFunction` awaits a promise returned by the predicate: an async
+  predicate that resolves to `false` keeps waiting, and a rejected one fails the call.
+- **1.66**: a cookie added with a `url` gets the default path without its final slash (`/api` for
+  `…/api/login`, not `/api/`). Set `path` and `domain` when the scope matters.
+- **1.65**: actions wait until the element is not `inert`; text the browser does not render is no
+  longer part of accessible names or aria snapshots; the API `params` option is appended to the
+  URL's existing query.
+- **1.64**: elements inside hidden iframes count as hidden.
 
 ### Playwright Test Agents
 
-Since 1.56, `npx playwright init-agents` sets up planner, generator and healer agents
+Since 1.56, `npx --no-install playwright init-agents` sets up planner, generator and healer agents
 (`.claude/agents/playwright-test-*.md`, `.mcp.json`, `specs/*.md` plans, a `seed.spec.ts`). If the
 repo has them, they are the team's tooling: never edit or overwrite those files, keep
 `seed.spec.ts` working when you change fixtures, and accept a plan in `specs/*.md` as a plain
@@ -72,9 +88,11 @@ playwright/.auth/                      saved storage state (git-ignored)
 
 ## Greenfield setup
 
-Install: `npm install --save-dev @playwright/test @types/node`, then
-`npx playwright install --with-deps chromium` (or the repo's package manager). Add other browsers
-only when the user asks.
+Install the versions this reference was checked against, pinned to exact versions (for a newer
+release, read the version notes and pin that one the same way), or with the repo's package manager:
+`npm install --save-dev --save-exact @playwright/test@1.66.0 @types/node@26.6.12 typescript@7.0.2`,
+then `npx --no-install playwright install --with-deps chromium`. TypeScript is only for the
+type-check step: Playwright runs `.ts` files itself. Add other browsers only when the user asks.
 
 ```ts
 // playwright.config.ts
@@ -103,7 +121,8 @@ export default defineConfig({
 });
 ```
 
-- Add `webServer` only when the app lives in the same repo and has a start command.
+- Add `webServer` only when the app lives in the same repo and has a start command. On 1.66+, when
+  some projects run against a deployed environment, put it on the project that needs the local app.
 - `tsconfig.json` (create-playwright's defaults): `"target": "ESNext"`, `"module": "ESNext"`,
   `"moduleResolution": "bundler"`, `"types": ["node"]`, `"strict": true`,
   `"esModuleInterop": true`, `"resolveJsonModule": true`, `"skipLibCheck": true`,
@@ -365,14 +384,15 @@ Only when the scope has an accessibility case:
 - `toHaveAccessibleErrorMessage`, `toHaveAccessibleName` and `getByRole` cover most form and
   labelling checks.
 - `toMatchAriaSnapshot` pins the structure of a region (roles, names, order). Keep snapshots
-  small and scoped to the area under test.
+  small and scoped to the area under test. On 1.66+, `[required]` in a snapshot asserts that a
+  field is marked required.
 - A full rule scan needs `@axe-core/playwright`. Use it if the repo has it; otherwise propose it
   in the preview and never add it unasked.
 
 ## Verify
 
-- Type-check: the repo's command, or `npx tsc --noEmit`.
-- Prove the specs load without running them: `npx playwright test --list <path>`.
-- Run one spec: `npx playwright test <path> --project=<project>`.
-- On failure, open the trace (`npx playwright show-trace <trace.zip>`) or read the error context
+- Type-check: the repo's command, or `npx --no-install tsc --noEmit`.
+- Prove the specs load without running them: `npx --no-install playwright test --list <path>`.
+- Run one spec: `npx --no-install playwright test <path> --project=<project>`.
+- On failure, open the trace (`npx --no-install playwright show-trace <trace.zip>`) or read the error context
   in `test-results/`.

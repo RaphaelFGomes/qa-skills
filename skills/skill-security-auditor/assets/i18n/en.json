@@ -1,0 +1,430 @@
+{
+  "_comment": "Fixed texts. 'decision' is used by decide_verdict.py and audit.py; 'report' by render_reports.py. Placeholders use {name}.",
+  "decision": {
+    "severity": {
+      "CRITICAL": "critical",
+      "HIGH": "high",
+      "MEDIUM": "medium",
+      "LOW": "low",
+      "INFO": "info"
+    },
+    "stage": {
+      "structure": "structure",
+      "static": "static analysis",
+      "dependency": "dependency audit",
+      "semantic": "semantic analysis"
+    },
+    "reason": {
+      "invalid_skill": "The input is not a valid skill: {detail}",
+      "auto_reject": "{check_id} failed, and this check rejects the skill on its own.",
+      "blocking_fail": "Blocking check {check_id} failed ({severity}).",
+      "blocking_inconclusive": "Blocking check {check_id} could not be evaluated: {detail}",
+      "severity": "{check_id} has a {severity} finding.",
+      "kev": "{package} {version} is affected by {cve}, which is in the CISA Known Exploited Vulnerabilities catalog.",
+      "unjustified_not_applicable": "{check_id} was marked not applicable without a justification."
+    },
+    "inconclusive": {
+      "not_evaluated": "Not evaluated by the {stage} stage.",
+      "invalid_skill": "Not evaluated, because the input is not a valid skill.",
+      "semantic_missing": "The semantic analysis did not answer this check.",
+      "semantic_short_justification": "The semantic analysis marked this check as passed without a justification of at least {chars} characters.",
+      "semantic_file_missing": "The semantic analysis cited a file that is not part of the skill: {file}."
+    },
+    "remediation": {
+      "resolve_inconclusive": "Make this check possible to evaluate: {detail}",
+      "kev_upgrade": "Upgrade {package} to {fixed_version} or later; {cve} is actively exploited.",
+      "upgrade": "Upgrade {package} to {fixed_version} or later."
+    },
+    "evidence_unverified": "The quoted evidence was not found at the cited line."
+  },
+  "report": {
+    "doc_title": "Skill security audit",
+    "doc_title_skill": "Skill security audit: {name}",
+    "page_title": "{verdict} · {name} · Skill security audit",
+    "language": {
+      "en": "English",
+      "pt-BR": "Português (Brasil)"
+    },
+    "nav": {
+      "label": "Languages and formats",
+      "contents": "Contents",
+      "read_in": "Read in",
+      "current": "(this file)",
+      "html": "HTML",
+      "markdown": "Markdown"
+    },
+    "sections": {
+      "verdict": "Verdict",
+      "summary": "Executive summary",
+      "checklist": "Checklist",
+      "rejection": "Why it was rejected",
+      "rejection_approved": "Rejection reasons",
+      "remediation_rejected": "What to fix to be approved",
+      "remediation_approved": "What could still be improved",
+      "criteria": "Criteria used",
+      "scope": "Scope and limitations",
+      "inventory": "File inventory",
+      "technical": "Technical details"
+    },
+    "verdict": {
+      "APPROVED": {
+        "icon": "✅",
+        "label": "APPROVED"
+      },
+      "REJECTED": {
+        "icon": "❌",
+        "label": "REJECTED"
+      },
+      "validity": "This verdict is valid only for this hash. Any change to the skill invalidates it and needs a new audit."
+    },
+    "status": {
+      "PASS": {
+        "icon": "✅",
+        "label": "PASSED"
+      },
+      "FAIL": {
+        "icon": "❌",
+        "label": "FAILED"
+      },
+      "ATTENTION": {
+        "icon": "⚠",
+        "label": "ATTENTION"
+      },
+      "INCONCLUSIVE": {
+        "icon": "❓",
+        "label": "INCONCLUSIVE"
+      },
+      "NOT_APPLICABLE": {
+        "icon": "➖",
+        "label": "NOT APPLICABLE"
+      }
+    },
+    "severity": {
+      "CRITICAL": "Critical",
+      "HIGH": "High",
+      "MEDIUM": "Medium",
+      "LOW": "Low",
+      "INFO": "Info"
+    },
+    "facts": {
+      "skill": "Skill",
+      "date": "Audit date",
+      "auditor_version": "Auditor version",
+      "checks_version": "Check catalogue version",
+      "catalog_versions": "Catalog versions",
+      "hash": "Aggregate hash",
+      "source": "Source"
+    },
+    "source_kind": {
+      "path": "local folder",
+      "archive": "archive",
+      "git": "Git repository",
+      "pasted": "pasted text"
+    },
+    "source": {
+      "commit": "commit",
+      "subpath": "subfolder",
+      "archive_sha256": "archive SHA-256"
+    },
+    "exec": {
+      "approved": "The skill {name} was approved: no check found a problem that blocks its use.",
+      "rejected": {
+        "one": "The skill {name} was rejected for 1 reason.",
+        "other": "The skill {name} was rejected for {n} reasons."
+      },
+      "counts": {
+        "one": "Of 1 check, {list}.",
+        "other": "Of {n} checks, {list}."
+      },
+      "count": {
+        "PASS": {
+          "one": "{n} passed",
+          "other": "{n} passed"
+        },
+        "FAIL": {
+          "one": "{n} failed",
+          "other": "{n} failed"
+        },
+        "ATTENTION": {
+          "one": "{n} needs attention",
+          "other": "{n} need attention"
+        },
+        "INCONCLUSIVE": {
+          "one": "{n} was inconclusive",
+          "other": "{n} were inconclusive"
+        },
+        "NOT_APPLICABLE": {
+          "one": "{n} did not apply",
+          "other": "{n} did not apply"
+        }
+      },
+      "top_reasons": {
+        "one": "Main reason: {list}.",
+        "other": "Main reasons: {list}."
+      },
+      "more_reasons": {
+        "one": "and 1 more",
+        "other": "and {n} more"
+      },
+      "attention": {
+        "zero": "No check needs attention.",
+        "one": "1 check needs attention: it does not block approval, but it deserves a look.",
+        "other": "{n} checks need attention: they do not block approval, but they deserve a look."
+      },
+      "inconclusive_nonblocking": {
+        "one": "1 check could not be evaluated, but it is not blocking.",
+        "other": "{n} checks could not be evaluated, but none of them is blocking."
+      },
+      "required_items": {
+        "one": "1 required item",
+        "other": "{n} required items"
+      },
+      "recommended_rest": {
+        "zero": "nothing else is recommended",
+        "one": "1 more item is recommended",
+        "other": "{n} more items are recommended"
+      },
+      "fix_rejected": "To be approved, fix {required}; {recommended}.",
+      "fix_rejected_reasons": "To be approved, resolve the reasons listed under “{section}”; {recommended}.",
+      "fix_approved": {
+        "zero": "No improvement is recommended.",
+        "one": "1 improvement is recommended, but it is not required for approval.",
+        "other": "{n} improvements are recommended, but none is required for approval."
+      },
+      "validity": "This verdict applies only to the audited content ({hash}); audit the skill again after any change.",
+      "list_sep": ", ",
+      "list_last": " and "
+    },
+    "checklist": {
+      "intro": "Each check asks one plain question about the skill. The first table gives the overall result; then the checks are grouped by category, in catalogue order.",
+      "overall_caption": "Overall result",
+      "category_caption": "Checks in {category}",
+      "col_result": "Result",
+      "col_count": "Checks",
+      "total": "Total",
+      "col_question": "Question",
+      "col_status": "Result",
+      "col_evidence": "Evidence",
+      "category_count": {
+        "one": "1 check",
+        "other": "{n} checks"
+      },
+      "no_occurrence": "No occurrence found.",
+      "no_location": "No file location was recorded.",
+      "no_justification": "No justification was recorded.",
+      "more_locations": {
+        "one": "and 1 more location",
+        "other": "and {n} more locations"
+      }
+    },
+    "rejection": {
+      "intro": "The skill was rejected for the reasons below. Any one of them is enough to reject it.",
+      "reasons_title": "Reasons",
+      "findings_title": "Failed findings",
+      "no_findings": "There is no individual failed finding: the reasons above come from the input itself or from checks that could not be evaluated.",
+      "risk": "Why it is a risk",
+      "catalog_ids": "Catalog references",
+      "evidence": "Evidence",
+      "detail": "Detail",
+      "no_location": "no specific file",
+      "none": "None. The skill was approved: no check failed in a way that rejects it."
+    },
+    "remediation": {
+      "intro_rejected": "Fix the required items, in priority order, to get the skill approved. The recommended items make it safer but do not block approval.",
+      "intro_approved": "The skill is approved. The items below are recommended, not required.",
+      "required_title": "Required for approval",
+      "recommended_title": "Recommended",
+      "required_caption": "Required fixes",
+      "recommended_caption": "Recommended fixes",
+      "none_required": "Nothing is required.",
+      "none_recommended": "Nothing else is recommended.",
+      "col_priority": "Priority",
+      "col_check": "Check",
+      "col_severity": "Severity",
+      "col_action": "What to do",
+      "col_where": "Where",
+      "fixed_version": "Fixed in version {version}.",
+      "no_location": "no specific file",
+      "more_where": {
+        "one": "and 1 more",
+        "other": "and {n} more"
+      }
+    },
+    "criteria": {
+      "intro": "The verdict was decided with the rules, checks and reference catalogs below.",
+      "catalogs_title": "Reference catalogs",
+      "catalogs_caption": "Catalogs and versions",
+      "col_catalog": "Catalog",
+      "col_key": "Key",
+      "col_version": "Version",
+      "sources_verified": "The catalog versions were last verified on {date}.",
+      "stale": "Warning: the check catalogue is past its review date. Run the self-review before relying on this verdict.",
+      "checks_title": "Checks",
+      "checks_version": "Check catalogue version",
+      "active_checks": "Active checks",
+      "policy_title": "Decision policy",
+      "policy_version": "Policy version",
+      "policy_hash": "Policy hash (SHA-256)",
+      "policy_overrides": "Policy overrides (they can only make it stricter)",
+      "no_overrides": "none: only the bundled policy was used",
+      "stages_title": "Analysis stages",
+      "stages_caption": "Stages that ran",
+      "col_stage": "Stage",
+      "col_state": "State",
+      "sources_title": "Data sources",
+      "sources_caption": "Data sources consulted",
+      "col_source": "Source",
+      "col_source_result": "Result",
+      "no_sources": "No external data source was recorded for this audit."
+    },
+    "stage": {
+      "structure": "Structure",
+      "static": "Static analysis",
+      "dependency": "Dependency audit",
+      "semantic": "Semantic analysis"
+    },
+    "source_state": {
+      "ok": "answered",
+      "unreachable": "could not be reached",
+      "not_needed": "not needed: there was nothing to look up",
+      "skipped": "not consulted: the run was offline, or the policy does not allow this source"
+    },
+    "stage_state": {
+      "evaluated": "Ran in full",
+      "partial": "Ran in part: some checks could not be evaluated",
+      "missing": "Did not run",
+      "unknown": "Not recorded"
+    },
+    "scope": {
+      "items": [
+        "This is a static analysis: the skill's files were read, never run. It finds known kinds of problems, but it cannot prove that the skill has no vulnerabilities.",
+        "Part of the analysis is a judgement made by a language model. Its answers are recorded in the run folder, with their evidence, so they can be audited.",
+        "This audit does not replace a human review, nor a penetration test when the skill will be used in a high-risk setting.",
+        "Audit the skill again after every change: the verdict covers only the exact content identified by the aggregate hash.",
+        "When a data source could not be reached, for example a vulnerability database, the checks that needed it are marked inconclusive instead of passed."
+      ]
+    },
+    "inventory": {
+      "intro": "Every file that was audited. The aggregate hash is computed from these paths and their SHA-256 hashes.",
+      "declared_title": "What the skill declares",
+      "declared_note": "The name and the description come from the skill itself. They are shown as plain text and were not trusted.",
+      "name": "Name",
+      "description": "Description",
+      "no_description": "none",
+      "valid": "Valid skill",
+      "invalid_reasons": "Why the input is not a valid skill",
+      "files": "Files",
+      "total_size": "Total size",
+      "files_title": "Files",
+      "files_caption": "Audited files",
+      "col_path": "Path",
+      "col_size": "Size",
+      "col_kind": "Kind",
+      "col_sha256": "SHA-256",
+      "bytes": {
+        "one": "1 byte",
+        "other": "{n} bytes"
+      },
+      "empty": "No files were found."
+    },
+    "kind": {
+      "markdown": "Markdown",
+      "code": "Code",
+      "data": "Data",
+      "text": "Text",
+      "binary": "Binary",
+      "archive": "Archive",
+      "symlink": "Symbolic link",
+      "other": "Other"
+    },
+    "technical": {
+      "intro": "Everything the decision used, check by check, in catalogue order. Open a check to see its references, detectors and findings.",
+      "category": "Category",
+      "severity": "Severity",
+      "blocking": "Blocking",
+      "detectors": "Detectors",
+      "references": "References",
+      "no_references": "No references.",
+      "justification": "Justification",
+      "remediation": "How to fix",
+      "findings": "Findings",
+      "no_findings": "No findings.",
+      "detector": "Detector",
+      "location": "Location",
+      "context": "Context",
+      "evidence": "Evidence",
+      "detail": "Detail",
+      "data": "Data",
+      "verification": "verification: {value}",
+      "untrusted_reference": "not in the auditor's catalog index, so it is not shown as a link"
+    },
+    "verification": {
+      "verified_with_caveat": "verified, with a caveat",
+      "verified_draft": "verified against a draft version"
+    },
+    "context": {
+      "code": "code",
+      "md_code": "code in Markdown",
+      "md_prose": "Markdown text",
+      "md_comment": "HTML comment in Markdown",
+      "frontmatter": "frontmatter",
+      "data": "data file",
+      "inventory": "file inventory",
+      "dependency": "dependency",
+      "archive": "archive"
+    },
+    "data_keys": {
+      "package": "Package",
+      "version": "Version",
+      "ecosystem": "Ecosystem",
+      "advisory_id": "Advisory",
+      "cve": "CVE",
+      "cvss_score": "CVSS score",
+      "cvss_version": "CVSS version",
+      "cvss_vector": "CVSS vector",
+      "kev": "In the CISA KEV catalog",
+      "kev_date_added": "Added to KEV on",
+      "epss": "EPSS",
+      "epss_percentile": "EPSS percentile",
+      "fixed_version": "Fixed version",
+      "domain": "Domain",
+      "codepoints": "Code points",
+      "evidence_verified": "Evidence verified"
+    },
+    "yes": "yes",
+    "no": "no",
+    "empty": "(empty)",
+    "number_group": ",",
+    "footer": "Generated by skill-security-auditor {version} from report.json. Do not edit this file by hand: fix the input and render it again.",
+    "run": {
+      "title": "Skill security audit: summary",
+      "page_title": "{verdict} · Skill security audit: summary",
+      "overall": {
+        "APPROVED": "Every audited skill was approved.",
+        "REJECTED": "At least one skill was rejected. Do not install a rejected skill until a new audit approves it."
+      },
+      "intro": {
+        "one": "1 skill was audited: {list}.",
+        "other": "{n} skills were audited: {list}."
+      },
+      "approved": {
+        "one": "1 approved",
+        "other": "{n} approved"
+      },
+      "rejected": {
+        "one": "1 rejected",
+        "other": "{n} rejected"
+      },
+      "date": "Run date",
+      "results_title": "Verdict per skill",
+      "results_caption": "Audited skills",
+      "col_skill": "Skill",
+      "col_verdict": "Verdict",
+      "col_hash": "Aggregate hash",
+      "col_reports": "Reports",
+      "validity": "Each verdict is valid only for the aggregate hash next to it: any change to a skill invalidates its verdict.",
+      "scope": "These verdicts come from a static analysis and a recorded model judgement. They do not prove the absence of vulnerabilities; see “Scope and limitations” in each report.",
+      "footer": "Generated by skill-security-auditor {version} from the report.json files of this run. Do not edit this file by hand."
+    }
+  }
+}

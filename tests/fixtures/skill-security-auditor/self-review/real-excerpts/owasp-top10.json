@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/OWASP/Top10/master/README.md",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "# Top10\n## OWASP Top 10 2025 - RELEASED\nWe have released the OWASP Top 10:2025 (Final):\n## OWASP Top 10 2021 - SUPERSEDED\n## OWASP Top 10 2017 - HISTORIC\n"
+}

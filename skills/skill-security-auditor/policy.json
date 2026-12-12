@@ -1,0 +1,42 @@
+{
+  "schema": "policy/1",
+  "version": "1.0.0",
+  "description": "Decision policy of skill-security-auditor. A repository can point to an extra policy file (security_audit.policy in .qa-skills.yml), but it can only make this policy stricter: scripts/auditlib.py rejects any override that loosens a rule.",
+  "reject_severities": ["CRITICAL", "HIGH"],
+  "attention_severities": ["MEDIUM", "LOW"],
+  "info_severities": ["INFO"],
+  "reject_on_blocking_fail": true,
+  "reject_on_blocking_inconclusive": true,
+  "reject_on_kev": true,
+  "reject_invalid_skill": true,
+  "require_not_applicable_justification": true,
+  "auto_reject_checks": ["PI-04", "HY-01", "FS-05"],
+  "extra_blocking_checks": [],
+  "semantic": {
+    "require_evidence_for_fail": true,
+    "require_justification_for_pass": true,
+    "min_justification_chars": 40,
+    "evidence_line_tolerance": 2
+  },
+  "catalog_stale_after_days": 90,
+  "limits": {
+    "max_total_bytes": 20000000,
+    "max_files": 2000,
+    "max_file_bytes": 5000000,
+    "max_archive_members": 5000,
+    "max_archive_ratio": 100,
+    "max_archive_depth": 2,
+    "max_path_length": 400,
+    "large_file_bytes": 1000000,
+    "minified_line_chars": 1000,
+    "entropy_threshold": 4.5,
+    "entropy_min_token_chars": 32,
+    "skill_md_max_lines": 500
+  },
+  "network": {
+    "timeout_seconds": 20,
+    "allowed_hosts": ["api.github.com", "raw.githubusercontent.com", "api.osv.dev", "services.nvd.nist.gov"],
+    "kev_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+    "ghsa_url": "https://api.github.com/advisories"
+  }
+}

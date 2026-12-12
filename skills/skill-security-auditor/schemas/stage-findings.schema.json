@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stage-findings.schema.json",
+  "title": "Findings of one analysis stage for one skill",
+  "description": "Written by normalize_input.py (stage 'structure'), static_scan.py ('static'), dependency_audit.py ('dependency') and by the model ('semantic'). A check listed in evaluated_checks with no FAIL, ATTENTION or INCONCLUSIVE finding counts as PASS for that stage. A check that no stage evaluated is INCONCLUSIVE.",
+  "type": "object",
+  "required": ["schema", "stage", "auditor_version", "skill", "evaluated_checks", "inconclusive_checks", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "stage-findings/1" },
+    "stage": { "enum": ["structure", "static", "dependency", "semantic"] },
+    "auditor_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "skill": {
+      "type": "object",
+      "required": ["name", "aggregate_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "aggregate_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "evaluated_checks": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/check_id" } },
+    "inconclusive_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check_id", "reason_en", "reason_pt"],
+        "additionalProperties": false,
+        "properties": {
+          "check_id": { "$ref": "#/$defs/check_id" },
+          "reason_en": { "type": "string", "minLength": 5, "maxLength": 400 },
+          "reason_pt": { "type": "string", "minLength": 5, "maxLength": 440 }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "description": "Dependency stage only: which data sources answered, for the report.",
+      "additionalProperties": { "type": "string" }
+    },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+  },
+  "$defs": {
+    "check_id": { "type": "string", "pattern": "^[A-Z]{2}-[0-9]{2}$" },
+    "finding": {
+      "type": "object",
+      "required": ["check_id", "status", "detector"],
+      "additionalProperties": false,
+      "properties": {
+        "check_id": { "$ref": "#/$defs/check_id" },
+        "status": { "enum": ["FAIL", "ATTENTION", "PASS", "INCONCLUSIVE", "NOT_APPLICABLE"] },
+        "detector": { "type": "string", "minLength": 3, "maxLength": 80, "description": "For example regex:EX-03-a, builtin:hidden_unicode, ast:python, dependency:ghsa, structure:frontmatter, semantic." },
+        "file": { "type": ["string", "null"], "maxLength": 400 },
+        "line": { "type": ["integer", "null"], "minimum": 1 },
+        "context": { "enum": ["code", "md_code", "md_prose", "md_comment", "frontmatter", "data", "inventory", "dependency", "archive", null] },
+        "evidence": { "type": "string", "maxLength": 300, "description": "Sanitised excerpt: control and invisible characters shown as [U+XXXX], at most 200 visible characters." },
+        "detail_en": { "type": "string", "maxLength": 600 },
+        "detail_pt": { "type": "string", "maxLength": 660 },
+        "justification_en": { "type": "string", "maxLength": 800, "description": "Required for NOT_APPLICABLE and for a semantic PASS: what was examined and why it is fine." },
+        "justification_pt": { "type": "string", "maxLength": 880 },
+        "severity_override": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"], "description": "Raises the check severity for this finding. Lowering is only honoured for checks with severity_from_finding (dependency CVSS)." },
+        "data": {
+          "type": "object",
+          "description": "Structured extras, for example package, version, ecosystem, advisory_id, cve, cvss_score, cvss_version, cvss_vector, kev, kev_date_added, epss, epss_percentile, fixed_version, domain, codepoints.",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

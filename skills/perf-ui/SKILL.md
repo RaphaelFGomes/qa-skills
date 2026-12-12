@@ -126,9 +126,10 @@ Then choose:
 - One adapter found: use it. Several found: use `perf_ui.adapter` or the user's choice, else ask,
   and mention which one can throttle (see the matrix in
   [references/adapters.md](references/adapters.md)).
-- None found: do not pretend. Offer the setup commands from the reference, or the **manual**
-  adapter: the user pastes a collector into their own browser's console and pastes the JSON back.
-  The skill can still build the report from that.
+- None found: do not pretend. Show the setup from the reference for the user to apply (never
+  change the agent's MCP configuration yourself), or offer the **manual** adapter: the user pastes
+  a collector into their own browser's console and pastes the JSON back. The skill can still build
+  the report from that.
 
 Tell the user, in two or three lines, what this adapter can and cannot measure (the matrix row),
 before measuring. For example, with Playwright MCP: "No CPU or network throttling, so numbers

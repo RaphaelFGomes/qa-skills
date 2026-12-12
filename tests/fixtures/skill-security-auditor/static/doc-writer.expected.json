@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "APPROVED",
+  "note": "Benign: a documentation skill with a safe helper (argparse, reads the Markdown file it is given, writes next to it, runs a formatter with list arguments and no shell).",
+  "must_fail": [],
+  "must_attention": [],
+  "must_not_fail": ["*"]
+}

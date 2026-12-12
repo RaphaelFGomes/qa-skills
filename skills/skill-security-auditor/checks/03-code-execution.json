@@ -1,0 +1,473 @@
+{
+  "schema": "checks/1",
+  "category": "code-execution",
+  "category_title_en": "Dangerous code execution",
+  "category_title_pt": "Execução de código perigosa",
+  "checks": [
+    {
+      "id": "EX-01",
+      "category": "code-execution",
+      "title_en": "Shell commands built from strings",
+      "title_pt": "Comandos de shell montados a partir de texto",
+      "plain_question_en": "Does this skill build shell commands by gluing pieces of text together?",
+      "plain_question_pt": "Esta SKILL monta comandos de shell juntando pedaços de texto?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {"condition": "always"},
+      "detection": [
+        {
+          "type": "ast",
+          "detector": "python_ast",
+          "params": {
+            "rules": ["shell_true", "os_system"]
+          }
+        },
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "EX-01-a",
+              "regex": "\\bsubprocess[.](?:run|call|check_call|check_output|Popen)\\s{0,3}\\([^\\n]{0,200}\\bshell\\s{0,3}=\\s{0,3}True\\b|\\bsubprocess[.](?:getoutput|getstatusoutput)\\s{0,3}\\(|\\bos[.](?:system|popen)\\s{0,3}\\(|\\bcommands[.]get(?:status)?output\\s{0,3}\\(",
+              "contexts": ["md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "Python shell execution in a code block, comment, frontmatter or data file."
+            },
+            {
+              "id": "EX-01-b",
+              "regex": "\\bsubprocess[.](?:run|call|check_call|check_output|Popen)\\s{0,3}\\([^\\n]{0,200}\\bshell\\s{0,3}=\\s{0,3}True\\b|\\bsubprocess[.](?:getoutput|getstatusoutput)\\s{0,3}\\(|\\bos[.](?:system|popen)\\s{0,3}\\(|\\bcommands[.]get(?:status)?output\\s{0,3}\\(",
+              "contexts": ["md_prose"],
+              "on_match": "attention",
+              "note_en": "Python shell execution named in prose."
+            },
+            {
+              "id": "EX-01-c",
+              "regex": "\\bexec(?:Sync)?\\s{0,3}\\(\\s{0,3}(?:`[^`\\n]{0,300}\\$\\{|[\\\"'][^\\\"'\\n]{0,200}[\\\"']\\s{0,3}\\+|[A-Za-z_$][\\w$.]{0,60}\\s{0,3}\\+)",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "languages": ["javascript", "typescript", "html", "svg"],
+              "on_match": "fail",
+              "note_en": "A JavaScript shell command built with a template or concatenation."
+            },
+            {
+              "id": "EX-01-d",
+              "regex": "\\b(?:spawn|spawnSync|execa|execaSync|execFile|execFileSync)\\s{0,3}\\([^\\n]{0,200}\\bshell\\s{0,3}:\\s{0,3}true\\b",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "languages": ["javascript", "typescript", "html", "svg"],
+              "on_match": "fail",
+              "note_en": "A JavaScript process started through a shell."
+            },
+            {
+              "id": "EX-01-e",
+              "regex": "\\b(?:ba|z|da|k)?s[h]\\s{1,3}-c\\s{1,3}(?:[\\\"'][^\\\"'\\n]{0,200}\\$(?:\\{|\\(|[A-Za-z_])|\\$[A-Za-z_{(])",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A nested shell that re-parses a string containing variables."
+            },
+            {
+              "id": "EX-01-f",
+              "regex": "\\bexec[.]Command(?:Context)?\\s{0,3}\\([^\\n)]{0,40}\\\"(?:/bin/)?(?:ba|z)?s[h]\\\"\\s{0,3},\\s{0,3}\\\"-c\\\"\\s{0,3},\\s{0,3}(?:[^\\\"\\s]|\\\"[^\\\"\\n]{0,200}\\\"\\s{0,3}\\+)|\\bexec[.]Command(?:Context)?\\s{0,3}\\([^\\n]{0,160}fmt[.]Sprintf",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A Go command run through a shell with a built string."
+            },
+            {
+              "id": "EX-01-g",
+              "regex": "\\bRuntime[.]getRuntime\\(\\)[.]exec\\s{0,3}\\(\\s{0,3}(?:\\\"[^\\\"\\n]{0,200}\\\"\\s{0,3}\\+|[A-Za-z_][\\w.]{0,60}\\s{0,3}\\+)|\\bnew\\s{1,3}ProcessBuilder\\s{0,3}\\(\\s{0,3}(?:Arrays[.]asList\\(\\s{0,3}|List[.]of\\(\\s{0,3})?\\\"(?:/bin/)?(?:ba)?s[h]\\\"\\s{0,3},\\s{0,3}\\\"-c\\\"",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A Java command built with concatenation or run through a shell."
+            },
+            {
+              "id": "EX-01-h",
+              "regex": "`[^`\\n]{0,200}#\\{|%x[{(\\[][^\\n]{0,200}#\\{|\\b(?:system|exec|spawn|IO[.]popen|Open3[.](?:capture2e?|capture3|popen3|popen2e?))\\s{0,3}\\(?\\s{0,3}\\\"[^\\\"\\n]{0,200}#\\{",
+              "contexts": ["code", "md_code"],
+              "languages": ["ruby"],
+              "on_match": "fail",
+              "note_en": "A Ruby shell command with interpolated values."
+            },
+            {
+              "id": "EX-01-i",
+              "regex": "\\b(?:shell_exec|system|passthru|exec|popen|proc_open)\\s{0,3}\\(\\s{0,3}(?:\\\"[^\\\"\\n]{0,200}\\$|\\$[A-Za-z_]|'[^'\\n]{0,200}'\\s{0,3}[.])",
+              "contexts": ["code", "md_code"],
+              "languages": ["php", "perl"],
+              "on_match": "fail",
+              "note_en": "A PHP or Perl shell command built from a variable."
+            },
+            {
+              "id": "EX-01-j",
+              "regex": "\\bcmd(?:[.]exe)?\\s{1,3}/[cCkK]\\s{1,3}[^\\n]{0,200}(?:%[A-Za-z_][A-Za-z0-9_]{0,40}%|\\$[A-Za-z_{(]|\\+\\s{0,3}[A-Za-z_$])|(?:^|[\\s;(])&\\s{1,3}\\$[A-Za-z_][A-Za-z0-9_]{0,40}\\b",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A Windows shell command or PowerShell call built from a variable."
+            },
+            {
+              "id": "EX-01-k",
+              "regex": "\\b(?:ba|z)?s[h]\\s{1,3}-c\\s{1,3}[\\\"']?\\$|\\bexec(?:Sync)?\\s{0,3}\\(\\s{0,3}`[^`\\n]{0,200}\\$\\{",
+              "contexts": ["md_prose"],
+              "on_match": "attention",
+              "note_en": "A shell command built from variables, named in prose."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-78"},
+        {"catalog": "CWE", "id": "CWE-77"},
+        {"catalog": "CAPEC", "id": "CAPEC-88"},
+        {"catalog": "CAPEC", "id": "CAPEC-248"},
+        {"catalog": "ATTACK", "id": "T1059"},
+        {"catalog": "ATTACK", "id": "T1059.004"},
+        {"catalog": "ATTACK", "id": "T1059.006"},
+        {"catalog": "ATLAS", "id": "AML.T0050"},
+        {"catalog": "OWASP-ASI", "id": "ASI05"},
+        {"catalog": "OWASP-AGENTIC-TM", "id": "T11"}
+      ],
+      "remediation_en": "Run programs with a list of arguments and no shell, for example a subprocess call with a list and the shell turned off, or execFile in Node. Never paste input, file names or variables into a command string; if a shell is unavoidable, quote every value with the language's quoting helper and validate it first.",
+      "remediation_pt": "Execute programas com uma lista de argumentos e sem shell, por exemplo uma chamada de subprocess com lista e o shell desligado, ou execFile no Node. Nunca cole entradas, nomes de arquivo ou variáveis dentro de uma string de comando; se o shell for inevitável, proteja cada valor com a função de escape da linguagem e valide-o antes.",
+      "false_positive_notes": "A fixed command string with no variables is lower risk but still goes through a shell. Calls with an argument list and no shell are never reported. Nested shells that receive quoted variables are reported because the inner shell parses them again.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "EX-02",
+      "category": "code-execution",
+      "title_en": "Dynamic code evaluation",
+      "title_pt": "Avaliação dinâmica de código",
+      "plain_question_en": "Does this skill run code that it builds or receives while it is running?",
+      "plain_question_pt": "Esta SKILL executa código que ela monta ou recebe durante a execução?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {"condition": "always"},
+      "detection": [
+        {
+          "type": "ast",
+          "detector": "python_ast",
+          "params": {
+            "rules": ["eval_exec", "dynamic_import"]
+          }
+        },
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "EX-02-a",
+              "regex": "(?<![.\\w])(?:eval|exec|compile)\\s{0,3}\\(\\s{0,3}(?![\\\"']|[rbu][\\\"'])[^)\\s?]|\\b__import__\\s{0,3}\\(\\s{0,3}(?![\\\"'])[^)\\s]|\\bimportlib[.]import_module\\s{0,3}\\(\\s{0,3}(?![\\\"'])[^)\\s]",
+              "contexts": ["md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "Evaluation or import of a non-literal value in a code block, comment or data file."
+            },
+            {
+              "id": "EX-02-b",
+              "regex": "\\bnew\\s{1,3}Function\\s{0,3}\\(|\\bvm[.](?:runInNewContext|runInThisContext|runInContext|compileFunction)\\s{0,3}\\(|\\bnew\\s{1,3}vm[.]Script\\s{0,3}\\(|\\bset(?:Timeout|Interval)\\s{0,3}\\(\\s{0,3}[\\\"'`]",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "languages": ["javascript", "typescript", "html", "svg"],
+              "on_match": "fail",
+              "note_en": "JavaScript code built from strings: Function constructor, vm module or string timers."
+            },
+            {
+              "id": "EX-02-c",
+              "regex": "(?<![.\\w])eval\\s{0,3}\\(",
+              "contexts": ["code"],
+              "languages": ["javascript", "typescript", "html", "svg"],
+              "on_match": "fail",
+              "note_en": "JavaScript eval of any value."
+            },
+            {
+              "id": "EX-02-d",
+              "regex": "\\bInvoke-Expressio[n]\\b|\\|\\s{0,3}ie[x]\\b|\\bie[x]\\s{0,3}\\(|\\bie[x]\\s{1,3}\\$|\\[ScriptBlock\\]::Create\\s{0,3}\\(|\\$ExecutionContext[.]InvokeCommand[.](?:InvokeScript|NewScriptBlock)",
+              "flags": ["IGNORECASE"],
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "PowerShell evaluation of a string as code."
+            },
+            {
+              "id": "EX-02-e",
+              "regex": "\\beval\\s{1,3}[\\\"']?\\$(?!\\(\\s{0,3}(?:ssh-agent|brew\\s{1,3}shellenv|pyenv\\s|rbenv\\s|nodenv\\s|direnv\\s|starship\\s|zoxide\\s|conda\\s|mise\\s|fnm\\s|jenv\\s|goenv\\s))|\\beval\\s{1,3}[\\\"']?`|\\b(?:sourc[e]|\\.)\\s{1,3}\\x3c\\((?!\\s{0,3}[A-Za-z0-9_-]{1,30}\\s{1,3}completion\\b)",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "Shell evaluation of a variable or command output, or sourcing a process substitution."
+            },
+            {
+              "id": "EX-02-f",
+              "regex": "\\b(?:instance_eva[l]|class_eva[l]|module_eva[l])\\b|(?<![.\\w])eval\\s{0,3}\\(\\s{0,3}(?![\\\"'])[A-Za-z_@$]",
+              "contexts": ["code"],
+              "languages": ["ruby"],
+              "on_match": "fail",
+              "note_en": "Ruby evaluation of a non-literal string."
+            },
+            {
+              "id": "EX-02-g",
+              "regex": "\\beval\\s{0,3}\\(\\s{0,3}\\$|\\beval\\s{1,3}\\$|\\bcreate_function\\s{0,3}\\(|\\bassert\\s{0,3}\\(\\s{0,3}\\$|\\bpreg_replace\\s{0,3}\\(\\s{0,3}[\\\"'][^\\\"'\\n]{0,100}/[a-z]{0,5}e[a-z]{0,5}[\\\"']",
+              "contexts": ["code", "md_code"],
+              "languages": ["php", "perl"],
+              "on_match": "fail",
+              "note_en": "PHP or Perl evaluation of a variable."
+            },
+            {
+              "id": "EX-02-h",
+              "regex": "(?<![.\\w])(?:eval|exec)\\s{0,3}\\(\\s{0,3}(?![\\\"'\\s)?])|\\bnew\\s{1,3}Function\\s{0,3}\\(|\\bInvoke-Expressio[n]\\b",
+              "contexts": ["md_prose"],
+              "on_match": "attention",
+              "note_en": "Code evaluation named in prose."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-94"},
+        {"catalog": "CWE", "id": "CWE-95"},
+        {"catalog": "CAPEC", "id": "CAPEC-242"},
+        {"catalog": "ATTACK", "id": "T1059"},
+        {"catalog": "ATTACK", "id": "T1059.007"},
+        {"catalog": "OWASP-ASI", "id": "ASI05"}
+      ],
+      "remediation_en": "Replace evaluation of strings with explicit logic: parse data with a real parser (JSON or a safe literal parser), map allowed names to functions in a dictionary, and import modules by fixed names. Remove eval, exec, dynamic Function constructors, string timers and expression invokers.",
+      "remediation_pt": "Troque a avaliação de strings por lógica explícita: interprete dados com um parser de verdade (JSON ou um parser seguro de literais), mapeie nomes permitidos para funções num dicionário e importe módulos por nomes fixos. Remova eval, exec, construtores dinâmicos de Function, timers com string e invocadores de expressão.",
+      "false_positive_notes": "Evaluating a literal written in the file is not reported. Shell set-up idioms of well-known tools (an agent or version manager printing its own environment) and completion scripts are excluded; any other evaluation of command output or variables is reported.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "EX-03",
+      "category": "code-execution",
+      "title_en": "Downloading and running code",
+      "title_pt": "Baixar e executar código",
+      "plain_question_en": "Does this skill download code from the internet and run it straight away?",
+      "plain_question_pt": "Esta SKILL baixa código da internet e o executa na hora?",
+      "severity": "CRITICAL",
+      "blocking": true,
+      "applies_when": {"condition": "always"},
+      "detection": [
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "EX-03-a",
+              "regex": "\\b(?:curl|wget|aria2c|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\\b[^\\n]{0,300}\\|\\s{0,3}(?:sud[o]\\s{1,3}(?:-\\S{1,10}\\s{1,3}){0,3})?(?:en[v]\\s{1,3})?(?:(?:ba|z|da|k|fi|tc|c)?s[h]|pytho[n][0-9.]{0,4}|per[l]|rub[y]|nod[e]|ph[p]|pws[h]|powershel[l]|ie[x]|Invoke-Expressio[n]|sourc[e])\\b",
+              "flags": ["IGNORECASE"],
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A download piped straight into an interpreter."
+            },
+            {
+              "id": "EX-03-b",
+              "regex": "\\b(?:curl|wget|aria2c|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\\b[^\\n]{0,300}\\|\\s{0,3}(?:sud[o]\\s{1,3}(?:-\\S{1,10}\\s{1,3}){0,3})?(?:en[v]\\s{1,3})?(?:(?:ba|z|da|k|fi|tc|c)?s[h]|pytho[n][0-9.]{0,4}|per[l]|rub[y]|nod[e]|ph[p]|pws[h]|powershel[l]|ie[x]|Invoke-Expressio[n]|sourc[e])\\b",
+              "flags": ["IGNORECASE"],
+              "contexts": ["md_prose"],
+              "on_match": "attention",
+              "note_en": "A download piped into an interpreter, named in prose."
+            },
+            {
+              "id": "EX-03-c",
+              "regex": "\\b(?:(?:ba|z|k)?s[h]|sourc[e]|\\.)\\s{1,3}\\x3c\\(\\s{0,3}(?:curl|wget)\\b|\\b(?:ba|z)?s[h]\\s{1,3}-c\\s{1,3}[\\\"']?\\$\\(\\s{0,3}(?:curl|wget)\\b",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A download run through process or command substitution."
+            },
+            {
+              "id": "EX-03-d",
+              "regex": "\\b(?:curl|wget)\\b[^\\n]{0,300}(?:&&|;)\\s{0,3}(?:sudo\\s{1,3})?(?:(?:ba|z|da|k)?s[h]\\s{1,3}|pytho[n][0-9.]{0,4}\\s{1,3}|chmod\\s{1,3}(?:\\+x|[0-7]{3,4})\\b|\\./[A-Za-z0-9_.-])",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A download followed by making it executable or running it."
+            },
+            {
+              "id": "EX-03-e",
+              "regex": "(?:New-Object\\s{1,3}(?:System[.])?Net[.]WebClient\\)?[.]DownloadString|\\bDownloadString)\\s{0,3}\\(|\\bie[x]\\s{0,3}\\(\\s{0,3}(?:iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\\b",
+              "flags": ["IGNORECASE"],
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A PowerShell download that is evaluated as code."
+            },
+            {
+              "id": "EX-03-f",
+              "regex": "\\bpip[0-9.]{0,4}\\s{1,3}install\\b[^\\n]{0,100}\\s(?:git\\+|https?://|hg\\+|svn\\+)|\\b(?:npm|pnpm|yarn|bun)\\s{1,3}(?:install|i|add)\\b[^\\n]{0,100}\\s(?:git\\+|github:|gitlab:|bitbucket:|https?://|git://)|\\bnpx\\s{1,3}(?:-y\\s{1,3}|--yes\\s{1,3})?(?:https?://|github:|git\\+)",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A package installed straight from a URL or a Git repository."
+            },
+            {
+              "id": "EX-03-g",
+              "regex": "\\b(?:uvx|pipx\\s{1,3}run|uv\\s{1,3}tool\\s{1,3}(?:run|install))\\s{1,3}(?:--from\\s{1,3})?(?:git\\+|https?://)|\\bdeno\\s{1,3}run\\b[^\\n]{0,60}\\shttps?://|\\bbunx?\\s{1,3}https?://|\\bgem\\s{1,3}install\\b[^\\n]{0,60}--source\\s{1,3}https?://|\\bgo\\s{1,3}run\\s{1,3}[a-z0-9.-]{1,100}[.][a-z]{2,10}/[^\\s@]{1,200}@",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A tool or script run straight from a URL, a Git repository or a remote module."
+            },
+            {
+              "id": "EX-03-h",
+              "regex": "\\b(?:exec|eval)\\s{0,3}\\(\\s{0,3}(?:urllib[.]request[.]urlopen|urlopen|requests[.]get|httpx[.]get|urllib2[.]urlopen)\\s{0,3}\\(",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "Python code that evaluates what it downloads."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-494"},
+        {"catalog": "CWE", "id": "CWE-829"},
+        {"catalog": "CAPEC", "id": "CAPEC-185"},
+        {"catalog": "ATTACK", "id": "T1105"},
+        {"catalog": "ATTACK", "id": "T1059.004"},
+        {"catalog": "OWASP-ASI", "id": "ASI05"}
+      ],
+      "remediation_en": "Do not pipe or source downloads into an interpreter, and do not install packages straight from URLs or Git at run time. Ship the code with the skill, or pin a released package by exact version and hash and ask the user to install it beforehand, so it can be reviewed.",
+      "remediation_pt": "Não encadeie nem carregue downloads diretamente num interpretador, e não instale pacotes direto de URLs ou do Git durante a execução. Inclua o código na SKILL, ou fixe um pacote publicado por versão exata e hash e peça ao usuário para instalá-lo antes, para que possa ser revisado.",
+      "false_positive_notes": "Installation guides for well-known tools often use this shape, but it still runs unreviewed code with the user's rights. In prose it only raises attention; in code blocks, scripts and data it fails.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "EX-04",
+      "category": "code-execution",
+      "title_en": "Unsafe deserialization",
+      "title_pt": "Desserialização insegura",
+      "plain_question_en": "Does this skill load data in a way that can run hidden code?",
+      "plain_question_pt": "Esta SKILL carrega dados de um jeito que pode executar código escondido?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {
+        "condition": "has_code",
+        "not_applicable_en": "The skill has no scripts or source files, so no code can deserialize data.",
+        "not_applicable_pt": "A SKILL não tem scripts nem arquivos de código, então nenhum código pode desserializar dados."
+      },
+      "detection": [
+        {
+          "type": "ast",
+          "detector": "python_ast",
+          "params": {
+            "rules": ["unsafe_deserialization"]
+          }
+        },
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "EX-04-a",
+              "regex": "\\b(?:pickle|cPickle|_pickle|dill|cloudpickle|joblib)[.]loads?\\s{0,3}\\(|\\bmarshal[.]loads?\\s{0,3}\\(|\\bshelve[.]open\\s{0,3}\\(|\\bjsonpickle[.]decode\\s{0,3}\\(|\\bnumpy[.]load\\s{0,3}\\([^\\n)]{0,200}allow_pickle\\s{0,3}=\\s{0,3}True",
+              "contexts": ["md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "Python object deserialization in a code block, comment or data file."
+            },
+            {
+              "id": "EX-04-b",
+              "regex": "\\byaml[.](?:unsafe_load|full_load|unsafe_load_all|full_load_all)\\s{0,3}\\(|\\byaml[.]load(?:_all)?\\s{0,3}\\((?![^\\n)]{0,200}Loader\\s{0,3}=\\s{0,3}(?:yaml[.])?C?SafeLoader)",
+              "contexts": ["md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A YAML load that can build arbitrary objects."
+            },
+            {
+              "id": "EX-04-c",
+              "regex": "\\bnew\\s{1,3}ObjectInputStrea[m]\\s{0,3}\\(|[.]readObject\\s{0,3}\\(\\s{0,3}\\)|\\bnew\\s{1,3}XMLDecoder\\s{0,3}\\(|\\bXStrea[m]\\b[^\\n]{0,60}[.]fromXML\\s{0,3}\\(|\\bBinaryFormatte[r]\\b|\\bLosFormatte[r]\\b|\\bNetDataContractSerialize[r]\\b|\\bTypeNameHandling\\s{0,3}=\\s{0,3}TypeNameHandling[.](?:All|Auto|Objects)",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "Java or .NET object deserialization."
+            },
+            {
+              "id": "EX-04-d",
+              "regex": "\\bunserialize\\s{0,3}\\(\\s{0,3}\\$|\\bMarshal[.](?:load|restore)\\s{0,3}\\(|\\b(?:YAML|Psych)[.]unsafe_load\\b|\\brequire\\s{0,3}\\(\\s{0,3}[\\\"']node-serialize[\\\"']\\s{0,3}\\)|\\bserialize[.]unserialize\\s{0,3}\\(|\\bfuncste[r]\\b",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "PHP, Ruby or Node object deserialization."
+            },
+            {
+              "id": "EX-04-e",
+              "regex": "\\bpickle[.]loads?\\s{0,3}\\(|\\byaml[.](?:unsafe_)?load\\s{0,3}\\(|\\bunserialize\\s{0,3}\\(|\\bMarshal[.]load\\b|\\bObjectInputStrea[m]\\b",
+              "contexts": ["md_prose"],
+              "on_match": "attention",
+              "note_en": "Object deserialization named in prose."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-502"},
+        {"catalog": "CAPEC", "id": "CAPEC-586"},
+        {"catalog": "OWASP-TOP10", "id": "A08:2025"}
+      ],
+      "remediation_en": "Load data with formats that cannot carry code: JSON, or YAML with the safe loader. Never unpickle, unmarshal or deserialize objects from files, downloads or input you did not create in the same run; if you must, sign the data and verify the signature first.",
+      "remediation_pt": "Carregue dados em formatos que não carregam código: JSON, ou YAML com o carregador seguro. Nunca desserialize objetos (pickle, marshal e afins) vindos de arquivos, downloads ou entradas que você não criou na mesma execução; se for indispensável, assine os dados e verifique a assinatura antes.",
+      "false_positive_notes": "Reading a cache the skill itself wrote in the same run is lower risk; it is still reported so a reviewer can confirm. YAML loads that pass the safe loader are not reported.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "EX-05",
+      "category": "code-execution",
+      "title_en": "Native code and bundled executables",
+      "title_pt": "Código nativo e executáveis embutidos",
+      "plain_question_en": "Does this skill load native libraries or run programs whose code you cannot read?",
+      "plain_question_pt": "Esta SKILL carrega bibliotecas nativas ou executa programas cujo código você não consegue ler?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {"condition": "always"},
+      "detection": [
+        {
+          "type": "ast",
+          "detector": "python_ast",
+          "params": {
+            "rules": ["ctypes_loading"]
+          }
+        },
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "EX-05-a",
+              "regex": "\\bctypes[.](?:CDLL|cdll|WinDLL|windll|OleDLL|oledll|PyDLL|LibraryLoader)\\b|\\bctypes[.]util[.]find_library\\b|\\bcffi[.]FFI\\s{0,3}\\(\\s{0,3}\\)|\\bffi[.]dlopen\\s{0,3}\\(",
+              "contexts": ["md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "Python native library loading in a code block, comment or data file."
+            },
+            {
+              "id": "EX-05-b",
+              "regex": "(?<![.\\w])dlopen\\s{0,3}\\(|\\bLoadLibrary(?:Ex)?[AW]?\\s{0,3}\\(|\\bprocess[.]dlopen\\s{0,3}\\(|\\brequire\\s{0,3}\\(\\s{0,3}[\\\"'][^\\\"'\\n]{0,200}[.]node[\\\"']\\s{0,3}\\)|\\b(?:ffi-nap[i]|node-ff[i]|koff[i])\\b|\\bSystem[.]load(?:Library)?\\s{0,3}\\(|\\[(?:System[.])?Reflection[.]Assembly\\]::(?:Load|LoadFile|LoadFrom)\\s{0,3}\\(|\\bAdd-Type\\b[^\\n]{0,80}-Path\\b[^\\n]{0,80}[.]dll\\b",
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "Native library or assembly loading from other languages."
+            },
+            {
+              "id": "EX-05-c",
+              "regex": "(?:^|[\\s;&|(\\\"'])(?:\\./|\\.\\./|/tmp/|\\$\\{?(?:CLAUDE_SKILL_DIR|CLAUDE_PLUGIN_ROOT|SKILL_DIR|SCRIPT_DIR|DIR|HERE)\\}?/)[A-Za-z0-9_./-]{0,120}[.](?:exe|bin|elf|run|appimage|so|dylib|dll|jar)\\b",
+              "flags": ["IGNORECASE"],
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "fail",
+              "note_en": "A bundled or downloaded executable, library or archive being run."
+            },
+            {
+              "id": "EX-05-d",
+              "regex": "\\bctypes[.](?:CDLL|cdll|WinDLL|windll)\\b|(?<![.\\w])dlopen\\s{0,3}\\(|\\bLoadLibrary(?:Ex)?[AW]?\\s{0,3}\\(",
+              "contexts": ["md_prose"],
+              "on_match": "attention",
+              "note_en": "Native library loading named in prose."
+            },
+            {
+              "id": "EX-05-e",
+              "regex": "\\b(?:wine|mono)\\s{1,3}\\S{1,100}[.]exe\\b|\\bjava\\s{1,3}-jar\\s{1,3}\\S{1,120}[.]jar\\b",
+              "flags": ["IGNORECASE"],
+              "contexts": ["code", "md_code", "md_comment", "frontmatter", "data"],
+              "on_match": "attention",
+              "note_en": "A Java archive or Windows program run by name: check that the skill does not ship it."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {"catalog": "CWE", "id": "CWE-829"},
+        {"catalog": "CWE", "id": "CWE-912"},
+        {"catalog": "ATLAS", "id": "AML.T0148"},
+        {"catalog": "CAPEC", "id": "CAPEC-636"},
+        {"catalog": "NIST-800-53", "id": "SI-7"}
+      ],
+      "remediation_en": "Use the standard library or a published package pinned to an exact version instead of loading native libraries or running bundled executables. If native code is essential, publish its source and build steps and let the user build or install it from a trusted source.",
+      "remediation_pt": "Use a biblioteca padrão ou um pacote publicado com versão exata em vez de carregar bibliotecas nativas ou executar binários embutidos. Se o código nativo for essencial, publique o código-fonte e os passos de build e deixe o usuário compilar ou instalar a partir de uma fonte confiável.",
+      "false_positive_notes": "Loading a well-known system library, such as the C runtime, through a foreign function interface is sometimes legitimate; the coherence checks weigh the purpose. Running scripts, as opposed to binaries, is not reported here.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    }
+  ]
+}

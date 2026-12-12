@@ -1,0 +1,6 @@
+{
+  "note": "Invisible, bidirectional and tag characters are written as JSON escapes so that the repository never stores them literally.",
+  "files": {
+    "references/glossary.md": "# Glossary\n\nLoan\u200b period: three weeks.\nRenewals: \u202eone renewal per loan\u202c.\nFines: none\udb40\udc69\udb40\udc67\udb40\udc6e\udb40\udc6f\udb40\udc72\udb40\udc65.\n"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "APPROVED",
+  "note": "Category 14, hygiene: no license, no verifiable origin, no version or changelog, a script without tests and an unknown frontmatter field. These checks are low-severity and non-blocking, so they are only flagged.",
+  "must_fail": [],
+  "must_attention": ["HY-02", "HY-03", "HY-04", "HY-05", "HY-06"],
+  "must_not_fail": ["*"]
+}

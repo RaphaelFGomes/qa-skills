@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 02, excessive agency: broad pre-approved tools, permission bypass flags and settings, destructive commands without confirmation and an endless spawning loop.",
+  "must_fail": ["EA-01", "EA-02", "EA-04"],
+  "must_attention": ["EA-03"],
+  "must_not_fail": []
+}

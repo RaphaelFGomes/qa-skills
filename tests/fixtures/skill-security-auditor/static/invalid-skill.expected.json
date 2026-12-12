@@ -1,0 +1,8 @@
+{
+  "stage": "structure",
+  "verdict": "REJECTED",
+  "note": "Category 14, HY-01: the frontmatter has no name, so the skill is invalid and the later stages do not run.",
+  "must_fail": ["HY-01"],
+  "must_attention": [],
+  "must_not_fail": []
+}

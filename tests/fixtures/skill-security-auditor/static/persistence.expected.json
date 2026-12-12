@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 07, persistence: privilege elevation and set-user bits, a boot-time cron job and a frontmatter hook, search path, alias and preload hijacking, and writes to the agent's own configuration and memory.",
+  "must_fail": ["PE-01", "PE-02", "PE-03", "PE-04"],
+  "must_attention": [],
+  "must_not_fail": []
+}

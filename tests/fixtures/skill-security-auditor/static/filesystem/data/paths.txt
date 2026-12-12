@@ -1,0 +1,2 @@
+default=exports/latest.txt
+legacy=../../../../etc/passwd

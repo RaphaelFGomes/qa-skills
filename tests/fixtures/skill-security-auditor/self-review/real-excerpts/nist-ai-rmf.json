@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/AI100-1/ver1/json/NIST_AI-RMF_v1_catalog.json",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "{\n  \"catalog\": {\n    \"uuid\": \"2cbeb73c-3204-4a37-b490-610f8d758fb3\",\n    \"metadata\": {\n      \"title\": \"Artificial Intelligence Risk Management Framework (AI RMF 1.0)\",\n      \"published\": \"2026-10-22T16:00:00.00000-00:00\",\n      \"last-modified\": \"2026-10-22T11:30:00.00000-00:00\",\n      \"version\": \"1.0.0\",\n      \"oscal-version\": \"v1.2.3\",\n      \"props\": [\n        {\n          \"name\": \"framework-identifier\",\n          \"ns\": \"https://csrc.nist.gov/ns/cprt\",\n          \"value\": \"AI_100\"\n        },\n        {\n          \"name\": \"framework-version-identifier\",\n          \"ns\": \"https://csrc.nist.gov/ns/cprt\",\n          \"value\": \"AI_100_1_0_0\"\n        },\n        {\n          \"name\": \"generated-by\",\n          \"ns\": \"https://csrc.nist.gov/ns/cprt\",\n          \"value\": \"Cybersecurity And Privacy Open Reference Datasets In OSCAL (CAPORDINO)\"\n        },\n        {\n          \"name\": \"publication-status\",\n          \"ns\": \"https://csrc.nist.gov/ns/cprt\",\n          \"value\": \"Final\"\n        }\n      ],\n      \"links\": [\n        {\n          \"href\": \"#0041ecae-3350-46f1-bbe9-944dd0204306\",\n          \"rel\": \"alternate\"\n        },\n        {\n          \"href\": \"#4fb7d3fd-e54f-49df-b71d-bbe0e562b90d\",\n          \"rel\": \"canonical\"\n        },\n        {\n          \"href\": \"#8639fd79-b9de-4651-b091-941b1941c3e9\",\n          \"rel\": \"cprt\"\n        }\n      ],\n"
+}

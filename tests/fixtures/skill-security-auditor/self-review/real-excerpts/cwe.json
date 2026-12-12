@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/CWE-CAPEC/REST-API-wg/main/json_repo/v2/cwev.json",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "{\"ContentVersion\":\"5.0\",\"ContentDate\":\"2026-10-28\",\"TotalWeaknesses\":984,\"TotalCategories\":431,\"TotalViews\":62}"
+}

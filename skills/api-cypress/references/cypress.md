@@ -1,6 +1,6 @@
 # Cypress API tests — version notes, default architecture and idioms
 
-Written for **Cypress 16.5** (the latest stable release, 2026-12-01; Node 22, 24 or 26+). Read the
+Written for **Cypress 16.5** (latest stable release 16.5.1, 2026-12-08; Node 22, 24 or 26+). Read the
 version notes first: the repo may be on an older release, and generated code must run on the
 version it has installed.
 
@@ -67,8 +67,10 @@ cypress/
 
 ## Greenfield setup
 
-Install: `npm install --save-dev cypress typescript @types/node` (or the repo's package manager).
-Cypress 15+ needs TypeScript 5.0 or later.
+Install the versions this reference was checked against, pinned to exact versions (for a newer
+release, read the version notes and pin that one the same way), or with the repo's package manager:
+`npm install --save-dev --save-exact cypress@16.5.1 typescript@7.0.2 @types/node@26.6.12`.
+Cypress 15+ needs TypeScript 5.0 or later; 7.x is supported since 15.19.
 
 ```ts
 // cypress.api.config.ts
@@ -104,7 +106,7 @@ export default defineConfig({
 }
 ```
 
-- Run with `npx cypress run --config-file cypress.api.config.ts`. Add the scripts
+- Run with `npx --no-install cypress run --config-file cypress.api.config.ts`. Add the scripts
   `"test:api": "cypress run --config-file cypress.api.config.ts"` and
   `"test:api:open": "cypress open --config-file cypress.api.config.ts"`.
 - Secrets go in `cypress.env.json` locally and in `CYPRESS_*` variables in CI; read them with
@@ -645,8 +647,8 @@ pollApi(() => cy.getBook(id), (res) => res.body.genre === 'reference', {
 
 ## Verify
 
-- Type-check: the repo's command, or `npx tsc --noEmit -p cypress/tsconfig.json`.
-- Run one spec: `npx cypress run --config-file cypress.api.config.ts --spec <path>`, with the repo's
+- Type-check: the repo's command, or `npx --no-install tsc --noEmit -p cypress/tsconfig.json`.
+- Run one spec: `npx --no-install cypress run --config-file cypress.api.config.ts --spec <path>`, with the repo's
   `--expose` values and `CYPRESS_*` secrets from the environment (see `package.json` scripts and
   the CI config).
 - On failure, read the assertion message and the `api` lines in the command log: each shows the

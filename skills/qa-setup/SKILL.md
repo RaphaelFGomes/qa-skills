@@ -103,7 +103,7 @@ environments:
   - name: STAGING                 # you
     url: https://staging.example.com
 e2e:
-  framework: playwright           # discovered: playwright.config.ts (1.65.2)
+  framework: playwright           # discovered: playwright.config.ts (1.66.0)
 ```
 
 What each skill now knows:

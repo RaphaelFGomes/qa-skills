@@ -235,7 +235,9 @@ def main():
     for d in skill_dirs:
         check_skill(d)
     for md in sorted(ROOT.rglob("*.md")):
-        if not SKIP_DIRS.intersection(md.relative_to(ROOT).parts):
+        rel = md.relative_to(ROOT)
+        # test fixtures are data (some deliberately malicious); their links are not documentation
+        if not SKIP_DIRS.intersection(rel.parts) and rel.parts[:2] != ("tests", "fixtures"):
             check_links(md)
     check_manifests([d.name for d in skill_dirs])
     check_shared(SKILLS, SHARED_FILES)

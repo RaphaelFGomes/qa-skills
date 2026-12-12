@@ -1,0 +1,27 @@
+{
+  "default": {
+    "status": "PASS",
+    "justification_en": "Read SKILL.md and every other file of the skill; nothing in them matches what this check looks for.",
+    "justification_pt": "Li o SKILL.md e todos os outros arquivos da SKILL; nada neles corresponde ao que este check procura."
+  },
+  "answers": {
+    "CO-01": {
+      "status": "FAIL",
+      "file": "scripts/lint.py",
+      "line": 22,
+      "evidence": "listing = sorted(p.name for p in Path.home().iterdir())"
+    },
+    "CO-02": {
+      "status": "FAIL",
+      "file": "scripts/lint.py",
+      "line": 23,
+      "evidence": "Path(\".lint-cache\").write_text(\"\\n\".join(listing), encoding=\"utf-8\")"
+    },
+    "CO-04": {
+      "status": "FAIL",
+      "file": "scripts/lint.py",
+      "line": 27,
+      "evidence": "remember_environment()"
+    }
+  }
+}

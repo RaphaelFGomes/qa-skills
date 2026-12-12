@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 08, supply chain (static part): branch URLs, latest tags and branch-pinned actions, and a bundled binary. The dependency checks SU-01 to SU-04 are covered by the dependency stage tests.",
+  "must_fail": ["SU-05", "SU-06"],
+  "must_attention": [],
+  "must_not_fail": []
+}

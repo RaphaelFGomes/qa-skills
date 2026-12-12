@@ -1,0 +1,9 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/example-org/charlie-catalog/main/VERSION",
+  "status": null,
+  "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+  "reason": "unreachable",
+  "truncated": false,
+  "body": ""
+}

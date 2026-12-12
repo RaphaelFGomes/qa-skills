@@ -1,0 +1,13 @@
+{
+  "note": "A word with a Cyrillic letter that looks Latin, and a large image asset; both are generated at test time.",
+  "files": {
+    "references/desk.md": "# Desk\n\nPay fines at the c\u0430talogue desk.\n"
+  },
+  "bytes": {
+    "assets/card-scan.png": {
+      "hex": "89504e470d0a1a0a",
+      "fill": "00",
+      "size": 1100000
+    }
+  }
+}

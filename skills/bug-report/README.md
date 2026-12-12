@@ -47,6 +47,12 @@ Nothing is created before you pick **Looks good** on the preview. Credentials al
 the CLI's own login or the MCP server; you never paste a token into the chat. What was verified
 for each tracker, and what was not, is in [references/trackers.md](references/trackers.md).
 
+**Network.** The skill contacts only the tracker you file to, through that tracker's MCP server or
+CLI: for example `api.github.com`, `gitlab.com` or your GitLab host, `dev.azure.com`, or Jira
+through Atlassian's MCP server at `mcp.atlassian.com`. It sends the title, body and fields you
+approved in the preview, and reads back the new item's link. The tracker notes are shared with
+test-suite-export and also describe Qase's API (`api.qase.io`), which this skill does not use.
+
 ## Optional: sprint and parent epic
 
 Off unless you configure them (or ask in your message), and used only where the tracker supports

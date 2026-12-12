@@ -1,0 +1,9 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/example-org/foxtrot-catalog/main/README.md",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "body": "# Foxtrot\n\nThe next release is planned for next year.\n"
+}

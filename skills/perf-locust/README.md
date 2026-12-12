@@ -84,8 +84,8 @@ load:
 
 ## Requirements
 
-- Locust installed (`pip install locust`; the current release needs Python 3.11 or newer). The
-  skill never installs it for you.
+- Locust installed (`pip install "locust==2.48.0"`; the current release needs Python 3.11 or
+  newer). The skill never installs it for you.
 - Python 3.9+ for the bundled parser and report script. Without it, the skill falls back to a
   manual summary and says so ([references/manual-fallback.md](references/manual-fallback.md)).
 - A reachable target and, if it needs authentication, the credential in an environment variable.

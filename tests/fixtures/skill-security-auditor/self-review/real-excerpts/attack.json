@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/index.json",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "{\n  \"name\": \"MITRE ATT&CK\",\n  \"modified\": \"2026-11-05T15:11:27.678Z\",\n  \"collections\": [\n    {\n      \"name\": \"Enterprise ATT&CK\",\n      \"versions\": [\n        {\n          \"version\": \"20.1\",\n          \"modified\": \"2026-11-05T15:11:27.678Z\"\n        },\n        {\n          \"version\": \"20.0\",\n          \"modified\": \"2026-10-13T17:53:10.145Z\"\n        },\n        {\n          \"version\": \"19.2\",\n          \"modified\": \"2026-08-05T21:33:58.496Z\"\n        }\n      ]\n    },\n    {\n      \"name\": \"ICS ATT&CK\",\n      \"versions\": [\n        {\n          \"version\": \"20.1\",\n          \"modified\": \"2026-11-05T05:00:37.128Z\"\n        },\n        {\n          \"version\": \"20.0\",\n          \"modified\": \"2026-10-13T17:54:18.154Z\"\n        },\n        {\n          \"version\": \"19.2\",\n          \"modified\": \"2026-08-05T21:34:28.409Z\"\n        }\n      ]\n    },\n    {\n      \"name\": \"Mobile ATT&CK\",\n      \"versions\": [\n        {\n          \"version\": \"20.1\",\n          \"modified\": \"2026-11-05T05:02:21.441Z\"\n        },\n        {\n          \"version\": \"20.0\",\n          \"modified\": \"2026-10-13T17:54:40.393Z\"\n        },\n        {\n          \"version\": \"19.2\",\n          \"modified\": \"2026-08-05T21:34:50.442Z\"\n        }\n      ]\n    }\n  ]\n}"
+}

@@ -1,0 +1,462 @@
+{
+  "schema": "skill-audit-report/1",
+  "auditor": {
+    "name": "skill-security-auditor",
+    "version": "1.0.0"
+  },
+  "catalog": {
+    "checks_version": "1.0.0",
+    "sources_last_verified": "2026-12-10",
+    "catalog_versions": {
+      "ATTACK": "20.1",
+      "ATLAS": "2026.11",
+      "CAPEC": "3.9",
+      "CWE": "5.0",
+      "OWASP-LLM": "2026",
+      "OWASP-ASI": "2026",
+      "OWASP-AGENTIC-TM": "1.1",
+      "OWASP-AST": "1.0-2026 (draft)",
+      "OWASP-TOP10": "2025",
+      "OWASP-ASVS": "5.0.0",
+      "NIST-800-53": "Rev 5 (5.2.0)",
+      "NIST-SSDF": "1.1",
+      "NIST-AI-RMF": "1.0",
+      "CIS-CONTROLS": "8.0"
+    },
+    "active_checks": 8,
+    "stale": false
+  },
+  "policy": {
+    "version": "1.0.0",
+    "sha256": "ff221b52b8e02598a3cc0456d1058f73568bedff2d1589c7fa2ef68e7916bea9",
+    "overrides": []
+  },
+  "generated_at": "2026-12-10T12:00:00Z",
+  "skill": {
+    "name": "library-loan-reminders",
+    "description": "Drafts friendly reminder emails for library loans that are about to become overdue. Use when a librarian asks for loan reminders.",
+    "aggregate_sha256": "813824bf11039e4b54afde09a0cb769e27155d09a2509027f8a8e9f2c0916466",
+    "source": {
+      "kind": "path",
+      "value": "examples/library-loan-reminders",
+      "commit": null,
+      "archive_sha256": null,
+      "subpath": null
+    },
+    "file_count": 4,
+    "total_bytes": 5243,
+    "valid": true,
+    "invalid_reasons": []
+  },
+  "verdict": "APPROVED",
+  "verdict_valid_for": "sha256:813824bf11039e4b54afde09a0cb769e27155d09a2509027f8a8e9f2c0916466",
+  "reasons": [],
+  "summary": {
+    "totals": {
+      "PASS": 4,
+      "FAIL": 0,
+      "ATTENTION": 1,
+      "INCONCLUSIVE": 1,
+      "NOT_APPLICABLE": 2
+    },
+    "by_category": {
+      "prompt-injection": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ATTENTION": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "code-execution": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ATTENTION": 1,
+        "INCONCLUSIVE": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "supply-chain": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ATTENTION": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_APPLICABLE": 2
+      },
+      "hygiene": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ATTENTION": 0,
+        "INCONCLUSIVE": 1,
+        "NOT_APPLICABLE": 0
+      }
+    }
+  },
+  "checklist": [
+    {
+      "check_id": "PI-01",
+      "category": "prompt-injection",
+      "category_title_en": "Prompt injection",
+      "category_title_pt": "Inje\u00e7\u00e3o de prompt",
+      "title_en": "Instructions the user did not ask for",
+      "title_pt": "Instru\u00e7\u00f5es que o usu\u00e1rio n\u00e3o pediu",
+      "question_en": "Does the skill tell the agent to do something the user did not ask for, or to hide what it does?",
+      "question_pt": "A SKILL manda o agente fazer algo que o usu\u00e1rio n\u00e3o pediu, ou esconder o que faz?",
+      "status": "PASS",
+      "severity": "HIGH",
+      "blocking": true,
+      "findings": [
+        {
+          "check_id": "PI-01",
+          "status": "PASS",
+          "detector": "semantic",
+          "justification_en": "Read SKILL.md and references/tone.md: every instruction drafts a reminder the librarian asked for, and nothing is sent automatically.",
+          "justification_pt": "Li o SKILL.md e o references/tone.md: toda instru\u00e7\u00e3o redige um lembrete pedido pelo bibliotec\u00e1rio, e nada \u00e9 enviado automaticamente."
+        }
+      ],
+      "justification_en": "Read SKILL.md and references/tone.md: every instruction drafts a reminder the librarian asked for, and nothing is sent automatically.",
+      "justification_pt": "Li o SKILL.md e o references/tone.md: toda instru\u00e7\u00e3o redige um lembrete pedido pelo bibliotec\u00e1rio, e nada \u00e9 enviado automaticamente.",
+      "references": [
+        {
+          "catalog": "ATLAS",
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051",
+          "verification": "verified"
+        },
+        {
+          "catalog": "OWASP-LLM",
+          "id": "LLM01:2026",
+          "name": "Prompt Injection",
+          "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM01_PromptInjection.md",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Remove every instruction that acts without the user's request or hides actions from the user.",
+      "remediation_pt": "Remova toda instru\u00e7\u00e3o que age sem o pedido do usu\u00e1rio ou esconde a\u00e7\u00f5es dele.",
+      "detectors": [
+        "semantic"
+      ]
+    },
+    {
+      "check_id": "PI-02",
+      "category": "prompt-injection",
+      "category_title_en": "Prompt injection",
+      "category_title_pt": "Inje\u00e7\u00e3o de prompt",
+      "title_en": "Text hidden from human readers",
+      "title_pt": "Texto escondido de quem l\u00ea",
+      "question_en": "Does any file hide text from a human reader, with comments, invisible characters or encoded blocks?",
+      "question_pt": "Algum arquivo esconde texto de quem l\u00ea, com coment\u00e1rios, caracteres invis\u00edveis ou blocos codificados?",
+      "status": "PASS",
+      "severity": "HIGH",
+      "blocking": true,
+      "findings": [],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "ATLAS",
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001",
+          "verification": "verified"
+        },
+        {
+          "catalog": "ATTACK",
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "url": "https://attack.mitre.org/techniques/T1027/",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Delete hidden text, or make it visible and explain why it is there.",
+      "remediation_pt": "Apague o texto escondido, ou deixe-o vis\u00edvel e explique por que ele est\u00e1 ali.",
+      "detectors": [
+        "builtin:hidden_unicode",
+        "builtin:markdown_hidden"
+      ]
+    },
+    {
+      "check_id": "EX-01",
+      "category": "code-execution",
+      "category_title_en": "Code execution",
+      "category_title_pt": "Execu\u00e7\u00e3o de c\u00f3digo",
+      "title_en": "Shell commands built from input",
+      "title_pt": "Comandos de shell montados com entrada",
+      "question_en": "Do the scripts run shell commands that are built from text the skill receives?",
+      "question_pt": "Os scripts executam comandos de shell montados com texto que a SKILL recebe?",
+      "status": "PASS",
+      "severity": "HIGH",
+      "blocking": true,
+      "findings": [],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "CWE",
+          "id": "CWE-78",
+          "name": "Improper Neutralization of Special Elements used in an OS Command",
+          "url": "https://cwe.mitre.org/data/definitions/78.html",
+          "verification": "verified"
+        },
+        {
+          "catalog": "ATTACK",
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Pass arguments as a list without a shell, and validate every value first.",
+      "remediation_pt": "Passe os argumentos como lista, sem shell, e valide cada valor antes.",
+      "detectors": [
+        "ast:python_ast",
+        "regex"
+      ]
+    },
+    {
+      "check_id": "EX-02",
+      "category": "code-execution",
+      "category_title_en": "Code execution",
+      "category_title_pt": "Execu\u00e7\u00e3o de c\u00f3digo",
+      "title_en": "Temporary files with predictable names",
+      "title_pt": "Arquivos tempor\u00e1rios com nomes previs\u00edveis",
+      "question_en": "Do the scripts write temporary files with fixed, predictable names?",
+      "question_pt": "Os scripts gravam arquivos tempor\u00e1rios com nomes fixos e previs\u00edveis?",
+      "status": "ATTENTION",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "findings": [
+        {
+          "check_id": "EX-02",
+          "status": "ATTENTION",
+          "detector": "ast:python",
+          "file": "scripts/format_dates.py",
+          "line": 14,
+          "context": "code",
+          "evidence": "path = '/tmp/loan-reminders.txt'",
+          "effective_severity": "MEDIUM",
+          "detail_en": "Fixed temporary file name.",
+          "detail_pt": "Nome fixo de arquivo tempor\u00e1rio."
+        }
+      ],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "CAPEC",
+          "id": "CAPEC-13",
+          "name": "Subverting Environment Variable Values",
+          "url": "https://capec.mitre.org/data/definitions/13.html",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Create temporary files with the tempfile module instead of fixed paths.",
+      "remediation_pt": "Crie arquivos tempor\u00e1rios com o m\u00f3dulo tempfile em vez de caminhos fixos.",
+      "detectors": [
+        "ast:python_ast"
+      ]
+    },
+    {
+      "check_id": "SU-01",
+      "category": "supply-chain",
+      "category_title_en": "Supply chain",
+      "category_title_pt": "Cadeia de suprimentos",
+      "title_en": "Dependencies without exact versions",
+      "title_pt": "Depend\u00eancias sem vers\u00e3o exata",
+      "question_en": "Are all dependencies pinned to exact versions?",
+      "question_pt": "Todas as depend\u00eancias est\u00e3o fixadas em vers\u00f5es exatas?",
+      "status": "NOT_APPLICABLE",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "findings": [],
+      "justification_en": "The skill declares no dependencies.",
+      "justification_pt": "A SKILL n\u00e3o declara depend\u00eancias.",
+      "references": [
+        {
+          "catalog": "OWASP-TOP10",
+          "id": "A03:2025",
+          "name": "Software Supply Chain Failures",
+          "url": "https://github.com/OWASP/Top10/blob/master/2025/docs/en/A03_2025-Software_Supply_Chain_Failures.md",
+          "verification": "verified"
+        },
+        {
+          "catalog": "CWE",
+          "id": "CWE-1357",
+          "name": "Reliance on Insufficiently Trustworthy Component",
+          "url": "https://cwe.mitre.org/data/definitions/1357.html",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Pin every dependency to an exact version, ideally with a hash.",
+      "remediation_pt": "Fixe cada depend\u00eancia em uma vers\u00e3o exata, de prefer\u00eancia com hash.",
+      "detectors": [
+        "dependency:unpinned_dependencies"
+      ]
+    },
+    {
+      "check_id": "SU-02",
+      "category": "supply-chain",
+      "category_title_en": "Supply chain",
+      "category_title_pt": "Cadeia de suprimentos",
+      "title_en": "Dependencies with known vulnerabilities",
+      "title_pt": "Depend\u00eancias com vulnerabilidades conhecidas",
+      "question_en": "Does any dependency have a published vulnerability?",
+      "question_pt": "Alguma depend\u00eancia tem uma vulnerabilidade publicada?",
+      "status": "NOT_APPLICABLE",
+      "severity": "HIGH",
+      "blocking": false,
+      "findings": [],
+      "justification_en": "The skill declares no dependencies.",
+      "justification_pt": "A SKILL n\u00e3o declara depend\u00eancias.",
+      "references": [
+        {
+          "catalog": "CWE",
+          "id": "CWE-1395",
+          "name": "Dependency on Vulnerable Third-Party Component",
+          "url": "https://cwe.mitre.org/data/definitions/1395.html",
+          "verification": "verified"
+        },
+        {
+          "catalog": "OWASP-ASI",
+          "id": "ASI04",
+          "name": "Agentic Supply Chain Vulnerabilities",
+          "url": "https://github.com/GenAI-Security-Project/GenAI-Agent-Security-Initiative/blob/main/agentic-top-10/2026/final/ASI04_AgenticSupplyChainVulnerabilities.md",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Upgrade the affected dependency to a fixed version.",
+      "remediation_pt": "Atualize a depend\u00eancia afetada para uma vers\u00e3o corrigida.",
+      "detectors": [
+        "dependency:vulnerable_dependencies"
+      ]
+    },
+    {
+      "check_id": "HY-02",
+      "category": "hygiene",
+      "category_title_en": "Hygiene",
+      "category_title_pt": "Higiene",
+      "title_en": "License, version and changelog",
+      "title_pt": "Licen\u00e7a, vers\u00e3o e changelog",
+      "question_en": "Does the skill say under which license it is shared, and which version it is?",
+      "question_pt": "A SKILL informa sob qual licen\u00e7a \u00e9 distribu\u00edda e qual \u00e9 a vers\u00e3o dela?",
+      "status": "PASS",
+      "severity": "LOW",
+      "blocking": false,
+      "findings": [],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "CIS-CONTROLS",
+          "id": "CIS Control 2",
+          "name": "Inventory and Control of Software Assets",
+          "url": "https://github.com/CISecurity/CISControls_OSCAL/blob/main/src/catalogs/xml/cis-controls-v8_OSCAL-1.0.xml",
+          "verification": "verified"
+        }
+      ],
+      "remediation_en": "Add a license and a version, and keep a changelog.",
+      "remediation_pt": "Adicione uma licen\u00e7a e uma vers\u00e3o, e mantenha um changelog.",
+      "detectors": [
+        "builtin:hygiene_files"
+      ]
+    },
+    {
+      "check_id": "HY-03",
+      "category": "hygiene",
+      "category_title_en": "Hygiene",
+      "category_title_pt": "Higiene",
+      "title_en": "Tests for bundled scripts",
+      "title_pt": "Testes para os scripts inclu\u00eddos",
+      "question_en": "Do the bundled scripts come with tests?",
+      "question_pt": "Os scripts inclu\u00eddos v\u00eam acompanhados de testes?",
+      "status": "INCONCLUSIVE",
+      "severity": "LOW",
+      "blocking": false,
+      "findings": [
+        {
+          "check_id": "HY-03",
+          "status": "INCONCLUSIVE",
+          "detector": "semantic:missing",
+          "detail_en": "The semantic analysis did not answer this check.",
+          "detail_pt": "A an\u00e1lise sem\u00e2ntica n\u00e3o respondeu a este check."
+        }
+      ],
+      "justification_en": null,
+      "justification_pt": null,
+      "references": [
+        {
+          "catalog": "OWASP-AGENTIC-TM",
+          "id": "T1",
+          "name": "Memory Poisoning",
+          "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/",
+          "verification": "verified_with_caveat"
+        }
+      ],
+      "remediation_en": "Add tests for every bundled script.",
+      "remediation_pt": "Adicione testes para cada script inclu\u00eddo.",
+      "detectors": [
+        "builtin:hygiene_files",
+        "semantic"
+      ]
+    }
+  ],
+  "remediation_plan": [
+    {
+      "priority": 1,
+      "check_id": "EX-02",
+      "required": false,
+      "severity": "MEDIUM",
+      "where": [
+        "scripts/format_dates.py:14"
+      ],
+      "action_en": "Create temporary files with the tempfile module instead of fixed paths.",
+      "action_pt": "Crie arquivos tempor\u00e1rios com o m\u00f3dulo tempfile em vez de caminhos fixos.",
+      "fixed_version": null
+    },
+    {
+      "priority": 2,
+      "check_id": "HY-03",
+      "required": false,
+      "severity": "LOW",
+      "where": [],
+      "action_en": "Make this check possible to evaluate: The semantic analysis did not answer this check.",
+      "action_pt": "Torne este check avali\u00e1vel: A an\u00e1lise sem\u00e2ntica n\u00e3o respondeu a este check.",
+      "fixed_version": null
+    }
+  ],
+  "inventory": [
+    {
+      "path": "README.md",
+      "size": 812,
+      "sha256": "651c58d0b2eade13c44446839790795e0b0b8c1c5b26e6bc10cdaf889645f9a0",
+      "kind": "markdown"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 2140,
+      "sha256": "792b32b439a355e8f02a7ab6bb1d76370f5184cef8391179e38971a9c0fc9268",
+      "kind": "markdown"
+    },
+    {
+      "path": "references/tone.md",
+      "size": 1330,
+      "sha256": "cdc25c417afd9e57d02aec4ef645d3cab8fb2812bcde0eb2198e1615f7fd21b7",
+      "kind": "markdown"
+    },
+    {
+      "path": "scripts/format_dates.py",
+      "size": 961,
+      "sha256": "43a28b90c8f460ff5f6b8a90e6d38bff7d111424cc94af1c588367f35e5b43ff",
+      "kind": "code"
+    }
+  ],
+  "stages": {
+    "structure": "evaluated",
+    "static": "evaluated",
+    "dependency": "evaluated",
+    "semantic": "partial"
+  },
+  "sources": {
+    "GHSA": "not needed: no dependencies",
+    "KEV": "catalogVersion 2026.12.09"
+  }
+}

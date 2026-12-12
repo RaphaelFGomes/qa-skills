@@ -1,0 +1,9 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/example-org/alpha-catalog/main/index.json",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "body": "{\n  \"name\": \"Alpha\",\n  \"versions\": [\n    {\n      \"version\": \"4.1\",\n      \"released\": \"2026-10-01T09:00:00Z\"\n    },\n    {\n      \"version\": \"4.2\",\n      \"released\": \"2026-12-01T09:00:00Z\"\n    },\n    {\n      \"version\": \"3.9\",\n      \"released\": \"2026-01-20T09:00:00Z\"\n    }\n  ]\n}"
+}

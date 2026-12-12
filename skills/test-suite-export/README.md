@@ -49,6 +49,12 @@ you pick **Looks good** on the preview, and a failure is reported as a failure w
 was not created. Details: [references/trackers.md](references/trackers.md),
 [references/import-formats.md](references/import-formats.md).
 
+**Network.** Only the target you pick is contacted: Azure DevOps (`dev.azure.com`) through its MCP
+server, or Qase's REST API (`api.qase.io`) with `curl`. It sends the suite and the cases shown in
+the preview; the token stays in its environment variable. CSV and Markdown files are written to
+disk and sent nowhere. The tracker notes are shared with bug-report and also describe Atlassian's
+MCP server for Jira (`mcp.atlassian.com`), which this skill does not use.
+
 ## How the steps are written
 
 The mindmap rarely has steps, so the skill writes them from the mindmap, your requirement, your

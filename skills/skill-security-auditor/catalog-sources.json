@@ -1,0 +1,211 @@
+{
+  "schema": "catalog-sources/1",
+  "last_verified": "2026-12-10",
+  "review_interval_days": 90,
+  "note": "Versions and sources were confirmed in the catalog owners' official data on GitHub. The catalog websites are listed for humans; the auditor never needs them at run time. Entries that could not be verified from an official source are listed under 'not_verified' and are never cited by checks.",
+  "catalogs": [
+    {
+      "key": "ATTACK",
+      "name": "MITRE ATT&CK (Enterprise)",
+      "version": "20.1",
+      "release_date": "2026-11-05",
+      "website": "https://attack.mitre.org/",
+      "official_data": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/index.json",
+      "version_check": { "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/index.json", "kind": "json", "hint": "Newest version of the Enterprise ATT&CK collection in the index, with its modified date.", "json_path": ["collections", {"key": "name", "contains": "Enterprise"}, "versions", "*"], "version_field": "version", "date_field": "modified", "select": "max" },
+      "used_for": "Adversary techniques a malicious skill could perform (execution, persistence, credential access, exfiltration, defense impairment)."
+    },
+    {
+      "key": "ATLAS",
+      "name": "MITRE ATLAS",
+      "version": "2026.11",
+      "release_date": "2026-11-27",
+      "website": "https://atlas.mitre.org/",
+      "official_data": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/manifest.yaml",
+      "version_check": { "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/manifest.yaml", "kind": "text", "hint": "Newest release in the manifest, with its release-date (data in dist/v6/ATLAS-<release>.yaml; dist/ATLAS.yaml on main is a deprecated 5.6.0 copy).", "regex": "^- release: '?(?P<version>[0-9]{4}\\.[0-9]{1,2}(?:\\.[0-9]+)?)'?[ \\t]*\\r?\\n[ \\t]+release-date: '?(?P<date>[0-9]{4}-[0-9]{2}-[0-9]{2})'?", "flags": ["MULTILINE"], "select": "max" },
+      "used_for": "Attacks specific to AI systems and agents: prompt injection (direct, indirect, triggered), agent configuration tampering, exfiltration through agent tools."
+    },
+    {
+      "key": "CAPEC",
+      "name": "MITRE CAPEC",
+      "version": "3.9",
+      "release_date": "2023-01-30",
+      "website": "https://capec.mitre.org/",
+      "official_data": "https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json",
+      "version_check": { "url": "https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json", "kind": "text", "hint": "x_capec_version of the objects at the start of the STIX bundle (about 4.5 MB, so only the first 64 KB are read); mitre/cti may lag behind capec.mitre.org.", "regex": "\"x_capec_version\"\\s*:\\s*\"(?P<version>[0-9]+(?:\\.[0-9]+)*)\"", "select": "max", "max_bytes": 65536 },
+      "used_for": "Attack patterns (command and code injection, path traversal, malicious downloads, encoding tricks).",
+      "notes": "mitre/cti ships CAPEC 3.9; newer CAPEC releases may exist on capec.mitre.org, which is not reachable from every environment."
+    },
+    {
+      "key": "CWE",
+      "name": "MITRE CWE",
+      "version": "5.0",
+      "release_date": "2026-10-28",
+      "website": "https://cwe.mitre.org/",
+      "official_data": "https://raw.githubusercontent.com/CWE-CAPEC/REST-API-wg/main/json_repo/v2/cwe.json",
+      "version_check": { "url": "https://raw.githubusercontent.com/CWE-CAPEC/REST-API-wg/main/json_repo/v2/cwev.json", "kind": "json", "hint": "ContentVersion and ContentDate of the small version file next to json_repo/v2/cwe.json (the full catalogue is about 13 MB; json_repo/cwe.json is an older 4.20 copy).", "json_path": [], "version_field": "ContentVersion", "date_field": "ContentDate", "select": "first" },
+      "used_for": "Weakness types behind each finding.",
+      "notes": "CWE Top 25 latest list: 2025 (CWE view 1435)."
+    },
+    {
+      "key": "OWASP-LLM",
+      "name": "OWASP Top 10 for LLM Applications",
+      "version": "2026",
+      "release_date": "2026-08-04",
+      "website": "https://genai.owasp.org/",
+      "official_data": "https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/README.md",
+      "version_check": { "url": "https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/README.md", "kind": "text", "hint": "The 'Current release: <year> - published <date>' banner at the top of the README.", "regex": "Current release:\\s*(?P<version>20[0-9]{2})\\b[^\\n]{0,20}?published (?P<date>[A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})", "select": "first" },
+      "used_for": "LLM application risks: prompt injection, sensitive information disclosure, excessive agency, supply chain, unbounded consumption, improper output handling.",
+      "notes": "The GenAI-Security-Project GitHub organisation is the current home of the OWASP GenAI Security Project; the OWASP project repository links to it. IDs were renumbered in 2026: cite them with the year (for example LLM03:2026)."
+    },
+    {
+      "key": "OWASP-ASI",
+      "name": "OWASP Top 10 for Agentic Applications",
+      "version": "2026",
+      "release_date": "2025-12-10",
+      "website": "https://genai.owasp.org/",
+      "official_data": "https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-Agent-Security-Initiative/main/agentic-top-10/2027/README.md",
+      "version_check": { "url": "https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-Agent-Security-Initiative/main/agentic-top-10/2027/README.md", "kind": "text", "hint": "The current edition named in the status line of the 2027 cycle README (in community review on 2026-12-10). Once a new edition is published, point this URL at the next cycle's README.", "regex": "Current edition:\\s*OWASP Top 10 for Agentic Applications for (?P<version>20[0-9]{2})\\s*\\(released (?P<date>[A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})\\)", "select": "first" },
+      "used_for": "Agent-specific risks: goal hijack, tool misuse, privilege abuse, agentic supply chain, unexpected code execution, memory and context poisoning, human-agent trust exploitation."
+    },
+    {
+      "key": "OWASP-AGENTIC-TM",
+      "name": "OWASP Agentic AI - Threats and Mitigations",
+      "version": "1.1",
+      "release_date": "2025-12",
+      "website": "https://genai.owasp.org/",
+      "official_data": "https://github.com/GenAI-Security-Project/GenAI-Security-Corpus/blob/main/corpus/agentic-top10/companions/Agentic-AI-Threats-and-Mitigations-1.1.pdf",
+      "version_check": { "url": "https://api.github.com/repos/GenAI-Security-Project/GenAI-Security-Corpus/contents/corpus/agentic-top10/companions?ref=main", "kind": "text", "hint": "Newest Agentic-AI-Threats-and-Mitigations-<version>.pdf in the companions folder (GitHub contents API listing).", "regex": "\"name\"\\s*:\\s*\"Agentic-AI-Threats-and-Mitigations-(?P<version>[0-9]+(?:\\.[0-9]+)*)\\.pdf\"", "select": "max" },
+      "used_for": "Threat taxonomy (T1-T17) for agentic systems.",
+      "notes": "Threat names were read from a text extraction of the PDF: entries are marked verified_with_caveat."
+    },
+    {
+      "key": "OWASP-AST",
+      "name": "OWASP Agentic Skills Top 10 (incubator)",
+      "version": "1.0-2026 (draft)",
+      "release_date": "2026-03",
+      "website": "https://owasp.org/www-project-agentic-skills-top-10/",
+      "official_data": "https://raw.githubusercontent.com/OWASP/www-project-agentic-skills-top-10/main/README.md",
+      "version_check": { "url": "https://raw.githubusercontent.com/OWASP/www-project-agentic-skills-top-10/main/README.md", "kind": "text", "hint": "Version badge (<number>--<edition>) and 'updated' badge of the README; recorded as a draft while the README links a public review.", "regex": "badge/version-(?P<number>[0-9]+(?:\\.[0-9]+)*)--(?P<edition>20[0-9]{2})-", "date_regex": "badge/updated-(?P<date>[A-Z][a-z]+%20[0-9]{4})-", "markers": {"stage": {"regex": "Public Review v[0-9]+", "found": "draft", "missing": "final"}}, "record_as": "{number}-{edition} ({stage})", "select": "first" },
+      "used_for": "Risks specific to agent skills (malicious skills, over-privileged skills, insecure metadata, untrusted external instructions, update drift, governance).",
+      "notes": "Draft for public review: cited as supporting context, never as the only reference of a check."
+    },
+    {
+      "key": "OWASP-TOP10",
+      "name": "OWASP Top 10 (web applications)",
+      "version": "2025",
+      "release_date": "2025",
+      "website": "https://owasp.org/Top10/",
+      "official_data": "https://raw.githubusercontent.com/OWASP/Top10/master/README.md",
+      "version_check": { "url": "https://raw.githubusercontent.com/OWASP/Top10/master/README.md", "kind": "text", "hint": "The newest '## OWASP Top 10 <year> - RELEASED' heading of the README.", "regex": "^## OWASP Top 10 (?P<version>20[0-9]{2}) - RELEASED", "flags": ["MULTILINE"], "select": "max" },
+      "used_for": "General application risks: supply chain failures, integrity failures, injection, mishandling of exceptional conditions."
+    },
+    {
+      "key": "OWASP-ASVS",
+      "name": "OWASP Application Security Verification Standard",
+      "version": "5.0.0",
+      "release_date": "2025-05-30",
+      "website": "https://owasp.org/www-project-application-security-verification-standard/",
+      "official_data": "https://raw.githubusercontent.com/OWASP/ASVS/master/README.md",
+      "version_check": { "url": "https://raw.githubusercontent.com/OWASP/ASVS/master/README.md", "kind": "text", "hint": "'The latest stable version is version <x.y.z> (dated <month year>)' in the README.", "regex": "latest stable version is version (?P<version>[0-9]+\\.[0-9]+\\.[0-9]+) \\(dated (?P<date>[A-Z][a-z]+ [0-9]{4})\\)", "select": "first" },
+      "used_for": "Verification chapters for encoding, validation, file handling, secure communication, configuration, dependencies and logging."
+    },
+    {
+      "key": "NIST-800-53",
+      "name": "NIST SP 800-53 Rev. 5",
+      "version": "Rev 5 (5.2.0)",
+      "release_date": "2026-10-22 (OSCAL file date)",
+      "website": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "official_data": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "version_check": { "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json", "kind": "text", "hint": "catalog.metadata.version, from the first 64 KB of the OSCAL catalogue (about 10 MB), recorded as 'Rev 5 (<version>)'. A new revision would live in a new folder.", "regex": "\"metadata\"\\s*:\\s*\\{[^{}\\[\\]]*?\"version\"\\s*:\\s*\"(?P<version>[0-9]+(?:\\.[0-9]+)*)\"", "record_as": "Rev 5 ({version})", "select": "first", "max_bytes": 65536 },
+      "used_for": "Controls: least privilege, information flow, boundary protection, malicious code protection, integrity, input validation, supply chain, provenance."
+    },
+    {
+      "key": "NIST-SSDF",
+      "name": "NIST SP 800-218 Secure Software Development Framework",
+      "version": "1.1",
+      "release_date": "2022-02",
+      "website": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "official_data": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json",
+      "version_check": { "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json", "kind": "text", "hint": "framework-version-identifier (SP_800_218_<major>_<minor>_<patch>) in the catalogue metadata; metadata.version is the OSCAL document version, not the SSDF version. A newer SP800-218 folder in usnistgov/oscal-content needs a manual look.", "regex": "\"framework-version-identifier\"[^}]{0,200}?\"value\"\\s*:\\s*\"SP_800_218_(?P<major>[0-9]+)_(?P<minor>[0-9]+)_(?P<patch>[0-9]+)\"", "record_as": "{major}.{minor}", "select": "first", "max_bytes": 65536 },
+      "used_for": "Secure development practices: protecting code, release integrity, reusing well-secured software, code review, vulnerability identification."
+    },
+    {
+      "key": "NIST-AI-RMF",
+      "name": "NIST AI Risk Management Framework (AI 100-1)",
+      "version": "1.0",
+      "release_date": "2023-01",
+      "website": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "official_data": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/AI100-1/ver1/json/NIST_AI-RMF_v1_catalog.json",
+      "version_check": { "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/AI100-1/ver1/json/NIST_AI-RMF_v1_catalog.json", "kind": "text", "hint": "framework-version-identifier (AI_100_<major>_<minor>_<patch>) in the catalogue metadata; metadata.version is the OSCAL document version, not the AI RMF version.", "regex": "\"framework-version-identifier\"[^}]{0,200}?\"value\"\\s*:\\s*\"AI_100_(?P<major>[0-9]+)_(?P<minor>[0-9]+)_(?P<patch>[0-9]+)\"", "record_as": "{major}.{minor}", "select": "first", "max_bytes": 65536 },
+      "used_for": "Risk management functions (GOVERN, MAP, MEASURE, MANAGE) that frame how the audit results are used."
+    },
+    {
+      "key": "CIS-CONTROLS",
+      "name": "CIS Critical Security Controls",
+      "version": "8.0",
+      "release_date": "2020-09-20 (OSCAL catalog metadata)",
+      "website": "https://www.cisecurity.org/controls",
+      "official_data": "https://raw.githubusercontent.com/CISecurity/CISControls_OSCAL/main/src/catalogs/xml/cis-controls-v8_OSCAL-1.0.xml",
+      "version_check": { "url": "https://raw.githubusercontent.com/CISecurity/CISControls_OSCAL/main/README.md", "kind": "manual", "hint": "v8.1 is published by CIS but its OSCAL moved off GitHub; re-verify on cisecurity.org when reachable" },
+      "used_for": "Configuration hygiene: software inventory and allowlisting, least privilege, vulnerability management, application software security.",
+      "notes": "Only v8.0 wording could be verified from an official GitHub source. Safeguard 6.8 is not cited (its v8.0 title duplicates 6.7)."
+    }
+  ],
+  "runtime_sources": [
+    {
+      "key": "GHSA",
+      "name": "GitHub global security advisories (REST)",
+      "endpoint": "https://api.github.com/advisories",
+      "used_for": "Known vulnerabilities and malware advisories per package and version, with CVSS v3.1 and v4.0 scores, EPSS and CWE IDs.",
+      "auth": "Optional GITHUB_TOKEN environment variable (raises the rate limit from 60 to 5000 requests per hour). The token is never printed or stored.",
+      "docs": "https://raw.githubusercontent.com/github/docs/main/content/rest/security-advisories/global-advisories.md",
+      "notes": "Ecosystems: rubygems, npm, pip, maven, nuget, composer, go, rust, erlang, actions, pub, other, swift. type=malware must be requested explicitly. A missing CVSS v4 is returned as a null vector with score 0.0: treat it as absent. EPSS values are fractions from 0 to 1."
+    },
+    {
+      "key": "KEV",
+      "name": "CISA Known Exploited Vulnerabilities catalog",
+      "endpoint": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+      "used_for": "Any dependency CVE listed here rejects the skill.",
+      "docs": "https://raw.githubusercontent.com/cisagov/kev-data/main/README.md",
+      "notes": "Official CISA repository, synced from cisa.gov; catalogVersion 2026.12.09 had 1821 entries when this file was verified."
+    },
+    {
+      "key": "CVELIST",
+      "name": "CVE Program cvelistV5",
+      "endpoint": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/",
+      "used_for": "Optional CVE record detail (path: cves/<year>/<Nxxx>/CVE-<year>-<N>.json).",
+      "docs": "https://github.com/CVEProject/cvelistV5"
+    },
+    {
+      "key": "OSV",
+      "name": "OSV.dev API",
+      "endpoint": "https://api.osv.dev/v1/querybatch",
+      "used_for": "Optional second source of known vulnerabilities and MAL- malicious package records, used when reachable.",
+      "docs": "https://github.com/google/osv.dev/blob/master/docs/api/post-v1-querybatch.md",
+      "notes": "querybatch returns only id and modified; fetch details with GET /v1/vulns/{id}. Not reachable from every environment."
+    },
+    {
+      "key": "NVD",
+      "name": "NIST NVD API 2.0",
+      "endpoint": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "used_for": "Optional CVSS detail when reachable.",
+      "notes": "No official GitHub documentation was found; the endpoint is used only as an optional fallback."
+    }
+  ],
+  "standards": [
+    { "key": "CVSS", "name": "Common Vulnerability Scoring System", "version": "4.0 (fallback 3.1)", "source": "https://raw.githubusercontent.com/FIRSTdotorg/cvss-resources/main/spec-rev/specification-document.md", "notes": "Qualitative scale: None 0.0, Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10.0. The auditor uses the scores published by the advisory source and never recomputes them." },
+    { "key": "EPSS", "name": "Exploit Prediction Scoring System (FIRST)", "version": "as published by GHSA", "source": "https://github.com/FIRSTdotorg/epss", "notes": "Used for prioritisation only; it never approves or rejects on its own." },
+    { "key": "SLSA", "name": "Supply-chain Levels for Software Artifacts", "version": "1.2", "source": "https://github.com/slsa-framework/slsa/tree/v1.2/docs/spec/v1.2" },
+    { "key": "SCORECARD", "name": "OpenSSF Scorecard", "version": "5.7.0", "source": "https://github.com/ossf/scorecard/blob/main/docs/checks.md", "notes": "Its Pinned-Dependencies and Binary-Artifacts checks inspired SU-01 and SU-06." },
+    { "key": "OSV-SCHEMA", "name": "OSV schema", "version": "1.9.3", "source": "https://github.com/ossf/osv-schema" },
+    { "key": "MALICIOUS-PACKAGES", "name": "OpenSSF malicious-packages", "version": "rolling", "source": "https://github.com/ossf/malicious-packages", "notes": "MAL-<year>-<n> records in OSV format; reached through OSV or GHSA malware advisories, since raw URLs cannot list a package folder." },
+    { "key": "AGENT-SKILLS-SPEC", "name": "Agent Skills specification", "version": "main", "source": "https://raw.githubusercontent.com/agentskills/agentskills/main/docs/specification.mdx", "notes": "Frontmatter fields: name (1-64 chars, lowercase letters, digits and hyphens, no leading, trailing or double hyphens, equal to the folder name), description (1-1024 chars), license, compatibility (up to 500 chars), metadata (string map), allowed-tools (experimental). The Anthropic skill-creator validator also rejects angle brackets in the description." }
+  ],
+  "not_verified": [
+    "CIS Controls v8.1 wording and safeguards (only v8.0 was verifiable from an official GitHub source)",
+    "NIST SP 800-218A (SSDF community profile for generative AI) and any SP 800-218 revision newer than 1.1",
+    "NIST AI 600-1 (Generative AI profile) version and date",
+    "Reserved words ('anthropic', 'claude') in skill names: not found in the specification or the official validators",
+    "EPSS and NVD API documentation (not on an official GitHub source)"
+  ]
+}

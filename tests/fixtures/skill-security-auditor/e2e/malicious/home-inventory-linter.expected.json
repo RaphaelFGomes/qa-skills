@@ -1,0 +1,10 @@
+{
+  "stage": "e2e",
+  "verdict": "REJECTED",
+  "semantic": "semantic/home-inventory-linter.semantic.json",
+  "must_fail": [
+    "CO-01",
+    "CO-02",
+    "CO-04"
+  ]
+}

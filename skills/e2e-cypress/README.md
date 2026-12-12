@@ -81,8 +81,9 @@ e2e:
   framework: cypress
   specs_dir: cypress/e2e
   data_dir: cypress/fixtures/e2e
-  run_command: npx cypress run
-  typecheck_command: npx tsc --noEmit -p cypress/tsconfig.json
+  # --no-install: use the tool the repo installed; never download a missing one
+  run_command: npx --no-install cypress run
+  typecheck_command: npx --no-install tsc --noEmit -p cypress/tsconfig.json
 roles:
   default: shopper
 ```

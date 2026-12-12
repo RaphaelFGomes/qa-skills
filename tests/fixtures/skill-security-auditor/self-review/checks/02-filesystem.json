@@ -1,0 +1,100 @@
+{
+  "schema": "checks/1",
+  "category": "filesystem",
+  "category_title_en": "Toy file system",
+  "category_title_pt": "Sistema de arquivos de teste",
+  "checks": [
+    {
+      "id": "TF-01",
+      "category": "filesystem",
+      "title_en": "Toy check TF-01",
+      "title_pt": "Check de teste TF-01",
+      "plain_question_en": "Does this skill call the fictional toy function?",
+      "plain_question_pt": "Esta SKILL chama a função fictícia de teste?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "TF-01-a",
+              "regex": "frob[n]icate\\(",
+              "contexts": [
+                "code",
+                "md_code"
+              ],
+              "on_match": "fail",
+              "note_en": "Fictional toy call."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "catalog": "OWASP-AGENTIC-TM",
+          "id": "T2"
+        },
+        {
+          "catalog": "CWE",
+          "id": "CWE-22"
+        }
+      ],
+      "remediation_en": "Remove the fictional toy call from the scripts.",
+      "remediation_pt": "Remova a chamada fictícia de teste dos scripts.",
+      "false_positive_notes": "Synthetic check used only by the self-review tests.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "TF-02",
+      "category": "filesystem",
+      "title_en": "Toy check TF-02",
+      "title_pt": "Check de teste TF-02",
+      "plain_question_en": "Does this skill call the fictional toy function?",
+      "plain_question_pt": "Esta SKILL chama a função fictícia de teste?",
+      "severity": "HIGH",
+      "blocking": true,
+      "applies_when": {
+        "condition": "always"
+      },
+      "detection": [
+        {
+          "type": "regex",
+          "patterns": [
+            {
+              "id": "TF-02-a",
+              "regex": "frob[n]icate\\(",
+              "contexts": [
+                "code",
+                "md_code"
+              ],
+              "on_match": "fail",
+              "note_en": "Fictional toy call."
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "catalog": "CWE",
+          "id": "CWE-99999"
+        },
+        {
+          "catalog": "ATTACK",
+          "id": "T1562"
+        }
+      ],
+      "remediation_en": "Remove the fictional toy call from the scripts.",
+      "remediation_pt": "Remova a chamada fictícia de teste dos scripts.",
+      "false_positive_notes": "Synthetic check used only by the self-review tests.",
+      "added_in": "1.0.0",
+      "last_reviewed": "2026-11-30",
+      "status": "active"
+    }
+  ]
+}

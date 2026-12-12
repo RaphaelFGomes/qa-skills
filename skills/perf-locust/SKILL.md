@@ -74,7 +74,8 @@ Resolve, and say where each value came from:
   If the flag is `false` or the environment looks like production, apply ground rule 3 now, before
   planning any further.
 - **Locust installed?** Run `locust -V` (Bash, normal permission flow). Not installed: stop and say
-  how to install it (`pip install locust`, or `uv tool install locust`), noting the Python version
+  how to install it (`pip install "locust==2.48.0"`, or `uv tool install "locust==2.48.0"`), noting
+  the Python version
   the reference requires. Do not install it yourself. Do not invent results.
 - **Existing scripts.** `load.scripts_dir`, else Glob `**/locustfile*.py`, `locust.conf`,
   `pyproject.toml` with `[tool.locust]`, a `load` or `perf` folder, CI files that call `locust`.

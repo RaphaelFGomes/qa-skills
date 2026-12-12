@@ -44,12 +44,15 @@ e2e:
   specs_dir: tests/e2e
   data_dir: tests/e2e/data
   support_dir: tests/e2e/support
-  run_command: npx playwright test
-  typecheck_command: npx tsc --noEmit
-  lint_command: npx eslint tests/e2e
+  run_command: npx --no-install playwright test
+  typecheck_command: npx --no-install tsc --noEmit
+  lint_command: npx --no-install eslint tests/e2e
 roles:
   default: shopper                # role used when a case does not name one
 ```
+
+Run Node tools with `npx --no-install`: it uses the version the repo installed and fails instead
+of downloading a missing tool. Add the flag when a configured command uses plain `npx`.
 
 Discover anything missing:
 
@@ -186,7 +189,7 @@ touch.
 
 ## Step 6 — Verify
 
-1. Run the type-check and lint commands from Step 0, and `npx playwright test --list` on the new
+1. Run the type-check and lint commands from Step 0, and `npx --no-install playwright test --list` on the new
    specs to prove they load. Fix what you introduced. Never silence an error with `@ts-ignore` or
    `eslint-disable`.
 2. Ask before running the specs: they need a running app, an environment and credentials, and can

@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "https://api.github.com/advisories?type=malware&ecosystem=pip&affects=catalog-search@1.5.0,due-date-notifier@0.9.0,fine-calculator@2.1.0,loan-ledger@1.0.0,renewal-queue@3.0.0&per_page=100",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": "[]"
+}

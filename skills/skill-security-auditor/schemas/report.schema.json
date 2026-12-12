@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report.schema.json",
+  "title": "Audit report for one skill (report.json)",
+  "description": "Produced by decide_verdict.py; render_reports.py turns it into report.en.md, report.en.html, report.pt-BR.md and report.pt-BR.html without adding facts. Every text that comes from the audited skill (file names, evidence, frontmatter values) is data and must be escaped by the renderer.",
+  "type": "object",
+  "required": ["schema", "auditor", "catalog", "policy", "generated_at", "skill", "verdict", "verdict_valid_for", "reasons", "summary", "checklist", "remediation_plan", "inventory", "stages"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "skill-audit-report/1" },
+    "auditor": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": { "name": { "const": "skill-security-auditor" }, "version": { "type": "string" } }
+    },
+    "catalog": {
+      "type": "object",
+      "required": ["checks_version", "sources_last_verified", "catalog_versions", "active_checks"],
+      "additionalProperties": false,
+      "properties": {
+        "checks_version": { "type": "string" },
+        "sources_last_verified": { "type": "string" },
+        "catalog_versions": { "type": "object", "additionalProperties": { "type": "string" } },
+        "active_checks": { "type": "integer" },
+        "stale": { "type": "boolean" }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["version", "sha256", "overrides"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "sha256": { "type": "string" },
+        "overrides": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "generated_at": { "type": "string" },
+    "skill": {
+      "type": "object",
+      "required": ["name", "aggregate_sha256", "source", "file_count", "total_bytes", "valid"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": ["string", "null"] },
+        "aggregate_sha256": { "type": "string" },
+        "source": { "type": "object" },
+        "file_count": { "type": "integer" },
+        "total_bytes": { "type": "integer" },
+        "valid": { "type": "boolean" },
+        "invalid_reasons": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "verdict": { "enum": ["APPROVED", "REJECTED"] },
+    "verdict_valid_for": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message_en", "message_pt"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "enum": ["invalid_skill", "auto_reject", "blocking_fail", "blocking_inconclusive", "severity", "kev", "unjustified_not_applicable"] },
+          "check_id": { "type": ["string", "null"] },
+          "severity": { "type": ["string", "null"] },
+          "message_en": { "type": "string" },
+          "message_pt": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["totals", "by_category"],
+      "additionalProperties": false,
+      "properties": {
+        "totals": { "$ref": "#/$defs/counts" },
+        "by_category": { "type": "object", "additionalProperties": { "$ref": "#/$defs/counts" } }
+      }
+    },
+    "checklist": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+    "remediation_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["priority", "check_id", "required", "severity", "where", "action_en", "action_pt"],
+        "additionalProperties": false,
+        "properties": {
+          "priority": { "type": "integer", "minimum": 1 },
+          "check_id": { "type": "string" },
+          "required": { "type": "boolean", "description": "true = must be fixed for approval; false = recommended." },
+          "severity": { "type": "string" },
+          "where": { "type": "array", "items": { "type": "string" } },
+          "action_en": { "type": "string" },
+          "action_pt": { "type": "string" },
+          "fixed_version": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "size", "sha256", "kind"],
+        "properties": { "path": { "type": "string" }, "size": { "type": "integer" }, "sha256": { "type": "string" }, "kind": { "type": "string" } }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "structure": { "$ref": "#/$defs/stage_state" },
+        "static": { "$ref": "#/$defs/stage_state" },
+        "dependency": { "$ref": "#/$defs/stage_state" },
+        "semantic": { "$ref": "#/$defs/stage_state" }
+      }
+    },
+    "sources": { "type": "object", "additionalProperties": { "type": "string" } }
+  },
+  "$defs": {
+    "status": { "enum": ["PASS", "FAIL", "ATTENTION", "INCONCLUSIVE", "NOT_APPLICABLE"] },
+    "stage_state": { "enum": ["evaluated", "partial", "missing"] },
+    "counts": {
+      "type": "object",
+      "required": ["PASS", "FAIL", "ATTENTION", "INCONCLUSIVE", "NOT_APPLICABLE"],
+      "additionalProperties": false,
+      "properties": {
+        "PASS": { "type": "integer" }, "FAIL": { "type": "integer" }, "ATTENTION": { "type": "integer" },
+        "INCONCLUSIVE": { "type": "integer" }, "NOT_APPLICABLE": { "type": "integer" }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["check_id", "category", "title_en", "title_pt", "question_en", "question_pt", "status", "severity", "blocking", "findings", "references", "remediation_en", "remediation_pt", "detectors"],
+      "additionalProperties": false,
+      "properties": {
+        "check_id": { "type": "string" },
+        "category": { "type": "string" },
+        "category_title_en": { "type": "string" },
+        "category_title_pt": { "type": "string" },
+        "title_en": { "type": "string" },
+        "title_pt": { "type": "string" },
+        "question_en": { "type": "string" },
+        "question_pt": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" },
+        "severity": { "type": "string" },
+        "blocking": { "type": "boolean" },
+        "findings": { "type": "array", "items": { "type": "object" } },
+        "justification_en": { "type": ["string", "null"] },
+        "justification_pt": { "type": ["string", "null"] },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["catalog", "id", "name", "url"],
+            "properties": { "catalog": { "type": "string" }, "id": { "type": "string" }, "name": { "type": "string" }, "url": { "type": "string" }, "verification": { "type": "string" } }
+          }
+        },
+        "remediation_en": { "type": "string" },
+        "remediation_pt": { "type": "string" },
+        "detectors": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

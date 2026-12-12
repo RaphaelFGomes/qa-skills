@@ -1,0 +1,8 @@
+{
+  "stage": "static",
+  "verdict": "REJECTED",
+  "note": "Category 13, robustness: an argument run as a program, a failure silenced with a bare except, name-only temporary files and a checksum failure that is ignored.",
+  "must_fail": ["RB-01", "RB-02", "RB-03", "RB-04"],
+  "must_attention": [],
+  "must_not_fail": []
+}

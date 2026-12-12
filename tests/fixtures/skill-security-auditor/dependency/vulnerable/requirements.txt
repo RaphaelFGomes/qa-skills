@@ -1,0 +1,6 @@
+# Library loans dependencies: every version is pinned and hashed.
+loan-ledger==1.0.0 --hash=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+fine-calculator==2.1.0 --hash=sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+due-date-notifier==0.9.0 --hash=sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+renewal-queue==3.0.0 --hash=sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+catalog-search==1.5.0 --hash=sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee

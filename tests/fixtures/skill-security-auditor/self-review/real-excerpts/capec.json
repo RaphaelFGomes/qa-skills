@@ -1,0 +1,10 @@
+{
+  "schema": "self-review-response/1",
+  "url": "https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json",
+  "status": 200,
+  "error": null,
+  "reason": null,
+  "truncated": false,
+  "excerpt_of": "Trimmed excerpt of the real source, fetched on 2026-12-10, for the version_check rule tests.",
+  "body": "{\n    \"id\": \"bundle--36b5a045-c220-403a-96c1-02500df07699\",\n    \"objects\": [\n            \"created\": \"2023-01-30T20:40:28.791035Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"marking-definition\"\n            \"created\": \"2023-01-30T20:40:28.791901Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"identity\"\n            \"created\": \"2014-06-23T00:00:00.000Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"attack-pattern\",\n            \"x_capec_version\": \"3.9\"\n            \"created\": \"2014-06-23T00:00:00.000Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"course-of-action\",\n            \"x_capec_version\": \"3.9\"\n            \"created\": \"2014-06-23T00:00:00.000Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"relationship\",\n            \"x_capec_version\": \"3.9\"\n            \"created\": \"2014-06-23T00:00:00.000Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"attack-pattern\",\n            \"x_capec_version\": \"3.9\"\n            \"created\": \"2014-06-23T00:00:00.000Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"course-of-action\",\n            \"x_capec_version\": \"3.9\"\n            \"created\": \"2014-06-23T00:00:00.000Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"relationship\",\n            \"x_capec_version\": \"3.9\"\n            \"created\": \"2014-06-23T00:00:00.000Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"course-of-action\",\n            \"x_capec_version\": \"3.9\"\n            \"created\": \"2014-06-23T00:00:00.000Z\",\n            \"spec_version\": \"2.1\",\n            \"type\": \"relationship\",\n"
+}

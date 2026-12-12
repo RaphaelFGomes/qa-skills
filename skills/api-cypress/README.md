@@ -101,9 +101,10 @@ api:
   specs_dir: cypress/api
   data_dir: cypress/fixtures/api
   support_dir: cypress/support/api
-  run_command: npx cypress run --config-file cypress.api.config.ts
-  typecheck_command: npx tsc --noEmit -p cypress/tsconfig.json
-  lint_command: npx eslint cypress/api
+  # --no-install: use the tool the repo installed; never download a missing one
+  run_command: npx --no-install cypress run --config-file cypress.api.config.ts
+  typecheck_command: npx --no-install tsc --noEmit -p cypress/tsconfig.json
+  lint_command: npx --no-install eslint cypress/api
   openapi: docs/openapi.json
 environments:
   - name: STAGING

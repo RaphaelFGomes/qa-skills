@@ -1,0 +1,29 @@
+{
+  "note": "Files the self-review tests write into a temporary fixtures folder. A string value is written as is.",
+  "files": {
+    "code-execution/tx-01-toy-call.expected.json": {
+      "fixture": "tx-01-toy-call",
+      "expected": {
+        "TX-01": "FAIL"
+      },
+      "known_issues": [
+        "KI-001"
+      ]
+    },
+    "filesystem/tf-01-benign.expected.json": {
+      "fixture": "tf-01-benign",
+      "expected": {
+        "TF-01": "PASS"
+      }
+    },
+    "filesystem/tf-02-unfinished.expected.json": {
+      "todo": "Unfinished stub.",
+      "fixture": "tf-02-unfinished",
+      "expected": {
+        "TF-02": "FAIL"
+      }
+    },
+    "broken.expected.json": "{ this is not valid JSON",
+    "notes/readme.txt": "Not an expected file: ignored by the scan.\n"
+  }
+}

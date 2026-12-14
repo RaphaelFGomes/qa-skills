@@ -1,0 +1,232 @@
+{
+  "title": "REQ-001 Core Web Vitals: catalog page load",
+  "subtitle": "CI (http://127.0.0.1:3000), signed in as a member: the first page of the catalog, 20 of 120 books",
+  "generated_at": "2026-12-14 11:06 UTC",
+  "adapter": "playwright",
+  "conditions": {
+    "viewport": "1280x800",
+    "cpu_throttling": "no throttling",
+    "network": "no throttling; app and browser on the same machine (127.0.0.1)",
+    "cache": "empty on load 1, warm on loads 2 to 5"
+  },
+  "notes": [
+    "No MCP session drove this browser. In GitHub Actions run 49271816751 (https://github.com/RaphaelFGomes/qa-skills/actions/runs/49271816751, commit 59503e2, ubuntu-latest), the script examples/ci/perf-ui-collect.mjs drove Chromium 160.0.8195.19 (headless) with Playwright 1.66.0 and evaluated the skill's page-load collector, unchanged, after each fresh navigation. “Playwright MCP” in the header is the adapter label for a Playwright-driven browser.",
+    "Signed in as a member before the first load, the state REQ-001's acceptance criterion 44 measures: the CI script created a member through the API, borrowed 2 books for it and gave the browser its session cookie, standing in for the user's own log-in.",
+    "The app (node server.js) and the browser ran on the same runner, so no network separated them: members who reach the app over a network will see a longer Time to First Byte, and First and Largest Contentful Paint include that wait. 127.0.0.1 is a loopback address but not a hot-reload dev server: the app has no build step or live reload, and the collector found no dev-server markers.",
+    "INP, one of the three Core Web Vitals REQ-001 refers to, is not in this report. It needs a measured interaction, and no flow was measured: every action in the app (search, borrow, renew, return) loads a new page, which the flow probe can't survive. This report checks REQ-001's LCP and CLS thresholds only."
+  ],
+  "targets": [
+    {
+      "label": "CI · Catalog, signed in",
+      "environment": "CI",
+      "url": "http://127.0.0.1:3000/",
+      "loads": [
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "http://127.0.0.1:3000/",
+          "ttfb": 8,
+          "fcp": 64,
+          "lcp": 64,
+          "cls": 0,
+          "dcl": 50,
+          "load": 50,
+          "transfer_kb": 23.4,
+          "requests": 3,
+          "cached": 0,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "http://127.0.0.1:3000/static/styles.css",
+              "type": "link",
+              "ms": 12,
+              "start_ms": 15,
+              "size_kb": 4.3,
+              "status": 200
+            },
+            {
+              "name": "http://127.0.0.1:3000/static/app.js",
+              "type": "script",
+              "ms": 12,
+              "start_ms": 16,
+              "size_kb": 3.8,
+              "status": 200
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1280x800@1x",
+          "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "http://127.0.0.1:3000/",
+          "ttfb": 4,
+          "fcp": 24,
+          "lcp": 24,
+          "cls": 0,
+          "dcl": 18,
+          "load": 18,
+          "transfer_kb": 15.3,
+          "requests": 3,
+          "cached": 2,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "http://127.0.0.1:3000/static/styles.css",
+              "type": "link",
+              "ms": 0,
+              "start_ms": 10,
+              "size_kb": 0,
+              "status": 200
+            },
+            {
+              "name": "http://127.0.0.1:3000/static/app.js",
+              "type": "script",
+              "ms": 0,
+              "start_ms": 10,
+              "size_kb": 0,
+              "status": 200
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1280x800@1x",
+          "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "http://127.0.0.1:3000/",
+          "ttfb": 4,
+          "fcp": 24,
+          "lcp": 24,
+          "cls": 0,
+          "dcl": 17,
+          "load": 17,
+          "transfer_kb": 15.3,
+          "requests": 3,
+          "cached": 2,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "http://127.0.0.1:3000/static/styles.css",
+              "type": "link",
+              "ms": 0,
+              "start_ms": 9,
+              "size_kb": 0,
+              "status": 200
+            },
+            {
+              "name": "http://127.0.0.1:3000/static/app.js",
+              "type": "script",
+              "ms": 0,
+              "start_ms": 9,
+              "size_kb": 0,
+              "status": 200
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1280x800@1x",
+          "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "http://127.0.0.1:3000/",
+          "ttfb": 4,
+          "fcp": 28,
+          "lcp": 28,
+          "cls": 0,
+          "dcl": 18,
+          "load": 20,
+          "transfer_kb": 15.3,
+          "requests": 3,
+          "cached": 2,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "http://127.0.0.1:3000/static/styles.css",
+              "type": "link",
+              "ms": 0,
+              "start_ms": 13,
+              "size_kb": 0,
+              "status": 200
+            },
+            {
+              "name": "http://127.0.0.1:3000/static/app.js",
+              "type": "script",
+              "ms": 0,
+              "start_ms": 14,
+              "size_kb": 0,
+              "status": 200
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1280x800@1x",
+          "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        },
+        {
+          "collector": "perf-ui/page-load@1",
+          "url": "http://127.0.0.1:3000/",
+          "ttfb": 4,
+          "fcp": 28,
+          "lcp": 28,
+          "cls": 0,
+          "dcl": 17,
+          "load": 20,
+          "transfer_kb": 15.3,
+          "requests": 3,
+          "cached": 2,
+          "buffer_full": false,
+          "top": [
+            {
+              "name": "http://127.0.0.1:3000/static/styles.css",
+              "type": "link",
+              "ms": 0,
+              "start_ms": 13,
+              "size_kb": 0,
+              "status": 200
+            },
+            {
+              "name": "http://127.0.0.1:3000/static/app.js",
+              "type": "script",
+              "ms": 0,
+              "start_ms": 13,
+              "size_kb": 0,
+              "status": 200
+            }
+          ],
+          "supported": {
+            "lcp": true,
+            "cls": true,
+            "inp": true
+          },
+          "dev_markers": [],
+          "hidden": false,
+          "viewport": "1280x800@1x",
+          "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "data": {
+    "scope": { "renewalDays": 14 },
+    "scenarios": {
+      "it1": {
+        "book": { "title": "E2E Renew From My Loans", "author": "E2E Selenium Python", "genre": "fiction", "year": 2023, "pages": 198, "copies": 1 },
+        "renewalsLeftBefore": "1",
+        "renewalsLeftAfter": "0"
+      },
+      "it2": [
+        {
+          "case": "a loan already renewed once",
+          "book": { "title": "E2E Already Renewed Once", "author": "E2E Selenium Python", "genre": "mystery", "year": 2012, "pages": 272, "copies": 1 },
+          "loan": { "renewals": 1, "ageDays": 0 },
+          "expectedAlert": "This loan has already been renewed once."
+        },
+        {
+          "case": "a loan 1 day past its due date",
+          "book": { "title": "E2E One Day Past Due", "author": "E2E Selenium Python", "genre": "travel", "year": 2011, "pages": 184, "copies": 1 },
+          "loan": { "renewals": 0, "ageDays": 15 },
+          "expectedAlert": "Overdue loans cannot be renewed. Return the book instead."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "data": {
+    "scenarios": {
+      "it1": {
+        "loans": [
+          {
+            "book": { "title": "E2E Birchwood Renewed", "author": "E2E Selenium Python", "genre": "fiction", "year": 2013, "pages": 205, "copies": 1 },
+            "renewals": 1,
+            "ageDays": 0
+          },
+          {
+            "book": { "title": "E2E Ashgrove New Loan", "author": "E2E Selenium Python", "genre": "history", "year": 2014, "pages": 318, "copies": 1 },
+            "renewals": 0,
+            "ageDays": 0
+          },
+          {
+            "book": { "title": "E2E Mapleleaf Borrowed Earlier", "author": "E2E Selenium Python", "genre": "travel", "year": 2015, "pages": 162, "copies": 1 },
+            "renewals": 0,
+            "ageDays": 2
+          }
+        ],
+        "expectedRows": [
+          { "title": "E2E Mapleleaf Borrowed Earlier", "dueInDays": 12, "renewalsLeft": "1" },
+          { "title": "E2E Ashgrove New Loan", "dueInDays": 14, "renewalsLeft": "1" },
+          { "title": "E2E Birchwood Renewed", "dueInDays": 28, "renewalsLeft": "0" }
+        ]
+      },
+      "it2": {
+        "loans": [
+          {
+            "book": { "title": "E2E Three Days Late", "author": "E2E Selenium Python", "genre": "mystery", "year": 2016, "pages": 230, "copies": 1 },
+            "renewals": 0,
+            "ageDays": 17,
+            "status": "Overdue by 3 days"
+          },
+          {
+            "book": { "title": "E2E Due Today", "author": "E2E Selenium Python", "genre": "children", "year": 2017, "pages": 48, "copies": 1 },
+            "renewals": 0,
+            "ageDays": 14,
+            "status": "On time"
+          }
+        ]
+      }
+    }
+  }
+}

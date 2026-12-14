@@ -1,0 +1,20 @@
+{
+  "data": {
+    "scenarios": {
+      "it1": {
+        "book": { "title": "E2E Return From My Loans", "author": "E2E Selenium Python", "genre": "science", "year": 2020, "pages": 256, "copies": 2 },
+        "availableBefore": "1 of 2 available",
+        "availableAfter": "2 of 2 available"
+      },
+      "it2": {
+        "lateLoan": {
+          "book": { "title": "E2E Returned Ten Days Late", "author": "E2E Selenium Python", "genre": "poetry", "year": 2010, "pages": 88, "copies": 1 },
+          "ageDays": 24
+        },
+        "book": { "title": "E2E Borrow After Paying", "author": "E2E Selenium Python", "genre": "cooking", "year": 2024, "pages": 140, "copies": 1 },
+        "blockedAlert": "Pay your fines first: you owe 5.00.",
+        "owedAfterPaying": "0.00"
+      }
+    }
+  }
+}

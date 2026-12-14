@@ -1,0 +1,15 @@
+[project]
+name = "demo-library-selenium-e2e"
+version = "0.1.0"
+description = "Selenium WebDriver end-to-end tests for the Demo Library, in Python."
+requires-python = ">=3.11"
+
+[dependency-groups]
+e2e = ["selenium>=4.54", "pytest>=9.2", "requests>=2.34"]
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests/e2e"]
+pythonpath = ["tests/e2e"]
+addopts = ["-ra", "--strict-markers"]
+markers = ["e2e: browser end-to-end tests"]

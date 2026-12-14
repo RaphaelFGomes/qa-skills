@@ -1,0 +1,15 @@
+{
+  "data": {
+    "scenarios": {
+      "it1": {
+        "availabilityPattern": "(?P<onShelf>\\d+) of (?P<total>\\d+) available"
+      },
+      "it2": {
+        "book": { "title": "E2E Three Copies On The Shelf", "author": "E2E Selenium Python", "genre": "history", "year": 2022, "pages": 330, "copies": 3 },
+        "beforeBorrow": "3 of 3 available",
+        "afterBorrow": "2 of 3 available",
+        "afterReturn": "3 of 3 available"
+      }
+    }
+  }
+}

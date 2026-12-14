@@ -169,9 +169,89 @@ jobs:
           name: e2e-playwright
           path: results
 
+  e2e-selenium-python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install the e2e dependency group
+        working-directory: examples/demo-app/selenium-python
+        run: python -m pip install --upgrade pip && python -m pip install --group e2e
+      - name: Start the app
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf "$BASE_URL/health" && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/app.log"; exit 1
+      - name: Collect the tests
+        working-directory: examples/demo-app/selenium-python
+        run: |
+          set -o pipefail
+          python -m pytest --collect-only -q 2>&1 | tee "$RUNNER_TEMP/collect.log"
+      - name: Run the E2E suite (e2e-selenium, Python)
+        working-directory: examples/demo-app/selenium-python
+        run: |
+          set -o pipefail
+          python -m pytest --junitxml=test-results/junit.xml 2>&1 | tee "$RUNNER_TEMP/run.log"
+      - name: Collect results
+        if: always()
+        run: |
+          R="$GITHUB_WORKSPACE/results/e2e-selenium-python"; mkdir -p "$R"
+          echo "${{ job.status }}" > "$R/status.txt"
+          cp -r selenium-python/test-results "$R/" 2>/dev/null || true
+          python -m pip freeze > "$R/pip-freeze.txt" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/app.log "$RUNNER_TEMP"/collect.log "$RUNNER_TEMP"/run.log "$R/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-selenium-python
+          path: results
+
+  perf-ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Start the app
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf "$BASE_URL/health" && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/app.log"; exit 1
+      - name: Measure page loads with the perf-ui collectors
+        run: |
+          set -o pipefail
+          node ../ci/perf-ui-collect.mjs "$BASE_URL" "$RUNNER_TEMP/perf-ui-raw.json" 2>&1 | tee "$RUNNER_TEMP/perf-ui.log"
+      - name: Collect results
+        if: always()
+        run: |
+          R="$GITHUB_WORKSPACE/results/perf-ui"; mkdir -p "$R"
+          echo "${{ job.status }}" > "$R/status.txt"
+          cp "$RUNNER_TEMP"/perf-ui-raw.json "$RUNNER_TEMP"/perf-ui.log "$RUNNER_TEMP"/app.log "$R/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: perf-ui
+          path: results
+
   publish-results:
     if: always() && github.event_name != 'pull_request'
-    needs: [app, perf-locust, e2e-playwright]
+    needs: [app, perf-locust, e2e-playwright, e2e-selenium-python, perf-ui]
     runs-on: ubuntu-latest
     permissions:
       contents: write

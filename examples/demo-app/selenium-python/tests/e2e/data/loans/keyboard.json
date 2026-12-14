@@ -1,0 +1,21 @@
+{
+  "data": {
+    "scope": {
+      "lateLoan": {
+        "book": { "title": "E2E Keyboard Returned Late", "author": "E2E Selenium Python", "genre": "science", "year": 2012, "pages": 120, "copies": 1 },
+        "ageDays": 15
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "book": { "title": "E2E Keyboard Tab Order", "author": "E2E Selenium Python", "genre": "poetry", "year": 2019, "pages": 72, "copies": 2 }
+      },
+      "it2": {
+        "book": { "title": "E2E Keyboard Only Loan", "author": "E2E Selenium Python", "genre": "fiction", "year": 2021, "pages": 264, "copies": 2 },
+        "keys": { "borrow": "Enter", "renew": "Space", "return": "Enter", "payFines": "Space" },
+        "renewalsLeftAfterRenewal": "0",
+        "owedAfterPaying": "0.00"
+      }
+    }
+  }
+}

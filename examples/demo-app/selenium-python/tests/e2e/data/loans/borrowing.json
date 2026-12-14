@@ -1,0 +1,48 @@
+{
+  "data": {
+    "scope": { "loanDays": 14 },
+    "scenarios": {
+      "it1": {
+        "book": { "title": "E2E Borrow From The Catalog", "author": "E2E Selenium Python", "genre": "fiction", "year": 2021, "pages": 212, "copies": 2 },
+        "availableBefore": "2 of 2 available",
+        "availableAfter": "1 of 2 available",
+        "renewalsLeft": "1"
+      },
+      "it2": {
+        "book": { "title": "E2E Borrow From The Book Page", "author": "E2E Selenium Python", "genre": "travel", "year": 2019, "pages": 176, "copies": 2 },
+        "availableBefore": "2 of 2 available",
+        "availableAfter": "1 of 2 available"
+      },
+      "it3": [
+        {
+          "case": "a fourth book over the loan limit",
+          "books": {
+            "first": { "title": "E2E Loan Limit First Book", "author": "E2E Selenium Python", "genre": "mystery", "year": 2018, "pages": 240, "copies": 1 },
+            "second": { "title": "E2E Loan Limit Second Book", "author": "E2E Selenium Python", "genre": "history", "year": 2017, "pages": 310, "copies": 1 },
+            "third": { "title": "E2E Loan Limit Third Book", "author": "E2E Selenium Python", "genre": "poetry", "year": 2016, "pages": 96, "copies": 1 },
+            "fourth": { "title": "E2E Loan Limit Fourth Book", "author": "E2E Selenium Python", "genre": "science", "year": 2015, "pages": 288, "copies": 1 }
+          },
+          "onLoan": ["first", "second", "third"],
+          "borrow": "fourth",
+          "expectedAlert": "You already have 3 books on loan. Return one to borrow another.",
+          "expectedLoanCount": "(3 of 3)"
+        },
+        {
+          "case": "a book already on loan",
+          "books": {
+            "twice": { "title": "E2E Same Book Twice", "author": "E2E Selenium Python", "genre": "children", "year": 2020, "pages": 64, "copies": 2 }
+          },
+          "onLoan": ["twice"],
+          "borrow": "twice",
+          "expectedAlert": "You already have this book on loan.",
+          "expectedLoanCount": "(1 of 3)"
+        }
+      ],
+      "it4": {
+        "book": { "title": "E2E No Copy On The Shelf", "author": "E2E Selenium Python", "genre": "cooking", "year": 2014, "pages": 150, "copies": 1 },
+        "otherMember": { "name": "E2E Selenium Python Other Member", "email": "e2e-selenium-python-other@library.test" },
+        "availability": "0 of 1 available"
+      }
+    }
+  }
+}

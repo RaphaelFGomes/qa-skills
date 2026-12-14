@@ -1,0 +1,27 @@
+{
+  "kicker": "Demo Library · Loans · Borrowing",
+  "title": "When a member can borrow a book",
+  "subtitle": "A signed-in member can borrow a book only when **all four checks pass**.",
+  "note": "REQ-001 · rules 1-4, 6, 7, 9",
+  "lanes": {"conditions": "Checks"},
+  "order_hint": "In this order",
+  "entry": [
+    {"badge": "WEB", "kind": "actor", "name": "Borrow button", "detail": "On the catalog and on each book's page"},
+    {"badge": "API", "kind": "integration", "name": "Loans API", "detail": "Any client signed in as a member", "code": "POST /api/loans"}
+  ],
+  "conditions": [
+    {"tag": "Fines", "name": "Unpaid fines", "text": "The member owes **less than 5.00** in fines; paying them lifts the block at once.", "pills_label": "Not counted", "pills": [{"text": "Overdue books still out", "state": "info"}]},
+    {"tag": "Limit", "name": "Loan limit", "text": "The member has **fewer than 3 books** on loan right now."},
+    {"tag": "Same book", "name": "One copy each", "text": "The member doesn't **already have this book** on loan."},
+    {"tag": "Shelf", "name": "Copy on the shelf", "text": "At least one copy of the book is **on the shelf**."}
+  ],
+  "outcomes": [
+    {"state": "pass", "name": "Loan created", "detail": "Due in 14 days; copy leaves the shelf", "badges": ["WEB", "API"]},
+    {"separator": "First failing check decides"},
+    {"state": "block", "name": "Refused with the check's message", "detail": "API: 403 for fines, 409 for the others", "badges": ["WEB", "API"]},
+    {"state": "block", "name": "Borrow button disabled", "detail": "No copy on the shelf: nothing to press", "badges": ["WEB"]}
+  ],
+  "footer": "**Before check 1**, visitors see \"Sign in to borrow\" (API: 401) and staff see no button (API: 403 MEMBERS_ONLY).",
+  "legend": {"pass": "Can borrow", "block": "Can't borrow"},
+  "theme": {"preset": "light"}
+}

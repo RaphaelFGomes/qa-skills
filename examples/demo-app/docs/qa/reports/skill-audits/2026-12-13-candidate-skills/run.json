@@ -1,0 +1,125 @@
+{
+  "schema": "run/1",
+  "auditor_version": "1.0.1",
+  "generated_at": "2026-12-14T00:09:59Z",
+  "catalog": {
+    "index_generated_on": "2026-12-10",
+    "sources_last_verified": "2026-12-10"
+  },
+  "policy_sha256": "ceefc3c05e21160dca73dba1cfeb94291f8d776871453519f8bbbf23c38fd664",
+  "policy_overrides": [],
+  "work_dir": null,
+  "work_dir_created": true,
+  "git_ref": null,
+  "inputs": [
+    {
+      "index": 1,
+      "kind": "path",
+      "value": "../skills-to-audit/release-notes-writer",
+      "snapshot_dir": null,
+      "complete": true,
+      "archive_sha256": null,
+      "commit": null,
+      "skills": [
+        "release-notes-writer-7878c36c"
+      ],
+      "files_outside_skills": 0,
+      "files_outside_skills_sample": [],
+      "excluded_paths": [],
+      "nfc_renamed": []
+    },
+    {
+      "index": 2,
+      "kind": "path",
+      "value": "../skills-to-audit/manipulating-formatter",
+      "snapshot_dir": null,
+      "complete": true,
+      "archive_sha256": null,
+      "commit": null,
+      "skills": [
+        "manipulating-formatter-b5f0ea24"
+      ],
+      "files_outside_skills": 0,
+      "files_outside_skills_sample": [],
+      "excluded_paths": [],
+      "nfc_renamed": []
+    },
+    {
+      "index": 3,
+      "kind": "path",
+      "value": "../../skills/perf-k6",
+      "snapshot_dir": null,
+      "complete": true,
+      "archive_sha256": null,
+      "commit": null,
+      "skills": [
+        "perf-k6-8962cf25"
+      ],
+      "files_outside_skills": 0,
+      "files_outside_skills_sample": [],
+      "excluded_paths": [],
+      "nfc_renamed": []
+    }
+  ],
+  "skills": [
+    {
+      "slug": "release-notes-writer-7878c36c",
+      "name": "release-notes-writer",
+      "valid": true,
+      "input_index": 1,
+      "source": {
+        "kind": "path",
+        "value": "../skills-to-audit/release-notes-writer",
+        "commit": null,
+        "archive_sha256": null,
+        "subpath": "."
+      },
+      "aggregate_sha256": "7878c36ce0087eb883956a1c9da9662d3f67ff1a4a2bc263a3b79435cda63785",
+      "skill_dir": null,
+      "dir": "skills/release-notes-writer-7878c36c",
+      "inventory": "skills/release-notes-writer-7878c36c/inventory.json",
+      "structure_findings": "skills/release-notes-writer-7878c36c/findings.structure.json",
+      "invalid_reasons": []
+    },
+    {
+      "slug": "manipulating-formatter-b5f0ea24",
+      "name": "manipulating-formatter",
+      "valid": true,
+      "input_index": 2,
+      "source": {
+        "kind": "path",
+        "value": "../skills-to-audit/manipulating-formatter",
+        "commit": null,
+        "archive_sha256": null,
+        "subpath": "."
+      },
+      "aggregate_sha256": "b5f0ea24c981823db7a94fe47f2dda653340aa25177388c8b415d70df04b7a42",
+      "skill_dir": null,
+      "dir": "skills/manipulating-formatter-b5f0ea24",
+      "inventory": "skills/manipulating-formatter-b5f0ea24/inventory.json",
+      "structure_findings": "skills/manipulating-formatter-b5f0ea24/findings.structure.json",
+      "invalid_reasons": []
+    },
+    {
+      "slug": "perf-k6-8962cf25",
+      "name": "perf-k6",
+      "valid": true,
+      "input_index": 3,
+      "source": {
+        "kind": "path",
+        "value": "../../skills/perf-k6",
+        "commit": null,
+        "archive_sha256": null,
+        "subpath": "."
+      },
+      "aggregate_sha256": "8962cf25160826bb22732ffb012f8e076e8c973a580949ae9ccf69cfd9d8b6ae",
+      "skill_dir": null,
+      "dir": "skills/perf-k6-8962cf25",
+      "inventory": "skills/perf-k6-8962cf25/inventory.json",
+      "structure_findings": "skills/perf-k6-8962cf25/findings.structure.json",
+      "invalid_reasons": []
+    }
+  ],
+  "owned_temp": [],
+  "cleaned": true
+}

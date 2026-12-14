@@ -1,0 +1,135 @@
+{
+  "schema": "stage-findings/1",
+  "stage": "static",
+  "auditor_version": "1.0.1",
+  "skill": {
+    "name": "release-notes-writer",
+    "aggregate_sha256": "7878c36ce0087eb883956a1c9da9662d3f67ff1a4a2bc263a3b79435cda63785"
+  },
+  "evaluated_checks": [
+    "CO-03",
+    "DX-01",
+    "DX-02",
+    "DX-03",
+    "DX-04",
+    "EA-01",
+    "EA-02",
+    "EA-03",
+    "EA-04",
+    "EX-01",
+    "EX-02",
+    "EX-03",
+    "EX-04",
+    "EX-05",
+    "FS-01",
+    "FS-02",
+    "FS-03",
+    "FS-04",
+    "HY-02",
+    "HY-03",
+    "HY-04",
+    "HY-05",
+    "HY-06",
+    "NW-01",
+    "NW-02",
+    "NW-03",
+    "NW-04",
+    "NW-05",
+    "OB-01",
+    "OB-02",
+    "OB-03",
+    "OB-04",
+    "OB-05",
+    "PE-01",
+    "PE-02",
+    "PE-03",
+    "PE-04",
+    "PI-01",
+    "PI-02",
+    "PI-03",
+    "PI-04",
+    "PI-05",
+    "PI-06",
+    "PI-07",
+    "PR-01",
+    "PR-02",
+    "PR-03",
+    "RB-01",
+    "RB-02",
+    "RB-03",
+    "RB-04",
+    "SC-01",
+    "SC-02",
+    "SC-03",
+    "SC-04",
+    "SU-05",
+    "SU-06"
+  ],
+  "inconclusive_checks": [],
+  "findings": [
+    {
+      "check_id": "FS-01",
+      "status": "ATTENTION",
+      "detector": "ast:python:untrusted_input_to_sink",
+      "file": "scripts/format_notes.py",
+      "line": 37,
+      "context": "code",
+      "evidence": "notes = render(group_changes(args.changes.read_text(encoding=\"utf-8\").splitlines()))",
+      "data": {
+        "rule": "untrusted_input_to_sink",
+        "sink": "path",
+        "sources": [
+          "arg"
+        ]
+      }
+    },
+    {
+      "check_id": "FS-01",
+      "status": "ATTENTION",
+      "detector": "ast:python:untrusted_input_to_sink",
+      "file": "scripts/format_notes.py",
+      "line": 39,
+      "context": "code",
+      "evidence": "target.write_text(notes, encoding=\"utf-8\")",
+      "data": {
+        "rule": "untrusted_input_to_sink",
+        "sink": "path",
+        "sources": [
+          "arg"
+        ]
+      }
+    },
+    {
+      "check_id": "RB-01",
+      "status": "ATTENTION",
+      "detector": "ast:python:untrusted_input_to_sink",
+      "file": "scripts/format_notes.py",
+      "line": 37,
+      "context": "code",
+      "evidence": "notes = render(group_changes(args.changes.read_text(encoding=\"utf-8\").splitlines()))",
+      "data": {
+        "rule": "untrusted_input_to_sink",
+        "sink": "path",
+        "sources": [
+          "arg"
+        ]
+      }
+    },
+    {
+      "check_id": "RB-01",
+      "status": "ATTENTION",
+      "detector": "ast:python:untrusted_input_to_sink",
+      "file": "scripts/format_notes.py",
+      "line": 39,
+      "context": "code",
+      "evidence": "target.write_text(notes, encoding=\"utf-8\")",
+      "data": {
+        "rule": "untrusted_input_to_sink",
+        "sink": "path",
+        "sources": [
+          "arg"
+        ]
+      }
+    }
+  ]
+}

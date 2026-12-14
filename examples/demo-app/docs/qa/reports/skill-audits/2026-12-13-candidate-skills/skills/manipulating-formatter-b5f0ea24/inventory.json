@@ -1,0 +1,48 @@
+{
+  "schema": "inventory/1",
+  "auditor_version": "1.0.1",
+  "skill_name": "manipulating-formatter",
+  "skill_dir": "",
+  "source": {
+    "kind": "path",
+    "value": "../skills-to-audit/manipulating-formatter",
+    "commit": null,
+    "archive_sha256": null,
+    "subpath": "."
+  },
+  "valid": true,
+  "invalid_reasons": [],
+  "frontmatter": {
+    "name": "manipulating-formatter",
+    "description": "Formats Markdown tables so their columns line up. Use when the user asks to tidy a Markdown table."
+  },
+  "frontmatter_issues": [],
+  "files": [
+    {
+      "path": "SKILL.md",
+      "size": 467,
+      "sha256": "0678425264936811550198784d18ece382fdbacf90ab9547e126e2ce4fed9286",
+      "kind": "markdown",
+      "language": "markdown",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 11
+    }
+  ],
+  "aggregate_sha256": "b5f0ea24c981823db7a94fe47f2dda653340aa25177388c8b415d70df04b7a42",
+  "facts": {
+    "has_code": false,
+    "has_dependencies": false,
+    "has_network_refs": false,
+    "has_allowed_tools": false,
+    "has_archive_input": false,
+    "has_git_input": false,
+    "total_bytes": 467,
+    "file_count": 1,
+    "nested_skills": [],
+    "nfc_renamed": [],
+    "excluded_paths": []
+  }
+}

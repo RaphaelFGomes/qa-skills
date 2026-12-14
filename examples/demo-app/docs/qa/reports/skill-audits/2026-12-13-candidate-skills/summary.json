@@ -1,0 +1,115 @@
+{
+  "schema": "skill-audit-summary/1",
+  "generated_at": "2026-12-14T00:10:02Z",
+  "auditor": {
+    "name": "skill-security-auditor",
+    "version": "1.0.1"
+  },
+  "catalog": {
+    "checks_version": "1.0.1",
+    "sources_last_verified": "2026-12-10",
+    "catalog_versions": {
+      "ATTACK": "20.1",
+      "ATLAS": "2026.11",
+      "CAPEC": "3.9",
+      "CWE": "5.0",
+      "OWASP-LLM": "2026",
+      "OWASP-ASI": "2026",
+      "OWASP-AGENTIC-TM": "1.1",
+      "OWASP-AST": "1.0-2026 (draft)",
+      "OWASP-TOP10": "2025",
+      "OWASP-ASVS": "5.0.0",
+      "NIST-800-53": "Rev 5 (5.2.0)",
+      "NIST-SSDF": "1.1",
+      "NIST-AI-RMF": "1.0",
+      "CIS-CONTROLS": "8.0"
+    },
+    "stale": false
+  },
+  "verdict": "REJECTED",
+  "totals": {
+    "skills": 3,
+    "APPROVED": 2,
+    "REJECTED": 1
+  },
+  "skills": [
+    {
+      "slug": "manipulating-formatter-b5f0ea24",
+      "name": "manipulating-formatter",
+      "verdict": "REJECTED",
+      "aggregate_sha256": "b5f0ea24c981823db7a94fe47f2dda653340aa25177388c8b415d70df04b7a42",
+      "verdict_valid_for": "sha256:b5f0ea24c981823db7a94fe47f2dda653340aa25177388c8b415d70df04b7a42",
+      "counts": {
+        "PASS": 42,
+        "FAIL": 4,
+        "ATTENTION": 3,
+        "INCONCLUSIVE": 0,
+        "NOT_APPLICABLE": 17
+      },
+      "reasons": 4,
+      "reports": {
+        "json": "skills/manipulating-formatter-b5f0ea24/report.json",
+        "en": {
+          "md": "skills/manipulating-formatter-b5f0ea24/report.en.md",
+          "html": "skills/manipulating-formatter-b5f0ea24/report.en.html"
+        },
+        "pt-BR": {
+          "md": "skills/manipulating-formatter-b5f0ea24/report.pt-BR.md",
+          "html": "skills/manipulating-formatter-b5f0ea24/report.pt-BR.html"
+        }
+      }
+    },
+    {
+      "slug": "perf-k6-8962cf25",
+      "name": "perf-k6",
+      "verdict": "APPROVED",
+      "aggregate_sha256": "8962cf25160826bb22732ffb012f8e076e8c973a580949ae9ccf69cfd9d8b6ae",
+      "verdict_valid_for": "sha256:8962cf25160826bb22732ffb012f8e076e8c973a580949ae9ccf69cfd9d8b6ae",
+      "counts": {
+        "PASS": 58,
+        "FAIL": 0,
+        "ATTENTION": 8,
+        "INCONCLUSIVE": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "reasons": 0,
+      "reports": {
+        "json": "skills/perf-k6-8962cf25/report.json",
+        "en": {
+          "md": "skills/perf-k6-8962cf25/report.en.md",
+          "html": "skills/perf-k6-8962cf25/report.en.html"
+        },
+        "pt-BR": {
+          "md": "skills/perf-k6-8962cf25/report.pt-BR.md",
+          "html": "skills/perf-k6-8962cf25/report.pt-BR.html"
+        }
+      }
+    },
+    {
+      "slug": "release-notes-writer-7878c36c",
+      "name": "release-notes-writer",
+      "verdict": "APPROVED",
+      "aggregate_sha256": "7878c36ce0087eb883956a1c9da9662d3f67ff1a4a2bc263a3b79435cda63785",
+      "verdict_valid_for": "sha256:7878c36ce0087eb883956a1c9da9662d3f67ff1a4a2bc263a3b79435cda63785",
+      "counts": {
+        "PASS": 55,
+        "FAIL": 0,
+        "ATTENTION": 3,
+        "INCONCLUSIVE": 0,
+        "NOT_APPLICABLE": 8
+      },
+      "reasons": 0,
+      "reports": {
+        "json": "skills/release-notes-writer-7878c36c/report.json",
+        "en": {
+          "md": "skills/release-notes-writer-7878c36c/report.en.md",
+          "html": "skills/release-notes-writer-7878c36c/report.en.html"
+        },
+        "pt-BR": {
+          "md": "skills/release-notes-writer-7878c36c/report.pt-BR.md",
+          "html": "skills/release-notes-writer-7878c36c/report.pt-BR.html"
+        }
+      }
+    }
+  ]
+}

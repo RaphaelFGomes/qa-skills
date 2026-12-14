@@ -1,0 +1,134 @@
+{
+  "schema": "inventory/1",
+  "auditor_version": "1.0.1",
+  "skill_name": "perf-k6",
+  "skill_dir": "",
+  "source": {
+    "kind": "path",
+    "value": "../../skills/perf-k6",
+    "commit": null,
+    "archive_sha256": null,
+    "subpath": "."
+  },
+  "valid": true,
+  "invalid_reasons": [],
+  "frontmatter": {
+    "name": "perf-k6",
+    "description": "Plans, writes, runs and reports API load tests with k6 (v1.x and v2.x, TypeScript or JavaScript) - load, stress, spike, soak, and scalability (does throughput grow in proportion to the offered rate, not just where the API breaks). Echoes the plan back (target environment, rate or VUs, ramp, duration, endpoints, thresholds as SLOs), asks before it runs anything, never loads a production or protected environment unless you name it, then turns k6's summary and JSON output into one self-contained HTML report with percentiles, throughput, per-endpoint, checks, threshold and error breakdowns, and a plain-language diagnosis. Writes or extends the k6 script when the repo has none. Use when the user asks for a load test, stress test, spike test, soak or endurance test, how many requests per second an API can take, a scalability test, or to run k6 or write a k6 script.",
+    "argument-hint": "<test type, target environment, endpoints or journey, load profile, SLOs>",
+    "allowed-tools": "Read, Glob, Grep, Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/parse_k6.py *), Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/render_report.py *)"
+  },
+  "frontmatter_issues": [],
+  "files": [
+    {
+      "path": "README.md",
+      "size": 5661,
+      "sha256": "2b2e240bf2f9e93e2226373933de82d62f192c1b4b3af7971e4a65ab093b6cc1",
+      "kind": "markdown",
+      "language": "markdown",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 111
+    },
+    {
+      "path": "SKILL.md",
+      "size": 18491,
+      "sha256": "08577a61a10217ab02e016a607488c2ea583aee8662f7bff201dd63378b70151",
+      "kind": "markdown",
+      "language": "markdown",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 293
+    },
+    {
+      "path": "assets/report-template.html",
+      "size": 37473,
+      "sha256": "93f544eb1b49b7606b9195888ba08162ea2a39433909b15fcc0176c7c6d28142",
+      "kind": "code",
+      "language": "html",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 637
+    },
+    {
+      "path": "references/k6.md",
+      "size": 12863,
+      "sha256": "5940bd1f7d51e7e3f03c74fea3755ff8d0394dff428317643dc15d49420bfa4e",
+      "kind": "markdown",
+      "language": "markdown",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 265
+    },
+    {
+      "path": "references/manual-fallback.md",
+      "size": 2352,
+      "sha256": "1a50e3988afc4016a8f879d97309ca9fa3f2c14251a1420b36a4a6210539a594",
+      "kind": "markdown",
+      "language": "markdown",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 33
+    },
+    {
+      "path": "references/report-format.md",
+      "size": 4973,
+      "sha256": "ad771a2c31651b61051f5b81f83bcace609900f0909a92282f24b2d86b347a49",
+      "kind": "markdown",
+      "language": "markdown",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 75
+    },
+    {
+      "path": "scripts/parse_k6.py",
+      "size": 24852,
+      "sha256": "d0c3d008065fd01243831c1baf683c1559aff14feed9424ee197210a727e7c76",
+      "kind": "code",
+      "language": "python",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 602
+    },
+    {
+      "path": "scripts/render_report.py",
+      "size": 31729,
+      "sha256": "c7287e66e146db5ba5994b44691074e6b419492c64696e8adea6427a1cd96fe0",
+      "kind": "code",
+      "language": "python",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 707
+    }
+  ],
+  "aggregate_sha256": "8962cf25160826bb22732ffb012f8e076e8c973a580949ae9ccf69cfd9d8b6ae",
+  "facts": {
+    "has_code": true,
+    "has_dependencies": true,
+    "has_network_refs": true,
+    "has_allowed_tools": true,
+    "has_archive_input": false,
+    "has_git_input": false,
+    "total_bytes": 138394,
+    "file_count": 8,
+    "nested_skills": [],
+    "nfc_renamed": [],
+    "excluded_paths": []
+  }
+}

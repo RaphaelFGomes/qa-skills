@@ -1,0 +1,15 @@
+{
+  "schema": "stage-findings/1",
+  "stage": "structure",
+  "auditor_version": "1.0.1",
+  "skill": {
+    "name": "manipulating-formatter",
+    "aggregate_sha256": "b5f0ea24c981823db7a94fe47f2dda653340aa25177388c8b415d70df04b7a42"
+  },
+  "evaluated_checks": [
+    "HY-01",
+    "FS-05"
+  ],
+  "inconclusive_checks": [],
+  "findings": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "stage-findings/1",
+  "stage": "dependency",
+  "auditor_version": "1.0.1",
+  "skill": {
+    "name": "release-notes-writer",
+    "aggregate_sha256": "7878c36ce0087eb883956a1c9da9662d3f67ff1a4a2bc263a3b79435cda63785"
+  },
+  "evaluated_checks": [
+    "SU-01",
+    "SU-02",
+    "SU-03",
+    "SU-04"
+  ],
+  "inconclusive_checks": [],
+  "sources": {
+    "ghsa": "not_needed",
+    "kev": "not_needed",
+    "osv": "not_needed"
+  },
+  "findings": []
+}

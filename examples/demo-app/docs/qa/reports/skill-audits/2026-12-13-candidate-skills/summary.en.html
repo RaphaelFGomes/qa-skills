@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>❌ · Skill security audit: summary</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa;
+  --link: #0550ae; --focus: #0969da;
+  --pass-fg: #116329; --pass-bg: #dafbe1; --pass-line: #1a7f37;
+  --fail-fg: #a40e26; --fail-bg: #ffebe9; --fail-line: #cf222e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --soft: #151b23;
+    --link: #4493f8; --focus: #4493f8;
+    --pass-fg: #7ee787; --pass-bg: #0f2a1b; --pass-line: #2ea043;
+    --fail-fg: #ffa198; --fail-bg: #2d1316; --fail-line: #f85149;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+.page { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
+header.top { border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: .75rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .75rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+p, li, dd { overflow-wrap: anywhere; }
+a { color: var(--link); text-underline-offset: .15em; }
+a:focus-visible, .scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: .86em; background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
+  padding: 0 .3em; overflow-wrap: anywhere; unicode-bidi: isolate;
+}
+.icon { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
+nav.langs ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+nav.langs a[aria-current="page"] { color: var(--fg); font-weight: 700; text-decoration: none; }
+.verdict { border: 2px solid var(--line); border-left-width: .6rem; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+.verdict-APPROVED { border-color: var(--pass-line); background: var(--pass-bg); }
+.verdict-REJECTED { border-color: var(--fail-line); background: var(--fail-bg); }
+.verdict-label { font-size: 1.5rem; font-weight: 800; line-height: 1.25; margin: 0 0 .5rem; }
+.verdict-APPROVED .verdict-label { color: var(--pass-fg); }
+.verdict-REJECTED .verdict-label { color: var(--fail-fg); }
+.verdict p { margin: .25rem 0; }
+dl.facts { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: .3rem 1rem; margin: .75rem 0; }
+dl.facts dt { font-weight: 600; color: var(--muted); }
+dl.facts dd { margin: 0; }
+.scroll { overflow-x: auto; margin: .5rem 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+caption { text-align: left; font-weight: 600; padding: .25rem 0 .5rem; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+thead th { background: var(--soft); border-bottom: 2px solid var(--line); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; white-space: nowrap; border: 1px solid; border-radius: 999px; padding: .05rem .55rem; font-size: .85rem; font-weight: 700; }
+.v-APPROVED { color: var(--pass-fg); background: var(--pass-bg); border-color: var(--pass-line); }
+.v-REJECTED { color: var(--fail-fg); background: var(--fail-bg); border-color: var(--fail-line); }
+.note { color: var(--muted); }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+@media (max-width: 40rem) {
+  .page { padding: 1rem .75rem 2rem; }
+  h1 { font-size: 1.4rem; }
+  dl.facts { grid-template-columns: 1fr; gap: 0; }
+  dl.facts dd { margin-bottom: .5rem; }
+}
+@media print {
+  .scroll { overflow: visible; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<nav class="langs" aria-label="Languages and formats">
+<ul>
+<li>Read in: <a href="summary.en.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="summary.pt-BR.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+<li>Markdown: <a href="summary.en.md" hreflang="en" lang="en" type="text/markdown">English</a> · <a href="summary.pt-BR.md" hreflang="pt-BR" lang="pt-BR" type="text/markdown">Português (Brasil)</a></li>
+</ul>
+</nav>
+<h1>Skill security audit: summary</h1>
+</header>
+<main>
+<section id="overall" class="verdict verdict-REJECTED" aria-labelledby="h-overall">
+<p id="h-overall" class="verdict-label"><span class="icon" aria-hidden="true">❌</span> At least one skill was rejected. Do not install a rejected skill until a new audit approves it.</p>
+<p>3 skills were audited: 2 approved and 1 rejected.</p>
+<dl class="facts">
+<dt>Run date</dt><dd><bdi>2026-12-14 00:10:02 UTC</bdi></dd>
+<dt>Auditor version</dt><dd><bdi>1.0.1</bdi></dd>
+<dt>Check catalogue version</dt><dd><bdi>1.0.1</bdi></dd>
+<dt>Catalog versions</dt><dd><bdi>ATTACK</bdi> <bdi>20.1</bdi> · <bdi>ATLAS</bdi> <bdi>2026.11</bdi> · <bdi>CAPEC</bdi> <bdi>3.9</bdi> · <bdi>CWE</bdi> <bdi>5.0</bdi> · <bdi>OWASP-LLM</bdi> <bdi>2026</bdi> · <bdi>OWASP-ASI</bdi> <bdi>2026</bdi> · <bdi>OWASP-AGENTIC-TM</bdi> <bdi>1.1</bdi> · <bdi>OWASP-AST</bdi> <bdi>1.0-2026 (draft)</bdi> · <bdi>OWASP-TOP10</bdi> <bdi>2025</bdi> · <bdi>OWASP-ASVS</bdi> <bdi>5.0.0</bdi> · <bdi>NIST-800-53</bdi> <bdi>Rev 5 (5.2.0)</bdi> · <bdi>NIST-SSDF</bdi> <bdi>1.1</bdi> · <bdi>NIST-AI-RMF</bdi> <bdi>1.0</bdi> · <bdi>CIS-CONTROLS</bdi> <bdi>8.0</bdi></dd>
+</dl>
+
+</section>
+<section id="results" aria-labelledby="h-results">
+<h2 id="h-results">Verdict per skill</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Audited skills">
+<table>
+<caption>Audited skills</caption>
+<thead><tr><th scope="col">Skill</th><th scope="col">Verdict</th><th scope="col">✅ PASSED</th><th scope="col">❌ FAILED</th><th scope="col">⚠ ATTENTION</th><th scope="col">❓ INCONCLUSIVE</th><th scope="col">➖ NOT APPLICABLE</th><th scope="col">Aggregate hash</th><th scope="col">Reports</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>manipulating-formatter</code></th><td><span class="badge v-REJECTED"><span class="icon" aria-hidden="true">❌</span> REJECTED</span></td><td>42</td><td>4</td><td>3</td><td>0</td><td>17</td><td><code>sha256:b5f0ea24c981…</code></td><td><a href="skills/manipulating-formatter-b5f0ea24/report.en.html">HTML</a> · <a href="skills/manipulating-formatter-b5f0ea24/report.en.md">Markdown</a></td></tr>
+<tr><th scope="row"><code>perf-k6</code></th><td><span class="badge v-APPROVED"><span class="icon" aria-hidden="true">✅</span> APPROVED</span></td><td>58</td><td>0</td><td>8</td><td>0</td><td>0</td><td><code>sha256:8962cf251608…</code></td><td><a href="skills/perf-k6-8962cf25/report.en.html">HTML</a> · <a href="skills/perf-k6-8962cf25/report.en.md">Markdown</a></td></tr>
+<tr><th scope="row"><code>release-notes-writer</code></th><td><span class="badge v-APPROVED"><span class="icon" aria-hidden="true">✅</span> APPROVED</span></td><td>55</td><td>0</td><td>3</td><td>0</td><td>8</td><td><code>sha256:7878c36ce008…</code></td><td><a href="skills/release-notes-writer-7878c36c/report.en.html">HTML</a> · <a href="skills/release-notes-writer-7878c36c/report.en.md">Markdown</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Each verdict is valid only for the aggregate hash next to it: any change to a skill invalidates its verdict.</p>
+<p class="note">These verdicts come from a static analysis and a recorded model judgement. They do not prove the absence of vulnerabilities; see “Scope and limitations” in each report.</p>
+
+</section>
+</main>
+<footer>
+<p>Generated by skill-security-auditor 1.0.1 from the report.json files of this run. Do not edit this file by hand.</p>
+</footer>
+</div>
+</body>
+</html>

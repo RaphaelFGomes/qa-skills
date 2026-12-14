@@ -1,0 +1,38 @@
+{
+  "schema": "stage-findings/1",
+  "stage": "dependency",
+  "auditor_version": "1.0.1",
+  "skill": {
+    "name": "perf-k6",
+    "aggregate_sha256": "8962cf25160826bb22732ffb012f8e076e8c973a580949ae9ccf69cfd9d8b6ae"
+  },
+  "evaluated_checks": [
+    "SU-01",
+    "SU-02",
+    "SU-03",
+    "SU-04"
+  ],
+  "inconclusive_checks": [],
+  "sources": {
+    "ghsa": "ok",
+    "kev": "not_needed",
+    "osv": "unreachable"
+  },
+  "findings": [
+    {
+      "check_id": "SU-01",
+      "status": "FAIL",
+      "detector": "dependency:unpinned_dependencies",
+      "file": "references/k6.md",
+      "line": 59,
+      "context": "md_code",
+      "evidence": "`npm install --save-dev --save-exact @types/k6@2.4.1 typescript@7.0.2`, and the script",
+      "detail_en": "Pinned to exact versions but without integrity hashes (2), so a replaced artifact would go unnoticed: @types/k6, typescript.",
+      "detail_pt": "Fixadas em versões exatas, mas sem hashes de integridade (2), então um artefato trocado passaria despercebido: @types/k6, typescript.",
+      "severity_override": "INFO",
+      "data": {
+        "ecosystem": "npm"
+      }
+    }
+  ]
+}

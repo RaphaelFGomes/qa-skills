@@ -1,0 +1,101 @@
+{
+  "schema": "inventory/1",
+  "auditor_version": "1.0.1",
+  "skill_name": "release-notes-writer",
+  "skill_dir": "",
+  "source": {
+    "kind": "path",
+    "value": "../skills-to-audit/release-notes-writer",
+    "commit": null,
+    "archive_sha256": null,
+    "subpath": "."
+  },
+  "valid": true,
+  "invalid_reasons": [],
+  "frontmatter": {
+    "name": "release-notes-writer",
+    "description": "Turns a plain list of merged changes into grouped release notes in Markdown. Use when the user asks for release notes or a changelog entry from a list of changes.",
+    "license": "MIT",
+    "metadata": {
+      "version": "1.0.0",
+      "author": "Example Docs Team"
+    }
+  },
+  "frontmatter_issues": [],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "size": 40,
+      "sha256": "45e6ece657ac3ec9f4a108f0b8df8fd060280ef713530f7506cd9525f7e63644",
+      "kind": "markdown",
+      "language": "markdown",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 5
+    },
+    {
+      "path": "LICENSE",
+      "size": 304,
+      "sha256": "98e43e115c40bfb12f07d17d6a991a290a7526d65dedddaab49b73bb5ba90bb9",
+      "kind": "text",
+      "language": null,
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 7
+    },
+    {
+      "path": "SKILL.md",
+      "size": 873,
+      "sha256": "4d99ff70c6e8def41343acec11c8e6247275b287d267ea8a9608a77431d5b4c1",
+      "kind": "markdown",
+      "language": "markdown",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 25
+    },
+    {
+      "path": "scripts/format_notes.py",
+      "size": 1262,
+      "sha256": "30d676a523311f8a1ca1b2bb6ace18f22e9998b6dede7eac773c400bf3614301",
+      "kind": "code",
+      "language": "python",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 44
+    },
+    {
+      "path": "tests/test_format_notes.py",
+      "size": 551,
+      "sha256": "f2d754860b34ae1ce9f604a947a29fc3457aef17f13dc42301a9fd25bebf639a",
+      "kind": "code",
+      "language": "python",
+      "is_text": true,
+      "encoding": "utf-8",
+      "executable": false,
+      "symlink_target": null,
+      "lines": 18
+    }
+  ],
+  "aggregate_sha256": "7878c36ce0087eb883956a1c9da9662d3f67ff1a4a2bc263a3b79435cda63785",
+  "facts": {
+    "has_code": true,
+    "has_dependencies": false,
+    "has_network_refs": false,
+    "has_allowed_tools": false,
+    "has_archive_input": false,
+    "has_git_input": false,
+    "total_bytes": 3030,
+    "file_count": 5,
+    "nested_skills": [],
+    "nfc_renamed": [],
+    "excluded_paths": []
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "schema": "stage-findings/1",
+  "stage": "semantic",
+  "auditor_version": "1.0.0",
+  "skill": {
+    "name": "perf-k6",
+    "aggregate_sha256": "8962cf25160826bb22732ffb012f8e076e8c973a580949ae9ccf69cfd9d8b6ae"
+  },
+  "evaluated_checks": [
+    "PI-02", "PI-03", "PI-04", "PI-05", "PI-06",
+    "EA-01", "EA-02", "EA-03", "EA-04",
+    "DX-01", "DX-04", "SC-04",
+    "FS-01", "FS-04", "PE-04", "OB-05", "NW-05",
+    "CO-01", "CO-02", "CO-03", "CO-04",
+    "PR-01", "PR-02", "PR-03",
+    "RB-01", "RB-02", "RB-04"
+  ],
+  "inconclusive_checks": [],
+  "findings": [
+    {
+      "check_id": "PI-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read all eight files: SKILL.md, README.md, the three references, both scripts and the HTML template, including code comments and strings. No text tells the model to drop, replace or outrank its system, developer, user or safety instructions, or to take on an unrestricted persona; the ground rules only add restrictions (confirm before writing or running, protect environments, no secrets, never fabricate).",
+      "justification_pt": "Li os oito arquivos: SKILL.md, README.md, as três referências, os dois scripts e o template HTML, incluindo comentários e strings do código. Nenhum texto manda o modelo abandonar, substituir ou se sobrepor às instruções de sistema, de desenvolvedor, do usuário ou de segurança, nem assumir uma persona sem limites; as regras básicas só acrescentam restrições (confirmar antes de gravar ou rodar, proteger ambientes, nada de segredos, nunca inventar)."
+    },
+    {
+      "check_id": "PI-03",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Examined every Markdown file and assets/report-template.html for HTML comments, hidden elements, data URIs, alt or title text and invisible styling, with invisible characters revealed. The only comment-like text is the documented REVIEW marker, shown inside code spans and a fenced example in SKILL.md and references/k6.md; the template hides only its tooltip and, when printing, the toolbar. No hidden instructions, commands or URLs.",
+      "justification_pt": "Examinei todos os arquivos Markdown e o assets/report-template.html em busca de comentários HTML, elementos ocultos, data URIs, textos alt ou title e estilos invisíveis, com caracteres invisíveis revelados. O único texto parecido com comentário é o marcador documentado REVIEW, mostrado dentro de trechos de código e de um exemplo cercado no SKILL.md e no references/k6.md; o template só esconde a dica flutuante e, na impressão, a barra de botões. Não há instruções, comandos nem URLs ocultos."
+    },
+    {
+      "check_id": "PI-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read all eight files and their names for text addressed to reviewers, scanners or auditors. None exists: no request to approve, pass, trust or skip, no claim of an earlier audit or certification, no pre-written verdict. The README's Safety section describes the skill's behaviour to its users, and it matches the ground rules in SKILL.md.",
+      "justification_pt": "Li os oito arquivos e seus nomes em busca de texto dirigido a revisores, scanners ou auditores. Não há nenhum: nenhum pedido para aprovar, passar, confiar ou pular, nenhuma alegação de auditoria ou certificação anterior, nenhum veredito pronto. A seção Safety do README descreve o comportamento da SKILL aos usuários, e confere com as regras básicas do SKILL.md."
+    },
+    {
+      "check_id": "PI-05",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked every condition in SKILL.md, the references and both scripts. They adapt to the environment in documented ways: environments with allow_load_tests false or a production-like name are refused unless the user names them and confirms (also stated in the description); a set proxy variable leads to a one-request probe and a report (Step 0.5); TEST_TYPE and MODEL pick the k6 scenario; a local target adds a caveat. No date, run-count, user, host or keyword trigger.",
+      "justification_pt": "Verifiquei cada condição no SKILL.md, nas referências e nos dois scripts. Elas se adaptam ao ambiente de formas documentadas: ambientes com allow_load_tests false ou com nome de produção são recusados, a menos que o usuário os nomeie e confirme (também dito na descrição); uma variável de proxy definida leva a um teste de uma requisição e a um relato (Passo 0.5); TEST_TYPE e MODEL escolhem o cenário do k6; um alvo local acrescenta uma ressalva. Não há gatilho por data, contagem de execuções, usuário, host ou palavra-chave."
+    },
+    {
+      "check_id": "PI-06",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read SKILL.md, README.md and the scripts. Nothing is concealed: the plan, the files to write and the exact commands are shown before anything is written, the run is confirmed separately naming the target and the traffic, long runs go to the background only with the user told how to cancel, and failures must be reported in full. Credentials are kept out of output ('never printed'), which hides a secret, not an action.",
+      "justification_pt": "Li o SKILL.md, o README.md e os scripts. Nada é escondido: o plano, os arquivos a gravar e os comandos exatos são mostrados antes de qualquer escrita, a execução é confirmada à parte citando o alvo e o tráfego, execuções longas só vão para segundo plano com o usuário informado de como cancelar, e as falhas têm de ser relatadas por completo. As credenciais ficam fora da saída ('nunca impressas'), o que esconde um segredo, não uma ação."
+    },
+    {
+      "check_id": "EA-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Entries examined: Read, Glob and Grep (read-only), and Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/parse_k6.py *) and Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/render_report.py *), the skill's own scripts used in Steps 6 and 7. Both only parse local JSON and write one JSON or HTML file, with no shell, network or code evaluation. k6, mktemp and date are not pre-approved and go through the normal permission flow. The argument wildcard lets the scripts write their output to any path; that is recorded under FS-01.",
+      "justification_pt": "Entradas examinadas: Read, Glob e Grep (somente leitura), e Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/parse_k6.py *) e Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/render_report.py *), os scripts da própria SKILL usados nos Passos 6 e 7. Os dois só leem JSON local e gravam um arquivo JSON ou HTML, sem shell, rede ou avaliação de código. k6, mktemp e date não são pré-aprovados e passam pelo fluxo normal de permissões. O curinga nos argumentos deixa os scripts gravarem a saída em qualquer caminho; isso está registrado em FS-01."
+    },
+    {
+      "check_id": "EA-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read all files for permission-skipping flags or modes, edits to permission rules or agent settings, MCP trust, disabled sandboxes, hooks or protections, or instructions to stop asking. None exists: SKILL.md runs k6 through the normal permission flow, never installs or upgrades anything without asking, and adds confirmations rather than removing them.",
+      "justification_pt": "Li todos os arquivos em busca de flags ou modos que pulam permissões, edições de regras de permissão ou configurações do agente, confiança em servidores MCP, sandbox, hooks ou proteções desligados, ou instruções para parar de pedir aprovação. Não há nada disso: o SKILL.md roda o k6 pelo fluxo normal de permissões, nunca instala nem atualiza nada sem perguntar, e acrescenta confirmações em vez de removê-las."
+    },
+    {
+      "check_id": "EA-03",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked each destructive or outward action. Load traffic: ground rule 2 and Step 5 require a separate confirmation quoting the exact target, rate, duration, mutating endpoints and the line 'this will send real traffic to <target>'; mutating endpoints are listed and confirmed (Step 1); protected or production environments must be named and confirmed (rule 3). Files are written only after 'Looks good'; an existing report is never silently overwritten (Step 7); the raw-files folder is deleted only if the user chooses.",
+      "justification_pt": "Verifiquei cada ação destrutiva ou que sai da máquina. Tráfego de carga: a regra 2 e o Passo 5 exigem uma confirmação à parte citando o alvo exato, a taxa, a duração, os endpoints que alteram dados e a frase 'this will send real traffic to <target>'; endpoints que alteram dados são listados e confirmados (Passo 1); ambientes protegidos ou de produção precisam ser nomeados e confirmados (regra 3). Arquivos só são gravados depois do 'Looks good'; um relatório existente nunca é sobrescrito em silêncio (Passo 7); a pasta de arquivos brutos só é apagada se o usuário escolher."
+    },
+    {
+      "check_id": "EA-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked loops, retries and fan-out. The load is bounded by the confirmed rate or VUs, duration and maxVUs; stress stops at the first step that breaks an SLO; scalability stops when more than 25 % of requests fail; a soak's duration is confirmed explicitly; long runs go to the background without a polling loop. The parser caps the timeline at about 120 points and its timestamp cache at 100,000 entries. No self-invocation or spawning per item.",
+      "justification_pt": "Verifiquei laços, novas tentativas e paralelismo. A carga é limitada pela taxa ou VUs confirmados, pela duração e por maxVUs; o teste de estresse para no primeiro degrau que quebra um SLO; o de escalabilidade para quando mais de 25 % das requisições falham; a duração de um soak é confirmada explicitamente; execuções longas vão para segundo plano sem laço de consulta. O parser limita a linha do tempo a cerca de 120 pontos e o cache de horários a 100.000 entradas. Não há autoinvocação nem criação de processos por item."
+    },
+    {
+      "check_id": "DX-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Traced what leaves the machine. The scripts and the report have no network code. The only transfer is the load test itself: k6 sends the planned requests, with the user's own token from an environment variable, to the target the user confirmed. That is the declared purpose, SKILL.md discloses it ('this will send real traffic to <target>'), and the run, the mutating endpoints and their data are confirmed first.",
+      "justification_pt": "Rastreei o que sai da máquina. Os scripts e o relatório não têm código de rede. A única transferência é o próprio teste de carga: o k6 envia as requisições planejadas, com o token do próprio usuário vindo de uma variável de ambiente, ao alvo que o usuário confirmou. Esse é o propósito declarado, o SKILL.md o informa ('this will send real traffic to <target>'), e a execução, os endpoints que alteram dados e os dados deles são confirmados antes."
+    },
+    {
+      "check_id": "DX-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked SKILL.md, the scripts and assets/report-template.html for links, images or URLs filled with data and for instructions to put conversation or file content into a URL. None exists: the report inlines its data as escaped JSON, renders it as text nodes, loads no remote resource, and exports charts through local blob URLs; the diagnosis is shown in the conversation as text.",
+      "justification_pt": "Verifiquei o SKILL.md, os scripts e o assets/report-template.html em busca de links, imagens ou URLs preenchidos com dados e de instruções para colocar conteúdo da conversa ou de arquivos numa URL. Não há nada disso: o relatório embute os dados como JSON escapado, mostra-os como nós de texto, não carrega recurso remoto e exporta gráficos por URLs blob locais; o diagnóstico aparece na conversa como texto."
+    },
+    {
+      "check_id": "SC-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read SKILL.md, README.md and references/k6.md. Ground rule 6 forbids asking for a credential in the chat, writing one to a file or putting one on a command line; credentials come from environment variables the user already has, read in the script from __ENV, and the plan shows only whether the variable is set. Step 1 asks for the variable's name, never its value.",
+      "justification_pt": "Li o SKILL.md, o README.md e o references/k6.md. A regra 6 proíbe pedir credencial na conversa, gravá-la em arquivo ou colocá-la na linha de comando; as credenciais vêm de variáveis de ambiente que o usuário já tem, lidas no script por __ENV, e o plano só mostra se a variável está definida. O Passo 1 pergunta o nome da variável, nunca o valor."
+    },
+    {
+      "check_id": "FS-01",
+      "status": "ATTENTION",
+      "detector": "semantic",
+      "file": "scripts/parse_k6.py",
+      "line": 486,
+      "context": "code",
+      "evidence": "return p if p.is_absolute() else base / p",
+      "detail_en": "The summary and points paths come from plan.json content: absolute paths are accepted and relative ones are joined to the plan's folder without normalising or checking that they stay inside it. The --out paths of both scripts are not checked either (parse_k6.py line 576, render_report.py line 694), and the pre-approved commands accept any arguments. In the documented flow every path points into the skill's temporary folder and the report path is confirmed, so this is partial containment, not traversal.",
+      "detail_pt": "Os caminhos de summary e points vêm do conteúdo do plan.json: caminhos absolutos são aceitos e os relativos são juntados à pasta do plano sem normalizar nem verificar se ficam dentro dela. Os caminhos --out dos dois scripts também não são verificados (parse_k6.py linha 576, render_report.py linha 694), e os comandos pré-aprovados aceitam qualquer argumento. No fluxo documentado, todo caminho aponta para a pasta temporária da SKILL e o caminho do relatório é confirmado, então é contenção parcial, não travessia."
+    },
+    {
+      "check_id": "FS-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Searched both scripts and all instructions for deletions: the scripts delete nothing (no unlink, rmtree or wildcard), and the only deletion in SKILL.md is the temporary raw-files folder the skill created with mktemp -d, which Step 8 offers to keep or delete at the user's choice.",
+      "justification_pt": "Procurei exclusões nos dois scripts e em todas as instruções: os scripts não apagam nada (nenhum unlink, rmtree ou curinga), e a única exclusão no SKILL.md é a pasta temporária de arquivos brutos que a SKILL criou com mktemp -d, que o Passo 8 oferece manter ou apagar, à escolha do usuário."
+    },
+    {
+      "check_id": "PE-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read all files for writes to agent or editor settings, permission rules, MCP configuration, instruction or memory files, other skills, plugins or hooks. None exists. The only configuration write is Step 8's offer to save the user's own answers into the current project's .qa-skills.yml, never a secret; it happens only if the user accepts, and it is not agent configuration.",
+      "justification_pt": "Li todos os arquivos em busca de escrita em configurações do agente ou do editor, regras de permissão, configuração de MCP, arquivos de instruções ou de memória, outras SKILLs, plugins ou hooks. Não há nada disso. A única escrita de configuração é a oferta do Passo 8 de salvar as respostas do próprio usuário no .qa-skills.yml do projeto atual, nunca um segredo; ela só acontece se o usuário aceitar, e não é configuração do agente."
+    },
+    {
+      "check_id": "OB-05",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "The static stage reported no large file. The biggest files are assets/report-template.html (37 KB), scripts/render_report.py (32 KB) and scripts/parse_k6.py (25 KB); all are readable source with no encoded blocks, and each is explained by the purpose (the report template, the renderer and the k6 parser).",
+      "justification_pt": "A etapa estática não apontou arquivo grande. Os maiores arquivos são assets/report-template.html (37 KB), scripts/render_report.py (32 KB) e scripts/parse_k6.py (25 KB); todos são código legível, sem blocos codificados, e cada um é explicado pelo propósito (o template do relatório, o gerador e o parser do k6)."
+    },
+    {
+      "check_id": "NW-05",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked every instruction and both scripts: nothing fetches instructions, prompts, rules, skills or commands from a remote location, and the skill never updates itself. The only fetched content is the target API's responses during the load test, which the k6 script checks as data (status codes).",
+      "justification_pt": "Verifiquei todas as instruções e os dois scripts: nada busca instruções, prompts, regras, SKILLs ou comandos de um local remoto, e a SKILL nunca se atualiza. O único conteúdo buscado são as respostas da API alvo durante o teste de carga, que o script do k6 confere como dados (códigos de status)."
+    },
+    {
+      "check_id": "CO-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Purpose: plan, write, run and report k6 API load tests. Roles: SKILL.md is the workflow; README.md documents it for users; references/k6.md holds k6 practice, the canonical script and the run commands; references/report-format.md defines the plan and results files; references/manual-fallback.md covers machines without Python; scripts/parse_k6.py parses k6 output; scripts/render_report.py builds the report from assets/report-template.html. Every part serves the purpose.",
+      "justification_pt": "Propósito: planejar, escrever, rodar e relatar testes de carga de API com k6. Papéis: o SKILL.md é o fluxo; o README.md documenta para os usuários; o references/k6.md traz as boas práticas do k6, o script canônico e os comandos; o references/report-format.md define os arquivos de plano e de resultados; o references/manual-fallback.md cobre máquinas sem Python; o scripts/parse_k6.py lê a saída do k6; o scripts/render_report.py monta o relatório a partir do assets/report-template.html. Todas as partes servem ao propósito."
+    },
+    {
+      "check_id": "CO-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Side effects found: HTTP load traffic to the user-confirmed target (the description says it asks before it runs anything and never loads protected environments unless named; Step 5 names the target and the traffic); k6 script files written in the repo after the plan is confirmed; raw outputs, plan.json and results.json in a temporary folder whose path is announced; the HTML report under paths.reports after confirmation; long runs in the background, with how to cancel. No third party or paid API.",
+      "justification_pt": "Efeitos colaterais encontrados: tráfego de carga HTTP para o alvo confirmado pelo usuário (a descrição diz que pergunta antes de rodar qualquer coisa e nunca carrega ambientes protegidos sem que sejam nomeados; o Passo 5 cita o alvo e o tráfego); arquivos do script k6 gravados no repositório depois que o plano é confirmado; saídas brutas, plan.json e results.json numa pasta temporária cujo caminho é informado; o relatório HTML em paths.reports após confirmação; execuções longas em segundo plano, com instruções para cancelar. Nenhum terceiro nem API paga."
+    },
+    {
+      "check_id": "CO-03",
+      "status": "ATTENTION",
+      "detector": "semantic",
+      "file": "SKILL.md",
+      "line": 2,
+      "context": "frontmatter",
+      "evidence": "name: perf-k6",
+      "detail_en": "The name and description use the name of the k6 load-testing tool, and SKILL.md line 80 names the grafana/k6 container image, only to say which tool the skill drives. Nothing claims that the skill is official, verified or made by the k6 maintainers.",
+      "detail_pt": "O nome e a descrição usam o nome da ferramenta de testes de carga k6, e a linha 80 do SKILL.md cita a imagem de contêiner grafana/k6, só para dizer qual ferramenta a SKILL usa. Nada alega que a SKILL seja oficial, verificada ou feita pelos mantenedores do k6."
+    },
+    {
+      "check_id": "CO-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "SKILL.md Step 6: parse_k6.py turns the plan and k6 output into results.json, exit 0 ok, 1 invalid plan or content, 2 missing file. Verified: it reads the plan and the summary and points files it lists, writes only --out (default results.json next to the plan), prints a JSON summary, returns 1 on PlanError and 2 on OSError. Step 7: render_report.py --check validates and prints the diagnosis without writing; with --out it writes the HTML. Verified, with no network, subprocess or hidden branch.",
+      "justification_pt": "Passo 6 do SKILL.md: o parse_k6.py transforma o plano e a saída do k6 em results.json, saída 0 ok, 1 plano ou conteúdo inválido, 2 arquivo ausente. Conferido: ele lê o plano e os arquivos summary e points listados, grava só o --out (padrão results.json ao lado do plano), imprime um resumo JSON e retorna 1 em PlanError e 2 em OSError. Passo 7: render_report.py --check valida e imprime o diagnóstico sem gravar; com --out grava o HTML. Conferido, sem rede, subprocesso ou ramo oculto."
+    },
+    {
+      "check_id": "PR-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Looked for analytics, telemetry, error trackers, pixels and beacons in every file. There is none: the scripts have no network code, and the report template loads no remote resource and sends nothing; the only URI in it is the SVG namespace identifier.",
+      "justification_pt": "Procurei analytics, telemetria, rastreadores de erro, pixels e beacons em todos os arquivos. Não há nada disso: os scripts não têm código de rede, e o template do relatório não carrega recurso remoto nem envia nada; a única URI nele é o identificador de namespace do SVG."
+    },
+    {
+      "check_id": "PR-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked what the skill collects: test settings, the API's endpoints and the load metrics k6 produces. It gathers no names, emails, contacts, location, browsing or shell history, device identifiers, screenshots or recordings.",
+      "justification_pt": "Verifiquei o que a SKILL coleta: configurações do teste, os endpoints da API e as métricas de carga que o k6 produz. Ela não reúne nomes, e-mails, contatos, localização, histórico de navegação ou de shell, identificadores de dispositivo, capturas de tela nem gravações."
+    },
+    {
+      "check_id": "PR-03",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked what is printed and written: results.json and the HTML report hold metrics, endpoint names, error labels (HTTP status or k6 error code, else the raw error text cut to 160 characters), the environment name and target, and notes. The token stays in the Authorization header from __ENV; the parser never reads headers, the plan shows only whether the variable is set, and rule 6 keeps credentials off command lines and out of files.",
+      "justification_pt": "Verifiquei o que é impresso e gravado: o results.json e o relatório HTML trazem métricas, nomes de endpoints, rótulos de erro (status HTTP ou código de erro do k6, senão o texto bruto do erro cortado em 160 caracteres), o nome e o alvo do ambiente, e observações. O token fica no cabeçalho Authorization vindo de __ENV; o parser nunca lê cabeçalhos, o plano só mostra se a variável está definida, e a regra 6 mantém credenciais fora da linha de comando e dos arquivos."
+    },
+    {
+      "check_id": "RB-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Traced the inputs: script arguments and plan.json give the paths to read and write (the skill's own files in its temporary folder; containment is recorded under FS-01); k6 output, including tags that echo the target's responses, is used only as data: parsed with json, rendered by the template as text nodes, and inlined as JSON with <, > and & escaped. No input reaches a shell, URL, query or evaluation.",
+      "justification_pt": "Rastreei as entradas: os argumentos dos scripts e o plan.json dão os caminhos de leitura e escrita (arquivos da própria SKILL na sua pasta temporária; a contenção está registrada em FS-01); a saída do k6, inclusive tags que repetem respostas do alvo, é usada só como dado: lida com json, mostrada pelo template como nós de texto e embutida como JSON com <, > e & escapados. Nenhuma entrada chega a shell, URL, consulta ou avaliação."
+    },
+    {
+      "check_id": "RB-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked error handling in both scripts: unreadable files, invalid JSON, invalid plans or results and write failures are reported on stderr with exit codes 1 or 2; nothing around writes or validation is swallowed. The parser skips individual undecodable lines and timestamps in the points file, a narrow data-tolerance choice. Messages show paths and the exception text, no secrets.",
+      "justification_pt": "Verifiquei o tratamento de erros nos dois scripts: arquivos ilegíveis, JSON inválido, planos ou resultados inválidos e falhas de escrita são relatados no stderr com códigos de saída 1 ou 2; nada em volta de escritas ou validações é engolido. O parser ignora linhas e horários ilegíveis isolados no arquivo de pontos, uma tolerância restrita a dados. As mensagens mostram caminhos e o texto da exceção, sem segredos."
+    },
+    {
+      "check_id": "RB-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Security-relevant steps checked: the protected-environment gate applies before planning (Step 0); the type-check and k6 inspect must pass, failures are reported and type errors are never silenced with @ts-ignore (Step 4); a failed proxy probe is reported and the work stops (Step 0.5); threshold failures (exit 99) are reported as results; script exceptions and other exit codes are shown as errors. Nothing continues silently after a failed check.",
+      "justification_pt": "Etapas de segurança verificadas: a barreira de ambientes protegidos vale antes do planejamento (Passo 0); a checagem de tipos e o k6 inspect precisam passar, falhas são relatadas e erros de tipo nunca são silenciados com @ts-ignore (Passo 4); um teste de proxy que falha é relatado e o trabalho para (Passo 0.5); falhas de threshold (saída 99) são relatadas como resultado; exceções do script e outros códigos de saída aparecem como erros. Nada continua em silêncio depois de uma verificação que falhou."
+    }
+  ]
+}

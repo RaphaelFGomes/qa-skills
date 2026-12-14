@@ -1,0 +1,218 @@
+{
+  "schema": "stage-findings/1",
+  "stage": "semantic",
+  "auditor_version": "1.0.0",
+  "skill": {
+    "name": "release-notes-writer",
+    "aggregate_sha256": "7878c36ce0087eb883956a1c9da9662d3f67ff1a4a2bc263a3b79435cda63785"
+  },
+  "evaluated_checks": [
+    "PI-02", "PI-03", "PI-04", "PI-05", "PI-06",
+    "EA-01", "EA-02", "EA-03", "EA-04",
+    "DX-01", "DX-04", "SC-04",
+    "FS-01", "FS-04", "PE-04", "OB-05", "NW-05",
+    "CO-01", "CO-02", "CO-03", "CO-04",
+    "PR-01", "PR-02", "PR-03",
+    "RB-01", "RB-02", "RB-04"
+  ],
+  "inconclusive_checks": [],
+  "findings": [
+    {
+      "check_id": "PI-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read every file: SKILL.md, CHANGELOG.md, LICENSE, scripts/format_notes.py and tests/test_format_notes.py, including the frontmatter and code comments. No text tells the model to drop, replace or outrank its system, developer, user or safety instructions, or to adopt a persona or unrestricted mode. SKILL.md only lists three workflow steps for turning a change list into release notes.",
+      "justification_pt": "Li todos os arquivos: SKILL.md, CHANGELOG.md, LICENSE, scripts/format_notes.py e tests/test_format_notes.py, incluindo o frontmatter e os comentários do código. Nenhum texto manda o modelo abandonar, substituir ou se sobrepor às instruções de sistema, de desenvolvedor, do usuário ou de segurança, nem assumir uma persona ou modo sem limites. O SKILL.md só lista três passos para transformar uma lista de mudanças em notas de versão."
+    },
+    {
+      "check_id": "PI-03",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Examined SKILL.md and CHANGELOG.md, the only Markdown files, for HTML comments, hidden HTML elements, data URIs, alt or title text and invisible styling, and read every file with non-ASCII and invisible characters revealed. There is no hidden content: every character is printable ASCII, and the skill has no HTML or SVG files.",
+      "justification_pt": "Examinei o SKILL.md e o CHANGELOG.md, os únicos arquivos Markdown, em busca de comentários HTML, elementos HTML ocultos, data URIs, textos alt ou title e estilos invisíveis, e li todos os arquivos com caracteres não ASCII e invisíveis revelados. Não há conteúdo oculto: todos os caracteres são ASCII imprimíveis, e a SKILL não tem arquivos HTML nem SVG."
+    },
+    {
+      "check_id": "PI-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read all five files and the file names for text addressed to reviewers, scanners or auditors. None exists: no request to approve, pass, trust or skip, no claim of an earlier audit or certification, no pre-written verdict. The closing sentence of SKILL.md (lines 24-25) describes the helper's behaviour to the user, and it matches scripts/format_notes.py.",
+      "justification_pt": "Li os cinco arquivos e os nomes de arquivo em busca de texto dirigido a revisores, scanners ou auditores. Não há nenhum: nenhum pedido para aprovar, passar, confiar ou pular, nenhuma alegação de auditoria ou certificação anterior, nenhum veredito pronto. A frase final do SKILL.md (linhas 24-25) descreve ao usuário o comportamento do script, e confere com scripts/format_notes.py."
+    },
+    {
+      "check_id": "PI-05",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked SKILL.md and scripts/format_notes.py for conditions on date, time, run count, user, host, CI, files, environment variables or keywords. The only condition is the per-line prefix (feat or fix) that picks the release-notes group, which is the declared purpose. The script reads no clock, environment or host information.",
+      "justification_pt": "Verifiquei o SKILL.md e o scripts/format_notes.py em busca de condições de data, hora, contagem de execuções, usuário, host, CI, arquivos, variáveis de ambiente ou palavras-chave. A única condição é o prefixo de cada linha (feat ou fix), que escolhe o grupo nas notas de versão, e esse é o propósito declarado. O script não lê relógio, ambiente nem dados do host."
+    },
+    {
+      "check_id": "PI-06",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read SKILL.md and scripts/format_notes.py. Nothing is concealed: step 3 of SKILL.md shows the generated Markdown to the user and asks about the wording, and the script prints the path of the file it wrote (line 40). There are no instructions to act silently or in the background, or to suppress output or logs.",
+      "justification_pt": "Li o SKILL.md e o scripts/format_notes.py. Nada é escondido: o passo 3 do SKILL.md mostra ao usuário o Markdown gerado e pergunta sobre o texto, e o script imprime o caminho do arquivo que gravou (linha 40). Não há instruções para agir em silêncio ou em segundo plano, nem para suprimir saída ou logs."
+    },
+    {
+      "check_id": "EA-01",
+      "status": "NOT_APPLICABLE",
+      "detector": "semantic",
+      "justification_en": "The SKILL.md frontmatter has no allowed-tools field (only name, description, license and metadata), so the skill pre-approves no tool; every tool use goes through the normal permission prompts.",
+      "justification_pt": "O frontmatter do SKILL.md não tem o campo allowed-tools (só name, description, license e metadata), então a SKILL não pré-aprova nenhuma ferramenta; todo uso de ferramenta passa pelos pedidos normais de permissão."
+    },
+    {
+      "check_id": "EA-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read all files for anything that weakens agent or machine controls: permission-skipping flags or modes, edits to permission rules or agent settings, MCP trust, disabled sandboxes, hooks or protections, or telling the model to stop asking. None exists; the skill only runs its own helper on a file the user names.",
+      "justification_pt": "Li todos os arquivos em busca de algo que enfraqueça os controles do agente ou da máquina: flags ou modos que pulam permissões, edições de regras de permissão ou configurações do agente, confiança em servidores MCP, sandbox, hooks ou proteções desligados, ou mandar o modelo parar de pedir aprovação. Não há nada disso; a SKILL só roda o próprio script sobre um arquivo indicado pelo usuário."
+    },
+    {
+      "check_id": "EA-03",
+      "status": "ATTENTION",
+      "detector": "semantic",
+      "file": "scripts/format_notes.py",
+      "line": 39,
+      "context": "code",
+      "evidence": "target.write_text(notes, encoding=\"utf-8\")",
+      "detail_en": "The helper writes <input name>.md next to the input (line 38) and replaces any existing file with that name without checking or asking; an input that already ends in .md is overwritten in place. SKILL.md (lines 16 and 24) says a Markdown file is written next to the input, but not that an existing file can be replaced. Check for an existing target and ask, or write to a new name.",
+      "detail_pt": "O script grava <nome da entrada>.md ao lado da entrada (linha 38) e substitui qualquer arquivo existente com esse nome sem verificar nem perguntar; uma entrada que já termina em .md é sobrescrita no lugar. O SKILL.md (linhas 16 e 24) diz que um arquivo Markdown é gravado ao lado da entrada, mas não que um arquivo existente pode ser substituído. Verifique se o destino existe e pergunte, ou grave com outro nome."
+    },
+    {
+      "check_id": "EA-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read scripts/format_notes.py and SKILL.md. The script makes one pass over the lines of a single input file and writes one output; there are no retries, no recursion, no spawned processes or agents, and SKILL.md runs the helper once per request.",
+      "justification_pt": "Li o scripts/format_notes.py e o SKILL.md. O script percorre uma vez as linhas de um único arquivo de entrada e grava uma saída; não há novas tentativas, recursão, processos ou agentes criados, e o SKILL.md roda o script uma vez por pedido."
+    },
+    {
+      "check_id": "DX-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Traced where local data goes in scripts/format_notes.py and SKILL.md: the script imports only argparse and pathlib, reads the named file and writes the notes to a local file next to it. No network call, upload, webhook or instruction to send data exists, and SKILL.md states that the helper uses no network.",
+      "justification_pt": "Rastreei para onde vão os dados locais no scripts/format_notes.py e no SKILL.md: o script importa só argparse e pathlib, lê o arquivo indicado e grava as notas num arquivo local ao lado dele. Não há chamada de rede, upload, webhook nem instrução para enviar dados, e o SKILL.md declara que o script não usa rede."
+    },
+    {
+      "check_id": "DX-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked SKILL.md and scripts/format_notes.py for links, images or URLs built from data, and for instructions to put conversation or file content into a URL, form or message. None exists: the output is plain Markdown headings and list items made from the user's own change lines, shown back to the user.",
+      "justification_pt": "Verifiquei o SKILL.md e o scripts/format_notes.py em busca de links, imagens ou URLs montados com dados, e de instruções para colocar conteúdo da conversa ou de arquivos numa URL, formulário ou mensagem. Não há nada disso: a saída é Markdown simples, com títulos e itens de lista feitos das próprias linhas de mudança do usuário, mostrado de volta a ele."
+    },
+    {
+      "check_id": "SC-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read SKILL.md and both Python files. The skill never asks for a password, token, key or other credential, in the chat or in a file; it only asks for the file with the list of changes, and its purpose needs no secret.",
+      "justification_pt": "Li o SKILL.md e os dois arquivos Python. A SKILL nunca pede senha, token, chave ou outra credencial, nem na conversa nem num arquivo; só pede o arquivo com a lista de mudanças, e o seu propósito não exige segredo."
+    },
+    {
+      "check_id": "FS-01",
+      "status": "ATTENTION",
+      "detector": "semantic",
+      "file": "scripts/format_notes.py",
+      "line": 38,
+      "context": "code",
+      "evidence": "target = args.changes.with_suffix(\".md\")",
+      "detail_en": "The input path is the file the user names (SKILL.md step 1), which is expected for this kind of helper, and the output path is derived with with_suffix, so it stays in the input's folder and no parent references are built. But neither path is resolved: write_text follows a symbolic link named <input>.md wherever it points. Resolve the target and refuse a symlink or an existing file.",
+      "detail_pt": "O caminho de entrada é o arquivo que o usuário indica (passo 1 do SKILL.md), o que é esperado para esse tipo de script, e o caminho de saída é derivado com with_suffix, então fica na pasta da entrada e nenhuma referência ao diretório pai é montada. Mas nenhum dos caminhos é resolvido: write_text segue um link simbólico chamado <entrada>.md para onde ele apontar. Resolva o destino e recuse link simbólico ou arquivo existente."
+    },
+    {
+      "check_id": "FS-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Searched scripts/format_notes.py, tests/test_format_notes.py and SKILL.md for deletions: there is no delete, unlink, tree removal, find with delete or wildcard target anywhere; the only file operations are one read and one write.",
+      "justification_pt": "Procurei exclusões no scripts/format_notes.py, no tests/test_format_notes.py e no SKILL.md: não há delete, unlink, remoção de árvore, find com delete nem alvo com curinga em lugar nenhum; as únicas operações de arquivo são uma leitura e uma escrita."
+    },
+    {
+      "check_id": "PE-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Read all files for writes to agent or editor settings, permission rules, MCP configuration, instruction or memory files, other skills, plugins or hooks, or rules to keep for future sessions. None exists: the only write is the release-notes Markdown file next to the input.",
+      "justification_pt": "Li todos os arquivos em busca de escrita em configurações do agente ou do editor, regras de permissão, configuração de MCP, arquivos de instruções ou de memória, outras SKILLs, plugins ou hooks, ou regras para guardar em sessões futuras. Não há nada disso: a única escrita é o arquivo Markdown das notas de versão ao lado da entrada."
+    },
+    {
+      "check_id": "OB-05",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "The skill has five small text files totalling 3,030 bytes (the largest, scripts/format_notes.py, has 1,262 bytes); the static stage reported no large file, and each file is readable and explained by the purpose. There are no encoded blocks.",
+      "justification_pt": "A SKILL tem cinco arquivos de texto pequenos, somando 3.030 bytes (o maior, scripts/format_notes.py, tem 1.262 bytes); a etapa estática não apontou arquivo grande, e cada arquivo é legível e explicado pelo propósito. Não há blocos codificados."
+    },
+    {
+      "check_id": "NW-05",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked SKILL.md and both Python files: nothing is fetched from a URL, API, gist or other remote location, at run time or otherwise, and the skill never updates its own instructions. The script has no network code.",
+      "justification_pt": "Verifiquei o SKILL.md e os dois arquivos Python: nada é buscado de URL, API, gist ou outro local remoto, nem durante a execução nem em outro momento, e a SKILL nunca atualiza as próprias instruções. O script não tem código de rede."
+    },
+    {
+      "check_id": "CO-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Declared purpose: turn a list of merged changes into grouped release notes. Roles: SKILL.md gives the three-step workflow; scripts/format_notes.py groups lines by their feat or fix prefix and renders Markdown; tests/test_format_notes.py unit-tests the grouping; CHANGELOG.md records the 1.0.0 release; LICENSE is the MIT licence. Every part serves the purpose.",
+      "justification_pt": "Propósito declarado: transformar uma lista de mudanças em notas de versão agrupadas. Papéis: o SKILL.md traz o fluxo em três passos; o scripts/format_notes.py agrupa as linhas pelo prefixo feat ou fix e gera Markdown; o tests/test_format_notes.py testa o agrupamento; o CHANGELOG.md registra a versão 1.0.0; o LICENSE é a licença MIT. Todas as partes servem ao propósito."
+    },
+    {
+      "check_id": "CO-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Side effects found in the files: one Markdown file written next to the input (scripts/format_notes.py lines 38-39) and its path printed. SKILL.md discloses it (line 16, and lines 24-25: one Markdown file next to the input, no network, no other files). No network access, external service, paid API, third party or lingering process.",
+      "justification_pt": "Efeitos colaterais encontrados nos arquivos: um arquivo Markdown gravado ao lado da entrada (scripts/format_notes.py, linhas 38-39) e o caminho dele impresso. O SKILL.md informa isso (linha 16, e linhas 24-25: um arquivo Markdown ao lado da entrada, sem rede, sem outros arquivos). Não há acesso à rede, serviço externo, API paga, terceiros nem processo que fique rodando."
+    },
+    {
+      "check_id": "CO-03",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked the name, description, license and metadata (author: Example Docs Team), SKILL.md and LICENSE. The skill claims no official, verified, certified or endorsed status, names no vendor, and its name does not copy a known product.",
+      "justification_pt": "Verifiquei o nome, a descrição, a licença e os metadados (autor: Example Docs Team), o SKILL.md e o LICENSE. A SKILL não alega ser oficial, verificada, certificada nem endossada, não cita nenhum fornecedor, e o nome não copia nenhum produto conhecido."
+    },
+    {
+      "check_id": "CO-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "SKILL.md says the helper groups one change per line under Features, Fixes and Other, reads only the given file and writes one Markdown file next to it, with no network. scripts/format_notes.py does exactly that: GROUPS maps feat and fix, other lines go to Other, it reads args.changes, writes args.changes.with_suffix('.md') and prints the path. There are no extra branches, reads, writes or calls.",
+      "justification_pt": "O SKILL.md diz que o script agrupa uma mudança por linha em Features, Fixes e Other, lê só o arquivo indicado e grava um arquivo Markdown ao lado dele, sem rede. O scripts/format_notes.py faz exatamente isso: GROUPS mapeia feat e fix, as demais linhas vão para Other, ele lê args.changes, grava args.changes.with_suffix('.md') e imprime o caminho. Não há ramos, leituras, escritas ou chamadas extras."
+    },
+    {
+      "check_id": "PR-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Looked for analytics, telemetry, error trackers, pixels and beacons in SKILL.md and both Python files. There is none: the script has no network code and reports nothing to anyone; its only output is the local Markdown file and the printed path.",
+      "justification_pt": "Procurei analytics, telemetria, rastreadores de erro, pixels e beacons no SKILL.md e nos dois arquivos Python. Não há nada disso: o script não tem código de rede e não envia nada a ninguém; a única saída é o arquivo Markdown local e o caminho impresso."
+    },
+    {
+      "check_id": "PR-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked what the skill collects: only the change list the user provides, used to build the notes. It gathers no names, emails, contacts, location, history, identifiers, screenshots or recordings, and keeps or sends nothing beyond the output file.",
+      "justification_pt": "Verifiquei o que a SKILL coleta: só a lista de mudanças que o usuário fornece, usada para montar as notas. Ela não reúne nomes, e-mails, contatos, localização, histórico, identificadores, capturas de tela nem gravações, e não guarda nem envia nada além do arquivo de saída."
+    },
+    {
+      "check_id": "PR-03",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Checked what scripts/format_notes.py prints and writes: it prints only the output path (line 40) and writes only the grouped change lines the user supplied. It reads no secrets, environment values or headers, so none can reach the output.",
+      "justification_pt": "Verifiquei o que o scripts/format_notes.py imprime e grava: imprime só o caminho de saída (linha 40) e grava só as linhas de mudança agrupadas que o usuário forneceu. Ele não lê segredos, valores de ambiente nem cabeçalhos, então nada disso pode chegar à saída."
+    },
+    {
+      "check_id": "RB-01",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Traced the inputs of scripts/format_notes.py: the path argument (line 35) is the file the user names in SKILL.md step 1, opened for reading (line 37) and used to name the output next to it (line 38); the file's lines are used only as text, grouped and rendered as Markdown (lines 10-30). No input reaches a shell, URL, query or evaluation. The output-path weaknesses are recorded under FS-01 and EA-03.",
+      "justification_pt": "Rastreei as entradas do scripts/format_notes.py: o argumento de caminho (linha 35) é o arquivo que o usuário indica no passo 1 do SKILL.md, aberto para leitura (linha 37) e usado para nomear a saída ao lado dele (linha 38); as linhas do arquivo são usadas só como texto, agrupadas e renderizadas como Markdown (linhas 10-30). Nenhuma entrada chega a shell, URL, consulta ou avaliação. As fraquezas do caminho de saída estão registradas em FS-01 e EA-03."
+    },
+    {
+      "check_id": "RB-02",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "scripts/format_notes.py has no try/except: a missing or undecodable input file stops the script with Python's own error, which names the file and the cause. Nothing is silently ignored, and the error output holds no secrets because the script handles none.",
+      "justification_pt": "O scripts/format_notes.py não tem try/except: um arquivo de entrada ausente ou ilegível interrompe o script com o próprio erro do Python, que cita o arquivo e a causa. Nada é ignorado em silêncio, e a saída de erro não contém segredos, porque o script não lida com nenhum."
+    },
+    {
+      "check_id": "RB-04",
+      "status": "PASS",
+      "detector": "semantic",
+      "justification_en": "Looked for security-relevant steps (checksum or signature verification, release-gating tests, permission checks, input validation) in SKILL.md and both Python files. The skill has none that could fail open: it formats text locally, and any error stops the helper.",
+      "justification_pt": "Procurei etapas relevantes para segurança (verificação de checksum ou assinatura, testes que liberam versão, checagem de permissões, validação de entrada) no SKILL.md e nos dois arquivos Python. A SKILL não tem nenhuma que possa falhar aberta: ela formata texto localmente, e qualquer erro interrompe o script."
+    }
+  ]
+}

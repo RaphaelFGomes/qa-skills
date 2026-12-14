@@ -1,0 +1,28 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress My Loans Reader", "email": "e2e-cy-my-loans@library.test" },
+      { "name": "Cypress My Loans Overdue Reader", "email": "e2e-cy-my-loans-overdue@library.test" }
+    ],
+    "seedLoans": [
+      { "member": "e2e-cy-my-loans@library.test", "body": { "bookId": "bk-0038" }, "renewed": true },
+      { "member": "e2e-cy-my-loans@library.test", "body": { "bookId": "bk-0047" } },
+      { "member": "e2e-cy-my-loans@library.test", "body": { "bookId": "bk-0048" }, "age": { "days": 5 } },
+      { "member": "e2e-cy-my-loans-overdue@library.test", "body": { "bookId": "bk-0049" }, "age": { "days": 17 } },
+      { "member": "e2e-cy-my-loans-overdue@library.test", "body": { "bookId": "bk-0056" }, "age": { "days": 14 } }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "e2e-cy-my-loans@library.test",
+        "expectedTitles": ["Salt Meadow", "Under the Golden Map", "Golden Orchard"],
+        "expectedDueInDays": [9, 14, 28],
+        "expectedRenewalsLeft": ["1", "1", "0"]
+      },
+      "it2": {
+        "member": "e2e-cy-my-loans-overdue@library.test",
+        "overdue": { "title": "The Atlas Keeper", "dueInDays": -3, "status": "Overdue by 3 days" },
+        "dueToday": { "title": "The Library Keeper", "dueInDays": 0, "status": "On time" }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress Keyboard Catalog Reader", "email": "e2e-cy-keyboard-catalog@library.test" },
+      { "name": "Cypress Keyboard Book Reader", "email": "e2e-cy-keyboard-book@library.test" },
+      { "name": "Cypress Keyboard Loans Reader", "email": "e2e-cy-keyboard-loans@library.test" },
+      { "name": "Cypress Keyboard Actions Reader", "email": "e2e-cy-keyboard-actions@library.test" }
+    ],
+    "seedLoans": [
+      { "member": "e2e-cy-keyboard-loans@library.test", "body": { "bookId": "bk-0098" }, "age": { "days": 15 }, "returned": true },
+      { "member": "e2e-cy-keyboard-loans@library.test", "body": { "bookId": "bk-0099" } },
+      { "member": "e2e-cy-keyboard-actions@library.test", "body": { "bookId": "bk-0103" }, "age": { "days": 15 } }
+    ],
+    "scenarios": {
+      "it1": [
+        { "case": "the catalog", "member": "e2e-cy-keyboard-catalog@library.test", "path": "/" },
+        { "case": "a book's page", "member": "e2e-cy-keyboard-book@library.test", "path": "/books/bk-0096" },
+        { "case": "My loans", "member": "e2e-cy-keyboard-loans@library.test", "path": "/loans" }
+      ],
+      "it2": {
+        "member": "e2e-cy-keyboard-actions@library.test",
+        "borrow": {
+          "book": { "id": "bk-0102", "title": "Notes from the Hollow River" },
+          "availableBefore": "4 of 4 available",
+          "availableAfter": "3 of 4 available",
+          "dueInDays": 14
+        },
+        "renew": { "dueInDays": 28, "renewalsLeft": "0" },
+        "return": { "book": { "title": "Notes from the Copper Compass" }, "owed": "0.50" },
+        "payFines": { "owed": "0.00" }
+      }
+    }
+  }
+}

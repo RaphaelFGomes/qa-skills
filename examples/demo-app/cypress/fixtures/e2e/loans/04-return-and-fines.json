@@ -1,0 +1,30 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress Return Reader", "email": "e2e-cy-return@library.test" },
+      { "name": "Cypress Fines Reader", "email": "e2e-cy-fines@library.test" }
+    ],
+    "seedLoans": [
+      { "member": "e2e-cy-return@library.test", "body": { "bookId": "bk-0016" } },
+      { "member": "e2e-cy-fines@library.test", "body": { "bookId": "bk-0067" }, "age": { "days": 24 }, "returned": true }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "e2e-cy-return@library.test",
+        "book": { "id": "bk-0016", "title": "Notes from the Distant Island" },
+        "availableOnLoan": "1 of 2 available",
+        "availableAfterReturn": "2 of 2 available"
+      },
+      "it2": {
+        "member": "e2e-cy-fines@library.test",
+        "owed": "5.00",
+        "expectedMessage": "Pay your fines first: you owe 5.00.",
+        "owedAfterPaying": "0.00",
+        "book": { "id": "bk-0095", "title": "Second Valley" },
+        "availableBefore": "4 of 4 available",
+        "availableAfter": "3 of 4 available",
+        "dueInDays": 14
+      }
+    }
+  }
+}

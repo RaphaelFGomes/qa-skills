@@ -1,0 +1,42 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress Renew Reader", "email": "e2e-cy-renew@library.test" },
+      { "name": "Cypress Renew Renewed Reader", "email": "e2e-cy-renew-renewed@library.test" },
+      { "name": "Cypress Renew Overdue Reader", "email": "e2e-cy-renew-overdue@library.test" }
+    ],
+    "seedLoans": [
+      { "member": "e2e-cy-renew@library.test", "body": { "bookId": "bk-0058" }, "age": { "days": 5 } },
+      { "member": "e2e-cy-renew-renewed@library.test", "body": { "bookId": "bk-0062" }, "renewed": true },
+      { "member": "e2e-cy-renew-overdue@library.test", "body": { "bookId": "bk-0064" }, "age": { "days": 15 } }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "e2e-cy-renew@library.test",
+        "book": { "title": "Notes from the Patient Harbor" },
+        "dueInDaysBefore": 9,
+        "dueInDaysAfter": 23,
+        "renewalsLeftBefore": "1",
+        "renewalsLeftAfter": "0"
+      },
+      "it2": [
+        {
+          "case": "that was already renewed",
+          "member": "e2e-cy-renew-renewed@library.test",
+          "book": { "title": "Under the Copper Season" },
+          "expectedMessage": "This loan has already been renewed once.",
+          "dueInDays": 28,
+          "renewalsLeft": "0"
+        },
+        {
+          "case": "1 day past its due date",
+          "member": "e2e-cy-renew-overdue@library.test",
+          "book": { "title": "The Painted Atlas Cookbook" },
+          "expectedMessage": "Overdue loans cannot be renewed. Return the book instead.",
+          "dueInDays": -1,
+          "renewalsLeft": "1"
+        }
+      ]
+    }
+  }
+}

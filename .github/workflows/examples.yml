@@ -127,6 +127,8 @@ jobs:
 
   e2e-playwright:
     runs-on: ubuntu-latest
+    env:
+      CYPRESS_INSTALL_BINARY: 0   # Cypress is a devDependency, but this job doesn't run it
     defaults:
       run:
         working-directory: examples/demo-app
@@ -172,6 +174,8 @@ jobs:
 
   api-playwright:
     runs-on: ubuntu-latest
+    env:
+      CYPRESS_INSTALL_BINARY: 0   # Cypress is a devDependency, but this job doesn't run it
     defaults:
       run:
         working-directory: examples/demo-app
@@ -211,6 +215,51 @@ jobs:
         if: always()
         with:
           name: api-playwright
+          path: results
+
+  e2e-cypress:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo-app
+    env:
+      CYPRESS_DEMO_MEMBER_PASSWORD: ${{ env.DEMO_MEMBER_PASSWORD }}
+      CYPRESS_DEMO_LIBRARIAN_PASSWORD: ${{ env.DEMO_LIBRARIAN_PASSWORD }}
+      CYPRESS_API_TOKEN_LIBRARIAN: ${{ env.API_TOKEN_LIBRARIAN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install dependencies (public registry; downloads the Cypress binary)
+        run: npm install --no-audit --no-fund
+      - name: Verify the Cypress binary
+        run: npx --no-install cypress verify && npx --no-install cypress info
+      - name: Start the app
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf "$BASE_URL/health" && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/app.log"; exit 1
+      - name: Type check
+        run: |
+          set -o pipefail
+          npx --no-install tsc --noEmit -p cypress/tsconfig.json 2>&1 | tee "$RUNNER_TEMP/tsc.log"
+      - name: Run the E2E suite (e2e-cypress)
+        run: |
+          set -o pipefail
+          npx --no-install cypress run --browser chrome 2>&1 | tee "$RUNNER_TEMP/run.log"
+      - name: Collect results
+        if: always()
+        run: |
+          R="$GITHUB_WORKSPACE/results/e2e-cypress"; mkdir -p "$R"
+          echo "${{ job.status }}" > "$R/status.txt"
+          cp -r cypress/results cypress/screenshots "$R/" 2>/dev/null || true
+          cp package-lock.json "$R/" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/app.log "$RUNNER_TEMP"/tsc.log "$RUNNER_TEMP"/run.log "$R/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-cypress
           path: results
 
   e2e-selenium-python:
@@ -298,6 +347,8 @@ jobs:
 
   perf-ui:
     runs-on: ubuntu-latest
+    env:
+      CYPRESS_INSTALL_BINARY: 0   # Cypress is a devDependency, but this job doesn't run it
     defaults:
       run:
         working-directory: examples/demo-app
@@ -333,7 +384,7 @@ jobs:
 
   publish-results:
     if: always() && github.event_name != 'pull_request'
-    needs: [app, perf-locust, e2e-playwright, api-playwright, e2e-selenium-python, e2e-selenium-java, perf-ui]
+    needs: [app, perf-locust, e2e-playwright, api-playwright, e2e-cypress, e2e-selenium-python, e2e-selenium-java, perf-ui]
     runs-on: ubuntu-latest
     permissions:
       contents: write

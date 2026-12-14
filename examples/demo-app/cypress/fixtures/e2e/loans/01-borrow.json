@@ -1,0 +1,64 @@
+{
+  "data": {
+    "scope": { "loanDays": 14 },
+    "seedMembers": [
+      { "name": "Cypress Borrow Catalog Reader", "email": "e2e-cy-borrow-catalog@library.test" },
+      { "name": "Cypress Borrow Page Reader", "email": "e2e-cy-borrow-page@library.test" },
+      { "name": "Cypress Borrow Limit Reader", "email": "e2e-cy-borrow-limit@library.test" },
+      { "name": "Cypress Borrow Same Book Reader", "email": "e2e-cy-borrow-same-book@library.test" },
+      { "name": "Cypress Borrow Last Copy Reader", "email": "e2e-cy-borrow-last-copy@library.test" },
+      { "name": "Cypress Borrow Last Copy Other Reader", "email": "e2e-cy-borrow-last-copy-other@library.test" }
+    ],
+    "seedLoans": [
+      { "member": "e2e-cy-borrow-limit@library.test", "body": { "bookId": "bk-0005" } },
+      { "member": "e2e-cy-borrow-limit@library.test", "body": { "bookId": "bk-0013" } },
+      { "member": "e2e-cy-borrow-limit@library.test", "body": { "bookId": "bk-0023" } },
+      { "member": "e2e-cy-borrow-same-book@library.test", "body": { "bookId": "bk-0034" } }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "e2e-cy-borrow-catalog@library.test",
+        "book": { "id": "bk-0002", "title": "The Painted Archive" },
+        "availableBefore": "2 of 2 available",
+        "availableAfter": "1 of 2 available",
+        "renewalsLeft": "1"
+      },
+      "it2": {
+        "member": "e2e-cy-borrow-page@library.test",
+        "book": { "id": "bk-0004", "title": "Notes from the Sleeping Season" },
+        "availableBefore": "4 of 4 available",
+        "availableAfter": "3 of 4 available"
+      },
+      "it3": [
+        {
+          "case": "the member already has 3 books on loan",
+          "member": "e2e-cy-borrow-limit@library.test",
+          "book": { "id": "bk-0025", "title": "The Patient Bridge" },
+          "expectedMessage": "You already have 3 books on loan. Return one to borrow another.",
+          "expectedLoans": ["Notes from the Quiet Library", "The Hidden Notebook", "Notes from the Paper Orchard"]
+        },
+        {
+          "case": "the member already has this book on loan",
+          "member": "e2e-cy-borrow-same-book@library.test",
+          "book": { "id": "bk-0034", "title": "The Map Keeper" },
+          "expectedMessage": "You already have this book on loan.",
+          "expectedLoans": ["The Map Keeper"]
+        }
+      ],
+      "it4": {
+        "member": "e2e-cy-borrow-last-copy@library.test",
+        "book": { "id": "bk-0003", "title": "Under the Glass Bridge" },
+        "availableBefore": "1 of 1 available",
+        "takenByOtherMember": [
+          { "member": "e2e-cy-borrow-last-copy-other@library.test", "body": { "bookId": "bk-0003" } }
+        ],
+        "expectedMessage": "No copies of this book are available right now."
+      },
+      "it5": {
+        "librarian": "librarian@library.test",
+        "book": { "id": "bk-0006", "title": "Under the Borrowed Meadow" },
+        "available": "3 of 3 available"
+      }
+    }
+  }
+}

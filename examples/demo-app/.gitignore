@@ -5,3 +5,8 @@ playwright/.auth/
 test-results/
 playwright-report/
 blob-report/
+cypress.env.json
+cypress/downloads/
+cypress/screenshots/
+cypress/videos/
+cypress/results/

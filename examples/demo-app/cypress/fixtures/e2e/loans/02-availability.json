@@ -1,0 +1,27 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress Availability Catalog Reader", "email": "e2e-cy-availability-catalog@library.test" },
+      { "name": "Cypress Availability Reader", "email": "e2e-cy-availability-borrow-return@library.test" }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "e2e-cy-availability-catalog@library.test",
+        "booksOnFirstPage": 20,
+        "pattern": "^\\d+ of \\d+ available$",
+        "book": { "id": "bk-0113", "title": "A Island of Painted Things" },
+        "available": "3 of 3 available"
+      },
+      "it2": {
+        "member": "e2e-cy-availability-borrow-return@library.test",
+        "book": { "id": "bk-0015", "title": "Glass Garden" },
+        "loans": [
+          { "member": "e2e-cy-availability-borrow-return@library.test", "body": { "bookId": "bk-0015" } }
+        ],
+        "availableBefore": "3 of 3 available",
+        "availableOnLoan": "2 of 3 available",
+        "availableAfterReturn": "3 of 3 available"
+      }
+    }
+  }
+}

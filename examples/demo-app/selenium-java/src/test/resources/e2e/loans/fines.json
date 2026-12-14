@@ -1,0 +1,18 @@
+{
+  "data": {
+    "scenarios": {
+      "it1": {
+        "seed": {
+          "member": { "name": "Selenium Java Fines 01", "email": "selenium-java-fines-01@library.test" },
+          "lateLoan": { "bookId": "bk-0083" },
+          "lateLoanAge": { "days": 24 }
+        },
+        "book": { "id": "bk-0115", "title": "Sleeping Atlas" },
+        "finesBefore": "5.00",
+        "blockedMessage": "Pay your fines first: you owe 5.00.",
+        "finesAfter": "0.00",
+        "availableAfterBorrowing": "1 of 2 available"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "data": {
+    "scope": {
+      "loanDays": 14,
+      "renewalsLeftOnANewLoan": "1"
+    },
+    "scenarios": {
+      "it1": {
+        "seed": {
+          "member": { "name": "Selenium Java Borrowing 01", "email": "selenium-java-borrowing-01@library.test" }
+        },
+        "book": { "id": "bk-0020", "title": "Lantern Map" },
+        "availableBefore": "3 of 3 available",
+        "availableAfter": "2 of 3 available"
+      },
+      "it2": {
+        "seed": {
+          "member": { "name": "Selenium Java Borrowing 02", "email": "selenium-java-borrowing-02@library.test" }
+        },
+        "book": { "id": "bk-0043", "title": "Golden Archive" },
+        "availableBefore": "2 of 2 available",
+        "availableAfter": "1 of 2 available"
+      },
+      "it3": [
+        {
+          "case": "a fourth book while 3 are on loan",
+          "seed": {
+            "member": { "name": "Selenium Java Borrowing 03a", "email": "selenium-java-borrowing-03a@library.test" },
+            "loans": [{ "bookId": "bk-0018" }, { "bookId": "bk-0042" }, { "bookId": "bk-0055" }]
+          },
+          "book": { "id": "bk-0118", "title": "The Harbor Keeper" },
+          "expectedMessage": "You already have 3 books on loan. Return one to borrow another.",
+          "titlesOnLoan": ["The Meadow Keeper", "The Compass Keeper", "The Orchard Keeper"]
+        },
+        {
+          "case": "a second copy of a book already on loan",
+          "seed": {
+            "member": { "name": "Selenium Java Borrowing 03b", "email": "selenium-java-borrowing-03b@library.test" },
+            "loans": [{ "bookId": "bk-0033" }]
+          },
+          "book": { "id": "bk-0033", "title": "The Second Garden" },
+          "expectedMessage": "You already have this book on loan.",
+          "titlesOnLoan": ["The Second Garden"]
+        }
+      ],
+      "it4": {
+        "seed": {
+          "member": { "name": "Selenium Java Borrowing 04", "email": "selenium-java-borrowing-04@library.test" },
+          "otherMember": { "name": "Selenium Java Borrowing 04 Other", "email": "selenium-java-borrowing-04-other@library.test" },
+          "otherMemberLoan": { "bookId": "bk-0040" }
+        },
+        "book": { "id": "bk-0040", "title": "Glass Atlas" },
+        "availableBefore": "1 of 1 available",
+        "expectedMessage": "No copies of this book are available right now."
+      }
+    }
+  }
+}

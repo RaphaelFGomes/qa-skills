@@ -1,0 +1,22 @@
+{
+  "data": {
+    "scope": {
+      "availabilityFormat": "%d of %d available"
+    },
+    "scenarios": {
+      "it1": {
+        "untouchedBook": { "id": "bk-0027", "title": "Winter Bridge" },
+        "untouchedBookAvailability": "3 of 3 available"
+      },
+      "it2": {
+        "seed": {
+          "member": { "name": "Selenium Java Availability 02", "email": "selenium-java-availability-02@library.test" },
+          "loan": { "bookId": "bk-0057" }
+        },
+        "book": { "id": "bk-0057", "title": "Hollow Map" },
+        "availableWhileOnLoan": "2 of 3 available",
+        "availableAfterReturn": "3 of 3 available"
+      }
+    }
+  }
+}

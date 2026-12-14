@@ -1,0 +1,31 @@
+{
+  "data": {
+    "scenarios": {
+      "it1": {
+        "seed": {
+          "member": { "name": "Selenium Java My loans 01", "email": "selenium-java-my-loans-01@library.test" },
+          "renewedLoan": { "bookId": "bk-0054" },
+          "olderLoan": { "bookId": "bk-0087" },
+          "olderLoanAge": { "days": 5 },
+          "newLoan": { "bookId": "bk-0100" }
+        },
+        "expectedRows": [
+          { "title": "Borrowed Season", "dueInDays": 9, "renewalsLeft": "1" },
+          { "title": "The Second Season", "dueInDays": 14, "renewalsLeft": "1" },
+          { "title": "The Hollow Observatory", "dueInDays": 28, "renewalsLeft": "0" }
+        ]
+      },
+      "it2": {
+        "seed": {
+          "member": { "name": "Selenium Java My loans 02", "email": "selenium-java-my-loans-02@library.test" },
+          "lateLoan": { "bookId": "bk-0066" },
+          "lateLoanAge": { "days": 17 },
+          "dueTodayLoan": { "bookId": "bk-0120" },
+          "dueTodayLoanAge": { "days": 14 }
+        },
+        "lateRow": { "dueInDays": -3, "status": "Overdue by 3 days" },
+        "dueTodayRow": { "dueInDays": 0, "status": "On time" }
+      }
+    }
+  }
+}

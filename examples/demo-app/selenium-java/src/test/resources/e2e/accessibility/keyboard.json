@@ -1,0 +1,51 @@
+{
+  "data": {
+    "scope": {
+      "renewalDays": 14
+    },
+    "scenarios": {
+      "it1": {
+        "seed": {
+          "member": { "name": "Selenium Java Keyboard 01", "email": "selenium-java-keyboard-01@library.test" },
+          "loan": { "bookId": "bk-0051" },
+          "lateLoan": { "bookId": "bk-0032" },
+          "lateLoanAge": { "days": 15 }
+        },
+        "pages": [
+          { "page": "the catalog", "path": "/" },
+          { "page": "a book's page", "path": "/books/bk-0051" },
+          { "page": "My loans", "path": "/loans" }
+        ]
+      },
+      "it2": {
+        "seed": {
+          "member": { "name": "Selenium Java Keyboard 02", "email": "selenium-java-keyboard-02@library.test" }
+        },
+        "book": { "id": "bk-0045", "title": "The Winter Island" },
+        "availableAfter": "0 of 1 available"
+      },
+      "it3": {
+        "seed": {
+          "member": { "name": "Selenium Java Keyboard 03", "email": "selenium-java-keyboard-03@library.test" },
+          "loan": { "bookId": "bk-0076" }
+        }
+      },
+      "it4": {
+        "seed": {
+          "member": { "name": "Selenium Java Keyboard 04", "email": "selenium-java-keyboard-04@library.test" },
+          "loan": { "bookId": "bk-0022" }
+        },
+        "book": { "title": "Lantern Observatory" }
+      },
+      "it5": {
+        "seed": {
+          "member": { "name": "Selenium Java Keyboard 05", "email": "selenium-java-keyboard-05@library.test" },
+          "lateLoan": { "bookId": "bk-0110" },
+          "lateLoanAge": { "days": 15 }
+        },
+        "finesBefore": "0.50",
+        "finesAfter": "0.00"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "data": {
+    "scenarios": {
+      "it1": {
+        "seed": {
+          "member": { "name": "Selenium Java Returning 01", "email": "selenium-java-returning-01@library.test" },
+          "loan": { "bookId": "bk-0081" }
+        },
+        "book": { "id": "bk-0081", "title": "Painted Bridge" },
+        "availableWhileOnLoan": "1 of 2 available",
+        "availableAfterReturn": "2 of 2 available"
+      }
+    }
+  }
+}

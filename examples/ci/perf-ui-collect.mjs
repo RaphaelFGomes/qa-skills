@@ -40,9 +40,11 @@ const { token } = await api('POST', '/api/auth/login', { body: { email, password
 const available = await api('GET', '/api/books?available=true&pageSize=2');
 for (const book of available.data) await api('POST', '/api/loans', { token, body: { bookId: book.id } });
 
+// Signed in as the member on every page: that is the state REQ-001's acceptance criteria measure
+// (members see a Borrow button on each book). The search matches 3 of the 120 books.
 const targets = [
-  { label: 'CI · Catalog', url: `${base}/`, signedIn: false },
-  { label: 'CI · Catalog search results', url: `${base}/?q=harbor&genre=poetry`, signedIn: false },
+  { label: 'CI · Catalog, signed in', url: `${base}/`, signedIn: true },
+  { label: 'CI · Catalog search "harbor" (3 results), signed in', url: `${base}/?q=harbor`, signedIn: true },
   { label: 'CI · My loans (2 books on loan)', url: `${base}/loans`, signedIn: true },
 ];
 

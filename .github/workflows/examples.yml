@@ -28,6 +28,7 @@ env:
   API_TOKEN_MEMBER: demo-member-token
   DEMO_TEST_MODE: "1"
   BASE_URL: http://127.0.0.1:3000
+  API_URL: http://127.0.0.1:3000/
 
 jobs:
   app:
@@ -169,6 +170,49 @@ jobs:
           name: e2e-playwright
           path: results
 
+  api-playwright:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install dependencies (public registry; the lockfile is kept as a result)
+        run: npm install --no-audit --no-fund
+      - name: Start the app
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf "$BASE_URL/health" && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/app.log"; exit 1
+      - name: Type check
+        run: |
+          set -o pipefail
+          npx --no-install tsc --noEmit 2>&1 | tee "$RUNNER_TEMP/tsc.log"
+      - name: List the API tests
+        run: |
+          set -o pipefail
+          npx --no-install playwright test --list --project=api 2>&1 | tee "$RUNNER_TEMP/list.log"
+      - name: Run the API suite (api-playwright)
+        run: |
+          set -o pipefail
+          npx --no-install playwright test --project=api 2>&1 | tee "$RUNNER_TEMP/run.log"
+      - name: Collect results
+        if: always()
+        run: |
+          R="$GITHUB_WORKSPACE/results/api-playwright"; mkdir -p "$R"
+          echo "${{ job.status }}" > "$R/status.txt"
+          cp -r playwright-report test-results "$R/" 2>/dev/null || true
+          cp package-lock.json "$R/" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/app.log "$RUNNER_TEMP"/tsc.log "$RUNNER_TEMP"/list.log "$RUNNER_TEMP"/run.log "$R/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: api-playwright
+          path: results
+
   e2e-selenium-python:
     runs-on: ubuntu-latest
     defaults:
@@ -289,7 +333,7 @@ jobs:
 
   publish-results:
     if: always() && github.event_name != 'pull_request'
-    needs: [app, perf-locust, e2e-playwright, e2e-selenium-python, e2e-selenium-java, perf-ui]
+    needs: [app, perf-locust, e2e-playwright, api-playwright, e2e-selenium-python, e2e-selenium-java, perf-ui]
     runs-on: ubuntu-latest
     permissions:
       contents: write

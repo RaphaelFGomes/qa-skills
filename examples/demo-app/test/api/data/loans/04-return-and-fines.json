@@ -1,0 +1,92 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "API Return Reader", "email": "api-return@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "books": [
+          { "isbn": "9791040000013", "title": "API_RETURN_1 Not Yet Due", "author": "API Test Author", "genre": "poetry", "year": 2002, "pages": 88, "copies": 1 },
+          { "isbn": "9791040000020", "title": "API_RETURN_1 Due Today", "author": "API Test Author", "genre": "children", "year": 2017, "pages": 48, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_RETURN_1 Not Yet Due" }, { "book": "API_RETURN_1 Due Today", "ageDays": 14 }],
+        "dueInDays": [14, 0],
+        "expectedLoan": { "status": "returned", "fine": 0 },
+        "expectedFines": { "outstanding": 0, "blockedAt": 5, "blocked": false }
+      },
+      "it2": [
+        {
+          "case": "returned 1 day late, fine 0.50",
+          "books": [
+            { "isbn": "9791040000037", "title": "API_RETURN_2A One Day Late", "author": "API Test Author", "genre": "travel", "year": 2009, "pages": 260, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RETURN_2A One Day Late", "ageDays": 15 }],
+          "daysLate": 1,
+          "expectedLoan": { "status": "returned", "fine": 0.5 },
+          "expectedFines": { "outstanding": 0.5, "blocked": false }
+        },
+        {
+          "case": "returned 3 days late, fine 1.50",
+          "books": [
+            { "isbn": "9791040000044", "title": "API_RETURN_2B Three Days Late", "author": "API Test Author", "genre": "cooking", "year": 2014, "pages": 190, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RETURN_2B Three Days Late", "ageDays": 17 }],
+          "daysLate": 3,
+          "expectedLoan": { "status": "returned", "fine": 1.5 },
+          "expectedFines": { "outstanding": 1.5, "blocked": false }
+        }
+      ],
+      "it3": [
+        {
+          "case": "returned 19 days late, fine 9.50",
+          "books": [
+            { "isbn": "9791040000051", "title": "API_RETURN_3A Nineteen Days Late", "author": "API Test Author", "genre": "fiction", "year": 1996, "pages": 410, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RETURN_3A Nineteen Days Late", "ageDays": 33 }],
+          "daysLate": 19,
+          "expectedLoan": { "status": "returned", "fine": 9.5 }
+        },
+        {
+          "case": "returned 20 days late, fine 10.00",
+          "books": [
+            { "isbn": "9791040000068", "title": "API_RETURN_3B Twenty Days Late", "author": "API Test Author", "genre": "mystery", "year": 2001, "pages": 330, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RETURN_3B Twenty Days Late", "ageDays": 34 }],
+          "daysLate": 20,
+          "expectedLoan": { "status": "returned", "fine": 10 }
+        },
+        {
+          "case": "returned 21 days late, fine still 10.00",
+          "books": [
+            { "isbn": "9791040000075", "title": "API_RETURN_3C Twenty-One Days Late", "author": "API Test Author", "genre": "science", "year": 2019, "pages": 250, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RETURN_3C Twenty-One Days Late", "ageDays": 35 }],
+          "daysLate": 21,
+          "expectedLoan": { "status": "returned", "fine": 10 }
+        }
+      ],
+      "it4": {
+        "books": [
+          { "isbn": "9791040000082", "title": "API_RETURN_4 Renewed Then Late", "author": "API Test Author", "genre": "history", "year": 2005, "pages": 330, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_RETURN_4 Renewed Then Late", "renewed": true, "ageDays": 30 }],
+        "before": { "renewals": 1, "overdue": true, "overdueDays": 2 },
+        "dueInDaysBefore": -2,
+        "expectedLoan": { "status": "returned", "fine": 1 }
+      },
+      "it5": {
+        "books": [
+          { "isbn": "9791040000099", "title": "API_RETURN_5 Returned Twice", "author": "API Test Author", "genre": "poetry", "year": 2018, "pages": 140, "copies": 2 }
+        ],
+        "loans": [{ "book": "API_RETURN_5 Returned Twice", "ageDays": 17 }],
+        "availableOnLoan": 1,
+        "expectedLoan": { "status": "returned", "fine": 1.5 },
+        "expectedError": { "code": "LOAN_NOT_ACTIVE" },
+        "availableAfterReturn": 2,
+        "expectedFines": { "outstanding": 1.5 }
+      }
+    }
+  }
+}

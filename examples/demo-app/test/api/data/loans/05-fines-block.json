@@ -1,0 +1,96 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "API Fines Reader", "email": "api-fines@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "books": [
+          { "isbn": "9791050000010", "title": "API_FINES_1 Late Return", "author": "API Test Author", "genre": "fiction", "year": 2000, "pages": 300, "copies": 1 },
+          { "isbn": "9791050000027", "title": "API_FINES_1 Next Borrow", "author": "API Test Author", "genre": "mystery", "year": 2012, "pages": 250, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_FINES_1 Late Return", "ageDays": 24, "returned": true }],
+        "owed": { "outstanding": 5, "blockedAt": 5, "blocked": true },
+        "expectedPayment": { "paid": 5, "outstanding": 0 },
+        "afterPaying": { "outstanding": 0, "blockedAt": 5, "blocked": false },
+        "next": "API_FINES_1 Next Borrow"
+      },
+      "it2": [
+        {
+          "case": "exactly 5.00",
+          "books": [
+            { "isbn": "9791050000034", "title": "API_FINES_2A Late Return", "author": "API Test Author", "genre": "science", "year": 1993, "pages": 280, "copies": 1 },
+            { "isbn": "9791050000041", "title": "API_FINES_2A Wanted Book", "author": "API Test Author", "genre": "history", "year": 2017, "pages": 360, "copies": 2 }
+          ],
+          "loans": [{ "book": "API_FINES_2A Late Return", "ageDays": 24, "returned": true }],
+          "owed": { "outstanding": 5, "blocked": true },
+          "wanted": "API_FINES_2A Wanted Book",
+          "expectedError": { "code": "FINES_UNPAID", "message": "Pay your fines first: you owe 5.00." }
+        },
+        {
+          "case": "7.50",
+          "books": [
+            { "isbn": "9791050000058", "title": "API_FINES_2B Late Return", "author": "API Test Author", "genre": "poetry", "year": 2006, "pages": 110, "copies": 1 },
+            { "isbn": "9791050000065", "title": "API_FINES_2B Wanted Book", "author": "API Test Author", "genre": "children", "year": 2021, "pages": 56, "copies": 2 }
+          ],
+          "loans": [{ "book": "API_FINES_2B Late Return", "ageDays": 29, "returned": true }],
+          "owed": { "outstanding": 7.5, "blocked": true },
+          "wanted": "API_FINES_2B Wanted Book",
+          "expectedError": { "code": "FINES_UNPAID", "message": "Pay your fines first: you owe 7.50." }
+        }
+      ],
+      "it3": {
+        "books": [
+          { "isbn": "9791050000072", "title": "API_FINES_3 On Loan", "author": "API Test Author", "genre": "travel", "year": 2011, "pages": 230, "copies": 1 },
+          { "isbn": "9791050000089", "title": "API_FINES_3 Late Return", "author": "API Test Author", "genre": "cooking", "year": 2004, "pages": 200, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_FINES_3 On Loan" }, { "book": "API_FINES_3 Late Return", "ageDays": 24, "returned": true }],
+        "owed": { "outstanding": 5, "blocked": true },
+        "expectedError": { "code": "FINES_UNPAID", "message": "Pay your fines first: you owe 5.00." },
+        "expectedLoan": { "renewals": 0, "renewalsLeft": 1 },
+        "expectedDueInDays": 14
+      },
+      "it4": {
+        "books": [
+          { "isbn": "9791050000096", "title": "API_FINES_4 On Loan", "author": "API Test Author", "genre": "fiction", "year": 1997, "pages": 320, "copies": 1 },
+          { "isbn": "9791050000102", "title": "API_FINES_4 Late Return", "author": "API Test Author", "genre": "mystery", "year": 2009, "pages": 270, "copies": 1 },
+          { "isbn": "9791050000119", "title": "API_FINES_4 Next Borrow", "author": "API Test Author", "genre": "science", "year": 2016, "pages": 240, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_FINES_4 On Loan" }, { "book": "API_FINES_4 Late Return", "ageDays": 23, "returned": true }],
+        "owed": { "outstanding": 4.5, "blocked": false },
+        "next": "API_FINES_4 Next Borrow",
+        "expectedRenewal": { "renewals": 1, "renewalsLeft": 0 },
+        "expectedDueInDays": 28
+      },
+      "it5": {
+        "books": [
+          { "isbn": "9791050000126", "title": "API_FINES_5 First Late", "author": "API Test Author", "genre": "history", "year": 1990, "pages": 390, "copies": 1 },
+          { "isbn": "9791050000133", "title": "API_FINES_5 Second Late", "author": "API Test Author", "genre": "poetry", "year": 2013, "pages": 100, "copies": 1 },
+          { "isbn": "9791050000140", "title": "API_FINES_5 Wanted Book", "author": "API Test Author", "genre": "travel", "year": 2018, "pages": 280, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_FINES_5 First Late", "ageDays": 19 }, { "book": "API_FINES_5 Second Late", "ageDays": 19 }],
+        "finePerReturn": 2.5,
+        "afterEachReturn": [
+          { "outstanding": 2.5, "blocked": false },
+          { "outstanding": 5, "blocked": true }
+        ],
+        "wanted": "API_FINES_5 Wanted Book",
+        "expectedError": { "code": "FINES_UNPAID", "message": "Pay your fines first: you owe 5.00." }
+      },
+      "it6": {
+        "books": [
+          { "isbn": "9791050000157", "title": "API_FINES_6 On Loan", "author": "API Test Author", "genre": "cooking", "year": 2008, "pages": 180, "copies": 2 },
+          { "isbn": "9791050000164", "title": "API_FINES_6 Late Return", "author": "API Test Author", "genre": "children", "year": 2022, "pages": 44, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_FINES_6 On Loan" }, { "book": "API_FINES_6 Late Return", "ageDays": 24, "returned": true }],
+        "owed": { "outstanding": 5, "blocked": true },
+        "returnBook": "API_FINES_6 On Loan",
+        "availableOnLoan": 1,
+        "expectedLoan": { "status": "returned", "fine": 0 },
+        "availableAfterReturn": 2
+      }
+    }
+  }
+}

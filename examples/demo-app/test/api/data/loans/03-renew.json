@@ -1,0 +1,55 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "API Renew Reader", "email": "api-renew@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": [
+        {
+          "case": "borrowed 5 days ago, due in 9 days",
+          "books": [
+            { "isbn": "9791030000016", "title": "API_RENEW_1A Due In Nine Days", "author": "API Test Author", "genre": "fiction", "year": 2006, "pages": 230, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RENEW_1A Due In Nine Days", "ageDays": 5 }],
+          "dueInDaysBefore": 9,
+          "expected": { "status": "active", "renewals": 1, "renewalsLeft": 0 },
+          "expectedDueInDays": 23
+        },
+        {
+          "case": "on its due date",
+          "books": [
+            { "isbn": "9791030000023", "title": "API_RENEW_1B Due Today", "author": "API Test Author", "genre": "mystery", "year": 2012, "pages": 290, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RENEW_1B Due Today", "ageDays": 14 }],
+          "dueInDaysBefore": 0,
+          "expected": { "status": "active", "renewals": 1, "renewalsLeft": 0 },
+          "expectedDueInDays": 14
+        }
+      ],
+      "it2": [
+        {
+          "case": "that was already renewed once",
+          "books": [
+            { "isbn": "9791030000030", "title": "API_RENEW_2A Renewed Once", "author": "API Test Author", "genre": "science", "year": 1998, "pages": 310, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RENEW_2A Renewed Once", "renewed": true }],
+          "expectedError": { "code": "RENEWAL_LIMIT_REACHED", "message": "This loan has already been renewed once." },
+          "expected": { "renewals": 1, "renewalsLeft": 0 },
+          "expectedDueInDays": 28
+        },
+        {
+          "case": "1 day past its due date",
+          "books": [
+            { "isbn": "9791030000047", "title": "API_RENEW_2B One Day Late", "author": "API Test Author", "genre": "history", "year": 2020, "pages": 205, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_RENEW_2B One Day Late", "ageDays": 15 }],
+          "expectedError": { "code": "LOAN_OVERDUE", "message": "Overdue loans cannot be renewed. Return the book instead." },
+          "expected": { "renewals": 0, "renewalsLeft": 1 },
+          "expectedDueInDays": -1
+        }
+      ]
+    }
+  }
+}

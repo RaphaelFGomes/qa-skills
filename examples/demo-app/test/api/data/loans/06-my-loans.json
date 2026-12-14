@@ -1,0 +1,51 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "API My Loans Reader", "email": "api-my-loans@library.test" },
+        "otherMember": { "name": "API My Loans Other Reader", "email": "api-my-loans-other@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "books": [
+          { "isbn": "9791060000017", "title": "API_MY_LOANS_1 Returned Earlier", "author": "API Test Author", "genre": "fiction", "year": 2003, "pages": 260, "copies": 1 },
+          { "isbn": "9791060000024", "title": "API_MY_LOANS_1 Atlas", "author": "API Test Author", "genre": "travel", "year": 2014, "pages": 310, "copies": 1 },
+          { "isbn": "9791060000031", "title": "API_MY_LOANS_1 Brief", "author": "API Test Author", "genre": "history", "year": 1999, "pages": 150, "copies": 1 },
+          { "isbn": "9791060000048", "title": "API_MY_LOANS_1 Cold", "author": "API Test Author", "genre": "mystery", "year": 2007, "pages": 280, "copies": 1 },
+          { "isbn": "9791060000055", "title": "API_MY_LOANS_1 Other Reader", "author": "API Test Author", "genre": "science", "year": 2011, "pages": 330, "copies": 1 }
+        ],
+        "loans": [
+          { "book": "API_MY_LOANS_1 Returned Earlier", "returned": true },
+          { "book": "API_MY_LOANS_1 Atlas", "renewed": true },
+          { "book": "API_MY_LOANS_1 Brief" },
+          { "book": "API_MY_LOANS_1 Cold", "ageDays": 5 }
+        ],
+        "otherMemberLoans": [{ "book": "API_MY_LOANS_1 Other Reader" }],
+        "expectedTitles": ["API_MY_LOANS_1 Cold", "API_MY_LOANS_1 Brief", "API_MY_LOANS_1 Atlas"],
+        "expectedDueInDays": [9, 14, 28],
+        "expectedEach": { "status": "active" }
+      },
+      "it2": [
+        {
+          "case": "due today",
+          "books": [
+            { "isbn": "9791060000062", "title": "API_MY_LOANS_2A Due Today", "author": "API Test Author", "genre": "poetry", "year": 1995, "pages": 90, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_MY_LOANS_2A Due Today", "ageDays": 14 }],
+          "dueInDays": 0,
+          "expected": { "status": "active", "overdue": false, "overdueDays": 0 }
+        },
+        {
+          "case": "3 days past its due date",
+          "books": [
+            { "isbn": "9791060000079", "title": "API_MY_LOANS_2B Three Days Late", "author": "API Test Author", "genre": "cooking", "year": 2019, "pages": 210, "copies": 1 }
+          ],
+          "loans": [{ "book": "API_MY_LOANS_2B Three Days Late", "ageDays": 17 }],
+          "dueInDays": -3,
+          "expected": { "status": "active", "overdue": true, "overdueDays": 3 }
+        }
+      ]
+    }
+  }
+}

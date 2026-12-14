@@ -1,0 +1,40 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "API Availability Reader", "email": "api-availability@library.test" },
+        "otherMember": { "name": "API Availability Other Reader", "email": "api-availability-other@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "books": [
+          { "isbn": "9791020000019", "title": "API_AVAILABILITY_1 Three Copies", "author": "API Test Author", "genre": "history", "year": 2003, "pages": 280, "copies": 3 }
+        ],
+        "expectedAvailable": { "before": 3, "onLoan": 2, "afterReturn": 3 }
+      },
+      "it2": {
+        "books": [
+          { "isbn": "9791020000026", "title": "API_AVAILABILITY_2 Last Copy", "author": "API Test Author", "genre": "science", "year": 2010, "pages": 220, "copies": 1 }
+        ],
+        "expectedError": { "code": "NO_COPIES_AVAILABLE", "message": "No copies of this book are available right now." },
+        "expectedAvailable": 0
+      },
+      "it3": {
+        "books": [
+          { "isbn": "9791020000033", "title": "API_AVAILABILITY_3 Last Copy", "author": "API Test Author", "genre": "poetry", "year": 1992, "pages": 120, "copies": 1 },
+          { "isbn": "9791020000040", "title": "API_AVAILABILITY_3 Shelf Copy", "author": "API Test Author", "genre": "travel", "year": 2015, "pages": 340, "copies": 2 }
+        ],
+        "lastCopy": "API_AVAILABILITY_3 Last Copy",
+        "query": { "q": "API_AVAILABILITY_3", "sort": "title" },
+        "whileOnLoan": {
+          "available": ["API_AVAILABILITY_3 Shelf Copy"],
+          "unavailable": ["API_AVAILABILITY_3 Last Copy"]
+        },
+        "afterReturn": {
+          "available": ["API_AVAILABILITY_3 Last Copy", "API_AVAILABILITY_3 Shelf Copy"]
+        }
+      }
+    }
+  }
+}

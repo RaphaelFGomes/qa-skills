@@ -1,0 +1,77 @@
+{
+  "data": {
+    "scope": { "loanDays": 14 },
+    "seed": {
+      "members": {
+        "member": { "name": "API Borrow Reader", "email": "api-borrow@library.test" },
+        "otherMember": { "name": "API Borrow Other Reader", "email": "api-borrow-other@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "books": [
+          { "isbn": "9791010000012", "title": "API_BORROW_1 Open Shelf", "author": "API Test Author", "genre": "fiction", "year": 2004, "pages": 240, "copies": 2 }
+        ],
+        "expectedLoan": { "status": "active", "renewals": 0, "renewalsLeft": 1, "returnedOn": null, "fine": 0, "overdue": false, "overdueDays": 0 }
+      },
+      "it2": {
+        "books": [
+          { "isbn": "9791010000029", "title": "API_BORROW_2 First Book", "author": "API Test Author", "genre": "mystery", "year": 1999, "pages": 310, "copies": 1 },
+          { "isbn": "9791010000036", "title": "API_BORROW_2 Second Book", "author": "API Test Author", "genre": "science", "year": 2011, "pages": 198, "copies": 1 },
+          { "isbn": "9791010000043", "title": "API_BORROW_2 Third Book", "author": "API Test Author", "genre": "history", "year": 1987, "pages": 412, "copies": 1 },
+          { "isbn": "9791010000050", "title": "API_BORROW_2 Fourth Book", "author": "API Test Author", "genre": "poetry", "year": 2016, "pages": 96, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_BORROW_2 First Book" }, { "book": "API_BORROW_2 Second Book" }],
+        "third": "API_BORROW_2 Third Book",
+        "fourth": "API_BORROW_2 Fourth Book",
+        "expectedError": { "code": "LOAN_LIMIT_REACHED", "message": "You already have 3 books on loan. Return one to borrow another." },
+        "expectedTitles": ["API_BORROW_2 First Book", "API_BORROW_2 Second Book", "API_BORROW_2 Third Book"]
+      },
+      "it3": {
+        "books": [
+          { "isbn": "9791010000067", "title": "API_BORROW_3 First Book", "author": "API Test Author", "genre": "children", "year": 2020, "pages": 40, "copies": 1 },
+          { "isbn": "9791010000074", "title": "API_BORROW_3 Second Book", "author": "API Test Author", "genre": "travel", "year": 2007, "pages": 288, "copies": 1 },
+          { "isbn": "9791010000081", "title": "API_BORROW_3 Third Book", "author": "API Test Author", "genre": "cooking", "year": 2013, "pages": 176, "copies": 1 },
+          { "isbn": "9791010000098", "title": "API_BORROW_3 Fourth Book", "author": "API Test Author", "genre": "fiction", "year": 1994, "pages": 352, "copies": 1 }
+        ],
+        "loans": [{ "book": "API_BORROW_3 First Book" }, { "book": "API_BORROW_3 Second Book" }, { "book": "API_BORROW_3 Third Book" }],
+        "next": "API_BORROW_3 Fourth Book",
+        "expectedTitles": ["API_BORROW_3 Second Book", "API_BORROW_3 Third Book", "API_BORROW_3 Fourth Book"]
+      },
+      "it4": {
+        "books": [
+          { "isbn": "9791010000104", "title": "API_BORROW_4 Three Copies", "author": "API Test Author", "genre": "mystery", "year": 2008, "pages": 264, "copies": 3 }
+        ],
+        "loans": [{ "book": "API_BORROW_4 Three Copies" }],
+        "expectedError": { "code": "ALREADY_BORROWED", "message": "You already have this book on loan." },
+        "expectedAvailable": 2
+      },
+      "it5": {
+        "books": [
+          { "isbn": "9791010000111", "title": "API_BORROW_5 Two Copies", "author": "API Test Author", "genre": "science", "year": 2015, "pages": 230, "copies": 2 }
+        ],
+        "loans": [{ "book": "API_BORROW_5 Two Copies" }]
+      },
+      "it6": {
+        "books": [
+          { "isbn": "9791010000128", "title": "API_BORROW_6 Single Copy", "author": "API Test Author", "genre": "history", "year": 2002, "pages": 300, "copies": 1 }
+        ],
+        "otherMemberLoans": [{ "book": "API_BORROW_6 Single Copy" }],
+        "expectedError": { "code": "NO_COPIES_AVAILABLE", "message": "No copies of this book are available right now." },
+        "expectedAvailable": 0
+      },
+      "it7": {
+        "books": [
+          { "isbn": "9791010000135", "title": "API_BORROW_7 Signed Out", "author": "API Test Author", "genre": "poetry", "year": 1998, "pages": 120, "copies": 2 }
+        ],
+        "expectedError": { "code": "UNAUTHENTICATED" }
+      },
+      "it8": {
+        "books": [
+          { "isbn": "9791010000142", "title": "API_BORROW_8 Staff Desk", "author": "API Test Author", "genre": "travel", "year": 2010, "pages": 210, "copies": 2 }
+        ],
+        "expectedError": { "code": "MEMBERS_ONLY" }
+      }
+    }
+  }
+}

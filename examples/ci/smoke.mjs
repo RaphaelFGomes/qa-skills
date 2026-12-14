@@ -88,8 +88,7 @@ await check('overdue renewal is refused (test hook ages the loan)', async () => 
   const loan = await call('POST', '/api/loans', { token: memberToken, body: { bookId: 'bk-0011' } });
   await call('POST', `/api/test/loans/${loan.json.id}/age`, { body: { days: 20 } });
   const renewed = await call('POST', `/api/loans/${loan.json.id}/renew`, { token: memberToken });
-  const expected = (env.DEMO_BUG ?? '').includes('renew-overdue') ? 200 : 409;
-  expect(renewed.status === expected, `expected ${expected}, got ${renewed.status}`);
+  expect(renewed.status === 409, `expected 409, got ${renewed.status}`);
   await call('POST', `/api/loans/${loan.json.id}/return`, { token: memberToken });
 });
 

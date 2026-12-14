@@ -44,7 +44,7 @@ function safeNext(next) {
 }
 
 export function createApp({
-  store, sessions, staticDir, staticTokens = {}, testMode = false, bugs = new Set(),
+  store, sessions, staticDir, staticTokens = {}, testMode = false,
   today = () => new Date().toISOString().slice(0, 10),
 }) {
   const routes = [];
@@ -380,7 +380,7 @@ export function createApp({
     if (loan.memberId !== user.id) {
       throw new HttpError(403, 'FORBIDDEN', 'Only the member who borrowed the book can renew it.');
     }
-    const verdict = checkRenew({ member: user, loan, today: today(), ignoreOverdue: bugs.has('renew-overdue') });
+    const verdict = checkRenew({ member: user, loan, today: today() });
     if (!verdict.ok) throw new HttpError(verdict.status, verdict.code, verdict.message);
     json(res, 200, loanJson(store.renewLoan(loan)));
   });

@@ -31,13 +31,11 @@ const app = createApp({
   staticDir: fileURLToPath(new URL('./public/', import.meta.url)),
   staticTokens,
   testMode,
-  bugs: new Set((env.DEMO_BUG ?? '').split(',').filter(Boolean)),
   ...(env.DEMO_TODAY ? { today: () => env.DEMO_TODAY } : {}),
 });
 
 const host = env.HOST ?? '127.0.0.1';
 const port = Number(env.PORT ?? 3000);
 createServer((req, res) => app.handle(req, res)).listen(port, host, () => {
-  const notes = [testMode && 'test mode', env.DEMO_BUG && `planted bug: ${env.DEMO_BUG}`].filter(Boolean);
-  console.log(`Demo Library on http://${host}:${port}${notes.length ? ` (${notes.join(', ')})` : ''}`);
+  console.log(`Demo Library on http://${host}:${port}${testMode ? ' (test mode)' : ''}`);
 });

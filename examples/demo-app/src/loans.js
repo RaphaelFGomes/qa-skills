@@ -71,16 +71,13 @@ export function checkBorrow({ member, book, activeLoans, available }) {
   return { ok: true };
 }
 
-/**
- * Whether `member` may renew `loan` today. `ignoreOverdue` exists only for the planted bug used by
- * the bug-report example (DEMO_BUG=renew-overdue); never set it otherwise.
- */
-export function checkRenew({ member, loan, today, ignoreOverdue = false }) {
+/** Whether `member` may renew `loan` today. */
+export function checkRenew({ member, loan, today }) {
   if (loan.returnedOn) return refuse(409, 'LOAN_NOT_ACTIVE', 'This loan has already been returned.');
   if (loan.renewals >= MAX_RENEWALS) {
     return refuse(409, 'RENEWAL_LIMIT_REACHED', 'This loan has already been renewed once.');
   }
-  if (!ignoreOverdue && isOverdue(loan, today)) {
+  if (isOverdue(loan, today)) {
     return refuse(409, 'LOAN_OVERDUE', 'Overdue loans cannot be renewed. Return the book instead.');
   }
   return finesBlock(member) ?? { ok: true };

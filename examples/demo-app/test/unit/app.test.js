@@ -53,14 +53,14 @@ describe('borrowing and returning', () => {
     assert.equal(again.body.error.code, 'RENEWAL_LIMIT_REACHED');
   });
 
-  test('an overdue loan cannot be renewed (and the planted bug lets it through)', async () => {
-    for (const [bugs, expected] of [[[], 409], [['renew-overdue'], 200]]) {
-      const { call, login } = makeApp({ bugs });
-      const token = await login();
-      const loan = (await call('POST', '/api/loans', { token, body: { bookId: 'bk-0007' } })).body;
-      await call('POST', `/api/test/loans/${loan.id}/age`, { body: { days: 20 } });
-      assert.equal((await call('POST', `/api/loans/${loan.id}/renew`, { token })).status, expected);
-    }
+  test('an overdue loan cannot be renewed', async () => {
+    const { call, login } = makeApp();
+    const token = await login();
+    const loan = (await call('POST', '/api/loans', { token, body: { bookId: 'bk-0007' } })).body;
+    await call('POST', `/api/test/loans/${loan.id}/age`, { body: { days: 20 } });
+    const res = await call('POST', `/api/loans/${loan.id}/renew`, { token });
+    assert.equal(res.status, 409);
+    assert.equal(res.body.error.code, 'LOAN_OVERDUE');
   });
 
   test('a late return adds a fine; 5.00 or more blocks borrowing until paid', async () => {

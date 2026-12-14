@@ -9,7 +9,7 @@ export const MEMBER_PASSWORD = 'unit-test-member';
 export const LIBRARIAN_PASSWORD = 'unit-test-librarian';
 export const LIBRARIAN_TOKEN = 'unit-test-librarian-token';
 
-export function makeApp({ today = '2026-12-01', bugs = [] } = {}) {
+export function makeApp({ today = '2026-12-01' } = {}) {
   const store = createStore({
     booksFile: new URL('../../data/books.json', import.meta.url),
     memberPassword: MEMBER_PASSWORD,
@@ -22,7 +22,6 @@ export function makeApp({ today = '2026-12-01', bugs = [] } = {}) {
     staticDir: fileURLToPath(new URL('../../public/', import.meta.url)),
     staticTokens: { [LIBRARIAN_TOKEN]: 'librarian@library.test' },
     testMode: true,
-    bugs: new Set(bugs),
     today: () => current,
   });
 

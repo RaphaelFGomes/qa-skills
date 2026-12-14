@@ -56,9 +56,6 @@ to `load-member-050@library.test`, password `DEMO_MEMBER_PASSWORD`) for load tes
 
 `DEMO_TODAY=2026-12-01` fixes the date the app considers today.
 
-`DEMO_BUG=renew-overdue` plants one bug on purpose (overdue loans can be renewed). It exists only to
-give the `bug-report` example a real failing test; never set it otherwise.
-
 ## Tests
 
 ```bash

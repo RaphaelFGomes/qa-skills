@@ -1,0 +1,5 @@
+locust 2.48.0 from /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust (Python 3.13.18)
+Python 3.13.18
+cpus: 4
+generatedAt: 2026-12-14T00:59:00Z
+proxy variables set: 

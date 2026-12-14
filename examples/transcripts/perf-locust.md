@@ -3,9 +3,13 @@
 What running the skill on REQ-001's performance requirements looks like inside the Demo Library
 project (`examples/demo-app/` is the project root, so paths below are relative to it). The skill
 planned the load test and wrote the scripts, in [tests/load/](../demo-app/tests/load/). The app
-can't run on the machine the skill ran on, so the run itself is handed to the examples workflow on
-GitHub Actions, which starts the app and the load generator on the same runner. The report (Steps 6
-to 8 of the skill) comes later, from the CSV files that run writes. Nothing below was measured.
+can't run on the machine the skill ran on, so the run itself was handed to the examples workflow on
+GitHub Actions, which started the app and the load generator on the same runner
+([run 49188550576](https://github.com/RaphaelFGomes/qa-skills/actions/runs/49188550576)). The report
+part of the skill (Steps 6 to 8) then ran on the files that run wrote, which are kept in
+[docs/qa/reports/perf-locust-2026-12-14/](../demo-app/docs/qa/reports/perf-locust-2026-12-14/). The
+report is
+[docs/qa/reports/perf-locust-2026-12-14.html](../demo-app/docs/qa/reports/perf-locust-2026-12-14.html).
 
 ## Prompt
 
@@ -270,6 +274,190 @@ locust -f tests/load/locustfile.py --headless --host http://127.0.0.1:3000 \
 ```
 
 Locust exits with code 1 when any request failed. That is a result, not a crash: a run is valid
-when its `_stats.csv` file exists. Steps 6 to 8 come later, from the files the job keeps: the
-`plan.json`, the parser, the diagnosis shown before anything is written, and the report at
-`docs/qa/reports/perf-locust-<date>.html`.
+when its `_stats.csv` file exists. Steps 6 to 8 below ran later, on the files the job kept.
+
+## The CI run
+
+[Run 49188550576](https://github.com/RaphaelFGomes/qa-skills/actions/runs/49188550576), on branch
+`phase-2-examples` at commit `c389526`, ran the commands above on one runner. The skill keeps its
+raw-files folder: the job's files are copied, unchanged, into
+[docs/qa/reports/perf-locust-2026-12-14/](../demo-app/docs/qa/reports/perf-locust-2026-12-14/),
+next to the report.
+
+`environment.txt` (path shortened):
+
+```
+locust 2.48.0 from .../site-packages/locust (Python 3.13.18)
+Python 3.13.18
+cpus: 4
+generatedAt: 2026-12-14T00:59:00Z
+proxy variables set: 
+```
+
+No proxy variable was set on the runner, so Step 0.5 didn't apply. This is the Step 4 check on the
+pinned release (`list.txt`):
+
+```
+[2026-12-14 00:59:00,710] runnervm5g69j/INFO/locust.main: Starting Locust 2.48.0
+Available Users:
+    LibraryMember
+```
+
+The smoke run exited 0 after 13 requests, none failed: 1 sign-in, 6 catalog searches, and 2 each of
+borrow, renew and return. So the load run went ahead, and it exited 0 too. Its log,
+[load-u50.log](../demo-app/docs/qa/reports/perf-locust-2026-12-14/load-u50.log):
+
+```
+[2026-12-14 00:59:11,359] runnervm5g69j/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-14 00:59:11,360] runnervm5g69j/INFO/locust.main: Run time limit set to 120 seconds
+[2026-12-14 00:59:11,361] runnervm5g69j/INFO/locust.runners: Ramping to 50 users at a rate of 5.00 per second
+[2026-12-14 00:59:20,375] runnervm5g69j/INFO/locust.runners: All users spawned: {"LibraryMember": 50} (50 total users)
+[2026-12-14 01:01:11,172] runnervm5g69j/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-14 01:01:11,200] runnervm5g69j/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login                                                                   50     0(0.00%) |     33      11      58     34 |    0.42        0.00
+GET      /api/books                                                                      2907     0(0.00%) |      1       0      26      1 |   24.27        0.00
+POST     /api/loans                                                                       712     0(0.00%) |      0       0      10      1 |    5.94        0.00
+POST     /api/loans/{id}/renew                                                            712     0(0.00%) |      0       0      12      0 |    5.94        0.00
+POST     /api/loans/{id}/return                                                           712     0(0.00%) |      0       0      12      0 |    5.94        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5093     0(0.00%) |      1       0      58      1 |   42.51        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login                                                                        34     44     46     52     54     57     58     58     58     58     58     50
+GET      /api/books                                                                              1      2      3      3      3      4      4     11     15     26     26   2907
+POST     /api/loans                                                                              1      1      1      1      1      1      3     10     10     10     10    712
+POST     /api/loans/{id}/renew                                                                   0      0      0      0      1      1      2      3     12     12     12    712
+POST     /api/loans/{id}/return                                                                  0      0      0      0      0      1      2      2     12     12     12    712
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              1      1      1      3      3      4     10     13     53     58     58   5093
+```
+
+The app's log has only its start line, `Demo Library on http://127.0.0.1:3000 (test mode)`. The
+load generator logged no CPU warning.
+
+## Step 6: parse
+
+The skill wrote
+[plan.json](../demo-app/docs/qa/reports/perf-locust-2026-12-14/plan.json) next to the CSV files.
+It holds the facts of the run (Locust 2.48.0 and the start time from `environment.txt`; no
+generator warning in the log) and the confirmed plan, with the CI run in the Test plan card. It
+also holds the notes the reader needs: the two budgets, the refusal that isn't an error, the shared
+runner, the sign-ins, the books returned at once, and the smoke run. `${CLAUDE_SKILL_DIR}` is the
+installed skill folder; this example used the repository's copy, `skills/perf-locust`.
+
+```
+$ python3 "${CLAUDE_SKILL_DIR}/scripts/parse_locust.py" docs/qa/reports/perf-locust-2026-12-14/plan.json --out docs/qa/reports/perf-locust-2026-12-14/results.json
+{
+  "ok": true,
+  "runs": 1,
+  "stages": 0,
+  "requests": 5093,
+  "failures": 0,
+  "endpoints": 5,
+  "errorKinds": 0,
+  "timelinePoints": 119,
+  "scriptErrors": 0,
+  "written": [
+    "docs/qa/reports/perf-locust-2026-12-14/results.json"
+  ]
+}
+```
+
+Exit code 0.
+
+## Step 7: diagnosis, then the report
+
+```
+$ python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" docs/qa/reports/perf-locust-2026-12-14/results.json --check
+```
+
+Exit code 0, no warnings. The skill showed the verdict, the headline, the findings and the caveats
+in the script's words, and added what it observed in the numbers:
+
+````
+## Diagnosis — Demo Library API: REQ-001 load test
+
+Verdict: pass
+Within its SLOs at this load, with headroom.
+
+Findings
+- p95: 4.0 ms, within the SLO of 300 ms (1% of it).
+- Error rate: 0.00%, within the SLO of 0.00%.
+
+Observed in the numbers
+- REQ-001, endpoint by endpoint: catalog search (GET /api/books, 2,907 requests) p95 4 ms, against a budget of 300 ms; borrow (POST /api/loans), renew and return p95 1 ms each, against 500 ms (712 requests each).
+- 5,093 requests in 119 s, 42.5 per second. None failed, the script raised no exception, and Locust exited with code 0. p99 13 ms over the whole run (REQ-001 sets no p99 target).
+- No borrow was refused: borrows, renewals and returns are 712 each, so every borrow went on to a renewal and a return, and no return was retried.
+- The slowest requests are the 50 sign-ins (POST /api/auth/login: p95 57 ms, max 59 ms), all during the ramp. The rolling p95 reads 42 to 44 ms during the ramp and falls back to 3 ms by 18 s, as the sign-ins leave Locust's 10-second window. From then to the end of the run it stays at 3 to 4 ms, with no drift.
+- The load generator logged no CPU warning.
+
+Caveats
+- Measured from the client side only: server CPU, memory, database and downstream calls were not observed, so a slow percentile shows where users wait, not where the bottleneck is.
+- Results depend on the load generator's machine and its network path to the target.
+- The target is local: network latency is absent, so production numbers will be higher.
+- Locust rounds response times above 100 ms to two significant digits before computing percentiles, so percentiles are approximate.
+- REQ-001 sets two p95 budgets: catalog search (GET /api/books) under 300 ms, and borrowing, renewing and returning (POST /api/loans, /api/loans/{id}/renew and /api/loans/{id}/return) under 500 ms each. This report applies the stricter 300 ms to the whole run and to every endpoint, so a borrow, renew or return endpoint between 300 and 500 ms would still be within REQ-001.
+- A borrow refused with 409 NO_COPIES_AVAILABLE (another member took the last copy since the search) counts as a success: an expected business refusal, as agreed. Any other refusal counts as an error. None happened in this run: every borrow went on to a renewal and a return.
+- The load generator (one Locust process) and the app ran on the same GitHub Actions runner (4 CPUs) and shared it.
+- Each user signed in once (POST /api/auth/login, during the ramp); those requests are part of the whole-run figures.
+- Each journey returned its book right after renewing it, so few copies were on loan at any moment, unlike in a real library.
+- A smoke run (1 user, 10 seconds) ran first against the same app, with no failures.
+````
+
+The skill then asked:
+
+```
+Load test report
+Write the report to docs/qa/reports/perf-locust-2026-12-14.html (the date of the run)?
+
+1. Write the report
+2. Edit something: a different SLO, more steps, another run
+3. Numbers only: no file, the figures above are the result
+```
+
+Answer used: `Write the report`. The folder `docs/qa/reports/` already existed, and no report of that
+name did, so there was nothing to ask about creating or overwriting.
+
+```
+$ python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" docs/qa/reports/perf-locust-2026-12-14/results.json --out "docs/qa/reports/perf-locust-2026-12-14.html"
+```
+
+Exit code 0, verdict `pass`, no warnings, written:
+[docs/qa/reports/perf-locust-2026-12-14.html](../demo-app/docs/qa/reports/perf-locust-2026-12-14.html).
+
+## Step 8: report back
+
+```
+Wrote the load test report: docs/qa/reports/perf-locust-2026-12-14.html, one file that opens offline.
+The run's raw files are kept next to it, in docs/qa/reports/perf-locust-2026-12-14/: the CSV files and logs of the smoke run and the load run, environment.txt, plan.json and results.json. CI run: https://github.com/RaphaelFGomes/qa-skills/actions/runs/49188550576 (commit c389526).
+
+- Load test on CI (http://127.0.0.1:3000): 50 users, 5 per second, 2 minutes with the ramp, Locust 2.48.0 on Python 3.13.18, one process.
+- Verdict: pass. Within its SLOs at this load, with headroom: p95 4 ms against 300 ms, errors 0 %.
+- REQ-001, endpoint by endpoint: catalog search p95 4 ms (budget 300 ms); borrow, renew and return p95 1 ms each (budget 500 ms). A load test runs one level of load, so there is no breaking point to report.
+- Failures: none. 5,093 requests, 0 failed, no script exception, no borrow refused.
+- Nothing was skipped or cut short. The smoke run (1 user, 10 s, 13 requests) passed first, and the load run stopped at its 2-minute limit with exit code 0.
+- What Locust can't say: the app's CPU, memory and event loop were not observed, and the generator shared the runner with the app. The target was on the same machine, so there was no network latency: members over a network would wait longer. In the next run, watch the Node process's CPU and event-loop delay, its memory as loan records pile up, and how long catalog searches take as the number of loans grows (availability is counted from the loans).
+- Locust 2.48.0 is the latest release: an upgrade would unlock nothing.
+- Nothing is still marked REVIEW. The guesses confirmed with the plan are in the report's Test plan card and notes: think time 1 to 3 s, 3 searches per journey, four kinds of search, a 10-second ramp, one SLO set for two budgets, and books returned at once.
+
+Save the answers you gave into .qa-skills.yml, so that the next run skips the questions? Nothing secret goes in it:
+
+environments:
+  - name: CI
+    api_url: http://127.0.0.1:3000
+    allow_load_tests: true
+default_environment: CI
+load:
+  tool: locust
+  scripts_dir: tests/load
+  run_command: locust -f tests/load/locustfile.py
+  profiles:
+    load: { users: 50, spawn_rate: 5, duration: 2m }
+  thresholds: { p95_ms: 300, error_rate_pct: 0 }
+```
+
+The example stops at this offer: no `.qa-skills.yml` was written.

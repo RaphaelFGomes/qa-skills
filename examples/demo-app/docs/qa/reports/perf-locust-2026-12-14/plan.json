@@ -1,0 +1,29 @@
+{
+  "title": "Demo Library API: REQ-001 load test",
+  "subtitle": "Catalog search, and borrow, renew and return under the same load: 50 members at the same time",
+  "testType": "load",
+  "runs": [
+    { "csvPrefix": "load-u50", "label": "50 users", "users": 50, "spawnRate": 5 }
+  ],
+  "slos": { "p95Ms": 300, "errorRatePct": 0 },
+  "environment": { "name": "CI", "target": "http://127.0.0.1:3000" },
+  "profile": {
+    "Users": "50, one per load-test member",
+    "Ramp": "5 users per second (all 50 in 10 s)",
+    "Duration": "2 min, ramp included",
+    "Think time": "1 to 3 s between tasks",
+    "Mix": "3 catalog searches for each borrow, renew and return journey",
+    "Processes": "1 Locust process",
+    "CI run": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/49188550576 (commit c389526)"
+  },
+  "tool": { "version": "2.48.0" },
+  "generatedAt": "2026-12-14T00:59:00Z",
+  "notes": [
+    "REQ-001 sets two p95 budgets: catalog search (GET /api/books) under 300 ms, and borrowing, renewing and returning (POST /api/loans, /api/loans/{id}/renew and /api/loans/{id}/return) under 500 ms each. This report applies the stricter 300 ms to the whole run and to every endpoint, so a borrow, renew or return endpoint between 300 and 500 ms would still be within REQ-001.",
+    "A borrow refused with 409 NO_COPIES_AVAILABLE (another member took the last copy since the search) counts as a success: an expected business refusal, as agreed. Any other refusal counts as an error. None happened in this run: every borrow went on to a renewal and a return.",
+    "The load generator (one Locust process) and the app ran on the same GitHub Actions runner (4 CPUs) and shared it.",
+    "Each user signed in once (POST /api/auth/login, during the ramp); those requests are part of the whole-run figures.",
+    "Each journey returned its book right after renewing it, so few copies were on loan at any moment, unlike in a real library.",
+    "A smoke run (1 user, 10 seconds) ran first against the same app, with no failures."
+  ]
+}

@@ -222,10 +222,6 @@ jobs:
     defaults:
       run:
         working-directory: examples/demo-app
-    env:
-      CYPRESS_DEMO_MEMBER_PASSWORD: ${{ env.DEMO_MEMBER_PASSWORD }}
-      CYPRESS_DEMO_LIBRARIAN_PASSWORD: ${{ env.DEMO_LIBRARIAN_PASSWORD }}
-      CYPRESS_API_TOKEN_LIBRARIAN: ${{ env.API_TOKEN_LIBRARIAN }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -245,6 +241,10 @@ jobs:
           set -o pipefail
           npx --no-install tsc --noEmit -p cypress/tsconfig.json 2>&1 | tee "$RUNNER_TEMP/tsc.log"
       - name: Run the E2E suite (e2e-cypress)
+        env:  # Cypress reads CYPRESS_* variables (the env context only exists at step level)
+          CYPRESS_DEMO_MEMBER_PASSWORD: ${{ env.DEMO_MEMBER_PASSWORD }}
+          CYPRESS_DEMO_LIBRARIAN_PASSWORD: ${{ env.DEMO_LIBRARIAN_PASSWORD }}
+          CYPRESS_API_TOKEN_LIBRARIAN: ${{ env.API_TOKEN_LIBRARIAN }}
         run: |
           set -o pipefail
           npx --no-install cypress run --browser chrome 2>&1 | tee "$RUNNER_TEMP/run.log"

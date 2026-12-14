@@ -1,6 +1,6 @@
 :root {
   --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa;
-  --accent: #0b5cad; --accent-fg: #ffffff; --ok: #1a7f37; --warn-bg: #fff8c5; --bad: #b42318; --bad-bg: #ffebe9;
+  --accent: #0b5cad; --accent-fg: #ffffff; --ok: #116329; --warn-bg: #fff8c5; --bad: #b42318; --bad-bg: #ffebe9;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }

@@ -1,3 +1,7 @@
 node_modules/
 coverage/
 .env
+playwright/.auth/
+test-results/
+playwright-report/
+blob-report/

@@ -1,0 +1,54 @@
+{
+  "data": {
+    "scope": { "loanDays": 14 },
+    "seed": {
+      "members": {
+        "member": { "name": "E2E Borrow Reader", "email": "e2e-borrow@library.test" },
+        "otherMember": { "name": "E2E Borrow Other Reader", "email": "e2e-borrow-other@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "book": { "id": "bk-0002", "title": "The Painted Archive" },
+        "availableBefore": "2 of 2 available",
+        "availableAfter": "1 of 2 available",
+        "renewalsLeft": "1"
+      },
+      "it2": {
+        "book": { "id": "bk-0004", "title": "Notes from the Sleeping Season" },
+        "availableBefore": "4 of 4 available",
+        "availableAfter": "3 of 4 available"
+      },
+      "it3": [
+        {
+          "case": "the member already has 3 books on loan",
+          "loans": [{ "bookId": "bk-0005" }, { "bookId": "bk-0013" }, { "bookId": "bk-0023" }],
+          "takenByOtherMember": [],
+          "book": { "id": "bk-0025", "title": "The Patient Bridge" },
+          "expectedMessage": "You already have 3 books on loan. Return one to borrow another.",
+          "expectedLoans": ["Notes from the Quiet Library", "The Hidden Notebook", "Notes from the Paper Orchard"]
+        },
+        {
+          "case": "the member already has this book on loan",
+          "loans": [{ "bookId": "bk-0034" }],
+          "takenByOtherMember": [],
+          "book": { "id": "bk-0034", "title": "The Map Keeper" },
+          "expectedMessage": "You already have this book on loan.",
+          "expectedLoans": ["The Map Keeper"]
+        },
+        {
+          "case": "another member borrowed the last copy after the page loaded",
+          "loans": [],
+          "takenByOtherMember": [{ "bookId": "bk-0003" }],
+          "book": { "id": "bk-0003", "title": "Under the Glass Bridge" },
+          "expectedMessage": "No copies of this book are available right now.",
+          "expectedLoans": []
+        }
+      ],
+      "it4": {
+        "book": { "id": "bk-0006", "title": "Under the Borrowed Meadow" },
+        "available": "3 of 3 available"
+      }
+    }
+  }
+}

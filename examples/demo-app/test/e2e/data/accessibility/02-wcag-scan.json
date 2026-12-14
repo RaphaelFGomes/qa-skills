@@ -1,0 +1,42 @@
+{
+  "data": {
+    "scope": { "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
+    "seed": {
+      "members": {
+        "member": { "name": "E2E Accessibility Reader", "email": "e2e-accessibility@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": [
+        { "case": "the catalog", "path": "/", "loans": [] },
+        { "case": "a book's page", "path": "/books/bk-0105", "loans": [] },
+        {
+          "case": "My loans",
+          "path": "/loans",
+          "loans": [
+            { "bookId": "bk-0109", "ageDays": 15 },
+            { "bookId": "bk-0111" },
+            { "bookId": "bk-0119", "ageDays": 15, "returned": true }
+          ]
+        }
+      ],
+      "it2": [
+        {
+          "case": "the catalog",
+          "path": "/?q=The%20Paper%20Kitchen",
+          "loans": [{ "bookId": "bk-0021" }],
+          "button": "Borrow The Paper Kitchen",
+          "expectedMessage": "You already have this book on loan."
+        },
+        {
+          "case": "My loans",
+          "path": "/loans",
+          "loans": [{ "bookId": "bk-0029", "ageDays": 15 }],
+          "button": "Renew Hollow Atlas",
+          "expectedMessage": "Overdue loans cannot be renewed. Return the book instead."
+        }
+      ],
+      "it3": { "path": "/login" }
+    }
+  }
+}

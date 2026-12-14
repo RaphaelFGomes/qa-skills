@@ -1,0 +1,37 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "E2E Renew Reader", "email": "e2e-renew@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "loans": [{ "bookId": "bk-0058", "ageDays": 5 }],
+        "book": { "title": "Notes from the Patient Harbor" },
+        "dueInDaysBefore": 9,
+        "dueInDaysAfter": 23,
+        "renewalsLeftBefore": "1",
+        "renewalsLeftAfter": "0"
+      },
+      "it2": [
+        {
+          "case": "that was already renewed",
+          "loans": [{ "bookId": "bk-0062", "renewed": true }],
+          "book": { "title": "Under the Copper Season" },
+          "expectedMessage": "This loan has already been renewed once.",
+          "dueInDays": 28,
+          "renewalsLeft": "0"
+        },
+        {
+          "case": "1 day past its due date",
+          "loans": [{ "bookId": "bk-0064", "ageDays": 15 }],
+          "book": { "title": "The Painted Atlas Cookbook" },
+          "expectedMessage": "Overdue loans cannot be renewed. Return the book instead.",
+          "dueInDays": -1,
+          "renewalsLeft": "1"
+        }
+      ]
+    }
+  }
+}

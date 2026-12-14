@@ -1,0 +1,27 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "E2E Return Reader", "email": "e2e-return@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "loans": [{ "bookId": "bk-0016" }],
+        "book": { "id": "bk-0016", "title": "Notes from the Distant Island" },
+        "availableOnLoan": "1 of 2 available",
+        "availableAfterReturn": "2 of 2 available"
+      },
+      "it2": {
+        "loans": [{ "bookId": "bk-0067", "ageDays": 24, "returned": true }],
+        "owed": "5.00",
+        "expectedMessage": "Pay your fines first: you owe 5.00.",
+        "owedAfterPaying": "0.00",
+        "book": { "id": "bk-0095", "title": "Second Valley" },
+        "availableBefore": "4 of 4 available",
+        "availableAfter": "3 of 4 available",
+        "dueInDays": 14
+      }
+    }
+  }
+}

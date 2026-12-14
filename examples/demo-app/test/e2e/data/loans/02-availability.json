@@ -1,0 +1,24 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "E2E Availability Reader", "email": "e2e-availability@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "booksOnFirstPage": 20,
+        "pattern": "^\\d+ of \\d+ available$",
+        "book": { "id": "bk-0113", "title": "A Island of Painted Things" },
+        "available": "3 of 3 available"
+      },
+      "it2": {
+        "book": { "id": "bk-0015", "title": "Glass Garden" },
+        "loans": [{ "bookId": "bk-0015" }],
+        "availableBefore": "3 of 3 available",
+        "availableOnLoan": "2 of 3 available",
+        "availableAfterReturn": "3 of 3 available"
+      }
+    }
+  }
+}

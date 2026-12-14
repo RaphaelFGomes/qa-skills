@@ -124,9 +124,54 @@ jobs:
           name: perf-locust
           path: results
 
+  e2e-playwright:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install dependencies (public registry; the lockfile is kept as a result)
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Start the app
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf "$BASE_URL/health" && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/app.log"; exit 1
+      - name: Type check
+        run: |
+          set -o pipefail
+          npx --no-install tsc --noEmit 2>&1 | tee "$RUNNER_TEMP/tsc.log"
+      - name: List the tests
+        run: |
+          set -o pipefail
+          npx --no-install playwright test --list 2>&1 | tee "$RUNNER_TEMP/list.log"
+      - name: Run the E2E suite (e2e-playwright)
+        run: |
+          set -o pipefail
+          npx --no-install playwright test 2>&1 | tee "$RUNNER_TEMP/run.log"
+      - name: Collect results
+        if: always()
+        run: |
+          R="$GITHUB_WORKSPACE/results/e2e-playwright"; mkdir -p "$R"
+          echo "${{ job.status }}" > "$R/status.txt"
+          cp -r playwright-report test-results "$R/" 2>/dev/null || true
+          cp package-lock.json "$R/" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/app.log "$RUNNER_TEMP"/tsc.log "$RUNNER_TEMP"/list.log "$RUNNER_TEMP"/run.log "$R/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-playwright
+          path: results
+
   publish-results:
     if: always() && github.event_name != 'pull_request'
-    needs: [app, perf-locust]
+    needs: [app, perf-locust, e2e-playwright]
     runs-on: ubuntu-latest
     permissions:
       contents: write

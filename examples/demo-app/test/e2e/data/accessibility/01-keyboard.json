@@ -1,0 +1,33 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "E2E Keyboard Reader", "email": "e2e-keyboard@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": [
+        { "case": "the catalog", "path": "/", "loans": [] },
+        { "case": "a book's page", "path": "/books/bk-0096", "loans": [] },
+        {
+          "case": "My loans",
+          "path": "/loans",
+          "loans": [{ "bookId": "bk-0098", "ageDays": 15, "returned": true }, { "bookId": "bk-0099" }]
+        }
+      ],
+      "it2": {
+        "loans": [{ "bookId": "bk-0103", "ageDays": 15 }],
+        "borrow": {
+          "key": "Enter",
+          "book": { "id": "bk-0102", "title": "Notes from the Hollow River" },
+          "availableBefore": "4 of 4 available",
+          "availableAfter": "3 of 4 available",
+          "dueInDays": 14
+        },
+        "renew": { "key": "Space", "dueInDays": 28, "renewalsLeft": "0" },
+        "return": { "key": "Enter", "book": { "title": "Notes from the Copper Compass" }, "owed": "0.50" },
+        "payFines": { "key": "Space", "owed": "0.00" }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "data": {
+    "seed": {
+      "members": {
+        "member": { "name": "E2E My Loans Reader", "email": "e2e-my-loans@library.test" }
+      }
+    },
+    "scenarios": {
+      "it1": {
+        "loans": [
+          { "bookId": "bk-0038", "renewed": true },
+          { "bookId": "bk-0047" },
+          { "bookId": "bk-0048", "ageDays": 5 }
+        ],
+        "expectedTitles": ["Salt Meadow", "Under the Golden Map", "Golden Orchard"],
+        "expectedDueInDays": [9, 14, 28],
+        "expectedRenewalsLeft": ["1", "1", "0"]
+      },
+      "it2": {
+        "loans": [
+          { "bookId": "bk-0049", "ageDays": 17 },
+          { "bookId": "bk-0056", "ageDays": 14 }
+        ],
+        "overdue": { "title": "The Atlas Keeper", "dueInDays": -3, "status": "Overdue by 3 days" },
+        "dueToday": { "title": "The Library Keeper", "dueInDays": 0, "status": "On time" }
+      }
+    }
+  }
+}

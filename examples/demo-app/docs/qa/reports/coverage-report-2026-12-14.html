@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Coverage Report</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 32px 24px 48px; background: #ffffff; color: #1f2937; line-height: 1.45;
+}
+main { max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e5e7eb; }
+h3 { font-size: 15px; margin: 20px 0 8px; }
+p, li { font-size: 14px; }
+.subtitle { color: #6b7280; font-size: 13px; margin: 0 0 20px; }
+.verdict { border-radius: 10px; padding: 16px 20px; margin: 0 0 8px; border: 1px solid; }
+.verdict .headline { font-size: 20px; font-weight: 700; }
+.verdict p { margin: 6px 0 0; font-size: 15px; }
+.green { color: #1e8449; } .amber { color: #9a6508; } .red { color: #c0392b; } .grey { color: #4b5563; }
+.bg-green { background: #eafaf1; border-color: #a9dfbf; }
+.bg-amber { background: #fef5e7; border-color: #f5cba7; }
+.bg-red { background: #fdecea; border-color: #f5b7b1; }
+.bg-grey { background: #f3f4f6; border-color: #d1d5db; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0 12px; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+th { background: #f9fafb; font-weight: 600; color: #374151; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+code, .path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.path { word-break: break-all; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid; white-space: nowrap; }
+.bar { display: flex; align-items: center; gap: 8px; min-width: 220px; }
+.bar .track { position: relative; flex: 0 0 120px; height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
+.bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.bar .tick { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #111827; }
+.fill.green { background: #1e8449; } .fill.amber { background: #d68910; } .fill.red { background: #c0392b; } .fill.grey { background: #9ca3af; }
+.bar .label { font-size: 12px; }
+.kpis { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px; }
+.kpi { flex: 1 1 220px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; background: #f9fafb; }
+.kpi .k { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: .03em; }
+.kpi .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
+.kpi .d { font-size: 12px; color: #4b5563; margin-top: 2px; }
+.chart { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; overflow-x: auto; }
+.toolbar { margin: 8px 0 0; }
+button.action { padding: 6px 12px; font-size: 12px; cursor: pointer; border: 1px solid #d1d5db; background: #fff;
+  border-radius: 6px; margin-right: 6px; }
+button.action:hover { background: #f3f4f6; }
+details { margin: 28px 0 0; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 16px 8px; }
+summary { cursor: pointer; font-weight: 700; font-size: 16px; padding: 12px 0; }
+.muted { color: #6b7280; }
+.notes li { color: #4b5563; }
+footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 12px; }
+@media print {
+  body { padding: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { display: none; }
+  details { border: none; padding: 0; }
+  details > * { display: block; }
+  h2 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Test Coverage Report</h1><p class='subtitle'>Demo Library · whole repository · 2026-12-14 · figures cached from CI run 49189750825 (2026-12-14)</p></header>
+<section class="verdict bg-red"><div class="headline red">At risk (1 area not measured)</div><p>Just under the bar: the unit tests run 77.75% of the server code&#x27;s lines against an 80% default target, 22 lines short; the loan rules and catalog search are fully tested, but the librarian&#x27;s tools, the checks that keep members out of each other&#x27;s loans and most web pages are not.</p></section>
+<h2>At a glance</h2><table><thead><tr><th>Area</th><th>Health</th><th>How well tested</th><th>What it means</th></tr></thead><tbody><tr><td>Library app, server side</td><td><span class="chip" style="color:#c0392b;background:#fdecea;border-color:#c0392b">At risk</span></td><td><div class="bar"><div class="track"><div class="fill red" style="width:77.75%"></div><span class="tick" style="left:80%"></span></div><span class="label">77.75% of lines (755/971)</span></div></td><td>lines coverage 77.75% is below the 80% bar. The bar is a stated default, not a project rule. A little more than 1 line in 5 never runs in the unit tests, and about 1 decision path in 4 (70 of 289) is never taken. The gaps are the librarian&#x27;s tools and the web pages; the loan rules and catalog search are fully covered.</td></tr><tr><td>Library app, browser side</td><td><span class="chip" style="color:#9ca3af;background:#f3f4f6;border-color:#9ca3af">Not measured</span></td><td><span class='muted'>not measured</span></td><td>public/app.js, the script behind the Borrow, Renew, Return, Pay fines and Sign in and out buttons, runs only in the browser. The unit tests can&#x27;t load it, and the browser suites that click those buttons don&#x27;t collect code coverage.</td></tr><tr><td>Browser tests (Playwright)</td><td><span class="chip" style="color:#9ca3af;background:#f3f4f6;border-color:#9ca3af">Inventory only</span></td><td><span class='muted'>7 specs, 25 scenarios (no %)</span></td><td>Borrowing, availability, renewing, returns and fines, My loans; keyboard-only use and a WCAG 2.2 AA scan (plus 2 sign-in setup steps). All passed in the latest CI run.</td></tr><tr><td>Browser tests (Selenium, Java)</td><td><span class="chip" style="color:#9ca3af;background:#f3f4f6;border-color:#9ca3af">Inventory only</span></td><td><span class='muted'>7 specs, 21 scenarios (no %)</span></td><td>Borrowing, availability, renewing, returning, fines, My loans; keyboard-only use. All passed in the latest CI run.</td></tr><tr><td>Browser tests (Selenium, Python)</td><td><span class="chip" style="color:#9ca3af;background:#f3f4f6;border-color:#9ca3af">Inventory only</span></td><td><span class='muted'>6 specs, 18 scenarios (no %)</span></td><td>Borrowing, availability, renewals, returns and fines, My loans; keyboard-only use. All passed in the latest CI run.</td></tr></tbody></table>
+<div class="chart"><svg id="coverage-chart" xmlns="http://www.w3.org/2000/svg" width="760" height="70" viewBox="0 0 760 70" role="img" aria-label="Coverage by area"><rect width="760" height="70" fill="#ffffff"/><text x="12" y="22" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937">Coverage by area (tick = threshold)</text><text x="12" y="55" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#374151">Library app, server side</text><rect x="230" y="44" width="360" height="14" rx="4" fill="#e5e7eb"/><rect x="230" y="44" width="279.9" height="14" rx="4" fill="#c0392b"/><rect x="518.0" y="41" width="2" height="20" fill="#111827"/><text x="600" y="55" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937">77.75% of lines (755/971)</text></svg></div><div class="toolbar"><button class="action" id="downloadPng" type="button">Download PNG</button><button class="action" id="downloadSvg" type="button">Download SVG</button></div>
+<h2>What is working well</h2><ul><li>The REQ-001 loan rules are fully tested: every line, decision path and function behind the loan limit, due dates, the single renewal, overdue fines and the fines block runs in the unit tests.</li><li>Catalog search (filters, sorting, paging) runs every line in the tests; only 3 of its 51 decision paths are never taken.</li><li>Signing in and sessions: 48 of 52 lines run. Only signing out and ending a deleted member&#x27;s sessions are untested.</li><li>The main member journeys are tested through the real request handler, without starting a server: borrowing, the loan limit, renewing once, the overdue rule, a late return with its fine, and paying fines.</li><li>Three browser test suites (Playwright, and Selenium in Java and in Python) walk through the same loan journeys the way a member would, and all three passed in the latest CI run.</li></ul><h2>Where the risk is</h2><ul><li><strong>Librarian tools</strong>: Adding, viewing or deleting a member, and changing or deleting a book, have no unit test; adding a book is only tested when it is refused. The browser suites call some of these to prepare their data, but no test checks the rules that protect the data: a member with books on loan can&#x27;t be deleted, a book&#x27;s copies can&#x27;t drop below those on loan, a book on loan can&#x27;t be deleted, and duplicate emails or ISBNs are refused.</li><li><strong>Privacy between members</strong>: No unit test checks that a member can&#x27;t open, list or return another member&#x27;s loans, or that staff can&#x27;t renew a member&#x27;s loan, and the three browser suites don&#x27;t check it either. The code has these checks, but today nothing would notice if a change broke them.</li><li><strong>Web pages</strong>: The unit tests render only the catalog page, and only for a visitor who is not signed in. The book page, the sign-in page, My loans (fines, overdue badges, the Renew and Return buttons) and the error pages never render in a unit test. The browser suites open these pages, but they check behaviour without measuring code, so this report can&#x27;t credit them.</li></ul><h2>Recommended next steps</h2><table><thead><tr><th>Priority</th><th>Action</th><th>Why it matters</th><th>Rough effort</th></tr></thead><tbody><tr><td>1</td><td>Test the librarian&#x27;s tools: add, change and delete books and members, including the refusals that protect the data</td><td>The biggest block of untested business rules, and no other suite checks them. Those handlers alone hold more than the 22 uncovered lines needed to reach the bar.</td><td>Medium</td></tr><tr><td>2</td><td>Test that members can&#x27;t reach each other&#x27;s loans (open, list, return) and that staff can&#x27;t renew a member&#x27;s loan</td><td>If a change broke these checks, one member could see another&#x27;s loans, and nothing would catch it today.</td><td>Small</td></tr><tr><td>3</td><td>Render every page in a unit test, signed in where it matters: the book page, sign-in, My loans with an overdue loan and a fine, the not-found and error pages</td><td>Only the catalog page is checked today. The page templates hold the second-largest gap (79 uncovered lines); the browser suites see these pages but give no number.</td><td>Small</td></tr><tr><td>4</td><td>Agree a coverage target with the team and let CI enforce it</td><td>The project sets none, so this report judges against an 80% default. Node&#x27;s test runner can fail the run below a bar (--test-coverage-lines, --test-coverage-branches).</td><td>Small</td></tr></tbody></table><h2>What the terms mean</h2><ul><li><strong>Coverage</strong>: the share of the code that runs while the automated tests run. Code that never runs has no safety net.</li><li><strong>Decision paths (branches)</strong>: the different ways the code can go at an if/else or a switch. Untested paths are where surprises hide.</li><li><strong>End-to-end (E2E)</strong>: tests that drive the real application like a user. They have no percentage: they are counted as scenarios exercised.</li><li><strong>Threshold (gate)</strong>: the minimum coverage the team agreed on. Below it, the area is marked at risk.</li></ul>
+<h2>Where to focus to raise coverage (developer worklist)</h2><h3>Library app, server side</h3><div class='kpis'><div class='kpi'><div class='k'>Gap to target</div><div class='v'>~22 more covered lines</div><div class='d'>to reach 80% of lines</div></div><div class='kpi'><div class='k'>Hot spot</div><div class='v'>src</div><div class='d'>216 of 216 uncovered lines</div></div></div><p><strong>Biggest wins, by uncovered lines:</strong></p><table><thead><tr><th>File</th><th class="num">Now</th><th class="num">To gain</th><th>Kind</th><th>Concrete test to add</th><th>Effort</th></tr></thead><tbody><tr><td><span class="path">src/app.js</span></td><td class="num">72.07%</td><td class="num">124</td><td>deepen</td><td>In test/unit/app.test.js, a &#x27;librarian tools&#x27; block modelled on &#x27;only librarians add books, and invalid fields are listed&#x27; (LIBRARIAN_TOKEN): add a book with a valid ISBN (201, Location), then again (409 DUPLICATE_ISBN); PATCH it and lower its copies below those on loan (409 COPIES_ON_LOAN); delete it while on loan (409 BOOK_ON_LOAN), then after the return (204); add, read and delete a member (409 DUPLICATE_EMAIL, 409 MEMBER_HAS_LOANS). Modelled on &#x27;a member borrows a book: due in 14 days, one copy fewer on the shelf&#x27;: GET /api/loans by status and memberId (403 for another member&#x27;s id), and another member&#x27;s loan is a 404. Also call GET /api/genres and GET /health: one-line routes that the line figure counts as covered, though no test calls them.</td><td>M</td></tr><tr><td><span class="path">src/views.js</span></td><td class="num">60.5%</td><td class="num">79</td><td>deepen</td><td>In the &#x27;pages&#x27; block, modelled on &#x27;the catalog page shows 20 books and the result count&#x27;: GET /books/bk-0001 signed in as a member (details and the Borrow button); GET /login?next=/loans (the form keeps next); GET /loans for a member with an overdue loan and a 5.00 fine, set up with the test hook as in &#x27;a late return adds a fine; 5.00 or more blocks borrowing until paid&#x27; (overdue badge, fines total, blocked notice); GET /loans as the librarian (staff notice); an unknown page (404) and POST / (the HTML error page, 405).</td><td>S</td></tr><tr><td><span class="path">src/store.js</span></td><td class="num">91.34%</td><td class="num">9</td><td>deepen</td><td>Reached by the librarian tests for src/app.js (addBook, updateBook). For lines 32-34, a new test/unit/store.test.js that calls createStore the way makeApp in test/unit/helpers.js does, with loadMembers: 2, and checks that load-member-002@library.test exists.</td><td>S</td></tr><tr><td><span class="path">src/auth.js</span></td><td class="num">92.3%</td><td class="num">4</td><td>deepen</td><td>In &#x27;access and errors&#x27;, modelled on &#x27;wrong credentials are refused without saying which part was wrong&#x27;: sign in, POST /api/auth/logout with the token (204), then GET /api/me with the same token is a 401. Deleting a member in the librarian tests reaches the rest (ending that member&#x27;s sessions).</td><td>S</td></tr></tbody></table>
+<details><summary>Technical appendix (for engineers)</summary><h3>Numeric coverage versus thresholds</h3><table><thead><tr><th>Package</th><th class="num">Lines</th><th class="num">Branches</th><th class="num">Functions</th><th class="num">Statements</th><th>Threshold</th><th>Gate</th><th>Source</th></tr></thead><tbody><tr><td>demo-library</td><td class="num">77.75%</td><td class="num">75.77%</td><td class="num">73.38%</td><td class="num">-</td><td>lines 80% (default)</td><td>Fail: lines</td><td>lcov, 2026-12-14</td></tr></tbody></table><h3>Files under threshold: demo-library</h3><table><thead><tr><th>File</th><th class="num">Now</th><th class="num">Uncovered</th><th>Uncovered lines</th></tr></thead><tbody><tr><td><span class="path">src/app.js</span></td><td class="num">72.07%</td><td class="num">124</td><td>30, 37-38, 42-44, 85-86, 88-89, 141-142, 163-164, 167-168 (+21 more)</td></tr><tr><td><span class="path">src/views.js</span></td><td class="num">60.5%</td><td class="num">79</td><td>19, 52-53, 117-132, 135-143, 146-190, 193-195, 198-200</td></tr></tbody></table><h3>Behavioural E2E inventory</h3><table><thead><tr><th>Suite</th><th>Framework</th><th class="num">Specs</th><th class="num">Scenarios</th><th>Areas</th></tr></thead><tbody><tr><td>Browser tests (Playwright)</td><td>Playwright</td><td class="num">7</td><td class="num">25</td><td>Borrowing, availability, renewing, returns and fines, My loans; keyboard-only use and a WCAG 2.2 AA scan (plus 2 sign-in setup steps). All passed in the latest CI run.</td></tr><tr><td>Browser tests (Selenium, Java)</td><td>Selenium + JUnit</td><td class="num">7</td><td class="num">21</td><td>Borrowing, availability, renewing, returning, fines, My loans; keyboard-only use. All passed in the latest CI run.</td></tr><tr><td>Browser tests (Selenium, Python)</td><td>Selenium + pytest</td><td class="num">6</td><td class="num">18</td><td>Borrowing, availability, renewals, returns and fines, My loans; keyboard-only use. All passed in the latest CI run.</td></tr></tbody></table></details>
+<footer><div>Scope: whole repository</div><div>Source: figures cached from CI run 49189750825 (2026-12-14)</div><div>Where no threshold was configured, 80% is used as a stated default, not a project rule.</div><div>Light rule: green when every gated metric is at least 10 points above its threshold, amber when it passes within 10 points, red below. Static presence maps use 90% / 60% cut-offs, also defaults.</div><div>Figures: the lcov file that npm run test:coverage (Node&#x27;s built-in test runner, the 35 unit tests in test/unit/) wrote in GitHub Actions run 49189750825, commit 46e4e3d: https://github.com/RaphaelFGomes/qa-skills/actions/runs/49189750825. The measured code hasn&#x27;t changed since: run 49267768405 on commit 58a4862 wrote the same file byte for byte.</div><div>Code and test suites were read at commit 58a4862.</div><div>Only files the unit tests load are measured: server.js (the start-up script) and public/app.js (the browser script) are outside the figure.</div><div>Node&#x27;s built-in coverage counts every line of a measured file, comments and blank lines included, so its line figure isn&#x27;t directly comparable with tools that count statements.</div><div>Browser suites, from run 49267768405 on commit 58a4862: Playwright 27 passed (25 scenarios and 2 sign-in setup steps), Selenium Java 21 passed, Selenium Python 18 passed. Scenarios are counted, never turned into a percentage.</div><div>tests/load/ holds a Locust load test. It measures speed under load, not coverage, so it isn&#x27;t counted here.</div></footer>
+</main>
+<script type="application/json" id="report-data">{"title": "Test Coverage Report", "file_stem": "coverage-report-2026-12-14", "date": "2026-12-14", "verdict": "red", "areas": [{"name": "demo-library", "light": "red", "weakest": {"metric": "lines", "threshold": 80, "pct": 77.75, "covered": 755, "total": 971, "light": "red", "margin": -2.25}}]}</script>
+<script>
+// Reading the report never needs JavaScript. This script only powers the chart downloads.
+(function () {
+  var svg = document.getElementById('coverage-chart');
+  if (!svg) return;
+  var data = JSON.parse(document.getElementById('report-data').textContent);
+  function slug(s) {
+    return String(s).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'coverage';
+  }
+  function download(blob, ext) {
+    var a = document.createElement('a');
+    a.download = slug(data.file_stem || data.title) + '-chart.' + ext;
+    a.href = URL.createObjectURL(blob);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function xml() { return new XMLSerializer().serializeToString(svg); }
+  var svgBtn = document.getElementById('downloadSvg');
+  var pngBtn = document.getElementById('downloadPng');
+  if (svgBtn) svgBtn.onclick = function () {
+    download(new Blob([xml()], { type: 'image/svg+xml;charset=utf-8' }), 'svg');
+  };
+  if (pngBtn) pngBtn.onclick = function () {
+    var url = URL.createObjectURL(new Blob([xml()], { type: 'image/svg+xml;charset=utf-8' }));
+    var img = new Image();
+    img.onload = function () {
+      var w = parseInt(svg.getAttribute('width'), 10), h = parseInt(svg.getAttribute('height'), 10), scale = 2;
+      var canvas = document.createElement('canvas');
+      canvas.width = w * scale; canvas.height = h * scale;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (b) { download(b, 'png'); });
+    };
+    img.src = url;
+  };
+})();
+</script>
+</body>
+</html>

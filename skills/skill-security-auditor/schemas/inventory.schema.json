@@ -10,7 +10,7 @@
     "schema": { "const": "inventory/1" },
     "auditor_version": { "type": "string" },
     "skill_name": { "type": "string", "description": "The frontmatter name, or the folder name when the frontmatter is unusable." },
-    "skill_dir": { "type": "string", "description": "Absolute path of the normalised, read-only working copy." },
+    "skill_dir": { "type": "string", "description": "Absolute path of the normalised, read-only working copy; empty once finalize --cleanup has deleted it." },
     "source": {
       "type": "object",
       "required": ["kind", "value"],

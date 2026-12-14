@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `skill-security-auditor` 1.0.1: run folders and reports no longer reveal local account names or
+  machine folders, and `finalize --cleanup` also removes the snapshot paths and the self-audit copy.
+
 ### Changed
 
 - README: how to use the skills in other projects, as a plugin for yourself or for a whole team,

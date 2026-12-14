@@ -66,8 +66,9 @@ class E2ETestCase(unittest.TestCase):
         temp_root = Path(tempfile.gettempdir()).resolve()
         for run_json in self.tmp.rglob("run.json"):
             doc = load(run_json)
-            candidates = [Path(doc.get("work_dir", ""))]
+            candidates = [Path(doc.get("work_dir") or "")]
             candidates += [Path(i.get("value", "")).parent for i in doc.get("inputs", []) if isinstance(i, dict)]
+            candidates += [Path(p) for p in doc.get("owned_temp") or []]
             for path in candidates:
                 try:
                     path = path.resolve()
@@ -185,6 +186,43 @@ class DeterminismAndSelfAuditTest(E2ETestCase):
         report = reports(run)["skill-security-auditor"]
         self.assertEqual(report["verdict"], "APPROVED", report["reasons"])
         self.assertEqual(fin.returncode, 0)
+
+
+class PrivacyTest(E2ETestCase):
+    """Users commit and share the run folder: it must not reveal account names or machine folders."""
+
+    def test_cleanup_leaves_no_machine_paths_in_the_run_folder(self):
+        run = self.tmp / "run"
+        prep = run_cli("prepare", E2E / "benign" / "release-notes-writer", "--out", run, "--offline", "--now", NOW,
+                       cwd=self.tmp)
+        self.assertEqual(prep.returncode, 0, prep.stderr)
+        answer_semantic(run, load(E2E / "semantic" / "all-pass.semantic.json"))
+        work = Path(load(run / "run.json")["work_dir"])
+        fin = run_cli("finalize", run, "--now", NOW, "--cleanup", cwd=self.tmp)
+        self.assertEqual(fin.returncode, 0, fin.stderr)
+        self.assertFalse(work.exists())
+        self.assertTrue(load(run / "run.json")["cleaned"])
+        machine = [str(Path(tempfile.gettempdir()).resolve()), str(Path.home().resolve()) + os.sep]
+        for path in sorted(p for p in run.rglob("*") if p.is_file()):
+            text = path.read_text(encoding="utf-8", errors="replace")
+            for folder in machine:
+                with self.subTest(file=str(path.relative_to(run)), folder=folder):
+                    self.assertNotIn(folder, text)
+
+    def test_self_audit_cleanup_removes_its_copy_and_a_cleaned_run_is_not_finalized_again(self):
+        run = self.tmp / "self"
+        prep = run_cli("self-audit", "--out", run, "--offline", "--now", NOW, cwd=self.tmp)
+        self.assertEqual(prep.returncode, 0, prep.stderr)
+        owned = [Path(p) for p in load(run / "run.json")["owned_temp"]]
+        self.assertTrue(owned and all(p.is_dir() for p in owned))
+        self.assertEqual(load(run / "run.json")["inputs"][0]["value"], "skill-security-auditor")
+        answer_semantic(run, load(E2E / "semantic" / "self-audit.semantic.json"))
+        fin = run_cli("finalize", run, "--now", NOW, "--cleanup", cwd=self.tmp)
+        self.assertEqual(fin.returncode, 0, fin.stderr)
+        self.assertFalse(any(p.exists() for p in owned))
+        again = run_cli("finalize", run, "--now", NOW, cwd=self.tmp)
+        self.assertEqual(again.returncode, 2)
+        self.assertIn("--cleanup already deleted", again.stderr)
 
 
 if __name__ == "__main__":

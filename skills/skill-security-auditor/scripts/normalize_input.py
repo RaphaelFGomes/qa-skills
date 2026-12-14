@@ -2650,6 +2650,30 @@ class _Intake:
     commit: Optional[str] = None
 
 
+def shown_path(typed: str, path: Path) -> str:
+    """How a local input is recorded in run files and reports, which users commit and share.
+
+    A relative path stays as typed; an absolute path inside the temporary folder is reduced to its
+    name and one inside the home folder starts with ~, so a report never reveals account names or
+    machine-specific folders. Other absolute paths are kept."""
+    if not os.path.isabs(typed):
+        return os.path.normpath(typed)
+    try:
+        if Path(tempfile.gettempdir()).resolve() in path.parents:
+            return path.name
+    except OSError:
+        pass
+    try:
+        home = Path.home().resolve()
+    except (OSError, RuntimeError):
+        return str(path)
+    if path == home:
+        return "~"
+    if home in path.parents:
+        return "~/" + path.relative_to(home).as_posix()
+    return str(path)
+
+
 def _plan_input(value: str) -> _Plan:
     if looks_like_url(value):
         url = validate_git_url(value)
@@ -2659,18 +2683,18 @@ def _plan_input(value: str) -> _Plan:
         raise InputError(f"input not found: {value}")
     path = path.resolve()
     if path.is_dir():
-        return _Plan("path", str(path), path=path)
+        return _Plan("path", shown_path(value, path), path=path)
     if not path.is_file():
         raise InputError(f"input is not a folder, a file or a Git URL: {value}")
     if path.name.lower() == "skill.md":
-        return _Plan("path", str(path.parent), path=path.parent)
+        return _Plan("path", shown_path(os.path.dirname(value) or ".", path.parent), path=path.parent)
     try:
         fmt = sniff_archive(path)
     except OSError as e:
         raise InputError(f"cannot read {value}: {e}") from e
     name_fmt, stem = _format_from_name(path.name)
     if fmt is None and name_fmt is None:
-        return _Plan("path", str(path), path=path, single_file=True, stem=path.stem or path.name)
+        return _Plan("path", shown_path(value, path), path=path, single_file=True, stem=path.stem or path.name)
     return _Plan("archive", path.name, path=path, archive_format=fmt, name_format=name_fmt,
                  stem=stem or path.stem or path.name)
 
@@ -2708,7 +2732,7 @@ def _take_input(index: int, plan: _Plan, work_dir: Path, policy: dict, git_ref, 
         root.mkdir()
         intaker = Intaker(root, limits)
         _walk_folder(plan.path, intaker, exclude_root_git=True)
-        return _Intake(index, plan, "path", _json_safe(str(plan.path)), root, folder, intaker)
+        return _Intake(index, plan, "path", _json_safe(plan.value), root, folder, intaker)
     stem = _nfc(plan.stem or plan.path.name)
     root = slot / _safe_folder(stem, "input")
     root.mkdir()
@@ -2716,7 +2740,7 @@ def _take_input(index: int, plan: _Plan, work_dir: Path, policy: dict, git_ref, 
     if plan.single_file:
         intaker = Intaker(root, limits)
         intaker.file(plan.path.name, (lambda: _open_regular(plan.path)), size, False)
-        return _Intake(index, plan, "path", _json_safe(str(plan.path)), root, stem, intaker)
+        return _Intake(index, plan, "path", _json_safe(plan.value), root, stem, intaker)
     intaker = Intaker(root, limits, archive=True, archive_size=size)
     digest = auditlib.sha256_file(plan.path)
     intake = _Intake(index, plan, "archive", _json_safe(plan.path.name), root, stem, intaker,

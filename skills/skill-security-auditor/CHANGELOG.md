@@ -9,6 +9,16 @@ versioning for the auditor and its check catalogue together:
   catalogue version updates.
 - **Patch**: pattern fixes for false positives or negatives, wording, documentation.
 
+## [1.0.1] - 2026-12-13
+
+### Fixed
+
+- Run folders and reports no longer reveal local account names or machine folders. A local input
+  is recorded as typed when relative, with the home folder as `~` when absolute, and by name only
+  when it is in the temporary folder. `finalize --cleanup` now also deletes the self-audit copy and
+  removes the snapshot paths from `run.json`, `inventory.json` and `semantic-tasks.json`; a cleaned
+  run can't be finalized again. `semantic-tasks.json` names its answer file without a path.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

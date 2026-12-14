@@ -22,6 +22,7 @@ import tarfile  # noqa: E402
 import tempfile  # noqa: E402
 import unicodedata  # noqa: E402
 import unittest  # noqa: E402
+from unittest import mock  # noqa: E402
 import warnings  # noqa: E402
 import zipfile  # noqa: E402
 from pathlib import Path  # noqa: E402
@@ -206,7 +207,8 @@ class FolderInputTest(NormalizeCase):
         self.assertEqual(inventory["invalid_reasons"], [])
         self.assertEqual(inventory["skill_name"], "loan-reminders")
         self.assertEqual(inventory["frontmatter"], {"name": "loan-reminders", "description": DESCRIPTION})
-        self.assertEqual(inventory["source"], {"kind": "path", "value": str(skill.resolve()), "commit": None,
+        # the input is in the temporary folder, so only its name is recorded (see shown_path)
+        self.assertEqual(inventory["source"], {"kind": "path", "value": "loan-reminders", "commit": None,
                                                "archive_sha256": None, "subpath": "."})
         facts = inventory["facts"]
         self.assertTrue(facts["has_code"])
@@ -231,7 +233,21 @@ class FolderInputTest(NormalizeCase):
         self.run_ni(skill / "SKILL.md", expect=0)
         inventory, _ = self.only_skill()
         self.assertTrue(inventory["valid"])
-        self.assertEqual(inventory["source"]["value"], str(skill.resolve()))
+        self.assertEqual(inventory["source"]["value"], "loan-reminders")
+
+    def test_shown_path_never_reveals_account_or_machine_folders(self):
+        root = self.tmp / "machine"
+        home, temp, other = root / "home" / "alex", root / "tmp", root / "srv"
+        for folder in (home / "skills" / "x", temp / "skill-audit-self-1" / "y", other / "z"):
+            folder.mkdir(parents=True)
+        with mock.patch.object(ni.tempfile, "gettempdir", return_value=str(temp)), \
+                mock.patch.object(ni.Path, "home", return_value=home):
+            shown = lambda path: ni.shown_path(str(path), path.resolve())  # noqa: E731
+            self.assertEqual(shown(home / "skills" / "x"), "~/skills/x")
+            self.assertEqual(shown(home), "~")
+            self.assertEqual(shown(temp / "skill-audit-self-1" / "y"), "y")
+            self.assertEqual(shown(other / "z"), str((other / "z").resolve()))
+            self.assertEqual(ni.shown_path("../skills-to-audit/./x", home), os.path.normpath("../skills-to-audit/x"))
 
     def test_symlinks_are_recorded_and_never_followed(self):
         skill = write_skill(self.src / "loan-reminders")

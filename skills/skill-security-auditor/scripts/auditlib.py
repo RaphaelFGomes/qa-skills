@@ -13,7 +13,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 STATUSES = ("PASS", "FAIL", "ATTENTION", "INCONCLUSIVE", "NOT_APPLICABLE")
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO")

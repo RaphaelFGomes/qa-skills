@@ -354,7 +354,12 @@ class RenderCase(unittest.TestCase):
         return folder
 
     def add_fixture(self, name: str, slug: str = None) -> Path:
-        return self.add(slug or name, al.load_json(FIXTURES / name / "report.json"))
+        # recorded reports carry the version they were decided with; align it with this auditor's,
+        # so they can share a run with reports decided now (the renderer refuses mixed versions)
+        report = al.load_json(FIXTURES / name / "report.json")
+        report["auditor"]["version"] = al.VERSION
+        report["catalog"]["checks_version"] = al.VERSION
+        return self.add(slug or name, report)
 
     def render(self, expect: int = None) -> tuple:
         code, out, err = call_main(["--run", str(self.run_dir), "--now", NOW])

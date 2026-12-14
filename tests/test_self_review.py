@@ -323,7 +323,7 @@ class KnownIssuesTest(SelfReviewCase):
         titles = {p["kind"]: [] for p in rv["proposals"]}
         for p in rv["proposals"]:
             titles[p["kind"]].append(p["title_en"])
-        self.assertEqual(titles["known_issue_fixed"], ["Mark KI-001 as fixed in 1.0.0"])
+        self.assertEqual(titles["known_issue_fixed"], [f"Mark KI-001 as fixed in {al.VERSION}"])
         self.assertEqual(titles["known_issue_fixture"], ["Add a fixture that reproduces KI-002 (TF-01)",
                                                          "Add a fixture that reproduces KI-003 (TX-01)"])
 

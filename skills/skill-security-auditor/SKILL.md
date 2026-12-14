@@ -101,18 +101,21 @@ Open the skill's `semantic-tasks.json`:
      for example when a file is too large to read fully.
    - You may add FAIL or ATTENTION findings for any other check when you see a problem the
      scripts missed. You cannot pass a check that has no semantic detector.
-3. Write the answers to the file named in `output`, starting from `answer_template`
-   (`schemas/stage-findings.schema.json`): list every answered check in `evaluated_checks`.
+3. Write the answers to the file named in `output`, next to `semantic-tasks.json`, starting from
+   `answer_template` (`schemas/stage-findings.schema.json`): list every answered check in
+   `evaluated_checks`.
 4. A check you skip becomes INCONCLUSIVE, and a blocking inconclusive check rejects the skill.
 
 ## Step 4 — Finalize
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/audit.py" finalize <run> [--policy <file>]
+python3 "${CLAUDE_SKILL_DIR}/scripts/audit.py" finalize <run> [--policy <file>] --cleanup
 ```
 
-Exit 0 means every skill was approved, 1 means at least one was rejected, 2 means an error (no
-verdict). It writes, per skill, `report.json` and `report.{en,pt-BR}.{md,html}`, and for the run
+`--cleanup` deletes the temporary snapshots and removes their paths from the run folder, which the
+user may commit or share. Leave it out only if you will finalize again after fixing an answer: a
+cleaned run can't be finalized again. Exit 0 means every skill was approved, 1 means at least one
+was rejected, 2 means an error (no verdict). It writes, per skill, `report.json` and `report.{en,pt-BR}.{md,html}`, and for the run
 `summary.json` and `summary.{en,pt-BR}.{md,html}`.
 
 ## Step 5 — Tell the user

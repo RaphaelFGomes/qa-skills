@@ -1,0 +1,27 @@
+version: 1
+project:
+  name: Demo Library              # you (package.json: demo-library)
+paths:
+  requirements: docs/requirements # discovered: holds REQ-001
+environments:
+  - name: CI                      # you; the app runs on the CI runner
+    url: http://127.0.0.1:3000    # you
+    api_url: http://127.0.0.1:3000/ # you
+    allow_load_tests: true        # you
+default_environment: CI           # you
+roles:
+  default: member                 # you; README.md lists both roles
+  all: [member, librarian]        # you
+e2e:
+  framework: playwright           # you; Cypress and Selenium also found
+api:
+  framework: playwright           # you; Cypress also found
+  specs_dir: test/api             # discovered: playwright.config.ts, project api
+  openapi: openapi.json           # discovered: openapi.json (OpenAPI 3.1.0)
+load:
+  tool: k6                        # you; Locust also found
+  scripts_dir: tests/load/k6      # discovered: tests/load/k6/api-load.ts
+tracker:
+  name: GitHub Issues             # discovered: git remote origin
+  how: manual                     # you; no tracker MCP tools, no gh
+  project: RaphaelFGomes/qa-skills # discovered: git remote origin

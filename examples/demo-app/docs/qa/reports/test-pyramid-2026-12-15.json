@@ -1,0 +1,594 @@
+{
+  "version": 1,
+  "project": "Demo Library",
+  "date": "2026-12-15",
+  "scope": "repo",
+  "counting_unit": "case",
+  "layer_rule": {
+    "unit": "Node test runner files in test/unit that import functions from one module of src/ (src/loans.js, src/catalog.js) and call them directly: no app, no HTTP, no browser.",
+    "api": "Tests that call the API without a browser: the Playwright api project in test/api, over HTTP against the running app, and test/unit/app.test.js, which calls the whole app's request handler in-process through test/unit/helpers.js (routes, store and sessions wired together, no port opened).",
+    "e2e": "Specs that drive the running app's pages in a browser: the Playwright chromium project in test/e2e, and its copies in cypress/e2e, selenium-java and selenium-python.",
+    "confidence": "medium",
+    "notes": [
+      "test/unit holds two layers under one runner (node --test, npm run test:unit). loans.test.js and catalog.test.js are unit; app.test.js wires the whole app in-process, so it counts as API/integration, although the README and the test:unit script call it a unit test. That split is the medium-confidence part of the rule: every other file is a clear call.",
+      "Counting unit: test cases, as the runners report them. A data-driven test counts one case per data row; every data file was read.",
+      "Not tests: test/e2e/auth.setup.ts (the 2 sign-in steps of the Playwright setup project, which the Playwright test list in CI counts among its 27), test/unit/helpers.js, every support folder (page objects, API clients, custom commands), the data and fixtures folders, conftest.py, and the load scripts in tests/load (Locust and k6), which measure response times rather than check behaviour. The CI workflow also runs a smoke script over HTTP that lives outside this project folder: not counted.",
+      "Each scenario is counted once. cypress/e2e, selenium-java and selenium-python repeat the E2E scenarios of test/e2e, and cypress/api repeats test/api: they are recorded as mirrors, not added to the layers."
+    ]
+  },
+  "summary": [
+    "About half of the 95 counted tests go through the API, a quarter through a browser and a fifth are fast unit tests: every loan rule is checked, but most checks need the whole app wired up, so feedback is slower and less precise than it could be.",
+    "Availability and My loans have no or one unit test: the count of copies on the shelf and the order of My loans are checked only through the API and the browser, so a fault there shows up late and points nowhere precise.",
+    "Accounts has a single test (a wrong password is refused): sign-in and sessions are exercised only because every suite signs in before it starts, so a fault there would stop whole suites at once without saying why.",
+    "The same browser scenarios are written in four frameworks and the API scenarios in two, and each is counted once here. That is deliberate in this showcase; in a product team every copy would be more upkeep, not more coverage."
+  ],
+  "features": [
+    {
+      "name": "Borrow",
+      "paths": [
+        "src/loans.js",
+        "src/views.js",
+        "test/unit/loans.test.js",
+        "test/unit/app.test.js",
+        "test/api/loans/01-borrow.spec.ts",
+        "test/e2e/loans/01-borrow.spec.ts",
+        "selenium-python/tests/e2e/loans/test_borrowing.py"
+      ],
+      "note": "REQ-001 rules 1 to 3 and 9: checkBorrow and dueDate in src/loans.js, POST /api/loans, and the Borrow buttons of src/views.js."
+    },
+    {
+      "name": "Availability",
+      "paths": [
+        "src/store.js",
+        "test/api/loans/02-availability.spec.ts",
+        "test/e2e/loans/02-availability.spec.ts"
+      ],
+      "note": "Rule 4: the copies on the shelf (available() in src/store.js), shown on the catalog and on a book's page."
+    },
+    {
+      "name": "Renew",
+      "paths": [
+        "src/loans.js",
+        "src/store.js",
+        "test/unit/loans.test.js",
+        "test/unit/app.test.js",
+        "test/api/loans/03-renew.spec.ts",
+        "test/e2e/loans/03-renew.spec.ts"
+      ],
+      "note": "Rule 5: checkRenew in src/loans.js and renewLoan in src/store.js."
+    },
+    {
+      "name": "Return and fines",
+      "paths": [
+        "src/loans.js",
+        "src/store.js",
+        "test/unit/loans.test.js",
+        "test/api/loans/04-return-and-fines.spec.ts",
+        "test/e2e/loans/04-return-and-fines.spec.ts"
+      ],
+      "note": "Rule 6: fineFor in src/loans.js and returnLoan in src/store.js."
+    },
+    {
+      "name": "Fines block",
+      "paths": [
+        "src/loans.js",
+        "test/unit/loans.test.js",
+        "test/unit/app.test.js",
+        "test/api/loans/05-fines-block.spec.ts",
+        "test/e2e/loans/04-return-and-fines.spec.ts"
+      ],
+      "note": "Rule 7: the 5.00 block in checkBorrow and checkRenew, and paying the fines. Its E2E test sits in the return-and-fines spec."
+    },
+    {
+      "name": "My loans",
+      "paths": [
+        "src/app.js",
+        "src/views.js",
+        "test/unit/loans.test.js",
+        "test/unit/app.test.js",
+        "test/api/loans/06-my-loans.spec.ts",
+        "test/api/loans/07-loan-access.spec.ts",
+        "test/e2e/loans/05-my-loans.spec.ts"
+      ],
+      "note": "Rule 8: the list, its order and the Overdue mark. Also holds the check that a member reaches only their own loans (07-loan-access), which the REQ-001 mindmap lists under Non-functional."
+    },
+    {
+      "name": "Catalog search",
+      "paths": [
+        "src/catalog.js",
+        "test/unit/catalog.test.js",
+        "test/unit/app.test.js"
+      ],
+      "note": "Search, filters, sorting and paging, for GET /api/books and the catalog page. The load tests of search in tests/load are not counted."
+    },
+    {
+      "name": "Accounts",
+      "paths": [
+        "src/auth.js",
+        "src/app.js",
+        "test/unit/app.test.js"
+      ],
+      "note": "Sign-in, sessions and roles. Every suite signs in through POST /api/auth/login in its set-up, which is not counted as a test."
+    },
+    {
+      "name": "Shared helpers",
+      "kind": "shared",
+      "paths": [
+        "src/loans.js",
+        "src/app.js",
+        "test/unit/loans.test.js",
+        "test/unit/app.test.js"
+      ],
+      "note": "The date arithmetic every loan rule uses (addDays, daysBetween) and the HTTP plumbing of every endpoint (unknown paths and methods, a body that is not JSON)."
+    }
+  ],
+  "tests": [
+    {
+      "file": "test/unit/loans.test.js",
+      "feature": "Borrow",
+      "layer": "unit",
+      "cases": 7,
+      "note": "dates: 'a loan is due 14 days after it is borrowed', 'due dates cross the end of the year'; borrowing: 'a member with no loans can borrow an available book', 'the fourth active loan is refused', 'a book with no copies on the shelf is refused', 'the same book cannot be borrowed twice', 'staff accounts cannot borrow'."
+    },
+    {
+      "file": "test/unit/loans.test.js",
+      "feature": "Renew",
+      "layer": "unit",
+      "cases": 3,
+      "note": "renewing: all 3 tests."
+    },
+    {
+      "file": "test/unit/loans.test.js",
+      "feature": "Return and fines",
+      "layer": "unit",
+      "cases": 2,
+      "note": "'the fine is 0.50 per overdue day', 'the fine stops growing at 10.00 per loan'."
+    },
+    {
+      "file": "test/unit/loans.test.js",
+      "feature": "Fines block",
+      "layer": "unit",
+      "cases": 1,
+      "note": "'unpaid fines of 5.00 or more block borrowing'."
+    },
+    {
+      "file": "test/unit/loans.test.js",
+      "feature": "My loans",
+      "layer": "unit",
+      "cases": 1,
+      "note": "'a loan is not overdue on its due date': the Overdue mark and its days late. Renew and the fines use the same function."
+    },
+    {
+      "file": "test/unit/loans.test.js",
+      "feature": "Shared helpers",
+      "layer": "unit",
+      "cases": 1,
+      "note": "'days are counted in whole days, either way' (addDays, daysBetween)."
+    },
+    {
+      "file": "test/unit/catalog.test.js",
+      "feature": "Catalog search",
+      "layer": "unit",
+      "cases": 6,
+      "note": "parseCatalogQuery, filterBooks, sortBooks and paginate, called directly."
+    },
+    {
+      "file": "test/unit/app.test.js",
+      "feature": "Borrow",
+      "layer": "api",
+      "cases": 3,
+      "confidence": "medium",
+      "note": "In-process, through test/unit/helpers.js (no port): 'a member borrows a book: due in 14 days, one copy fewer on the shelf', 'the fourth loan is refused with LOAN_LIMIT_REACHED', 'borrowing without signing in is a 401'."
+    },
+    {
+      "file": "test/unit/app.test.js",
+      "feature": "Renew",
+      "layer": "api",
+      "cases": 2,
+      "confidence": "medium",
+      "note": "In-process: 'a loan renews once, from its due date', 'an overdue loan cannot be renewed'."
+    },
+    {
+      "file": "test/unit/app.test.js",
+      "feature": "Fines block",
+      "layer": "api",
+      "cases": 1,
+      "confidence": "medium",
+      "note": "In-process: 'a late return adds a fine; 5.00 or more blocks borrowing until paid'."
+    },
+    {
+      "file": "test/unit/app.test.js",
+      "feature": "My loans",
+      "layer": "api",
+      "cases": 1,
+      "confidence": "medium",
+      "note": "In-process: 'My loans asks visitors to sign in first'."
+    },
+    {
+      "file": "test/unit/app.test.js",
+      "feature": "Catalog search",
+      "layer": "api",
+      "cases": 3,
+      "confidence": "medium",
+      "note": "In-process: 'lists the first page of 20 books with the total', 'an invalid parameter is a 400 that names it', 'the catalog page shows 20 books and the result count'."
+    },
+    {
+      "file": "test/unit/app.test.js",
+      "feature": "Accounts",
+      "layer": "api",
+      "cases": 1,
+      "confidence": "medium",
+      "note": "In-process: 'wrong credentials are refused without saying which part was wrong'."
+    },
+    {
+      "file": "test/unit/app.test.js",
+      "feature": "Shared helpers",
+      "layer": "api",
+      "cases": 2,
+      "confidence": "medium",
+      "note": "In-process: 'a body that is not JSON is a 415', 'unknown endpoints and methods'."
+    },
+    {
+      "file": "test/unit/app.test.js",
+      "feature": null,
+      "layer": "api",
+      "cases": 1,
+      "confidence": "medium",
+      "note": "In-process: 'only librarians add books, and invalid fields are listed'. Catalog administration by librarians: no feature in the map covers it."
+    },
+    {
+      "file": "test/api/loans/01-borrow.spec.ts",
+      "feature": "Borrow",
+      "layer": "api",
+      "cases": 8
+    },
+    {
+      "file": "test/api/loans/02-availability.spec.ts",
+      "feature": "Availability",
+      "layer": "api",
+      "cases": 3
+    },
+    {
+      "file": "test/api/loans/03-renew.spec.ts",
+      "feature": "Renew",
+      "layer": "api",
+      "cases": 4,
+      "note": "2 tests, each over 2 data rows (test/api/data/loans/03-renew.json)."
+    },
+    {
+      "file": "test/api/loans/04-return-and-fines.spec.ts",
+      "feature": "Return and fines",
+      "layer": "api",
+      "cases": 8,
+      "note": "5 tests; test 2 runs 2 data rows and test 3 runs 3 (test/api/data/loans/04-return-and-fines.json)."
+    },
+    {
+      "file": "test/api/loans/05-fines-block.spec.ts",
+      "feature": "Fines block",
+      "layer": "api",
+      "cases": 7,
+      "note": "6 tests; test 2 runs 2 data rows."
+    },
+    {
+      "file": "test/api/loans/06-my-loans.spec.ts",
+      "feature": "My loans",
+      "layer": "api",
+      "cases": 3,
+      "note": "2 tests; test 2 runs 2 data rows."
+    },
+    {
+      "file": "test/api/loans/07-loan-access.spec.ts",
+      "feature": "My loans",
+      "layer": "api",
+      "cases": 1,
+      "note": "Another member's loan answers 404 LOAN_NOT_FOUND when seen, renewed or returned."
+    },
+    {
+      "file": "test/e2e/loans/01-borrow.spec.ts",
+      "feature": "Borrow",
+      "layer": "e2e",
+      "cases": 6,
+      "note": "4 tests; test 3 runs 3 data rows (test/e2e/data/loans/01-borrow.json). Test 4, the librarian, is tagged @costly and runs in CI."
+    },
+    {
+      "file": "test/e2e/loans/02-availability.spec.ts",
+      "feature": "Availability",
+      "layer": "e2e",
+      "cases": 2
+    },
+    {
+      "file": "test/e2e/loans/03-renew.spec.ts",
+      "feature": "Renew",
+      "layer": "e2e",
+      "cases": 3,
+      "note": "2 tests; test 2 runs 2 data rows."
+    },
+    {
+      "file": "test/e2e/loans/04-return-and-fines.spec.ts",
+      "feature": "Return and fines",
+      "layer": "e2e",
+      "cases": 1,
+      "note": "Test 1: 'returns a book from My loans: it leaves the list and its copy goes back on the shelf'."
+    },
+    {
+      "file": "test/e2e/loans/04-return-and-fines.spec.ts",
+      "feature": "Fines block",
+      "layer": "e2e",
+      "cases": 1,
+      "note": "Test 2: 'lets a member who owes 5.00 borrow again right after paying the fines'."
+    },
+    {
+      "file": "test/e2e/loans/05-my-loans.spec.ts",
+      "feature": "My loans",
+      "layer": "e2e",
+      "cases": 2
+    },
+    {
+      "file": "test/e2e/accessibility/01-keyboard.spec.ts",
+      "feature": null,
+      "layer": "e2e",
+      "cases": 4,
+      "note": "Keyboard checks across pages: test 1 runs on 3 pages; test 2 borrows, renews, returns and pays fines with the keyboard alone. Cross-cutting, so no single feature."
+    },
+    {
+      "file": "test/e2e/accessibility/02-wcag-scan.spec.ts",
+      "feature": null,
+      "layer": "e2e",
+      "cases": 6,
+      "note": "axe WCAG 2.2 AA scan of 4 pages, 2 of them again with a refusal message on screen. Cross-cutting, so no single feature."
+    },
+    {
+      "file": "selenium-python/tests/e2e/loans/test_borrowing.py",
+      "feature": "Borrow",
+      "layer": "e2e",
+      "cases": 1,
+      "note": "Only test_4_disables_borrow_when_no_copy_is_on_the_shelf is counted: no other suite checks it. The file's other 4 cases repeat test/e2e/loans/01-borrow.spec.ts."
+    }
+  ],
+  "findings": {
+    "permutations": [],
+    "rule_only_in_e2e": [
+      {
+        "feature": "Borrow",
+        "rule": "The Borrow button is disabled while no copy of the book is on the shelf",
+        "source": "src/views.js",
+        "e2e": [
+          "selenium-python/tests/e2e/loans/test_borrowing.py > test_4_disables_borrow_when_no_copy_is_on_the_shelf"
+        ],
+        "note": "Only the Selenium Python suite checks it. The views are pure functions (bookPage and catalogPage take data and return HTML), so a unit test can check the disabled attribute in milliseconds. The REQ-001 mindmap still lists this behaviour as open question 2."
+      },
+      {
+        "feature": "Borrow",
+        "rule": "Staff accounts get no Borrow button on the catalog or on a book's page",
+        "source": "src/views.js",
+        "e2e": [
+          "test/e2e/loans/01-borrow.spec.ts > 4 - shows a librarian no Borrow button on the catalog or a book's page, and creates no loan"
+        ],
+        "note": "That staff can't borrow is checked below (unit and API: MEMBERS_ONLY). Hiding the button is a rule of the page that only this test, tagged @costly, and its Cypress copy check."
+      }
+    ],
+    "redundancy": [
+      {
+        "feature": "Borrow",
+        "scenario": "A borrow over the limit of 3 books on loan is refused, with its message",
+        "layers": {
+          "unit": [
+            "test/unit/loans.test.js > the fourth active loan is refused"
+          ],
+          "api": [
+            "test/unit/app.test.js > the fourth loan is refused with LOAN_LIMIT_REACHED",
+            "test/api/loans/01-borrow.spec.ts > 2 - stops a member at 3 books on loan: the third borrow succeeds, the fourth is refused with LOAN_LIMIT_REACHED and not saved"
+          ],
+          "e2e": [
+            "test/e2e/loans/01-borrow.spec.ts > 3 - refuses a borrow when the member already has 3 books on loan, says why and adds no loan"
+          ]
+        },
+        "keep": "api",
+        "note": "The page shows whatever message the API returns (public/app.js), and test/api checks this one word for word. The REQ-001 test strategy asks for the refusal messages in E2E: one refusal row there proves the page shows them, for example the last copy taken after the page loaded, the one refusal a member meets only on a page that has gone stale. Two API copies exist as well: in-process and over HTTP."
+      },
+      {
+        "feature": "Borrow",
+        "scenario": "A second copy of a book the member already has on loan is refused",
+        "layers": {
+          "unit": [
+            "test/unit/loans.test.js > the same book cannot be borrowed twice"
+          ],
+          "api": [
+            "test/api/loans/01-borrow.spec.ts > 4 - refuses a second copy of a book the member has on loan with ALREADY_BORROWED: no second loan, same copies on the shelf"
+          ],
+          "e2e": [
+            "test/e2e/loans/01-borrow.spec.ts > 3 - refuses a borrow when the member already has this book on loan, says why and adds no loan"
+          ]
+        },
+        "keep": "api",
+        "note": "Same pattern as the loan limit: the E2E row re-checks a message that test/api checks word for word."
+      },
+      {
+        "feature": "Renew",
+        "scenario": "A second renewal is refused",
+        "layers": {
+          "unit": [
+            "test/unit/loans.test.js > an active loan on time can be renewed once"
+          ],
+          "api": [
+            "test/unit/app.test.js > a loan renews once, from its due date",
+            "test/api/loans/03-renew.spec.ts > 2 - refuses to renew a loan that was already renewed once with RENEWAL_LIMIT_REACHED: due date and renewals left unchanged"
+          ],
+          "e2e": [
+            "test/e2e/loans/03-renew.spec.ts > 2 - refuses to renew a loan that was already renewed, says why and keeps its due date and renewals left"
+          ]
+        },
+        "keep": "api",
+        "note": "test/api checks both renewal refusals word for word; one E2E row is enough to show that My loans displays the message."
+      },
+      {
+        "feature": "Renew",
+        "scenario": "An overdue loan can't be renewed",
+        "layers": {
+          "unit": [
+            "test/unit/loans.test.js > an overdue loan cannot be renewed"
+          ],
+          "api": [
+            "test/unit/app.test.js > an overdue loan cannot be renewed",
+            "test/api/loans/03-renew.spec.ts > 2 - refuses to renew a loan 1 day past its due date with LOAN_OVERDUE: due date and renewals left unchanged"
+          ],
+          "e2e": [
+            "test/e2e/loans/03-renew.spec.ts > 2 - refuses to renew a loan 1 day past its due date, says why and keeps its due date and renewals left"
+          ]
+        },
+        "keep": "api",
+        "note": "Checked at all three layers, and twice at the API layer (in-process and over HTTP)."
+      }
+    ],
+    "mirrored": [
+      {
+        "description": "cypress/e2e repeats the E2E scenarios of test/e2e in Cypress, without the WCAG scan",
+        "scenarios": 19,
+        "counted": "once, from test/e2e (Playwright)",
+        "note": "Yes, here: the Demo Library is a showcase that keeps one suite per framework on purpose. In a product team, each extra suite is the same checks to keep green again."
+      },
+      {
+        "description": "selenium-java repeats the E2E scenarios of test/e2e with Selenium and JUnit (18 tests, 21 runs: the keyboard journey is split into 4 tests), without the librarian case and the WCAG scan",
+        "scenarios": 18,
+        "counted": "once, from test/e2e (Playwright)",
+        "note": "Deliberate in this showcase, as above."
+      },
+      {
+        "description": "selenium-python repeats the E2E scenarios of test/e2e with Selenium and pytest (18 tests), without the librarian case, the last-copy refusal and the WCAG scan",
+        "scenarios": 17,
+        "counted": "once, from test/e2e (Playwright)",
+        "note": "Deliberate in this showcase. Its one scenario found in no other suite (the Borrow button disabled with no copy on the shelf) is counted under Borrow."
+      },
+      {
+        "description": "cypress/api repeats the API tests of test/api in Cypress, in 35 cases because it splits the one-copy rule into two",
+        "scenarios": 34,
+        "counted": "once, from test/api (Playwright)",
+        "note": "An API suite rather than an E2E one, mirrored the same way and deliberate in this showcase."
+      }
+    ]
+  },
+  "rebalancing": [
+    {
+      "priority": 1,
+      "feature": "Availability",
+      "move": "Unit-test the copy count of src/store.js: available() after addLoan and returnLoan, for a book with one copy and one with three, never below 0, by calling createStore() directly as test/unit/helpers.js already does, without the app or HTTP.",
+      "why": "The first risk the REQ-001 mindmap lists (the catalog promising copies that are not on the shelf) gets a check that runs in milliseconds and names the cause, instead of only API and browser tests.",
+      "effort": "S",
+      "files": [
+        "src/store.js",
+        "test/unit/helpers.js",
+        "test/api/loans/02-availability.spec.ts",
+        "test/e2e/loans/02-availability.spec.ts"
+      ]
+    },
+    {
+      "priority": 2,
+      "feature": "My loans",
+      "move": "Move byDueDate out of createApp in src/app.js (it orders both GET /api/loans and the My loans page) into src/loans.js, and unit-test the order, ties included, next to the overdue test in test/unit/loans.test.js.",
+      "why": "The order the page and the API share gets a fast check of its own; the 2 E2E tests then only need to show that the page renders the list.",
+      "effort": "S",
+      "files": [
+        "src/app.js",
+        "src/loans.js",
+        "test/unit/loans.test.js",
+        "test/e2e/loans/05-my-loans.spec.ts"
+      ]
+    },
+    {
+      "priority": 3,
+      "feature": "Borrow",
+      "move": "Unit-test the Borrow control of src/views.js: bookPage() and catalogPage() are pure functions, so a test can render them for the librarian (no Borrow button) and with no copy on the shelf (Borrow disabled) and check the HTML.",
+      "why": "Two rules of the page are checked only in a browser, one of them only by the Selenium Python suite: a regression would surface late, in one suite of four.",
+      "effort": "S",
+      "files": [
+        "src/views.js",
+        "test/e2e/loans/01-borrow.spec.ts",
+        "selenium-python/tests/e2e/loans/test_borrowing.py"
+      ]
+    },
+    {
+      "priority": 4,
+      "feature": "Accounts",
+      "move": "Unit-test src/auth.js (requestToken reads the bearer token before the sid cookie, parseCookies, verifyPassword, Sessions), and add in-process tests of a successful sign-in and of sign-out next to 'wrong credentials are refused without saying which part was wrong' in test/unit/app.test.js.",
+      "why": "Every suite signs in before it starts, so a broken session or cookie would stop whole suites at once, with no test pointing at the cause.",
+      "effort": "S",
+      "files": [
+        "src/auth.js",
+        "src/app.js",
+        "test/unit/app.test.js"
+      ]
+    },
+    {
+      "priority": 5,
+      "feature": "Renew",
+      "move": "Unit-test renewLoan in src/store.js: the new due date is 14 days after the current due date, not after today, including the mindmap's [UNIT] case of a due date of 2026-12-25 renewed to 2027-01-08.",
+      "why": "The off-by-one risk the REQ-001 mindmap lists (a renewal counted from today) is checked today only over HTTP and through the page.",
+      "effort": "S",
+      "files": [
+        "src/store.js",
+        "test/unit/loans.test.js",
+        "test/api/loans/03-renew.spec.ts",
+        "docs/qa/req-001/req-001-mindmap.txt"
+      ]
+    },
+    {
+      "priority": 6,
+      "feature": "Fines block",
+      "move": "Add unit tests of checkRenew in src/loans.js for the fines block (5.00 refuses a renewal, 4.50 does not): today only the API tests check it (test/api/loans/05-fines-block.spec.ts), while borrowing has both.",
+      "why": "The block on renewing gets the same fast, precise check as the block on borrowing.",
+      "effort": "S",
+      "files": [
+        "src/loans.js",
+        "test/unit/loans.test.js",
+        "test/api/loans/05-fines-block.spec.ts"
+      ]
+    },
+    {
+      "priority": 7,
+      "feature": "Return and fines",
+      "move": "Add the [UNIT] case the REQ-001 mindmap plans for days late across month and year ends and in a leap year to test/unit/loans.test.js, and move the fine boundaries that test/api/loans/04-return-and-fines.spec.ts runs over HTTP (19, 20 and 21 days late) down to fineFor, keeping one API test of the cap.",
+      "why": "fineFor is a pure function: its edge cases run in milliseconds at unit level, and the API layer keeps the checks only it can make (the amount owed and the response).",
+      "effort": "S",
+      "files": [
+        "src/loans.js",
+        "test/unit/loans.test.js",
+        "test/api/loans/04-return-and-fines.spec.ts",
+        "docs/qa/req-001/req-001-mindmap.txt"
+      ]
+    },
+    {
+      "priority": 8,
+      "feature": "Borrow",
+      "move": "Cut the refusal loop of test/e2e/loans/01-borrow.spec.ts (test 3, rows in test/e2e/data/loans/01-borrow.json) from 3 rows to 1, keeping the last copy taken after the page loaded: public/app.js shows whatever message the API returns, and test/api/loans/01-borrow.spec.ts checks each message word for word.",
+      "why": "2 fewer browser tests to run and keep green in each E2E suite, with every refusal rule still checked at unit and API level.",
+      "effort": "S",
+      "files": [
+        "test/e2e/loans/01-borrow.spec.ts",
+        "test/e2e/data/loans/01-borrow.json",
+        "test/api/loans/01-borrow.spec.ts",
+        "public/app.js"
+      ]
+    },
+    {
+      "priority": 9,
+      "feature": "Renew",
+      "move": "Cut the refusal loop of test/e2e/loans/03-renew.spec.ts (test 2, rows in test/e2e/data/loans/03-renew.json) from 2 rows to 1: test/api/loans/03-renew.spec.ts checks both messages word for word.",
+      "why": "1 fewer browser test in each E2E suite, with both renewal refusals still checked at unit and API level.",
+      "effort": "S",
+      "files": [
+        "test/e2e/loans/03-renew.spec.ts",
+        "test/e2e/data/loans/03-renew.json",
+        "test/api/loans/03-renew.spec.ts"
+      ]
+    }
+  ],
+  "attribution_notes": [
+    "Features follow the areas of the REQ-001 mindmap (docs/qa/req-001/req-001-mindmap.txt) verbatim, plus Catalog search (src/catalog.js) and Accounts (src/auth.js and the sign-in routes).",
+    "Rollup map: src/loans.js holds the rules of all six REQ-001 areas, so test/unit/loans.test.js is split by the rule each test checks (for example 'unpaid fines of 5.00 or more block borrowing' goes to Fines block). test/unit/app.test.js is split the same way, test by test.",
+    "test/e2e/loans/04-return-and-fines.spec.ts holds one Return and fines test and one Fines block test (a blocked member pays and borrows again): split between the two, as in the mindmap.",
+    "My loans also holds test/api/loans/07-loan-access.spec.ts (another member's loan answers 404) and 'My loans asks visitors to sign in first': both guard a member's own loans.",
+    "Unattributed (11 cases): the accessibility specs in test/e2e/accessibility (keyboard and WCAG 2.2 AA scan, 10 cases) check pages that serve every feature, and one in-process test checks catalog administration by librarians, which no feature in the map covers.",
+    "Shared helpers (shared bucket): the date arithmetic of src/loans.js and the HTTP plumbing of src/app.js. It is listed but does not set the verdict.",
+    "Mirrors, counted once: cypress/e2e, selenium-java and selenium-python repeat test/e2e; cypress/api repeats test/api. The one scenario found only in selenium-python is counted under Borrow."
+  ]
+}

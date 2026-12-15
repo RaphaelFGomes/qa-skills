@@ -32,7 +32,7 @@ data, books and names are fictional.
 | | api-cypress | [35 API tests](demo-app/cypress/api): all pass in CI |
 | Measure | coverage-report | [Coverage report](demo-app/docs/qa/reports/coverage-report-2026-12-14.html): 77.75% of lines, with a worklist |
 | | risk-prioritization | [Manager](demo-app/docs/qa/reports/risk-prioritization-2026-12-14.html) and [developer](demo-app/docs/qa/reports/risk-prioritization-2026-12-14-dev.html) views of the gaps, ranked by risk |
-| | test-pyramid | The shape of the suite per feature (see the gallery) |
+| | test-pyramid | [Suite shape per feature](demo-app/docs/qa/reports/test-pyramid-2026-12-15.html): needs rebalancing, with a plan |
 | | perf-locust | [Load report](demo-app/docs/qa/reports/perf-locust-2026-12-14.html): pass, search p95 4 ms at 50 users |
 | | perf-k6 | [Load report](demo-app/docs/qa/reports/perf-k6-2026-12-15.html): pass, every threshold, 0 errors |
 | | perf-ui | [Catalog](demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog.html), [search](demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog-search.html) and [My loans](demo-app/docs/qa/reports/perf-ui-2026-12-14-my-loans.html) page loads: within the Core Web Vitals budgets |

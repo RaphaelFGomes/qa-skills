@@ -205,6 +205,15 @@ your existing specs to learn the house style, shows a plan, and writes the specs
 
 ---
 
+## Examples
+
+Every skill's real output on one requirement: a small library-loans app taken from a test strategy
+to running suites, load tests, reports, a bug report and a security audit. Browse the
+[gallery](https://raphaelfgomes.github.io/qa-skills/), or start from
+[examples/README.md](examples/README.md).
+
+---
+
 ## Configuration
 
 None is required. Skills discover what they need from the repo and ask for the rest. To skip the

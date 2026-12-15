@@ -141,8 +141,8 @@ jobs:
         uses: grafana/setup-k6-action@v1
         with:
           k6-version: "2.4.0"
-      - name: Install dependencies (public registry)
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (npm ci, from the committed lockfile)
+        run: npm ci --no-audit --no-fund
       - name: Start the app
         run: |
           nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
@@ -211,8 +211,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - name: Install dependencies (public registry; the lockfile is kept as a result)
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (npm ci, from the committed lockfile)
+        run: npm ci --no-audit --no-fund
       - name: Install Chromium
         run: npx --no-install playwright install --with-deps chromium
       - name: Start the app
@@ -238,7 +238,6 @@ jobs:
           R="$GITHUB_WORKSPACE/results/e2e-playwright"; mkdir -p "$R"
           echo "${{ job.status }}" > "$R/status.txt"
           cp -r playwright-report test-results "$R/" 2>/dev/null || true
-          cp package-lock.json "$R/" 2>/dev/null || true
           cp "$RUNNER_TEMP"/app.log "$RUNNER_TEMP"/tsc.log "$RUNNER_TEMP"/list.log "$RUNNER_TEMP"/run.log "$R/" 2>/dev/null || true
       - uses: actions/upload-artifact@v7
         if: always()
@@ -258,8 +257,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - name: Install dependencies (public registry; the lockfile is kept as a result)
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (npm ci, from the committed lockfile)
+        run: npm ci --no-audit --no-fund
       - name: Start the app
         run: |
           nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
@@ -283,7 +282,6 @@ jobs:
           R="$GITHUB_WORKSPACE/results/api-playwright"; mkdir -p "$R"
           echo "${{ job.status }}" > "$R/status.txt"
           cp -r playwright-report test-results "$R/" 2>/dev/null || true
-          cp package-lock.json "$R/" 2>/dev/null || true
           cp "$RUNNER_TEMP"/app.log "$RUNNER_TEMP"/tsc.log "$RUNNER_TEMP"/list.log "$RUNNER_TEMP"/run.log "$R/" 2>/dev/null || true
       - uses: actions/upload-artifact@v7
         if: always()
@@ -301,8 +299,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - name: Install dependencies (public registry; downloads the Cypress binary)
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (npm ci, from the committed lockfile)
+        run: npm ci --no-audit --no-fund
       - name: Verify the Cypress binary
         run: npx --no-install cypress verify && npx --no-install cypress info
       - name: Start the app
@@ -328,7 +326,6 @@ jobs:
           R="$GITHUB_WORKSPACE/results/e2e-cypress"; mkdir -p "$R"
           echo "${{ job.status }}" > "$R/status.txt"
           cp -r cypress/results cypress/screenshots "$R/" 2>/dev/null || true
-          cp package-lock.json "$R/" 2>/dev/null || true
           cp "$RUNNER_TEMP"/app.log "$RUNNER_TEMP"/tsc.log "$RUNNER_TEMP"/run.log "$R/" 2>/dev/null || true
       - uses: actions/upload-artifact@v7
         if: always()
@@ -346,8 +343,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - name: Install dependencies (public registry; downloads the Cypress binary)
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (npm ci, from the committed lockfile)
+        run: npm ci --no-audit --no-fund
       - name: Verify the Cypress binary
         run: npx --no-install cypress verify && npx --no-install cypress info
       - name: Start the app
@@ -372,7 +369,6 @@ jobs:
           R="$GITHUB_WORKSPACE/results/api-cypress"; mkdir -p "$R"
           echo "${{ job.status }}" > "$R/status.txt"
           cp -r cypress/results/api "$R/junit" 2>/dev/null || true
-          cp package-lock.json "$R/" 2>/dev/null || true
           cp "$RUNNER_TEMP"/app.log "$RUNNER_TEMP"/tsc.log "$RUNNER_TEMP"/run.log "$R/" 2>/dev/null || true
       - uses: actions/upload-artifact@v7
         if: always()
@@ -475,8 +471,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (npm ci, from the committed lockfile)
+        run: npm ci --no-audit --no-fund
       - name: Install Chromium
         run: npx --no-install playwright install --with-deps chromium
       - name: Start the app
@@ -499,6 +495,25 @@ jobs:
         with:
           name: perf-ui
           path: results
+
+  pages:
+    # Publishes examples/ (the gallery and every report) to GitHub Pages, from main only.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: examples
+      - id: deployment
+        uses: actions/deploy-pages@v5
 
   publish-results:
     if: always() && github.event_name != 'pull_request'

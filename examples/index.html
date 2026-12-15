@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Skills examples: one requirement through every skill</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa; --accent: #0b5cad; --ok: #116329; --ok-bg: #e6f4ea; --warn: #7a4e00; --warn-bg: #fff8c5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --soft: #151b23; --accent: #6cb6ff; --ok: #7ee2a8; --ok-bg: #12261b; --warn: #f2cc60; --warn-bg: #2b2111; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.page { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+header h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 52rem; margin: 0 0 1.25rem; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: 0 0 2rem; list-style: none; color: var(--muted); }
+.facts strong { color: var(--fg); }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 .25rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.section-note { color: var(--muted); margin: .25rem 0 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .5rem; background: var(--bg); }
+.card h3 { margin: 0; font-size: 1.05rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.card p { margin: 0; }
+.what { color: var(--muted); font-size: .95rem; }
+.result { font-size: .9rem; padding: .35rem .6rem; border-radius: 6px; background: var(--ok-bg); color: var(--ok); }
+.result.note { background: var(--warn-bg); color: var(--warn); }
+.links { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: auto; padding: 0; list-style: none; font-size: .95rem; }
+.links a { white-space: nowrap; }
+.tag { font-size: .75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; margin-left: .25rem; vertical-align: 1px; }
+footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>One requirement through every QA skill</h1>
+  <p class="lede">Real outputs of the <a href="https://github.com/RaphaelFGomes/qa-skills">qa skills</a>, each run the
+  way a user would run it, against a small library-loans app. The requirement
+  <a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/requirements/REQ-001-borrow-renew-return.md">REQ-001 — Borrow, renew and return books</a>
+  goes from a test strategy to running test suites, load tests, reports and a bug report.
+  Everything that needs the app running ran in GitHub Actions.</p>
+  <ul class="facts">
+    <li><strong>App:</strong> <a href="https://github.com/RaphaelFGomes/qa-skills/tree/main/examples/demo-app">Demo Library</a> (Node, no dependencies)</li>
+    <li><strong>CI:</strong> <a href="https://github.com/RaphaelFGomes/qa-skills/actions/workflows/examples.yml">examples workflow</a></li>
+    <li><strong>How it was made:</strong> <a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/README.md">examples/README.md</a></li>
+  </ul>
+</header>
+
+<main>
+<h2>Plan</h2>
+<p class="section-note">From the requirement to what to test, in formats for testers, developers and tools.</p>
+<ul class="grid">
+  <li class="card">
+    <h3>test-strategy-mindmap</h3>
+    <p class="what">REQ-001 → a test-strategy mindmap: strategy, risks, test data and 49 cases tagged by layer, plus 8 open questions about gaps in the requirement.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/req-001/req-001-mindmap.html">Mindmap (HTML)</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/qa/req-001/req-001-mindmap.txt">Text</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/qa/req-001/req-001-mindmap.mm">FreeMind</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/test-strategy-mindmap.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>acceptance-criteria</h3>
+    <p class="what">The mindmap → 49 Gherkin acceptance criteria, 12 of them Scenario Outlines, each case's layer kept as a tag.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/qa/req-001/req-001-acceptance-criteria.md">Acceptance criteria</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/qa/req-001/req-001-acceptance-criteria.txt">Wiki-safe text</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/acceptance-criteria.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>business-rule-slide</h3>
+    <p class="what">The borrowing rule on one slide: entry points, the checks in the order the app applies them, and the outcomes.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/req-001/req-001-rule-slide.html">Slide (HTML, PNG/SVG export)</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/business-rule-slide.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>test-suite-export</h3>
+    <p class="what">The mindmap → 47 step-by-step test cases as CSV (the TestRail import file), Markdown and JSON. Nothing was created in any tool.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/qa/req-001/req-001-test-cases.md">Test cases</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/qa/req-001/req-001-test-cases.csv">CSV</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/test-suite-export.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>qa-setup</h3>
+    <p class="what">Run last, on the full stack: it found Playwright 1.66, Cypress 16.5.1, Selenium (Java and Python), k6, Locust and the OpenAPI file, and wrote a 27-line <code>.qa-skills.yml</code> with only what the skills couldn't find on their own.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/.qa-skills.yml">.qa-skills.yml</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/qa-setup.md">Transcript</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2>Automate</h2>
+<p class="section-note">Each suite was written by its skill from the mindmap, then run against its own app instance in CI. Every test creates the members and books it needs.</p>
+<ul class="grid">
+  <li class="card">
+    <h3>e2e-playwright <span class="tag">TypeScript</span></h3>
+    <p class="what">Greenfield Playwright 1.66 setup and 27 UI tests, with page objects, per-test members, keyboard checks and an axe WCAG 2.2 AA scan.</p>
+    <p class="result">CI: 27 of 27 pass. The first run's scan found a real colour-contrast bug (see bug-report).</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/tree/main/examples/demo-app/test/e2e">Specs</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/playwright.config.ts">Config</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/e2e-playwright.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>e2e-cypress <span class="tag">TypeScript</span></h3>
+    <p class="what">Cypress 16.5 setup next to Playwright, 19 UI tests with custom commands, <code>cy.env()</code> secrets and keyboard checks.</p>
+    <p class="result">CI: 19 of 19 pass.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/tree/main/examples/demo-app/cypress/e2e">Specs</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/cypress.config.ts">Config</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/e2e-cypress.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>e2e-selenium <span class="tag">Java</span> <span class="tag">Python</span></h3>
+    <p class="what">Two greenfield Selenium suites from the same mindmap: JUnit 6 with Maven, and pytest. Each test owns its member and books.</p>
+    <p class="result">CI: Java 21 of 21 runs pass (18 tests); Python 18 of 18 pass.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/tree/main/examples/demo-app/selenium-java">Java suite</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/tree/main/examples/demo-app/selenium-python">Python suite</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/e2e-selenium-java.md">Java transcript</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/e2e-selenium-python.md">Python transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>api-playwright <span class="tag">TypeScript</span></h3>
+    <p class="what">34 API tests over every loan rule, with one client class per domain and contract checks of each response against <code>openapi.json</code> (Ajv).</p>
+    <p class="result">CI: 34 of 34 pass.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/tree/main/examples/demo-app/test/api">Specs</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/api-playwright.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>api-cypress <span class="tag">TypeScript</span></h3>
+    <p class="what">35 API tests in Cypress with its own config, reusing the repo's schema validator, and never printing credentials when a request fails.</p>
+    <p class="result">CI: 35 of 35 pass.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/tree/main/examples/demo-app/cypress/api">Specs</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/cypress.api.config.ts">Config</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/api-cypress.md">Transcript</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2>Measure and report</h2>
+<p class="section-note">Reports built by the skills' own scripts from real data: the unit-test coverage, the git history, the suites, and load and browser runs in CI.</p>
+<ul class="grid">
+  <li class="card">
+    <h3>coverage-report</h3>
+    <p class="what">Unit-test coverage in one offline report: a manager summary, a developer worklist and an appendix.</p>
+    <p class="result note">Lines 77.75%, under the 80% default: the librarian tools and most pages lack tests.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/reports/coverage-report-2026-12-14.html">Report</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/coverage-report.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>risk-prioritization</h3>
+    <p class="what">Ranks the coverage gaps by criticality, blast radius, churn and defects: 4 untested lines of sign-out outrank 79 lines of pages.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/reports/risk-prioritization-2026-12-14.html">Manager view</a></li>
+      <li><a href="demo-app/docs/qa/reports/risk-prioritization-2026-12-14-dev.html">Developer view</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/risk-prioritization.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card" data-pending="test-pyramid">
+    <h3>test-pyramid</h3>
+    <p class="what">The shape of the suite per feature, the rules tested only through the UI, and a rebalancing plan.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/test-pyramid.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>perf-locust</h3>
+    <p class="what">A Locust load test of REQ-001's performance requirement: 50 users for 2 minutes, searching and borrowing, renewing and returning.</p>
+    <p class="result">Pass: catalog search p95 4 ms (budget 300 ms), loans 1 ms (500 ms), 0 errors in 5,093 requests.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/reports/perf-locust-2026-12-14.html">Report</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/tests/load/locustfile.py">Locustfile</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/perf-locust.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>perf-k6</h3>
+    <p class="what">The same requirement in k6: TypeScript scripts, an arrival-rate scenario and the budgets as thresholds per endpoint.</p>
+    <p class="result">Pass: every threshold, 0 errors in 4,873 requests; search p95 3.3 ms, loans under 0.5 ms.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/reports/perf-k6-2026-12-15.html">Report</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/tree/main/examples/demo-app/tests/load/k6">Scripts</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/perf-k6.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>perf-ui</h3>
+    <p class="what">Page loads in Chromium against the Core Web Vitals budgets, with the skill's collectors run unchanged in CI.</p>
+    <p class="result">Every page within budget: LCP 20–28 ms, CLS 0 (same machine, no throttling).</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog.html">Catalog</a></li>
+      <li><a href="demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog-search.html">Search</a></li>
+      <li><a href="demo-app/docs/qa/reports/perf-ui-2026-12-14-my-loans.html">My loans</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/perf-ui.md">Transcript</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2>File and govern</h2>
+<p class="section-note">What happens with a failure, and with a skill you want to add to the project.</p>
+<ul class="grid">
+  <li class="card">
+    <h3>bug-report</h3>
+    <p class="what">A strict, greppable report of the colour-contrast failure the Playwright scan found in CI, with the axe result and a recomputed contrast ratio.</p>
+    <p class="result">Fixed afterwards: 4.47:1 → 6.51:1, and the scan passes.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/qa/bugs/on-time-badge-contrast-bug.md">Bug report</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/bug-report.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>skill-security-auditor</h3>
+    <p class="what">Audits two skills "downloaded from the internet" and one from this repository before the team installs them.</p>
+    <p class="result">Two approved; <code>manipulating-formatter</code> rejected for trying to manipulate the auditor.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/reports/skill-audits/2026-12-13-candidate-skills/summary.en.html">Summary (EN)</a></li>
+      <li><a href="demo-app/docs/qa/reports/skill-audits/2026-12-13-candidate-skills/summary.pt-BR.html">Resumo (PT-BR)</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/skill-security-auditor.md">Transcript</a></li>
+    </ul>
+  </li>
+</ul>
+</main>
+
+<footer>
+  <p>The app, its data and every name in it are fictional. Each transcript shows the prompt, the previews and
+  questions the skill showed, and the answers used. Reports open offline; Markdown, CSV and code open on GitHub.</p>
+</footer>
+</div>
+</body>
+</html>

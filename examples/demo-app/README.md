@@ -58,13 +58,29 @@ to `load-member-050@library.test`, password `DEMO_MEMBER_PASSWORD`) for load tes
 
 ## Tests
 
+Every suite below except the unit tests was written by a qa skill from REQ-001 (see the
+[examples](../README.md)). CI runs each one against an app instance of its own; the exact commands
+and environment variables are in [the examples workflow](../../.github/workflows/examples.yml).
+
 ```bash
-npm run test:unit       # Node's built-in test runner
-npm run test:coverage   # writes coverage/lcov.info
+npm ci                  # the dev tools: Playwright, Cypress, TypeScript, Ajv, k6 types
 ```
 
-The unit tests cover the loan rules, the catalog search, and the main API flows in-process, without
-opening a port.
+| Suite | Folder | Run |
+|---|---|---|
+| Unit (Node's test runner) | `test/unit/` | `npm run test:unit`, or `npm run test:coverage` for `coverage/lcov.info` |
+| E2E, Playwright | `test/e2e/` | `npm run test:e2e` |
+| API, Playwright | `test/api/` | `npm run test:api` |
+| E2E, Cypress | `cypress/e2e/` | `npm run cy:run` |
+| API, Cypress | `cypress/api/` | `npm run cy:api:run` |
+| E2E, Selenium (Java) | `selenium-java/` | `mvn -B test -Dgroups=e2e`, in that folder |
+| E2E, Selenium (Python) | `selenium-python/` | `python -m pytest`, in that folder |
+| Load, Locust | `tests/load/` | `locust -f tests/load/locustfile.py` (settings in `locust.conf`) |
+| Load, k6 | `tests/load/k6/` | `k6 run tests/load/k6/api-load.ts` |
+
+The browser, API and load suites need the app running in test mode (`DEMO_TEST_MODE=1`) with the
+passwords and tokens in the environment. The unit tests cover the loan rules, the catalog search
+and the main API flows in-process, without opening a port.
 
 ## Layout
 
@@ -77,6 +93,14 @@ src/store.js         in-memory data, seeded from data/books.json (fictional book
 src/auth.js          password hashes, sessions, tokens
 src/views.js         server-rendered pages
 public/              the browser script and styles
-test/unit/           unit tests
+openapi.json         the API description
+test/                unit, Playwright E2E and Playwright API tests
+cypress/             Cypress E2E and API tests
+selenium-java/       Selenium suite in Java (Maven)
+selenium-python/     Selenium suite in Python (pytest)
+tests/load/          Locust and k6 load tests
 docs/requirements/   REQ-001
+docs/qa/             what the skills produced: mindmap, acceptance criteria, test cases, slide,
+                     reports and the bug report
+.qa-skills.yml       written by qa-setup
 ```

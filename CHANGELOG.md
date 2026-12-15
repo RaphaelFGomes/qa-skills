@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `examples/`: a demo app (Demo Library) and one requirement (REQ-001) run through all 18 skills,
+  with each skill's output, a transcript of each run, a CI workflow that runs the suites, load tests
+  and browser measurements, and a gallery published on GitHub Pages.
+
 ### Fixed
 
 - `skill-security-auditor` 1.0.1: run folders and reports no longer reveal local account names or

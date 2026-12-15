@@ -125,6 +125,80 @@ jobs:
           name: perf-locust
           path: results
 
+  perf-k6:
+    runs-on: ubuntu-latest
+    env:
+      CYPRESS_INSTALL_BINARY: 0   # Cypress is a devDependency, but this job doesn't run it
+    defaults:
+      run:
+        working-directory: examples/demo-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install k6 (pinned by the perf-k6 reference)
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: "2.4.0"
+      - name: Install dependencies (public registry)
+        run: npm install --no-audit --no-fund
+      - name: Start the app
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf "$BASE_URL/health" && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/app.log"; exit 1
+      - name: Load test (perf-k6), checks, smoke run then load run
+        run: |
+          OUT="$(mktemp -d "$RUNNER_TEMP/perf-k6.XXXXXX")"
+          echo "PERF_K6_OUT=$OUT" >> "$GITHUB_ENV"
+          test -n "$DEMO_MEMBER_PASSWORD" || { echo "DEMO_MEMBER_PASSWORD is not set"; exit 1; }
+          {
+            k6 version
+            node --version
+            npx --no-install tsc --version
+            echo "@types/k6 $(node -p "require('./node_modules/@types/k6/package.json').version")"
+            echo "cpus: $(nproc)"
+            echo "generatedAt: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "proxy variables set: $(env | cut -d= -f1 | grep -i -x -E '(https?|all|no)_proxy' | tr '\n' ' ')"
+          } > "$OUT/environment.txt" 2>&1
+          cat "$OUT/environment.txt"
+          npm run --silent typecheck:k6 > "$OUT/tsc.log" 2>&1 || { cat "$OUT/tsc.log"; exit 1; }
+          SETTINGS=(-e BASE_URL=http://127.0.0.1:3000 -e TEST_TYPE=load -e PRE_VUS=50 -e MAX_VUS=50
+                    -e SLO_SEARCH_P95_MS=300 -e SLO_LOANS_P95_MS=500 -e SLO_ERROR_RATE=0)
+          k6 inspect --execution-requirements "${SETTINGS[@]}" -e RATE=6 -e RAMP=10s -e DURATION=110s \
+            tests/load/k6/api-load.ts > "$OUT/inspect.json" 2> "$OUT/inspect.log" \
+            || { cat "$OUT/inspect.json" "$OUT/inspect.log"; exit 1; }
+          cat "$OUT/inspect.json"
+          k6_run() {  # <prefix> <-e flags...>; exit code 99 = a threshold failed, a result
+            local prefix="$1" code=0
+            shift
+            k6 run tests/load/k6/api-load.ts "${SETTINGS[@]}" "$@" \
+              --summary-export "$OUT/$prefix.json" --out json="$OUT/$prefix.points.json.gz" \
+              > "$OUT/$prefix.log" 2>&1 || code=$?
+            echo "$code" > "$OUT/$prefix.exit-code"
+            cat "$OUT/$prefix.log"
+          }
+          k6_run smoke-r1 -e RATE=1 -e DURATION=10s
+          if [ "$(cat "$OUT/smoke-r1.exit-code")" = 0 ]; then
+            k6_run load-r6 -e RATE=6 -e RAMP=10s -e DURATION=110s
+          else
+            echo "Smoke run failed (exit $(cat "$OUT/smoke-r1.exit-code")): load run skipped"
+          fi
+          test -f "$OUT/load-r6.json"
+      - name: Collect results
+        if: always()
+        run: |
+          R="$GITHUB_WORKSPACE/results/perf-k6"; mkdir -p "$R"
+          echo "${{ job.status }}" > "$R/status.txt"
+          [ -n "$PERF_K6_OUT" ] && cp "$PERF_K6_OUT"/* "$R/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/app.log" "$R/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: perf-k6
+          path: results
+
   e2e-playwright:
     runs-on: ubuntu-latest
     env:
@@ -384,7 +458,7 @@ jobs:
 
   publish-results:
     if: always() && github.event_name != 'pull_request'
-    needs: [app, perf-locust, e2e-playwright, api-playwright, e2e-cypress, e2e-selenium-python, e2e-selenium-java, perf-ui]
+    needs: [app, perf-locust, perf-k6, e2e-playwright, api-playwright, e2e-cypress, e2e-selenium-python, e2e-selenium-java, perf-ui]
     runs-on: ubuntu-latest
     permissions:
       contents: write

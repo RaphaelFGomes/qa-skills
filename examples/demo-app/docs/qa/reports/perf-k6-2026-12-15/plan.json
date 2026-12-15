@@ -1,0 +1,33 @@
+{
+  "title": "Demo Library API: REQ-001 load test",
+  "subtitle": "Catalog search, and borrow, renew and return under the same load: the 50 load-test members, one VU each",
+  "testType": "load",
+  "model": "open",
+  "runs": [
+    { "summary": "load-r6.json", "points": "load-r6.points.json.gz", "label": "6 iterations/s" }
+  ],
+  "slos": { "p95Ms": 300, "errorRatePct": 0 },
+  "environment": { "name": "CI", "target": "http://127.0.0.1:3000" },
+  "profile": {
+    "Rate": "6 iterations per second; 7 requests each, so 42 requests per second",
+    "Ramp": "From 0 to 6 iterations per second over 10 s (ramping-arrival-rate)",
+    "Duration": "2 min: the 10 s ramp, then 110 s at 6 per second",
+    "VUs": "50 pre-allocated, 50 at most: one per load-test member",
+    "Iteration": "One member's visit: 3 catalog searches, then a search for a book on the shelf, a borrow, a renewal and a return",
+    "Searches": "Each of the 3 is one of four kinds, at random: a word from a title or an author's last name, a genre with a sort order, available books only with a sort order, or a catalog page (1 to 6)",
+    "Processes": "1 k6 process",
+    "CI run": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/49528028144 (commit 77f87c3)"
+  },
+  "tool": { "version": "2.4.0" },
+  "generatedAt": "2026-12-15T11:19:57Z",
+  "notes": [
+    "REQ-001 sets two p95 budgets: catalog search (GET /api/books) under 300 ms, and borrowing, renewing and returning (POST /api/loans, /api/loans/{id}/renew and /api/loans/{id}/return) under 500 ms each. k6 checked each endpoint against its own budget, strictly under it as REQ-001 says (the k6 thresholds table). This report's verdict applies the stricter 300 ms to the whole run and to every endpoint, so a borrow, renew or return endpoint between 300 and 500 ms would still be within REQ-001.",
+    "A borrow refused with 409 NO_COPIES_AVAILABLE (another member took the last copy since the search) is an expected business refusal, as agreed: k6 doesn't count it as a failed request, and the borrow check accepts it. Any other 409 would fail that check, and with it the checks threshold (rate>=1): it would show as a failed check, not in the error rate. No borrow was refused in this run: all 689 got 201 Created.",
+    "The load generator (one k6 process) and the app ran on the same GitHub Actions runner (4 CPUs) and shared it.",
+    "Each VU signed in once (POST /api/auth/login), on its first iteration: 50 sign-ins, in the first 14 s. They are part of the whole-run figures, and they are its 50 slowest requests (9 to 11 ms), so they set its p99.",
+    "The throughput tile is the average over the whole run, ramp included. From 14 s on, once the ramp and the sign-ins were over, the run made 42 requests in every second: 6 iterations of 7 requests.",
+    "Each journey returned its book right after renewing it, so few copies were on loan at any moment, unlike in a real library.",
+    "The timeline's active-VU line stays at 0. k6 samples the number of active VUs once per second, and an iteration lasted 8 ms on average (22 ms at most), at 6 a second: every sample read 0. All 50 VUs were allocated (vus_max 50), and no iteration was dropped. In the timeline's data table, the column headed \"Offered rate (req/s)\" shows the same active-VU counts, not the offered rate.",
+    "A smoke run (1 iteration per second for 10 s, no ramp: 80 requests) ran first against the same app: no failed request, every check and threshold passed, exit code 0."
+  ]
+}

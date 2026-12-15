@@ -1,0 +1,218 @@
+{
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "POST /api/auth/login returns 200 with a token": {
+                "passes": 10,
+                "fails": 0,
+                "name": "POST /api/auth/login returns 200 with a token",
+                "path": "::POST /api/auth/login returns 200 with a token",
+                "id": "d99ef9384235a5f521126ff3c6409e54"
+            },
+            "GET /api/books returns 200 with a page of books": {
+                "passes": 40,
+                "fails": 0,
+                "name": "GET /api/books returns 200 with a page of books",
+                "path": "::GET /api/books returns 200 with a page of books",
+                "id": "8d43b3b15d0411d887181d93b63bf84a"
+            },
+            "POST /api/loans returns 201 with a loan, or 409 NO_COPIES_AVAILABLE": {
+                "id": "9bf898bc3a003a20b54741099159abd6",
+                "passes": 10,
+                "fails": 0,
+                "name": "POST /api/loans returns 201 with a loan, or 409 NO_COPIES_AVAILABLE",
+                "path": "::POST /api/loans returns 201 with a loan, or 409 NO_COPIES_AVAILABLE"
+            },
+            "POST /api/loans/{id}/renew returns 200": {
+                "name": "POST /api/loans/{id}/renew returns 200",
+                "path": "::POST /api/loans/{id}/renew returns 200",
+                "id": "7685f7e78e941fe8bcc1e761b8acd151",
+                "passes": 10,
+                "fails": 0
+            },
+            "POST /api/loans/{id}/return returns 200": {
+                "id": "938db1f7061c5445ae48732439c86e93",
+                "passes": 10,
+                "fails": 0,
+                "name": "POST /api/loans/{id}/return returns 200",
+                "path": "::POST /api/loans/{id}/return returns 200"
+            }
+        },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "iterations": {
+            "count": 10,
+            "rate": 0.9996102516629934
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 0
+        },
+        "http_req_duration{name:POST /api/loans/{id}/renew}": {
+            "avg": 0.3245158,
+            "min": 0.221768,
+            "med": 0.29512649999999996,
+            "max": 0.526724,
+            "p(90)": 0.49132519999999996,
+            "p(95)": 0.5090245999999999,
+            "p(99)": 0.52318412,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 80,
+            "thresholds": {
+                "rate<=0": false
+            },
+            "value": 0
+        },
+        "http_req_duration{name:GET /api/books}": {
+            "min": 0.247862,
+            "med": 0.6576485,
+            "max": 7.86732,
+            "p(90)": 2.8159179,
+            "p(95)": 3.0530408499999973,
+            "p(99)": 6.316938569999998,
+            "avg": 1.5575948250000002,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "http_req_duration": {
+            "med": 0.512234,
+            "max": 11.106596,
+            "p(90)": 9.4747225,
+            "p(95)": 10.43063205,
+            "p(99)": 10.836355959999997,
+            "avg": 2.2002746124999986,
+            "min": 0.218236
+        },
+        "data_sent": {
+            "count": 19038,
+            "rate": 1903.0579971160068
+        },
+        "http_req_sending": {
+            "p(90)": 0.03411580000000003,
+            "p(95)": 0.04428709999999999,
+            "p(99)": 0.05282819999999993,
+            "avg": 0.017869787499999994,
+            "min": 0.005619,
+            "med": 0.014041999999999999,
+            "max": 0.061218
+        },
+        "http_req_blocked": {
+            "avg": 0.032324775000000014,
+            "min": 0.001462,
+            "med": 0.002763,
+            "max": 0.267148,
+            "p(90)": 0.21774230000000003,
+            "p(95)": 0.23660154999999997,
+            "p(99)": 0.26065419999999995
+        },
+        "http_req_waiting": {
+            "max": 10.933901,
+            "p(90)": 9.339929999999999,
+            "p(95)": 10.25357345,
+            "p(99)": 10.703459579999999,
+            "avg": 2.1280222374999993,
+            "min": 0.170666,
+            "med": 0.463573
+        },
+        "http_req_duration{name:POST /api/loans}": {
+            "avg": 0.6697221000000001,
+            "min": 0.379781,
+            "med": 0.512234,
+            "max": 1.101743,
+            "p(90)": 1.0452851,
+            "p(95)": 1.07351405,
+            "p(99)": 1.09609721,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "data_received": {
+            "count": 137361,
+            "rate": 13730.746377868045
+        },
+        "vus_max": {
+            "max": 50,
+            "value": 50,
+            "min": 50
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 80,
+            "thresholds": {
+                "rate>=1": false
+            },
+            "value": 1
+        },
+        "http_reqs": {
+            "count": 80,
+            "rate": 7.9968820133039475
+        },
+        "http_req_duration{name:POST /api/loans/{id}/return}": {
+            "min": 0.218236,
+            "med": 0.23363899999999999,
+            "max": 0.481383,
+            "p(90)": 0.40585679999999996,
+            "p(95)": 0.4436198999999999,
+            "p(99)": 0.47383038,
+            "avg": 0.2744815,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "iteration_duration": {
+            "avg": 19.3278929,
+            "min": 15.447609,
+            "med": 18.709972999999998,
+            "max": 26.495811,
+            "p(90)": 23.7015504,
+            "p(95)": 25.098680699999996,
+            "p(99)": 26.21638494
+        },
+        "http_req_connecting": {
+            "p(90)": 0.14918380000000003,
+            "p(95)": 0.15970225000000002,
+            "p(99)": 0.17610592,
+            "avg": 0.0199940375,
+            "min": 0,
+            "med": 0,
+            "max": 0.17749
+        },
+        "http_req_receiving": {
+            "p(99)": 0.12538263999999993,
+            "avg": 0.0543825875,
+            "min": 0.0246,
+            "med": 0.047475500000000004,
+            "max": 0.131848,
+            "p(90)": 0.0897146,
+            "p(95)": 0.10076479999999997
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0.218236,
+            "med": 0.512234,
+            "max": 11.106596,
+            "p(90)": 9.4747225,
+            "p(95)": 10.43063205,
+            "p(99)": 10.836355959999997,
+            "avg": 2.2002746124999986
+        }
+    }
+}

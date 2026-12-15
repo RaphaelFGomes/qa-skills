@@ -6,9 +6,12 @@ already had a Locust load test for the same requirement, from [perf-locust](perf
 team also wanted the k6 version. The skill planned it and wrote the scripts, in
 [tests/load/k6/](../demo-app/tests/load/k6/), with a type check in
 [package.json](../demo-app/package.json). The app can't run on the machine the skill ran on, so the
-run is handed to the examples workflow on GitHub Actions, which starts the app and k6 on the same
-runner. This transcript stops at that hand-off: the report part of the skill (Steps 6 to 8) runs
-later, on the files the CI run keeps.
+run itself was handed to the examples workflow on GitHub Actions, which started the app and k6 on
+the same runner
+([run 49528028144](https://github.com/RaphaelFGomes/qa-skills/actions/runs/49528028144)). The
+report part of the skill (Steps 6 to 8) then ran on the files that run wrote, which are kept in
+[docs/qa/reports/perf-k6-2026-12-15/](../demo-app/docs/qa/reports/perf-k6-2026-12-15/). The report
+is [docs/qa/reports/perf-k6-2026-12-15.html](../demo-app/docs/qa/reports/perf-k6-2026-12-15.html).
 
 ## Prompt
 
@@ -298,7 +301,7 @@ dependencies.
 Then come the skill's two checks, which send no request: `npm run typecheck:k6`, and `k6 inspect`
 on the script with the run's settings. Neither can run on this machine: the project's dependencies
 aren't installed here, and neither is k6. Both are the CI job's first commands, before any load,
-and a failure there is reported as a failure.
+and a failure there is reported as a failure. Both passed there: see [The CI run](#the-ci-run).
 
 Checks that could run here, which don't replace those two:
 
@@ -310,11 +313,11 @@ Checks that could run here, which don't replace those two:
   reported the error, so it did read the k6 types. It also showed that `open()` resolves to k6's
   declaration, which returns the file as a string, and not to the browser's `open()` from the
   default DOM library.
-- Two behaviours the files rely on were read in the k6 2.4.0 sources rather than tried. `k6 inspect`
-  doesn't pass the shell's environment variables to the script, while `k6 run` does: so inspect gets
-  the run's `-e` settings, and the password check is in `setup()`, which inspect doesn't run. And k6
-  cuts a threshold key at its first `{`, and the tag at its first `:`, so
-  `http_req_duration{name:POST /api/loans/{id}/renew}` names the renew endpoint.
+- Two behaviours the files rely on were read in the k6 2.4.0 sources rather than tried here (the CI
+  run went as they predict). `k6 inspect` doesn't pass the shell's environment variables to the
+  script, while `k6 run` does: so inspect gets the run's `-e` settings, and the password check is in
+  `setup()`, which inspect doesn't run. And k6 cuts a threshold key at its first `{`, and the tag at
+  its first `:`, so `http_req_duration{name:POST /api/loans/{id}/renew}` names the renew endpoint.
 
 ## Step 5: confirm the run
 
@@ -331,9 +334,9 @@ This will send real traffic to http://127.0.0.1:3000.
 Answer used: `Smoke run first`.
 
 The run was handed to CI at this point. The app can't run on the machine the skill ran on, so no
-request was sent from here and nothing was measured. A `perf-k6` job in the examples workflow runs
-the commands below on one runner, from `examples/demo-app`, with the app started in test mode
-(`DEMO_TEST_MODE=1`) and k6 2.4.0 installed by `grafana/setup-k6-action`:
+request was sent from here: everything below was measured on the CI runner. A `perf-k6` job in the
+examples workflow runs the commands below on one runner, from `examples/demo-app`, with the app
+started in test mode (`DEMO_TEST_MODE=1`) and k6 2.4.0 installed by `grafana/setup-k6-action`:
 
 ```
 npm install                                        # @types/k6 and typescript, for the type check
@@ -358,6 +361,329 @@ k6 run tests/load/k6/api-load.ts \
 the reference's: 1 iteration per second for 10 seconds, with no ramp, and the same pool of 50 VUs.
 k6 exits with code 99 when a threshold fails: that's a result, not a crash, and a run is valid when
 its summary file exists. Other non-zero codes (104 invalid configuration, 107 a script exception,
-108 aborted by the script) are real errors. Steps 6 to 8 run later, on the files the job keeps: the
-summary and points files of each run, its log and exit code, the inspect output, the type-check log
-and the versions used. They are added to this transcript once the run has happened.
+108 aborted by the script) are real errors. Steps 6 to 8 below ran later, on the files the job
+kept: the summary and points files of each run, its log and exit code, the inspect output, the
+type-check log and the versions used.
+
+## The CI run
+
+[Run 49528028144](https://github.com/RaphaelFGomes/qa-skills/actions/runs/49528028144), on branch
+`phase-2-examples` at commit `77f87c3`, ran the commands above on one runner. The skill keeps its
+raw-files folder: the job's files are copied, unchanged, into
+[docs/qa/reports/perf-k6-2026-12-15/](../demo-app/docs/qa/reports/perf-k6-2026-12-15/), next to the
+report.
+
+`environment.txt`:
+
+```
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+v26.13.1
+Version 7.0.2
+@types/k6 2.4.1
+cpus: 4
+generatedAt: 2026-12-15T11:19:57Z
+proxy variables set: 
+```
+
+That's k6, Node, the project's TypeScript and `@types/k6`, then the runner's CPUs and the time the
+step started (UTC). No proxy variable was set on the runner, so Step 0.5 didn't apply.
+
+Step 4's two checks ran first, before any load. `npm run typecheck:k6` printed nothing
+([tsc.log](../demo-app/docs/qa/reports/perf-k6-2026-12-15/tsc.log) is empty) and passed.
+`k6 inspect --execution-requirements` passed too, with nothing on stderr, and printed the options
+the run would use. From [inspect.json](../demo-app/docs/qa/reports/perf-k6-2026-12-15/inspect.json),
+cut down to the keys that matter (the options left unset print as `null`), with k6's `\u003c` and
+`\u003e` escapes shown as `<` and `>`:
+
+```json
+{
+  "scenarios": {
+    "api": {
+      "executor": "ramping-arrival-rate",
+      "startRate": 0,
+      "timeUnit": "1s",
+      "stages": [
+        { "duration": "10s", "target": 6 },
+        { "duration": "1m50s", "target": 6 }
+      ],
+      "preAllocatedVUs": 50,
+      "maxVUs": 50
+    }
+  },
+  "thresholds": {
+    "checks": ["rate>=1"],
+    "http_req_duration{name:GET /api/books}": ["p(95)<300"],
+    "http_req_duration{name:POST /api/loans/{id}/renew}": ["p(95)<500"],
+    "http_req_duration{name:POST /api/loans/{id}/return}": ["p(95)<500"],
+    "http_req_duration{name:POST /api/loans}": ["p(95)<500"],
+    "http_req_failed": ["rate<=0"]
+  },
+  "summaryTrendStats": ["avg", "min", "med", "max", "p(90)", "p(95)", "p(99)"],
+  "totalDuration": "2m30s",
+  "maxVUs": 50
+}
+```
+
+So inspect got the run's `-e` settings, and the password check, in `setup()`, didn't stop it, as
+Step 4 expected from the k6 sources. `2m30s` is the 2 minutes plus k6's default 30-second
+`gracefulStop`.
+
+The smoke run ([smoke-r1.log](../demo-app/docs/qa/reports/perf-k6-2026-12-15/smoke-r1.log)) exited
+0 after 80 requests, none failed: 10 sign-ins (each of the 10 iterations ran on a VU of its own), 40
+catalog searches, and 10 each of borrow, renew and return. Every check and threshold passed. So the
+load run went ahead, and it exited 0 too. Its log,
+[load-r6.log](../demo-app/docs/qa/reports/perf-k6-2026-12-15/load-r6.log), without the k6 logo and
+most of its 121 progress lines (cuts marked `[...]`), and with the runner's temporary folder shown
+as `$OUT`:
+
+```
+     execution: local
+        script: tests/load/k6/api-load.ts
+        output: json ($OUT/load-r6.points.json.gz)
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 2m30s max duration (incl. graceful stop):
+              * api: Up to 6.00 iterations/s for 2m0s over 2 stages (maxVUs: 50, gracefulStop: 30s)
+
+[...]
+
+running (0m09.9s), 00/50 VUs, 29 complete and 0 interrupted iterations
+api    [   8% ] 00/50 VUs  0m09.9s/2m0s  5.95 iters/s
+
+running (0m10.9s), 00/50 VUs, 35 complete and 0 interrupted iterations
+api    [   9% ] 00/50 VUs  0m10.9s/2m0s  6.00 iters/s
+
+[...]
+
+running (1m59.9s), 00/50 VUs, 689 complete and 0 interrupted iterations
+api    [ 100% ] 00/50 VUs  1m59.9s/2m0s  6.00 iters/s
+
+  █ THRESHOLDS
+
+    checks
+    ✓ 'rate>=1' rate=100.00%
+
+    http_req_duration{name:GET /api/books}
+    ✓ 'p(95)<300' p(95)=3.26ms
+
+    http_req_duration{name:POST /api/loans}
+    ✓ 'p(95)<500' p(95)=468.46µs
+
+    http_req_duration{name:POST /api/loans/{id}/renew}
+    ✓ 'p(95)<500' p(95)=270.38µs
+
+    http_req_duration{name:POST /api/loans/{id}/return}
+    ✓ 'p(95)<500' p(95)=267.15µs
+
+    http_req_failed
+    ✓ 'rate<=0' rate=0.00%
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 4873    40.607088/s
+    checks_succeeded...: 100.00% 4873 out of 4873
+    checks_failed......: 0.00%   0 out of 4873
+
+    ✓ POST /api/auth/login returns 200 with a token
+    ✓ GET /api/books returns 200 with a page of books
+    ✓ POST /api/loans returns 201 with a loan, or 409 NO_COPIES_AVAILABLE
+    ✓ POST /api/loans/{id}/renew returns 200
+    ✓ POST /api/loans/{id}/return returns 200
+
+    HTTP
+    http_req_duration........................: avg=927.38µs min=109.95µs med=367.61µs max=11.11ms p(90)=2.92ms   p(95)=3.19ms   p(99)=9.07ms
+      { expected_response:true }.............: avg=927.38µs min=109.95µs med=367.61µs max=11.11ms p(90)=2.92ms   p(95)=3.19ms   p(99)=9.07ms
+      { name:GET /api/books }................: avg=1.25ms   min=186.97µs med=492.09µs max=6.32ms  p(90)=3.08ms   p(95)=3.26ms   p(99)=3.89ms
+      { name:POST /api/loans }...............: avg=389.88µs min=257.27µs med=331.8µs  max=4.6ms   p(90)=399.29µs p(95)=468.46µs p(99)=2.28ms
+      { name:POST /api/loans/{id}/renew }....: avg=218.13µs min=136.05µs med=191.21µs max=2.42ms  p(90)=246.62µs p(95)=270.38µs p(99)=1.13ms
+      { name:POST /api/loans/{id}/return }...: avg=209.82µs min=109.95µs med=173.88µs max=3.35ms  p(90)=245.48µs p(95)=267.15µs p(99)=1.23ms
+    http_req_failed..........................: 0.00%  0 out of 4873
+    http_reqs................................: 4873   40.607088/s
+
+    EXECUTION
+    iteration_duration.......................: avg=7.98ms   min=3.13ms   med=7.09ms   max=21.73ms p(90)=11.6ms   p(95)=16.05ms  p(99)=19.91ms
+    iterations...............................: 689    5.741491/s
+    vus......................................: 0      min=0         max=0
+    vus_max..................................: 50     min=50        max=50
+
+    NETWORK
+    data_received............................: 9.1 MB 76 kB/s
+    data_sent................................: 957 kB 8.0 kB/s
+
+running (2m00.0s), 00/50 VUs, 689 complete and 0 interrupted iterations
+api  ✓ [ 100% ] 00/50 VUs  2m0s  6.00 iters/s
+```
+
+The renew threshold, `http_req_duration{name:POST /api/loans/{id}/renew}`, judged the renew
+requests, the other behaviour Step 4 read in the k6 sources: its p95, 270.38µs, is theirs in the
+points file. Neither k6 log has a warning, and the app's log has only its start line,
+`Demo Library on http://127.0.0.1:3000 (test mode)`.
+
+## Step 6: parse
+
+The skill wrote [plan.json](../demo-app/docs/qa/reports/perf-k6-2026-12-15/plan.json) next to the
+raw files. It holds the facts of the run (k6 2.4.0 and the start time, from `environment.txt`; no
+warning in the k6 logs, so no `generatorWarnings`) and the confirmed plan, with the CI run in the
+Test plan card. Here without its notes:
+
+```
+{
+  "title": "Demo Library API: REQ-001 load test",
+  "subtitle": "Catalog search, and borrow, renew and return under the same load: the 50 load-test members, one VU each",
+  "testType": "load",
+  "model": "open",
+  "runs": [
+    { "summary": "load-r6.json", "points": "load-r6.points.json.gz", "label": "6 iterations/s" }
+  ],
+  "slos": { "p95Ms": 300, "errorRatePct": 0 },
+  "environment": { "name": "CI", "target": "http://127.0.0.1:3000" },
+  "profile": {
+    "Rate": "6 iterations per second; 7 requests each, so 42 requests per second",
+    "Ramp": "From 0 to 6 iterations per second over 10 s (ramping-arrival-rate)",
+    "Duration": "2 min: the 10 s ramp, then 110 s at 6 per second",
+    "VUs": "50 pre-allocated, 50 at most: one per load-test member",
+    "Iteration": "One member's visit: 3 catalog searches, then a search for a book on the shelf, a borrow, a renewal and a return",
+    "Searches": "Each of the 3 is one of four kinds, at random: a word from a title or an author's last name, a genre with a sort order, available books only with a sort order, or a catalog page (1 to 6)",
+    "Processes": "1 k6 process",
+    "CI run": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/49528028144 (commit 77f87c3)"
+  },
+  "tool": { "version": "2.4.0" },
+  "generatedAt": "2026-12-15T11:19:57Z",
+  "notes": [ … the eight notes … ]
+}
+```
+
+The run has no `targetRate`: the report reads an open-model rate as requests per second offered,
+and 6 here counts iterations of 7 requests each, so the rate, the ramp, the duration and the VU
+limits go in the profile, in words. The eight notes are word for word in the caveats of the
+diagnosis below: the two budgets, the refusal that isn't an error, the shared runner, the sign-ins,
+the throughput tile, the books returned at once, the active-VU line, and the smoke run. The note on
+the active-VU line comes from the run's own files: k6 read 0 active VUs at every one-second sample
+(in the summary, `vus` is 0, with a maximum of 0), so the report's VU line is flat at 0, and its
+timeline table puts those counts in a column headed "Offered rate (req/s)". `${CLAUDE_SKILL_DIR}` is
+the installed skill folder; this example used the repository's copy, `skills/perf-k6`.
+
+```
+$ python3 "${CLAUDE_SKILL_DIR}/scripts/parse_k6.py" docs/qa/reports/perf-k6-2026-12-15/plan.json --out docs/qa/reports/perf-k6-2026-12-15/results.json
+{
+  "ok": true,
+  "runs": 1,
+  "stages": 0,
+  "requests": 4873,
+  "failures": 0,
+  "endpoints": 5,
+  "errorKinds": 0,
+  "thresholdsFailed": 0,
+  "droppedIterations": 0,
+  "timelinePoints": 119,
+  "written": [
+    "docs/qa/reports/perf-k6-2026-12-15/results.json"
+  ]
+}
+```
+
+Exit code 0, nothing on stderr.
+
+## Step 7: diagnosis, then the report
+
+```
+$ python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" docs/qa/reports/perf-k6-2026-12-15/results.json --check
+```
+
+Exit code 0, no warnings. The skill showed the verdict, the headline, the findings and the caveats
+in the script's words, and added what it observed in the numbers. No threshold or check failed, and
+no iteration was dropped, so there were none to list:
+
+````
+## Diagnosis — Demo Library API: REQ-001 load test
+
+Verdict: pass
+Within its SLOs at this load, with headroom.
+
+Findings
+- p95: 3.2 ms, within the SLO of 300 ms (1% of it).
+- Error rate: 0.00%, within the SLO of 0.00%.
+- k6 thresholds: 6 of 6 passed.
+
+Observed in the numbers
+- REQ-001, endpoint by endpoint: catalog search (GET /api/books, 2,756 requests) p95 3.3 ms, against a budget of 300 ms; borrow (POST /api/loans) p95 0.5 ms, and renew and return p95 0.3 ms each, against 500 ms (689 requests each). k6 judged each endpoint against its own budget: four of the six thresholds that passed.
+- 4,873 requests in 120 s: 40.6 per second on average, ramp included, and 42 in every second from 14 s on. None failed, all 4,873 checks passed, no iteration was dropped, and k6 exited with code 0. p99 9.1 ms over the whole run (REQ-001 sets no p99 target).
+- No borrow was refused: all 689 got 201 Created and went on to a renewal and a return, each answered 200, so no return had to be retried.
+- The slowest requests are the 50 sign-ins (POST /api/auth/login: p95 10.5 ms, max 11.1 ms), all in the first 14 s: they are the run's 50 slowest requests, so they set its p99. The per-second p95 reads 7 to 10 ms while they happen, then stays between 2.5 and 3.6 ms from 14 s to the end, with no drift.
+- k6 read 0 active VUs at every one-second sample, and its progress lines say 00/50 VUs throughout: an iteration took 8 ms on average and 22 ms at most, at 6 a second. So the report's active-VU line is flat at 0, and its timeline table shows those counts under the heading "Offered rate (req/s)". A note says so.
+- Neither k6 log has a warning, and the app's log has only its start line.
+
+Caveats
+- Measured from the client side only: server CPU, memory, database and downstream calls were not observed, so a slow percentile shows where users wait, not where the bottleneck is.
+- Results depend on the load generator's machine and its network path to the target.
+- The target is local: network latency is absent, so production numbers will be higher.
+- REQ-001 sets two p95 budgets: catalog search (GET /api/books) under 300 ms, and borrowing, renewing and returning (POST /api/loans, /api/loans/{id}/renew and /api/loans/{id}/return) under 500 ms each. k6 checked each endpoint against its own budget, strictly under it as REQ-001 says (the k6 thresholds table). This report's verdict applies the stricter 300 ms to the whole run and to every endpoint, so a borrow, renew or return endpoint between 300 and 500 ms would still be within REQ-001.
+- A borrow refused with 409 NO_COPIES_AVAILABLE (another member took the last copy since the search) is an expected business refusal, as agreed: k6 doesn't count it as a failed request, and the borrow check accepts it. Any other 409 would fail that check, and with it the checks threshold (rate>=1): it would show as a failed check, not in the error rate. No borrow was refused in this run: all 689 got 201 Created.
+- The load generator (one k6 process) and the app ran on the same GitHub Actions runner (4 CPUs) and shared it.
+- Each VU signed in once (POST /api/auth/login), on its first iteration: 50 sign-ins, in the first 14 s. They are part of the whole-run figures, and they are its 50 slowest requests (9 to 11 ms), so they set its p99.
+- The throughput tile is the average over the whole run, ramp included. From 14 s on, once the ramp and the sign-ins were over, the run made 42 requests in every second: 6 iterations of 7 requests.
+- Each journey returned its book right after renewing it, so few copies were on loan at any moment, unlike in a real library.
+- The timeline's active-VU line stays at 0. k6 samples the number of active VUs once per second, and an iteration lasted 8 ms on average (22 ms at most), at 6 a second: every sample read 0. All 50 VUs were allocated (vus_max 50), and no iteration was dropped. In the timeline's data table, the column headed "Offered rate (req/s)" shows the same active-VU counts, not the offered rate.
+- A smoke run (1 iteration per second for 10 s, no ramp: 80 requests) ran first against the same app: no failed request, every check and threshold passed, exit code 0.
+````
+
+The skill then asked:
+
+```
+Load test report
+Write the report to docs/qa/reports/perf-k6-2026-12-15.html (the date of the run)?
+
+1. Write the report
+2. Edit something: a different SLO, more steps, another run
+3. Numbers only: no file, the figures above are the result
+```
+
+Answer used: `Write the report`. The folder `docs/qa/reports/` already existed, and no report of that
+name did, so there was nothing to ask about creating or overwriting.
+
+```
+$ python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" docs/qa/reports/perf-k6-2026-12-15/results.json --out "docs/qa/reports/perf-k6-2026-12-15.html"
+```
+
+Exit code 0, verdict `pass`, no warnings, written:
+[docs/qa/reports/perf-k6-2026-12-15.html](../demo-app/docs/qa/reports/perf-k6-2026-12-15.html).
+
+## Step 8: report back
+
+```
+Wrote the load test report: docs/qa/reports/perf-k6-2026-12-15.html, one file that opens offline.
+The run's raw files are kept next to it, in docs/qa/reports/perf-k6-2026-12-15/: the summary, points file, log and exit code of the smoke run and of the load run, the type-check log, the k6 inspect output, the app's log, environment.txt, plan.json and results.json. The report doesn't need them to open: delete the folder if you'd rather not keep them. CI run: https://github.com/RaphaelFGomes/qa-skills/actions/runs/49528028144 (commit 77f87c3).
+
+- Load test on CI (http://127.0.0.1:3000), open model: from 0 to 6 iterations per second over 10 s, then 6 per second for 110 s, 7 requests each (42 requests per second); 50 VUs, one per load-test member; k6 2.4.0, one process.
+- Verdict: pass. Within its SLOs at this load, with headroom: p95 3.2 ms against 300 ms, errors 0 %.
+- REQ-001, endpoint by endpoint: catalog search p95 3.3 ms (budget 300 ms); borrow p95 0.5 ms, renew and return 0.3 ms each (budget 500 ms). All six k6 thresholds passed. A load test runs one level of load, so there is no breaking point to report.
+- Failures: none. 4,873 requests, 0 failed; 4,873 checks, 0 failed; no iteration dropped, no borrow refused, no script exception.
+- Nothing was skipped or cut short. The type check and k6 inspect passed, the smoke run (1 iteration per second for 10 s, 80 requests) passed, and the load run ran its full 2 minutes, then exited 0.
+- What k6 can't say: the app's CPU, memory and event loop were not observed, and the generator shared the 4-CPU runner with the app. The target was on the same machine, so there was no network latency: members over a network would wait longer. In the next run, watch the Node process's CPU and event-loop delay, its memory as loan records pile up, and how long catalog searches take as the number of loans grows (availability is counted from the loans).
+- k6 2.4.0 is the release the reference is written for, and still the latest 2.x release: an upgrade would unlock nothing.
+- Nothing is still marked REVIEW. The guesses confirmed with the plan are in the report's Test plan card and notes: the open model with the 50 members as the VU pool, 6 iterations per second after a 10-second ramp, 3 searches per journey and the four kinds of search, one report SLO for two budgets, the 409 that isn't an error, and books returned at once.
+```
+
+Then it offered to save the answers:
+
+```
+Save settings
+Save the answers you gave into .qa-skills.yml, so that the next run skips the questions? Nothing secret goes in it. The project also runs the Locust test, and load.tool names one tool: with tool: k6, perf-locust would skip these load keys.
+
+environments:
+  - name: CI
+    api_url: http://127.0.0.1:3000
+    allow_load_tests: true
+default_environment: CI
+load:
+  tool: k6
+  scripts_dir: tests/load/k6
+  run_command: k6 run tests/load/k6/api-load.ts
+  profiles:
+    load: { rate: 6, ramp: 10s, duration: 110s }
+  thresholds: { p95_ms: 300, error_rate_pct: 0 }
+
+1. Save it to .qa-skills.yml
+2. Not now
+```
+
+Answer used: `Not now`. No `.qa-skills.yml` was written.

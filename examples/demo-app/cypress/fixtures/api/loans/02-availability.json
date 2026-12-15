@@ -1,0 +1,39 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress API Shelf Reader", "email": "api-cy-availability-1@library.test" },
+      { "name": "Cypress API Last Copy Reader", "email": "api-cy-availability-2a@library.test" },
+      { "name": "Cypress API Last Copy Other Reader", "email": "api-cy-availability-2b@library.test" },
+      { "name": "Cypress API Filter Reader", "email": "api-cy-availability-3@library.test" }
+    ],
+    "seedBooks": [
+      { "isbn": "9791030000160", "title": "API_CY_AVAIL_1 Three Copies", "author": "Cypress API Author", "genre": "cooking", "year": 2012, "pages": 180, "copies": 3 },
+      { "isbn": "9791030000177", "title": "API_CY_AVAIL_2 Last Copy", "author": "Cypress API Author", "genre": "fiction", "year": 2019, "pages": 260, "copies": 1 },
+      { "isbn": "9791030000184", "title": "API_CY_AVAIL_3 Only Copy", "author": "Cypress API Author", "genre": "mystery", "year": 1996, "pages": 330, "copies": 1 },
+      { "isbn": "9791030000191", "title": "API_CY_AVAIL_3 Spare Copies", "author": "Cypress API Author", "genre": "science", "year": 2009, "pages": 210, "copies": 2 }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "api-cy-availability-1@library.test",
+        "book": "API_CY_AVAIL_1 Three Copies",
+        "copies": 3,
+        "expectedAvailable": { "before": 3, "onLoan": 2, "afterReturn": 3 }
+      },
+      "it2": {
+        "members": ["api-cy-availability-2a@library.test", "api-cy-availability-2b@library.test"],
+        "book": "API_CY_AVAIL_2 Last Copy",
+        "availableBefore": 1,
+        "expectedStatuses": [201, 409],
+        "expectedError": { "code": "NO_COPIES_AVAILABLE", "message": "No copies of this book are available right now." },
+        "expectedAvailable": 0
+      },
+      "it3": {
+        "member": "api-cy-availability-3@library.test",
+        "q": "API_CY_AVAIL_3",
+        "book": "API_CY_AVAIL_3 Only Copy",
+        "onLoan": { "available": ["API_CY_AVAIL_3 Spare Copies"], "unavailable": ["API_CY_AVAIL_3 Only Copy"] },
+        "afterReturn": { "available": ["API_CY_AVAIL_3 Only Copy", "API_CY_AVAIL_3 Spare Copies"] }
+      }
+    }
+  }
+}

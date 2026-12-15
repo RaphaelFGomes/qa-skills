@@ -1,0 +1,49 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress API My Loans Reader", "email": "api-cy-my-loans-1@library.test" },
+      { "name": "Cypress API My Loans Other Reader", "email": "api-cy-my-loans-1-other@library.test" },
+      { "name": "Cypress API Due Today Reader", "email": "api-cy-my-loans-2a@library.test" },
+      { "name": "Cypress API Three Days Late Reader", "email": "api-cy-my-loans-2b@library.test" }
+    ],
+    "seedBooks": [
+      { "isbn": "9791030000498", "title": "API_CY_MYLOANS_1 Returned Earlier", "author": "Cypress API Author", "genre": "mystery", "year": 2003, "pages": 250, "copies": 1 },
+      { "isbn": "9791030000504", "title": "API_CY_MYLOANS_1 Renewed Once", "author": "Cypress API Author", "genre": "science", "year": 2016, "pages": 170, "copies": 1 },
+      { "isbn": "9791030000511", "title": "API_CY_MYLOANS_1 Borrowed Today", "author": "Cypress API Author", "genre": "history", "year": 1991, "pages": 390, "copies": 1 },
+      { "isbn": "9791030000528", "title": "API_CY_MYLOANS_1 Borrowed Five Days Ago", "author": "Cypress API Author", "genre": "poetry", "year": 2010, "pages": 80, "copies": 1 },
+      { "isbn": "9791030000535", "title": "API_CY_MYLOANS_1 Another Reader", "author": "Cypress API Author", "genre": "children", "year": 2022, "pages": 30, "copies": 1 },
+      { "isbn": "9791030000542", "title": "API_CY_MYLOANS_2 Due Today", "author": "Cypress API Author", "genre": "travel", "year": 2009, "pages": 270, "copies": 1 },
+      { "isbn": "9791030000559", "title": "API_CY_MYLOANS_2 Three Days Late", "author": "Cypress API Author", "genre": "cooking", "year": 2014, "pages": 160, "copies": 1 }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "api-cy-my-loans-1@library.test",
+        "loans": [
+          { "member": "api-cy-my-loans-1@library.test", "book": "API_CY_MYLOANS_1 Returned Earlier", "returned": true },
+          { "member": "api-cy-my-loans-1@library.test", "book": "API_CY_MYLOANS_1 Renewed Once", "renewed": true },
+          { "member": "api-cy-my-loans-1@library.test", "book": "API_CY_MYLOANS_1 Borrowed Today" },
+          { "member": "api-cy-my-loans-1@library.test", "book": "API_CY_MYLOANS_1 Borrowed Five Days Ago", "age": { "days": 5 } },
+          { "member": "api-cy-my-loans-1-other@library.test", "book": "API_CY_MYLOANS_1 Another Reader" }
+        ],
+        "expectedTitles": ["API_CY_MYLOANS_1 Borrowed Five Days Ago", "API_CY_MYLOANS_1 Borrowed Today", "API_CY_MYLOANS_1 Renewed Once"],
+        "expectedDueInDays": [9, 14, 28]
+      },
+      "it2": [
+        {
+          "case": "due today",
+          "member": "api-cy-my-loans-2a@library.test",
+          "loans": [{ "member": "api-cy-my-loans-2a@library.test", "book": "API_CY_MYLOANS_2 Due Today", "age": { "days": 14 } }],
+          "expectedDueInDays": 0,
+          "expectedOverdue": { "overdue": false, "overdueDays": 0 }
+        },
+        {
+          "case": "3 days past its due date",
+          "member": "api-cy-my-loans-2b@library.test",
+          "loans": [{ "member": "api-cy-my-loans-2b@library.test", "book": "API_CY_MYLOANS_2 Three Days Late", "age": { "days": 17 } }],
+          "expectedDueInDays": -3,
+          "expectedOverdue": { "overdue": true, "overdueDays": 3 }
+        }
+      ]
+    }
+  }
+}

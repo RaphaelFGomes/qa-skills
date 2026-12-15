@@ -1,0 +1,102 @@
+{
+  "data": {
+    "scope": { "loanDays": 14 },
+    "seedMembers": [
+      { "name": "Cypress API Borrow Reader", "email": "api-cy-borrow-1@library.test" },
+      { "name": "Cypress API Loan Limit Reader", "email": "api-cy-borrow-2@library.test" },
+      { "name": "Cypress API Free Place Reader", "email": "api-cy-borrow-3@library.test" },
+      { "name": "Cypress API Same Book Reader", "email": "api-cy-borrow-4@library.test" },
+      { "name": "Cypress API One Copy Holder", "email": "api-cy-borrow-5-holder@library.test" },
+      { "name": "Cypress API One Copy Other Reader", "email": "api-cy-borrow-5-other@library.test" },
+      { "name": "Cypress API One Copy Returning Reader", "email": "api-cy-borrow-5-again@library.test" },
+      { "name": "Cypress API No Copy Reader", "email": "api-cy-borrow-6@library.test" },
+      { "name": "Cypress API No Copy Holder", "email": "api-cy-borrow-6-holder@library.test" }
+    ],
+    "seedBooks": [
+      { "isbn": "9791030000016", "title": "API_CY_BORROW_1 Open Shelf", "author": "Cypress API Author", "genre": "fiction", "year": 2004, "pages": 240, "copies": 2 },
+      { "isbn": "9791030000023", "title": "API_CY_BORROW_2 First Book", "author": "Cypress API Author", "genre": "mystery", "year": 1999, "pages": 310, "copies": 2 },
+      { "isbn": "9791030000030", "title": "API_CY_BORROW_2 Second Book", "author": "Cypress API Author", "genre": "science", "year": 2011, "pages": 198, "copies": 2 },
+      { "isbn": "9791030000047", "title": "API_CY_BORROW_2 Third Book", "author": "Cypress API Author", "genre": "history", "year": 1987, "pages": 412, "copies": 2 },
+      { "isbn": "9791030000054", "title": "API_CY_BORROW_2 Fourth Book", "author": "Cypress API Author", "genre": "poetry", "year": 2016, "pages": 96, "copies": 2 },
+      { "isbn": "9791030000061", "title": "API_CY_BORROW_3 First Book", "author": "Cypress API Author", "genre": "children", "year": 2020, "pages": 40, "copies": 1 },
+      { "isbn": "9791030000078", "title": "API_CY_BORROW_3 Second Book", "author": "Cypress API Author", "genre": "travel", "year": 2007, "pages": 288, "copies": 1 },
+      { "isbn": "9791030000085", "title": "API_CY_BORROW_3 Third Book", "author": "Cypress API Author", "genre": "cooking", "year": 2013, "pages": 176, "copies": 1 },
+      { "isbn": "9791030000092", "title": "API_CY_BORROW_3 Fourth Book", "author": "Cypress API Author", "genre": "fiction", "year": 1994, "pages": 352, "copies": 1 },
+      { "isbn": "9791030000108", "title": "API_CY_BORROW_4 Three Copies", "author": "Cypress API Author", "genre": "mystery", "year": 2008, "pages": 264, "copies": 3 },
+      { "isbn": "9791030000115", "title": "API_CY_BORROW_5 Shared Copies", "author": "Cypress API Author", "genre": "science", "year": 2015, "pages": 230, "copies": 2 },
+      { "isbn": "9791030000122", "title": "API_CY_BORROW_5 Borrowed Again", "author": "Cypress API Author", "genre": "history", "year": 2002, "pages": null, "copies": 1 },
+      { "isbn": "9791030000139", "title": "API_CY_BORROW_6 Only Copy", "author": "Cypress API Author", "genre": "poetry", "year": 1998, "pages": 120, "copies": 1 },
+      { "isbn": "9791030000146", "title": "API_CY_BORROW_7 Signed Out", "author": "Cypress API Author", "genre": "children", "year": 2010, "pages": 64, "copies": 2 },
+      { "isbn": "9791030000153", "title": "API_CY_BORROW_8 Staff Desk", "author": "Cypress API Author", "genre": "travel", "year": 2005, "pages": 210, "copies": 2 }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "api-cy-borrow-1@library.test",
+        "book": "API_CY_BORROW_1 Open Shelf",
+        "expectedLoan": { "status": "active", "renewals": 0, "renewalsLeft": 1, "returnedOn": null, "fine": 0, "overdue": false, "overdueDays": 0 }
+      },
+      "it2": {
+        "member": "api-cy-borrow-2@library.test",
+        "loans": [
+          { "member": "api-cy-borrow-2@library.test", "book": "API_CY_BORROW_2 First Book" },
+          { "member": "api-cy-borrow-2@library.test", "book": "API_CY_BORROW_2 Second Book" }
+        ],
+        "third": "API_CY_BORROW_2 Third Book",
+        "fourth": "API_CY_BORROW_2 Fourth Book",
+        "expectedError": { "code": "LOAN_LIMIT_REACHED", "message": "You already have 3 books on loan. Return one to borrow another." },
+        "expectedTitles": ["API_CY_BORROW_2 First Book", "API_CY_BORROW_2 Second Book", "API_CY_BORROW_2 Third Book"],
+        "fourthAvailable": 2
+      },
+      "it3": {
+        "member": "api-cy-borrow-3@library.test",
+        "loans": [
+          { "member": "api-cy-borrow-3@library.test", "book": "API_CY_BORROW_3 First Book" },
+          { "member": "api-cy-borrow-3@library.test", "book": "API_CY_BORROW_3 Second Book" },
+          { "member": "api-cy-borrow-3@library.test", "book": "API_CY_BORROW_3 Third Book" }
+        ],
+        "next": "API_CY_BORROW_3 Fourth Book",
+        "expectedTitles": ["API_CY_BORROW_3 Second Book", "API_CY_BORROW_3 Third Book", "API_CY_BORROW_3 Fourth Book"]
+      },
+      "it4": {
+        "member": "api-cy-borrow-4@library.test",
+        "loans": [{ "member": "api-cy-borrow-4@library.test", "book": "API_CY_BORROW_4 Three Copies" }],
+        "book": "API_CY_BORROW_4 Three Copies",
+        "expectedError": { "code": "ALREADY_BORROWED", "message": "You already have this book on loan." },
+        "expectedTitles": ["API_CY_BORROW_4 Three Copies"],
+        "expectedAvailable": 2
+      },
+      "it5": [
+        {
+          "case": "another member borrow a copy of a book a member has on loan",
+          "loans": [{ "member": "api-cy-borrow-5-holder@library.test", "book": "API_CY_BORROW_5 Shared Copies" }],
+          "borrower": "api-cy-borrow-5-other@library.test",
+          "book": "API_CY_BORROW_5 Shared Copies"
+        },
+        {
+          "case": "a member borrow a book again after returning it",
+          "loans": [{ "member": "api-cy-borrow-5-again@library.test", "book": "API_CY_BORROW_5 Borrowed Again", "returned": true }],
+          "borrower": "api-cy-borrow-5-again@library.test",
+          "book": "API_CY_BORROW_5 Borrowed Again"
+        }
+      ],
+      "it6": {
+        "member": "api-cy-borrow-6@library.test",
+        "loans": [{ "member": "api-cy-borrow-6-holder@library.test", "book": "API_CY_BORROW_6 Only Copy" }],
+        "book": "API_CY_BORROW_6 Only Copy",
+        "expectedError": { "code": "NO_COPIES_AVAILABLE", "message": "No copies of this book are available right now." },
+        "expectedAvailable": 0
+      },
+      "it7": {
+        "book": "API_CY_BORROW_7 Signed Out",
+        "expectedError": { "code": "UNAUTHENTICATED" },
+        "expectedAvailable": 2
+      },
+      "it8": {
+        "caller": "librarian",
+        "book": "API_CY_BORROW_8 Staff Desk",
+        "expectedError": { "code": "MEMBERS_ONLY" },
+        "expectedAvailable": 2
+      }
+    }
+  }
+}

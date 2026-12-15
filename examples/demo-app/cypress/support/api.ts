@@ -1,5 +1,6 @@
-// Helpers for the custom commands' API calls. The API and the pages share one origin, so every path
-// is relative to baseUrl (BASE_URL).
+// Helpers for the API calls of the custom commands: the UI specs' (commands/) and the API specs'
+// (api-client/). Every path is relative to baseUrl: BASE_URL for the UI specs (cypress.config.ts), API_URL
+// for the API specs (cypress.api.config.ts). Both point at the one origin the API and the pages share.
 
 /** One call to the app's API (openapi.json). */
 export type ApiCall = {
@@ -21,15 +22,16 @@ function describeError(body: unknown): string {
 }
 
 /**
- * Sends one API call and checks that it answered with one of the `expected` statuses.
+ * Sends one API call. With `expected`, it checks that the call answered with one of those statuses; without
+ * it, it yields the response whatever its status, for an API spec to assert on.
  *
  * Not with Cypress's failOnStatusCode: its error prints the request's headers and body, which carry the
  * password, the librarian's token or the session cookie. This error names the call and the API's error
  * code and message instead.
  */
-export function apiRequest<T = unknown>(call: ApiCall, expected: number[]): Cypress.Chainable<Cypress.Response<T>> {
+export function apiRequest<T = unknown>(call: ApiCall, expected?: number[]): Cypress.Chainable<Cypress.Response<T>> {
   return cy.request<T>({ ...call, failOnStatusCode: false }).then((response) => {
-    if (!expected.includes(response.status)) {
+    if (expected && !expected.includes(response.status)) {
       throw new Error(
         `${call.method} ${call.url} answered ${response.status}${describeError(response.body)}, expected ${expected.join(' or ')}.`,
       );

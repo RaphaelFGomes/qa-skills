@@ -1,0 +1,102 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress API Paying Reader", "email": "api-cy-fines-1@library.test" },
+      { "name": "Cypress API Owes Five Reader", "email": "api-cy-fines-2a@library.test" },
+      { "name": "Cypress API Owes Seven Fifty Reader", "email": "api-cy-fines-2b@library.test" },
+      { "name": "Cypress API Blocked Renewal Reader", "email": "api-cy-fines-3@library.test" },
+      { "name": "Cypress API Owes Four Fifty Reader", "email": "api-cy-fines-4@library.test" },
+      { "name": "Cypress API Adding Up Reader", "email": "api-cy-fines-5@library.test" },
+      { "name": "Cypress API Blocked Return Reader", "email": "api-cy-fines-6@library.test" }
+    ],
+    "seedBooks": [
+      { "isbn": "9791030000337", "title": "API_CY_FINES_1 Ten Days Late", "author": "Cypress API Author", "genre": "mystery", "year": 2004, "pages": 300, "copies": 1 },
+      { "isbn": "9791030000344", "title": "API_CY_FINES_1 Next Borrow", "author": "Cypress API Author", "genre": "science", "year": 2019, "pages": 180, "copies": 1 },
+      { "isbn": "9791030000351", "title": "API_CY_FINES_2 Ten Days Late", "author": "Cypress API Author", "genre": "history", "year": 1993, "pages": 350, "copies": 1 },
+      { "isbn": "9791030000368", "title": "API_CY_FINES_2 Refused At Five", "author": "Cypress API Author", "genre": "poetry", "year": 2008, "pages": 64, "copies": 2 },
+      { "isbn": "9791030000375", "title": "API_CY_FINES_2 Fifteen Days Late", "author": "Cypress API Author", "genre": "children", "year": 2015, "pages": 40, "copies": 1 },
+      { "isbn": "9791030000382", "title": "API_CY_FINES_2 Refused At Seven Fifty", "author": "Cypress API Author", "genre": "travel", "year": 2001, "pages": 260, "copies": 2 },
+      { "isbn": "9791030000399", "title": "API_CY_FINES_3 Kept Loan", "author": "Cypress API Author", "genre": "cooking", "year": 2010, "pages": 220, "copies": 1 },
+      { "isbn": "9791030000405", "title": "API_CY_FINES_3 Ten Days Late", "author": "Cypress API Author", "genre": "fiction", "year": 1997, "pages": 380, "copies": 1 },
+      { "isbn": "9791030000412", "title": "API_CY_FINES_4 Kept Loan", "author": "Cypress API Author", "genre": "mystery", "year": 2013, "pages": 240, "copies": 1 },
+      { "isbn": "9791030000429", "title": "API_CY_FINES_4 Nine Days Late", "author": "Cypress API Author", "genre": "science", "year": 2005, "pages": 200, "copies": 1 },
+      { "isbn": "9791030000436", "title": "API_CY_FINES_4 New Borrow", "author": "Cypress API Author", "genre": "history", "year": 2020, "pages": 310, "copies": 1 },
+      { "isbn": "9791030000443", "title": "API_CY_FINES_5 First Late Book", "author": "Cypress API Author", "genre": "poetry", "year": 1999, "pages": 90, "copies": 1 },
+      { "isbn": "9791030000450", "title": "API_CY_FINES_5 Second Late Book", "author": "Cypress API Author", "genre": "children", "year": 2011, "pages": 36, "copies": 1 },
+      { "isbn": "9791030000467", "title": "API_CY_FINES_5 Refused Borrow", "author": "Cypress API Author", "genre": "travel", "year": 2018, "pages": 280, "copies": 1 },
+      { "isbn": "9791030000474", "title": "API_CY_FINES_6 Kept Loan", "author": "Cypress API Author", "genre": "cooking", "year": 2007, "pages": 190, "copies": 2 },
+      { "isbn": "9791030000481", "title": "API_CY_FINES_6 Ten Days Late", "author": "Cypress API Author", "genre": "fiction", "year": 2002, "pages": 330, "copies": 1 }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "api-cy-fines-1@library.test",
+        "loans": [{ "member": "api-cy-fines-1@library.test", "book": "API_CY_FINES_1 Ten Days Late", "age": { "days": 24 }, "returned": true }],
+        "finesBefore": { "outstanding": 5, "blockedAt": 5, "blocked": true },
+        "expectedPayment": { "paid": 5, "outstanding": 0 },
+        "expectedFines": { "outstanding": 0, "blockedAt": 5, "blocked": false },
+        "book": "API_CY_FINES_1 Next Borrow"
+      },
+      "it2": [
+        {
+          "case": "exactly 5.00",
+          "member": "api-cy-fines-2a@library.test",
+          "loans": [{ "member": "api-cy-fines-2a@library.test", "book": "API_CY_FINES_2 Ten Days Late", "age": { "days": 24 }, "returned": true }],
+          "owed": 5,
+          "book": "API_CY_FINES_2 Refused At Five",
+          "expectedError": { "code": "FINES_UNPAID", "message": "Pay your fines first: you owe 5.00." }
+        },
+        {
+          "case": "7.50",
+          "member": "api-cy-fines-2b@library.test",
+          "loans": [{ "member": "api-cy-fines-2b@library.test", "book": "API_CY_FINES_2 Fifteen Days Late", "age": { "days": 29 }, "returned": true }],
+          "owed": 7.5,
+          "book": "API_CY_FINES_2 Refused At Seven Fifty",
+          "expectedError": { "code": "FINES_UNPAID", "message": "Pay your fines first: you owe 7.50." }
+        }
+      ],
+      "it3": {
+        "member": "api-cy-fines-3@library.test",
+        "loans": [
+          { "member": "api-cy-fines-3@library.test", "book": "API_CY_FINES_3 Kept Loan" },
+          { "member": "api-cy-fines-3@library.test", "book": "API_CY_FINES_3 Ten Days Late", "age": { "days": 24 }, "returned": true }
+        ],
+        "owed": 5,
+        "expectedError": { "code": "FINES_UNPAID", "message": "Pay your fines first: you owe 5.00." },
+        "expectedDueInDays": 14,
+        "expectedLoan": { "renewals": 0, "renewalsLeft": 1 }
+      },
+      "it4": {
+        "member": "api-cy-fines-4@library.test",
+        "loans": [
+          { "member": "api-cy-fines-4@library.test", "book": "API_CY_FINES_4 Kept Loan" },
+          { "member": "api-cy-fines-4@library.test", "book": "API_CY_FINES_4 Nine Days Late", "age": { "days": 23 }, "returned": true }
+        ],
+        "finesBefore": { "outstanding": 4.5, "blockedAt": 5, "blocked": false },
+        "book": "API_CY_FINES_4 New Borrow",
+        "expectedDueInDays": 28
+      },
+      "it5": {
+        "member": "api-cy-fines-5@library.test",
+        "loans": [
+          { "member": "api-cy-fines-5@library.test", "book": "API_CY_FINES_5 First Late Book", "age": { "days": 19 } },
+          { "member": "api-cy-fines-5@library.test", "book": "API_CY_FINES_5 Second Late Book", "age": { "days": 19 } }
+        ],
+        "finePerReturn": 2.5,
+        "finesAfterFirst": { "outstanding": 2.5, "blockedAt": 5, "blocked": false },
+        "finesAfterBoth": { "outstanding": 5, "blockedAt": 5, "blocked": true },
+        "book": "API_CY_FINES_5 Refused Borrow",
+        "expectedError": { "code": "FINES_UNPAID", "message": "Pay your fines first: you owe 5.00." }
+      },
+      "it6": {
+        "member": "api-cy-fines-6@library.test",
+        "loans": [
+          { "member": "api-cy-fines-6@library.test", "book": "API_CY_FINES_6 Kept Loan" },
+          { "member": "api-cy-fines-6@library.test", "book": "API_CY_FINES_6 Ten Days Late", "age": { "days": 24 }, "returned": true }
+        ],
+        "owed": 5,
+        "book": "API_CY_FINES_6 Kept Loan",
+        "expectedAvailable": { "onLoan": 1, "returned": 2 }
+      }
+    }
+  }
+}

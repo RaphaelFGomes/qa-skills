@@ -16,7 +16,9 @@
     "test:api": "playwright test --project=api",
     "typecheck:k6": "tsc --noEmit -p tests/load/k6",
     "cy:open": "cypress open",
-    "cy:run": "cypress run"
+    "cy:run": "cypress run",
+    "cy:api:open": "cypress open --config-file cypress.api.config.ts",
+    "cy:api:run": "cypress run --config-file cypress.api.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

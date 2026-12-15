@@ -1,0 +1,54 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress API Early Renewal Reader", "email": "api-cy-renew-1a@library.test" },
+      { "name": "Cypress API Due Date Renewal Reader", "email": "api-cy-renew-1b@library.test" },
+      { "name": "Cypress API Second Renewal Reader", "email": "api-cy-renew-2a@library.test" },
+      { "name": "Cypress API Overdue Renewal Reader", "email": "api-cy-renew-2b@library.test" }
+    ],
+    "seedBooks": [
+      { "isbn": "9791030000207", "title": "API_CY_RENEW_1 Patient Harbor", "author": "Cypress API Author", "genre": "history", "year": 2001, "pages": 300, "copies": 1 },
+      { "isbn": "9791030000214", "title": "API_CY_RENEW_1 Due Today", "author": "Cypress API Author", "genre": "poetry", "year": 2014, "pages": 88, "copies": 1 },
+      { "isbn": "9791030000221", "title": "API_CY_RENEW_2 Renewed Once", "author": "Cypress API Author", "genre": "children", "year": 2018, "pages": 48, "copies": 1 },
+      { "isbn": "9791030000238", "title": "API_CY_RENEW_2 One Day Late", "author": "Cypress API Author", "genre": "travel", "year": 2003, "pages": 240, "copies": 1 }
+    ],
+    "scenarios": {
+      "it1": [
+        {
+          "case": "borrowed 5 days ago, due in 9 days",
+          "member": "api-cy-renew-1a@library.test",
+          "loans": [{ "member": "api-cy-renew-1a@library.test", "book": "API_CY_RENEW_1 Patient Harbor", "age": { "days": 5 } }],
+          "dueInDaysBefore": 9,
+          "expectedDueInDays": 23,
+          "expectedLoan": { "status": "active", "renewals": 1, "renewalsLeft": 0 }
+        },
+        {
+          "case": "on its due date",
+          "member": "api-cy-renew-1b@library.test",
+          "loans": [{ "member": "api-cy-renew-1b@library.test", "book": "API_CY_RENEW_1 Due Today", "age": { "days": 14 } }],
+          "dueInDaysBefore": 0,
+          "expectedDueInDays": 14,
+          "expectedLoan": { "status": "active", "renewals": 1, "renewalsLeft": 0 }
+        }
+      ],
+      "it2": [
+        {
+          "case": "that was already renewed once",
+          "member": "api-cy-renew-2a@library.test",
+          "loans": [{ "member": "api-cy-renew-2a@library.test", "book": "API_CY_RENEW_2 Renewed Once", "renewed": true }],
+          "expectedError": { "code": "RENEWAL_LIMIT_REACHED", "message": "This loan has already been renewed once." },
+          "expectedDueInDays": 28,
+          "expectedLoan": { "renewals": 1, "renewalsLeft": 0 }
+        },
+        {
+          "case": "1 day past its due date",
+          "member": "api-cy-renew-2b@library.test",
+          "loans": [{ "member": "api-cy-renew-2b@library.test", "book": "API_CY_RENEW_2 One Day Late", "age": { "days": 15 } }],
+          "expectedError": { "code": "LOAN_OVERDUE", "message": "Overdue loans cannot be renewed. Return the book instead." },
+          "expectedDueInDays": -1,
+          "expectedLoan": { "renewals": 0, "renewalsLeft": 1 }
+        }
+      ]
+    }
+  }
+}

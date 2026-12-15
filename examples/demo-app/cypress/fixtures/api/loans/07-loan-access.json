@@ -1,0 +1,19 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress API Loan Owner", "email": "api-cy-loan-access-owner@library.test" },
+      { "name": "Cypress API Curious Reader", "email": "api-cy-loan-access-other@library.test" }
+    ],
+    "seedBooks": [
+      { "isbn": "9791030000566", "title": "API_CY_ACCESS_1 Private Loan", "author": "Cypress API Author", "genre": "mystery", "year": 2012, "pages": 230, "copies": 1 }
+    ],
+    "scenarios": {
+      "it1": {
+        "owner": "api-cy-loan-access-owner@library.test",
+        "otherMember": "api-cy-loan-access-other@library.test",
+        "loans": [{ "member": "api-cy-loan-access-owner@library.test", "book": "API_CY_ACCESS_1 Private Loan" }],
+        "expectedError": { "code": "LOAN_NOT_FOUND" }
+      }
+    }
+  }
+}

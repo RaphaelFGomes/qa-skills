@@ -1,0 +1,87 @@
+{
+  "data": {
+    "seedMembers": [
+      { "name": "Cypress API On Time Reader", "email": "api-cy-return-1@library.test" },
+      { "name": "Cypress API One Day Late Reader", "email": "api-cy-return-2a@library.test" },
+      { "name": "Cypress API Three Days Late Reader", "email": "api-cy-return-2b@library.test" },
+      { "name": "Cypress API Nineteen Days Late Reader", "email": "api-cy-return-3a@library.test" },
+      { "name": "Cypress API Twenty Days Late Reader", "email": "api-cy-return-3b@library.test" },
+      { "name": "Cypress API Twenty-One Days Late Reader", "email": "api-cy-return-3c@library.test" },
+      { "name": "Cypress API Renewed Late Reader", "email": "api-cy-return-4@library.test" },
+      { "name": "Cypress API Second Return Reader", "email": "api-cy-return-5@library.test" }
+    ],
+    "seedBooks": [
+      { "isbn": "9791030000245", "title": "API_CY_RETURN_1 Not Yet Due", "author": "Cypress API Author", "genre": "cooking", "year": 2011, "pages": 150, "copies": 1 },
+      { "isbn": "9791030000252", "title": "API_CY_RETURN_1 Due Today", "author": "Cypress API Author", "genre": "fiction", "year": 1990, "pages": 410, "copies": 1 },
+      { "isbn": "9791030000269", "title": "API_CY_RETURN_2 One Day Late", "author": "Cypress API Author", "genre": "mystery", "year": 2006, "pages": 275, "copies": 1 },
+      { "isbn": "9791030000276", "title": "API_CY_RETURN_2 Three Days Late", "author": "Cypress API Author", "genre": "science", "year": 2017, "pages": 190, "copies": 1 },
+      { "isbn": "9791030000283", "title": "API_CY_RETURN_3 Nineteen Days Late", "author": "Cypress API Author", "genre": "history", "year": 1985, "pages": 520, "copies": 1 },
+      { "isbn": "9791030000290", "title": "API_CY_RETURN_3 Twenty Days Late", "author": "Cypress API Author", "genre": "poetry", "year": 2021, "pages": 72, "copies": 1 },
+      { "isbn": "9791030000306", "title": "API_CY_RETURN_3 Twenty-One Days Late", "author": "Cypress API Author", "genre": "children", "year": 2012, "pages": 32, "copies": 1 },
+      { "isbn": "9791030000313", "title": "API_CY_RETURN_4 Renewed Late", "author": "Cypress API Author", "genre": "travel", "year": 2000, "pages": 230, "copies": 1 },
+      { "isbn": "9791030000320", "title": "API_CY_RETURN_5 Returned Once", "author": "Cypress API Author", "genre": "cooking", "year": 2016, "pages": 210, "copies": 2 }
+    ],
+    "scenarios": {
+      "it1": {
+        "member": "api-cy-return-1@library.test",
+        "loans": [
+          { "member": "api-cy-return-1@library.test", "book": "API_CY_RETURN_1 Not Yet Due" },
+          { "member": "api-cy-return-1@library.test", "book": "API_CY_RETURN_1 Due Today", "age": { "days": 14 } }
+        ],
+        "dueInDays": [14, 0],
+        "expectedLoan": { "status": "returned", "fine": 0 },
+        "expectedFines": { "outstanding": 0, "blockedAt": 5, "blocked": false }
+      },
+      "it2": [
+        {
+          "case": "returned 1 day late, a fine of 0.50",
+          "member": "api-cy-return-2a@library.test",
+          "loans": [{ "member": "api-cy-return-2a@library.test", "book": "API_CY_RETURN_2 One Day Late", "age": { "days": 15 } }],
+          "expectedFine": 0.5,
+          "expectedOutstanding": 0.5
+        },
+        {
+          "case": "returned 3 days late, a fine of 1.50",
+          "member": "api-cy-return-2b@library.test",
+          "loans": [{ "member": "api-cy-return-2b@library.test", "book": "API_CY_RETURN_2 Three Days Late", "age": { "days": 17 } }],
+          "expectedFine": 1.5,
+          "expectedOutstanding": 1.5
+        }
+      ],
+      "it3": [
+        {
+          "case": "returned 19 days late, a fine of 9.50",
+          "member": "api-cy-return-3a@library.test",
+          "loans": [{ "member": "api-cy-return-3a@library.test", "book": "API_CY_RETURN_3 Nineteen Days Late", "age": { "days": 33 } }],
+          "expectedFine": 9.5
+        },
+        {
+          "case": "returned 20 days late, a fine of 10.00",
+          "member": "api-cy-return-3b@library.test",
+          "loans": [{ "member": "api-cy-return-3b@library.test", "book": "API_CY_RETURN_3 Twenty Days Late", "age": { "days": 34 } }],
+          "expectedFine": 10
+        },
+        {
+          "case": "returned 21 days late, still a fine of 10.00",
+          "member": "api-cy-return-3c@library.test",
+          "loans": [{ "member": "api-cy-return-3c@library.test", "book": "API_CY_RETURN_3 Twenty-One Days Late", "age": { "days": 35 } }],
+          "expectedFine": 10
+        }
+      ],
+      "it4": {
+        "member": "api-cy-return-4@library.test",
+        "loans": [{ "member": "api-cy-return-4@library.test", "book": "API_CY_RETURN_4 Renewed Late", "renewed": true, "age": { "days": 30 } }],
+        "dueInDaysBefore": -2,
+        "expectedFine": 1
+      },
+      "it5": {
+        "member": "api-cy-return-5@library.test",
+        "loans": [{ "member": "api-cy-return-5@library.test", "book": "API_CY_RETURN_5 Returned Once", "age": { "days": 17 } }],
+        "book": "API_CY_RETURN_5 Returned Once",
+        "expectedFine": 1.5,
+        "expectedAvailable": { "onLoan": 1, "returned": 2 },
+        "expectedError": { "code": "LOAN_NOT_ACTIVE" }
+      }
+    }
+  }
+}

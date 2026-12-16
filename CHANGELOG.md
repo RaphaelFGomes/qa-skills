@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `docs/qa-process.md`: the end-to-end QA process the skills support, from the requirement to
+  sign-off, automation, bugs and performance, with who does what, a QA Definition of Ready and Done,
+  and links to the REQ-001 example output of each step.
 - `examples/`: a demo app (Demo Library) and one requirement (REQ-001) run through all 18 skills,
   with each skill's output, a transcript of each run, a CI workflow that runs the suites, load tests
   and browser measurements, and a gallery published on GitHub Pages.

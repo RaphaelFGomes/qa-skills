@@ -50,6 +50,10 @@ failing test ─► bug-report                 business-rule-slide · qa-setup
 any third-party skill ─► skill-security-auditor ─► APPROVED / REJECTED
 ```
 
+How they fit into a team's day-to-day work (who reviews what, the stakeholder sign-off, a QA
+Definition of Ready and Done, and how corrections flow back into the skills) is described step by
+step in [docs/qa-process.md](docs/qa-process.md), with links to a real run of each step.
+
 ---
 
 ## Install
@@ -261,7 +265,7 @@ skills/<name>/
 ├── references/     detail the agent loads only when needed
 ├── assets/         templates the skill fills in
 └── scripts/        deterministic helpers (Python standard library only)
-docs/               configuration and shared conventions
+docs/               configuration, shared conventions and the QA process
 scripts/            repo tooling (skill validator)
 tests/              tests for bundled scripts
 ```

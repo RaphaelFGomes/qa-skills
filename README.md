@@ -10,6 +10,11 @@ when they can't find something, and show you a preview before they write anythin
 They're built for [Claude Code](https://claude.com/claude-code) and follow the open
 [Agent Skills](https://agentskills.io) format, so other agents that support it can use them too.
 
+**New to the skills?** Watch a short overview (under 3 minutes, with captions) of what they do and
+how they fit together:
+[English](https://github.com/RaphaelFGomes/qa-skills/releases/download/v0.2.0/qa-skills-explainer-en.mp4) ·
+[Português (Brasil)](https://github.com/RaphaelFGomes/qa-skills/releases/download/v0.2.0/qa-skills-explainer-pt-BR.mp4).
+
 ---
 
 ## Skills

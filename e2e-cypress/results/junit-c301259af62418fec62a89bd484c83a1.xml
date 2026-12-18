@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="1.590" tests="6" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:13:01" tests="0" file="cypress/e2e/loans/01-borrow.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Borrow" timestamp="2026-12-18T22:13:01" tests="6" time="1.589" failures="0">
+    <testcase name="Loans - Borrow 1 - borrows a book from the catalog: due in 14 days with 1 renewal left, one copy fewer on the shelf" time="0.476" classname="1 - borrows a book from the catalog: due in 14 days with 1 renewal left, one copy fewer on the shelf">
+    </testcase>
+    <testcase name="Loans - Borrow 2 - borrows a book from its page: one copy fewer on the page, due in 14 days" time="0.166" classname="2 - borrows a book from its page: one copy fewer on the page, due in 14 days">
+    </testcase>
+    <testcase name="Loans - Borrow 3 - refuses a borrow when the member already has 3 books on loan, says why and adds no loan" time="0.165" classname="3 - refuses a borrow when the member already has 3 books on loan, says why and adds no loan">
+    </testcase>
+    <testcase name="Loans - Borrow 3 - refuses a borrow when the member already has this book on loan, says why and adds no loan" time="0.164" classname="3 - refuses a borrow when the member already has this book on loan, says why and adds no loan">
+    </testcase>
+    <testcase name="Loans - Borrow 4 - refuses a borrow when another member took the last copy after the page loaded, says why and adds no loan" time="0.203" classname="4 - refuses a borrow when another member took the last copy after the page loaded, says why and adds no loan">
+    </testcase>
+    <testcase name="Loans - Borrow 5 - shows a librarian no Borrow button on the catalog or a book&apos;s page, and creates no loan" time="0.108" classname="5 - shows a librarian no Borrow button on the catalog or a book&apos;s page, and creates no loan">
+    </testcase>
+  </testsuite>
+</testsuites>

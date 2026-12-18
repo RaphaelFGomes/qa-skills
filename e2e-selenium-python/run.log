@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/qa-skills/qa-skills/examples/demo-app/selenium-python
+configfile: pyproject.toml
+testpaths: tests/e2e
+collected 18 items
+
+tests/e2e/loans/test_availability.py ..                                  [ 11%]
+tests/e2e/loans/test_borrowing.py .....                                  [ 38%]
+tests/e2e/loans/test_keyboard.py ....                                    [ 61%]
+tests/e2e/loans/test_my_loans.py ..                                      [ 72%]
+tests/e2e/loans/test_renewals.py ...                                     [ 88%]
+tests/e2e/loans/test_returns_and_fines.py ..                             [100%]
+
+- generated xml file: /home/runner/work/qa-skills/qa-skills/examples/demo-app/selenium-python/test-results/junit.xml -
+============================= 18 passed in 24.77s ==============================

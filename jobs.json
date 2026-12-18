@@ -1,0 +1,42 @@
+{
+  "app": {
+    "result": "success",
+    "outputs": {}
+  },
+  "perf-locust": {
+    "result": "success",
+    "outputs": {}
+  },
+  "perf-k6": {
+    "result": "success",
+    "outputs": {}
+  },
+  "e2e-playwright": {
+    "result": "success",
+    "outputs": {}
+  },
+  "api-playwright": {
+    "result": "success",
+    "outputs": {}
+  },
+  "e2e-cypress": {
+    "result": "success",
+    "outputs": {}
+  },
+  "api-cypress": {
+    "result": "success",
+    "outputs": {}
+  },
+  "e2e-selenium-python": {
+    "result": "success",
+    "outputs": {}
+  },
+  "e2e-selenium-java": {
+    "result": "success",
+    "outputs": {}
+  },
+  "perf-ui": {
+    "result": "success",
+    "outputs": {}
+  }
+}

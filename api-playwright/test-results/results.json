@@ -1,0 +1,1586 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/26.15.0/x64/bin/node",
+      "/home/runner/work/qa-skills/qa-skills/examples/demo-app/node_modules/.bin/playwright",
+      "test",
+      "--project=api"
+    ],
+    "configFile": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/playwright.config.ts",
+    "rootDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+    "failOnFlakyTests": true,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/3fe3a1d7369323e1064d552fcce1254621b83669",
+        "commitHash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+        "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/50399159798"
+      },
+      "gitCommit": {
+        "shortHash": "3fe3a1d",
+        "hash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+        "subject": "Examples gallery: link to the overview video, in English and Brazilian Portuguese",
+        "body": "Examples gallery: link to the overview video, in English and Brazilian Portuguese\n\nSame release assets as the README link (v0.2.0).\n",
+        "author": {
+          "name": "Raphael Ferreira Gomes",
+          "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+          "time": 1797631897000
+        },
+        "committer": {
+          "name": "Raphael Ferreira Gomes",
+          "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+          "time": 1797631897000
+        },
+        "branch": "main"
+      },
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/3fe3a1d7369323e1064d552fcce1254621b83669",
+            "commitHash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/50399159798"
+          },
+          "gitCommit": {
+            "shortHash": "3fe3a1d",
+            "hash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+            "subject": "Examples gallery: link to the overview video, in English and Brazilian Portuguese",
+            "body": "Examples gallery: link to the overview video, in English and Brazilian Portuguese\n\nSame release assets as the README link (v0.2.0).\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1797631897000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1797631897000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.setup\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/3fe3a1d7369323e1064d552fcce1254621b83669",
+            "commitHash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/50399159798"
+          },
+          "gitCommit": {
+            "shortHash": "3fe3a1d",
+            "hash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+            "subject": "Examples gallery: link to the overview video, in English and Brazilian Portuguese",
+            "body": "Examples gallery: link to the overview video, in English and Brazilian Portuguese\n\nSame release assets as the README link (v0.2.0).\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1797631897000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1797631897000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/3fe3a1d7369323e1064d552fcce1254621b83669",
+            "commitHash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/50399159798"
+          },
+          "gitCommit": {
+            "shortHash": "3fe3a1d",
+            "hash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+            "subject": "Examples gallery: link to the overview video, in English and Brazilian Portuguese",
+            "body": "Examples gallery: link to the overview video, in English and Brazilian Portuguese\n\nSame release assets as the README link (v0.2.0).\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1797631897000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1797631897000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/3fe3a1d7369323e1064d552fcce1254621b83669",
+            "commitHash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/50399159798"
+          },
+          "gitCommit": {
+            "shortHash": "3fe3a1d",
+            "hash": "3fe3a1d7369323e1064d552fcce1254621b83669",
+            "subject": "Examples gallery: link to the overview video, in English and Brazilian Portuguese",
+            "body": "Examples gallery: link to the overview video, in English and Brazilian Portuguese\n\nSame release assets as the README link (v0.2.0).\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1797631897000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1797631897000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "name": "api",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/api",
+        "snapshotDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000/",
+          "testIdAttribute": "data-testid",
+          "trace": "retain-on-failure-and-retries"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "../api/loans/01-borrow.spec.ts",
+      "file": "../api/loans/01-borrow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Borrow API",
+          "file": "../api/loans/01-borrow.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - borrows a book with a copy on the shelf: an active loan from today, due in 14 days, 0 renewals and 1 left",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 117,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.038Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-7da549ef61786ff46675",
+              "file": "../api/loans/01-borrow.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "2 - stops a member at 3 books on loan: the third borrow succeeds, the fourth is refused with LOAN_LIMIT_REACHED and not saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 223,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.042Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-e043f2cfe912c32eb028",
+              "file": "../api/loans/01-borrow.spec.ts",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "3 - frees a place under the loan limit when a book is returned: the next borrow succeeds, 3 books on loan again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 178,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-23b965bb6812f3465511",
+              "file": "../api/loans/01-borrow.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "4 - refuses a second copy of a book the member has on loan with ALREADY_BORROWED: no second loan, same copies on the shelf",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 79,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.283Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-0e326f6db43544fa9481",
+              "file": "../api/loans/01-borrow.spec.ts",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "5 - applies the one-copy rule only to a book on loan right now: another member may borrow it, and so may the member after returning it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 113,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "another member borrows a copy of the book the member has on loan",
+                          "duration": 13
+                        },
+                        {
+                          "title": "the member returns the book, then borrows it again",
+                          "duration": 8
+                        }
+                      ],
+                      "startTime": "2026-12-18T22:12:00.357Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-0982eaf2a08b8cf540b0",
+              "file": "../api/loans/01-borrow.spec.ts",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "6 - refuses a borrow with NO_COPIES_AVAILABLE when another member has the only copy: no loan, still 0 on the shelf",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.366Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-dc892442bea4f91380fc",
+              "file": "../api/loans/01-borrow.spec.ts",
+              "line": 135,
+              "column": 3
+            },
+            {
+              "title": "7 - refuses a borrow without credentials with 401: no loan, same copies on the shelf",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 38,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.475Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-cfea7af64c7c6487cb68",
+              "file": "../api/loans/01-borrow.spec.ts",
+              "line": 154,
+              "column": 3
+            },
+            {
+              "title": "8 - refuses a borrow by a librarian with MEMBERS_ONLY: no loan, same copies on the shelf",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 40,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.479Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-b7232270bb9d1a47ecea",
+              "file": "../api/loans/01-borrow.spec.ts",
+              "line": 168,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "../api/loans/02-availability.spec.ts",
+      "file": "../api/loans/02-availability.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Availability API",
+          "file": "../api/loans/02-availability.spec.ts",
+          "line": 40,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - takes a copy off the shelf on a borrow and puts it back on the return, in the book and in the catalog search alike",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 102,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "before the borrow",
+                          "duration": 21
+                        },
+                        {
+                          "title": "after the borrow",
+                          "duration": 18
+                        },
+                        {
+                          "title": "after the return",
+                          "duration": 7
+                        }
+                      ],
+                      "startTime": "2026-12-18T22:12:00.520Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "320ae10b990534de8246-1ec88a7b9125437495d4",
+              "file": "../api/loans/02-availability.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "2 - gives the last copy to only one of two members borrowing it at the same time: one 201, one NO_COPIES_AVAILABLE, 0 on the shelf",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 94,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.529Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "320ae10b990534de8246-87646201361658d46a98",
+              "file": "../api/loans/02-availability.spec.ts",
+              "line": 58,
+              "column": 3
+            },
+            {
+              "title": "3 - drops a book from available=true and lists it in available=false while its only copy is on loan, then lists it as available again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 101,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "while its only copy is on loan",
+                          "duration": 10
+                        },
+                        {
+                          "title": "after the return",
+                          "duration": 5
+                        }
+                      ],
+                      "startTime": "2026-12-18T22:12:00.625Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "320ae10b990534de8246-1f136aebc896e0f50a22",
+              "file": "../api/loans/02-availability.spec.ts",
+              "line": 84,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "../api/loans/03-renew.spec.ts",
+      "file": "../api/loans/03-renew.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Renew API",
+          "file": "../api/loans/03-renew.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - renews a loan borrowed 5 days ago, due in 9 days: due 14 days after its current due date, no renewals left",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 75,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.630Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8e706e8e7e52ece66a95-db00c935c0790f73b391",
+              "file": "../api/loans/03-renew.spec.ts",
+              "line": 14,
+              "column": 5
+            },
+            {
+              "title": "1 - renews a loan on its due date: due 14 days after its current due date, no renewals left",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 78,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.707Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8e706e8e7e52ece66a95-87d7487451eb6fe62669",
+              "file": "../api/loans/03-renew.spec.ts",
+              "line": 14,
+              "column": 5
+            },
+            {
+              "title": "2 - refuses to renew a loan that was already renewed once with RENEWAL_LIMIT_REACHED: due date and renewals left unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 66,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.733Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8e706e8e7e52ece66a95-57146c6c35c6c4a7995e",
+              "file": "../api/loans/03-renew.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "2 - refuses to renew a loan 1 day past its due date with LOAN_OVERDUE: due date and renewals left unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 78,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.792Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8e706e8e7e52ece66a95-a1d81fb345362e2141cb",
+              "file": "../api/loans/03-renew.spec.ts",
+              "line": 33,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "../api/loans/04-return-and-fines.spec.ts",
+      "file": "../api/loans/04-return-and-fines.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Return and fines API",
+          "file": "../api/loans/04-return-and-fines.spec.ts",
+          "line": 23,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - returns a loan before its due date and one on its due date without a fine: returned today, fine 0, nothing owed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 93,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.806Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-012aacffe872d10cafbf",
+              "file": "../api/loans/04-return-and-fines.spec.ts",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "2 - adds a fine of 0.50 for each day late: returned 1 day late, fine 0.50, added to what the member owes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 76,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.877Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-db9bcb17e4cad0faff41",
+              "file": "../api/loans/04-return-and-fines.spec.ts",
+              "line": 44,
+              "column": 5
+            },
+            {
+              "title": "2 - adds a fine of 0.50 for each day late: returned 3 days late, fine 1.50, added to what the member owes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 81,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-1cae0b69ab4781e540de",
+              "file": "../api/loans/04-return-and-fines.spec.ts",
+              "line": 44,
+              "column": 5
+            },
+            {
+              "title": "3 - caps the fine at 10.00 a loan: returned 19 days late, fine 9.50",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 66,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.956Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-c83431d40736a15a9310",
+              "file": "../api/loans/04-return-and-fines.spec.ts",
+              "line": 59,
+              "column": 5
+            },
+            {
+              "title": "3 - caps the fine at 10.00 a loan: returned 20 days late, fine 10.00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 68,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:00.987Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-d0edfa5322b072c91c64",
+              "file": "../api/loans/04-return-and-fines.spec.ts",
+              "line": 59,
+              "column": 5
+            },
+            {
+              "title": "3 - caps the fine at 10.00 a loan: returned 21 days late, fine still 10.00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 63,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.025Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-a4c5b10e7c34d8ecfd70",
+              "file": "../api/loans/04-return-and-fines.spec.ts",
+              "line": 59,
+              "column": 5
+            },
+            {
+              "title": "4 - counts a renewed loan's days late from its renewed due date: 2 days late is a fine of 1.00, not 8.00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 61,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.058Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-8fb172291e249f763e00",
+              "file": "../api/loans/04-return-and-fines.spec.ts",
+              "line": 71,
+              "column": 3
+            },
+            {
+              "title": "5 - refuses to return a loan twice with LOAN_NOT_ACTIVE: one copy back on the shelf, one fine",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 84,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-487bc2ffa51e00e18204",
+              "file": "../api/loans/04-return-and-fines.spec.ts",
+              "line": 86,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "../api/loans/05-fines-block.spec.ts",
+      "file": "../api/loans/05-fines-block.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Fines block API",
+          "file": "../api/loans/05-fines-block.spec.ts",
+          "line": 23,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - lifts the block as soon as a member pays 5.00: paid 5.00, nothing owed, not blocked, and the next borrow succeeds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 100,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.126Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "729453f799b798afb2a4-a867c474d329899baf7b",
+              "file": "../api/loans/05-fines-block.spec.ts",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "2 - refuses a borrow with FINES_UNPAID to a member who owes exactly 5.00, says how much, and saves no loan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 76,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.181Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "729453f799b798afb2a4-5083d8de1a2b4c3d82c2",
+              "file": "../api/loans/05-fines-block.spec.ts",
+              "line": 46,
+              "column": 5
+            },
+            {
+              "title": "2 - refuses a borrow with FINES_UNPAID to a member who owes 7.50, says how much, and saves no loan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 90,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.229Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "729453f799b798afb2a4-353038584882da72548f",
+              "file": "../api/loans/05-fines-block.spec.ts",
+              "line": 46,
+              "column": 5
+            },
+            {
+              "title": "3 - refuses a renewal with FINES_UNPAID to a member who owes 5.00: due date and renewals left unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 91,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.260Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "729453f799b798afb2a4-7edbdcd3929ce56633d4",
+              "file": "../api/loans/05-fines-block.spec.ts",
+              "line": 65,
+              "column": 3
+            },
+            {
+              "title": "4 - still lets a member who owes 4.50 borrow and renew",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 97,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "borrows another book",
+                          "duration": 7
+                        },
+                        {
+                          "title": "renews the loan it already had",
+                          "duration": 3
+                        }
+                      ],
+                      "startTime": "2026-12-18T22:12:01.323Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "729453f799b798afb2a4-22d1774baac84293f987",
+              "file": "../api/loans/05-fines-block.spec.ts",
+              "line": 87,
+              "column": 3
+            },
+            {
+              "title": "5 - adds up the fines of two returns 5 days late each to 5.00, which blocks the next borrow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 123,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.355Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "729453f799b798afb2a4-2867383f0abf7c353e0e",
+              "file": "../api/loans/05-fines-block.spec.ts",
+              "line": 108,
+              "column": 3
+            },
+            {
+              "title": "6 - still lets a member who owes 5.00 return a book: its copy goes back on the shelf",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.423Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "729453f799b798afb2a4-ad37fb034379c2c93650",
+              "file": "../api/loans/05-fines-block.spec.ts",
+              "line": 127,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "../api/loans/06-my-loans.spec.ts",
+      "file": "../api/loans/06-my-loans.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - My loans API",
+          "file": "../api/loans/06-my-loans.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - lists only the member's own books on loan, earliest due date first, without the returned loan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 165,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.484Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "479d655159a0e2ffac55-96aa105344b0e7ae78a5",
+              "file": "../api/loans/06-my-loans.spec.ts",
+              "line": 13,
+              "column": 3
+            },
+            {
+              "title": "2 - reports whether a loan due today is overdue, and by how many days",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 52,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.535Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "479d655159a0e2ffac55-cdfd756d7efebfd75ece",
+              "file": "../api/loans/06-my-loans.spec.ts",
+              "line": 34,
+              "column": 5
+            },
+            {
+              "title": "2 - reports whether a loan 3 days past its due date is overdue, and by how many days",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 55,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:12:01.590Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "479d655159a0e2ffac55-19a7034a6de11b09a997",
+              "file": "../api/loans/06-my-loans.spec.ts",
+              "line": 34,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "../api/loans/07-loan-access.spec.ts",
+      "file": "../api/loans/07-loan-access.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Another member's loan API",
+          "file": "../api/loans/07-loan-access.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - hides another member's loan: seeing, renewing and returning it answer 404 LOAN_NOT_FOUND, and the loan stays as it was",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 72,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "seeing it",
+                          "duration": 3
+                        },
+                        {
+                          "title": "renewing it",
+                          "duration": 4
+                        },
+                        {
+                          "title": "returning it",
+                          "duration": 2
+                        }
+                      ],
+                      "startTime": "2026-12-18T22:12:01.650Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "afe2be5bee0bbc8774ff-13d8081f26aa1c30df5e",
+              "file": "../api/loans/07-loan-access.spec.ts",
+              "line": 12,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T22:11:59.531Z",
+    "duration": 2220.335,
+    "expected": 34,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.930" tests="4" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:12:41" tests="0" file="cypress/api/loans/03-renew.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Renew API" timestamp="2026-12-18T22:12:41" tests="4" time="0.929" failures="0">
+    <testcase name="Loans - Renew API 1 - renews a loan borrowed 5 days ago, due in 9 days: due 14 days after its current due date, no renewals left" time="0.487" classname="1 - renews a loan borrowed 5 days ago, due in 9 days: due 14 days after its current due date, no renewals left">
+    </testcase>
+    <testcase name="Loans - Renew API 1 - renews a loan on its due date: due 14 days after its current due date, no renewals left" time="0.039" classname="1 - renews a loan on its due date: due 14 days after its current due date, no renewals left">
+    </testcase>
+    <testcase name="Loans - Renew API 2 - refuses to renew a loan that was already renewed once with RENEWAL_LIMIT_REACHED: due date and renewals left unchanged" time="0.039" classname="2 - refuses to renew a loan that was already renewed once with RENEWAL_LIMIT_REACHED: due date and renewals left unchanged">
+    </testcase>
+    <testcase name="Loans - Renew API 2 - refuses to renew a loan 1 day past its due date with LOAN_OVERDUE: due date and renewals left unchanged" time="0.035" classname="2 - refuses to renew a loan 1 day past its due date with LOAN_OVERDUE: due date and renewals left unchanged">
+    </testcase>
+  </testsuite>
+</testsuites>

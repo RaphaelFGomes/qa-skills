@@ -1,0 +1,105 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: tests/load/k6/api-load.ts
+        output: json (/home/runner/work/_temp/perf-k6.hSISDL/smoke-r1.points.json.gz)
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 40s max duration (incl. graceful stop):
+              * api: 1.00 iterations/s for 10s (maxVUs: 50, gracefulStop: 30s)
+
+
+running (00.9s), 00/50 VUs, 1 complete and 0 interrupted iterations
+api    [   9% ] 00/50 VUs  00.9s/10s  1.00 iters/s
+
+running (01.9s), 00/50 VUs, 2 complete and 0 interrupted iterations
+api    [  19% ] 00/50 VUs  01.9s/10s  1.00 iters/s
+
+running (02.9s), 00/50 VUs, 3 complete and 0 interrupted iterations
+api    [  29% ] 00/50 VUs  02.9s/10s  1.00 iters/s
+
+running (03.9s), 00/50 VUs, 4 complete and 0 interrupted iterations
+api    [  39% ] 00/50 VUs  03.9s/10s  1.00 iters/s
+
+running (04.9s), 00/50 VUs, 5 complete and 0 interrupted iterations
+api    [  49% ] 00/50 VUs  04.9s/10s  1.00 iters/s
+
+running (05.9s), 00/50 VUs, 6 complete and 0 interrupted iterations
+api    [  59% ] 00/50 VUs  05.9s/10s  1.00 iters/s
+
+running (06.9s), 00/50 VUs, 7 complete and 0 interrupted iterations
+api    [  69% ] 00/50 VUs  06.9s/10s  1.00 iters/s
+
+running (07.9s), 00/50 VUs, 8 complete and 0 interrupted iterations
+api    [  79% ] 00/50 VUs  07.9s/10s  1.00 iters/s
+
+running (08.9s), 00/50 VUs, 9 complete and 0 interrupted iterations
+api    [  89% ] 00/50 VUs  08.9s/10s  1.00 iters/s
+
+running (09.9s), 00/50 VUs, 10 complete and 0 interrupted iterations
+api    [  99% ] 00/50 VUs  09.9s/10s  1.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>=1' rate=100.00%
+
+    http_req_duration{name:GET /api/books}
+    ✓ 'p(95)<300' p(95)=3.25ms
+
+    http_req_duration{name:POST /api/loans}
+    ✓ 'p(95)<500' p(95)=927.11µs
+
+    http_req_duration{name:POST /api/loans/{id}/renew}
+    ✓ 'p(95)<500' p(95)=449.5µs
+
+    http_req_duration{name:POST /api/loans/{id}/return}
+    ✓ 'p(95)<500' p(95)=390.82µs
+
+    http_req_failed
+    ✓ 'rate<=0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 88      8.779651/s
+    checks_succeeded...: 100.00% 88 out of 88
+    checks_failed......: 0.00%   0 out of 88
+
+    ✓ POST /api/auth/login returns 200 with a token
+    ✓ GET /api/books returns 200 with a page of books
+    ✓ POST /api/loans returns 201 with a loan, or 409 NO_COPIES_AVAILABLE
+    ✓ POST /api/loans/{id}/renew returns 200
+    ✓ POST /api/loans/{id}/return returns 200
+
+    HTTP
+    http_req_duration........................: avg=2.24ms   min=193.03µs med=581.02µs max=11.71ms  p(90)=9.8ms    p(95)=9.96ms   p(99)=10.7ms  
+      { expected_response:true }.............: avg=2.24ms   min=193.03µs med=581.02µs max=11.71ms  p(90)=9.8ms    p(95)=9.96ms   p(99)=10.7ms  
+      { name:GET /api/books }................: avg=1.66ms   min=313.61µs med=925.7µs  max=10.45ms  p(90)=2.71ms   p(95)=3.25ms   p(99)=7.69ms  
+      { name:POST /api/loans }...............: avg=563.66µs min=410.77µs med=485.9µs  max=1.15ms   p(90)=698.57µs p(95)=927.11µs p(99)=1.1ms   
+      { name:POST /api/loans/{id}/renew }....: avg=306.75µs min=200µs    med=302.8µs  max=502.96µs p(90)=396.03µs p(95)=449.5µs  p(99)=492.27µs
+      { name:POST /api/loans/{id}/return }...: avg=268.17µs min=193.03µs med=255.61µs max=465.71µs p(90)=315.93µs p(95)=390.82µs p(99)=450.73µs
+    http_req_failed..........................: 0.00%  0 out of 88
+    http_reqs................................: 88     8.779651/s
+
+    EXECUTION
+    iteration_duration.......................: avg=19.69ms  min=14.06ms  med=20.31ms  max=28.08ms  p(90)=21.5ms   p(95)=24.79ms  p(99)=27.42ms 
+    iterations...............................: 11     1.097456/s
+    vus......................................: 0      min=0       max=0 
+    vus_max..................................: 50     min=50      max=50
+
+    NETWORK
+    data_received............................: 155 kB 15 kB/s
+    data_sent................................: 21 kB  2.1 kB/s
+
+
+
+
+running (10.0s), 00/50 VUs, 11 complete and 0 interrupted iterations
+api  ✓ [ 100% ] 00/50 VUs  10s  1.00 iters/s

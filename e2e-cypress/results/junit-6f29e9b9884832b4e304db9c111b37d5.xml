@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.500" tests="2" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:13:07" tests="0" file="cypress/e2e/loans/05-my-loans.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - My loans" timestamp="2026-12-18T22:13:07" tests="2" time="0.500" failures="0">
+    <testcase name="Loans - My loans 1 - lists the books on loan earliest due date first, with each due date and the renewals left" time="0.290" classname="1 - lists the books on loan earliest due date first, with each due date and the renewals left">
+    </testcase>
+    <testcase name="Loans - My loans 2 - marks a loan 3 days past its due date as overdue by 3 days, and a loan due today as on time" time="0.092" classname="2 - marks a loan 3 days past its due date as overdue by 3 days, and a loan due today as on time">
+    </testcase>
+  </testsuite>
+</testsuites>

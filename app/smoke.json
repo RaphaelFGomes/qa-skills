@@ -1,0 +1,41 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "checks": [
+    {
+      "name": "health answers ok",
+      "ok": true
+    },
+    {
+      "name": "catalog page lists 20 books with security headers",
+      "ok": true
+    },
+    {
+      "name": "static assets are served with their types",
+      "ok": true
+    },
+    {
+      "name": "API search filters, sorts and pages",
+      "ok": true
+    },
+    {
+      "name": "member signs in: token and HttpOnly session cookie",
+      "ok": true
+    },
+    {
+      "name": "borrow, see it on My loans, renew, return",
+      "ok": true
+    },
+    {
+      "name": "overdue renewal is refused (test hook ages the loan)",
+      "ok": true
+    },
+    {
+      "name": "librarian token adds a book; members cannot",
+      "ok": true
+    },
+    {
+      "name": "sign out ends the session",
+      "ok": true
+    }
+  ]
+}

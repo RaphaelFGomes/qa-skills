@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.875" tests="3" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:13:04" tests="0" file="cypress/e2e/loans/03-renew.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Renew" timestamp="2026-12-18T22:13:04" tests="3" time="0.874" failures="0">
+    <testcase name="Loans - Renew 1 - renews a loan from My loans: due 14 days after the previous due date, no renewals left" time="0.378" classname="1 - renews a loan from My loans: due 14 days after the previous due date, no renewals left">
+    </testcase>
+    <testcase name="Loans - Renew 2 - refuses to renew a loan that was already renewed, says why and keeps its due date and renewals left" time="0.172" classname="2 - refuses to renew a loan that was already renewed, says why and keeps its due date and renewals left">
+    </testcase>
+    <testcase name="Loans - Renew 2 - refuses to renew a loan 1 day past its due date, says why and keeps its due date and renewals left" time="0.168" classname="2 - refuses to renew a loan 1 day past its due date, says why and keeps its due date and renewals left">
+    </testcase>
+  </testsuite>
+</testsuites>

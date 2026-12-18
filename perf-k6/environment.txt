@@ -1,0 +1,7 @@
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+v26.15.0
+Version 7.0.2
+@types/k6 2.4.1
+cpus: 4
+generatedAt: 2026-12-18T22:12:00Z
+proxy variables set: 

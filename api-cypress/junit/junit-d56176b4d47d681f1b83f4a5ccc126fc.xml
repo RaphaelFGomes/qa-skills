@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="1.722" tests="8" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:12:44" tests="0" file="cypress/api/loans/04-return-and-fines.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Return and fines API" timestamp="2026-12-18T22:12:44" tests="8" time="1.721" failures="0">
+    <testcase name="Loans - Return and fines API 1 - returns a loan before its due date and another on its due date without a fine: returned today, fine 0, nothing owed" time="0.859" classname="1 - returns a loan before its due date and another on its due date without a fine: returned today, fine 0, nothing owed">
+    </testcase>
+    <testcase name="Loans - Return and fines API 2 - adds a fine of 0.50 for each day late: returned 1 day late, a fine of 0.50, added to what the member owes" time="0.039" classname="2 - adds a fine of 0.50 for each day late: returned 1 day late, a fine of 0.50, added to what the member owes">
+    </testcase>
+    <testcase name="Loans - Return and fines API 2 - adds a fine of 0.50 for each day late: returned 3 days late, a fine of 1.50, added to what the member owes" time="0.035" classname="2 - adds a fine of 0.50 for each day late: returned 3 days late, a fine of 1.50, added to what the member owes">
+    </testcase>
+    <testcase name="Loans - Return and fines API 3 - caps the fine at 10.00 a loan: returned 19 days late, a fine of 9.50" time="0.030" classname="3 - caps the fine at 10.00 a loan: returned 19 days late, a fine of 9.50">
+    </testcase>
+    <testcase name="Loans - Return and fines API 3 - caps the fine at 10.00 a loan: returned 20 days late, a fine of 10.00" time="0.027" classname="3 - caps the fine at 10.00 a loan: returned 20 days late, a fine of 10.00">
+    </testcase>
+    <testcase name="Loans - Return and fines API 3 - caps the fine at 10.00 a loan: returned 21 days late, still a fine of 10.00" time="0.028" classname="3 - caps the fine at 10.00 a loan: returned 21 days late, still a fine of 10.00">
+    </testcase>
+    <testcase name="Loans - Return and fines API 4 - counts a renewed loan&apos;s days late from its renewed due date: 2 days late is a fine of 1.00, not 8.00" time="0.036" classname="4 - counts a renewed loan&apos;s days late from its renewed due date: 2 days late is a fine of 1.00, not 8.00">
+    </testcase>
+    <testcase name="Loans - Return and fines API 5 - refuses to return a loan twice with LOAN_NOT_ACTIVE: one copy back on the shelf, one fine" time="0.072" classname="5 - refuses to return a loan twice with LOAN_NOT_ACTIVE: one copy back on the shelf, one fine">
+    </testcase>
+  </testsuite>
+</testsuites>

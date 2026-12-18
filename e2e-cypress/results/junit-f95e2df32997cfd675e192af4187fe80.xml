@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.544" tests="2" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:13:03" tests="0" file="cypress/e2e/loans/02-availability.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Availability" timestamp="2026-12-18T22:13:03" tests="2" time="0.544" failures="0">
+    <testcase name="Loans - Availability 1 - shows for every book on the catalog how many copies are on the shelf out of the total" time="0.218" classname="1 - shows for every book on the catalog how many copies are on the shelf out of the total">
+    </testcase>
+    <testcase name="Loans - Availability 2 - shows one copy fewer after a borrow and every copy again after the return, on the catalog and the book&apos;s page" time="0.218" classname="2 - shows one copy fewer after a borrow and every copy again after the return, on the catalog and the book&apos;s page">
+    </testcase>
+  </testsuite>
+</testsuites>

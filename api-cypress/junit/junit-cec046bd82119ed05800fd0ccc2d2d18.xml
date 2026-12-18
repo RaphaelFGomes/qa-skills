@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.957" tests="3" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:12:50" tests="0" file="cypress/api/loans/06-my-loans.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - My loans API" timestamp="2026-12-18T22:12:50" tests="3" time="0.956" failures="0">
+    <testcase name="Loans - My loans API 1 - lists only the member&apos;s own books on loan, earliest due date first, without the returned loan" time="0.524" classname="1 - lists only the member&apos;s own books on loan, earliest due date first, without the returned loan">
+    </testcase>
+    <testcase name="Loans - My loans API 2 - reports whether a loan due today is overdue, and by how many days" time="0.034" classname="2 - reports whether a loan due today is overdue, and by how many days">
+    </testcase>
+    <testcase name="Loans - My loans API 2 - reports whether a loan 3 days past its due date is overdue, and by how many days" time="0.034" classname="2 - reports whether a loan 3 days past its due date is overdue, and by how many days">
+    </testcase>
+  </testsuite>
+</testsuites>

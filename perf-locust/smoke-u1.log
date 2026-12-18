@@ -1,0 +1,27 @@
+[2026-12-18 22:12:06,465] runnervmee2he/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-18 22:12:06,466] runnervmee2he/INFO/locust.main: Run time limit set to 10 seconds
+[2026-12-18 22:12:06,467] runnervmee2he/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-12-18 22:12:06,467] runnervmee2he/INFO/locust.runners: All users spawned: {"LibraryMember": 1} (1 total users)
+[2026-12-18 22:12:16,283] runnervmee2he/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-18 22:12:16,306] runnervmee2he/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login                                                                    1     0(0.00%) |     16      16      16     16 |    0.12        0.00
+GET      /api/books                                                                         6     0(0.00%) |     18       1      98      4 |    0.72        0.00
+POST     /api/loans                                                                         1     0(0.00%) |      1       1       1      1 |    0.12        0.00
+POST     /api/loans/{id}/renew                                                              1     0(0.00%) |      0       0       0      0 |    0.12        0.00
+POST     /api/loans/{id}/return                                                             1     0(0.00%) |      0       0       0      0 |    0.12        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        10     0(0.00%) |     12       0      98      2 |    1.20        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login                                                                        16     16     16     16     16     16     16     16     16     16     16      1
+GET      /api/books                                                                              4      4      5      5     98     98     98     98     98     98     98      6
+POST     /api/loans                                                                              1      1      1      1      1      1      1      1      1      1      1      1
+POST     /api/loans/{id}/renew                                                                   0      0      0      0      0      0      0      0      0      0      0      1
+POST     /api/loans/{id}/return                                                                  0      0      0      0      0      0      0      0      0      0      0      1
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              2      4      5     16     98     98     98     98     98     98     98     10
+

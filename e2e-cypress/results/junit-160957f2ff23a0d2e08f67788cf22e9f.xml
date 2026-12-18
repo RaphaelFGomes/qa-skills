@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="1.562" tests="4" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:12:58" tests="0" file="cypress/e2e/accessibility/01-keyboard.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Accessibility - Keyboard" timestamp="2026-12-18T22:12:58" tests="4" time="1.561" failures="0">
+    <testcase name="Accessibility - Keyboard 1 - moves through every link and button on the catalog with Tab, in order, without trapping focus" time="0.729" classname="1 - moves through every link and button on the catalog with Tab, in order, without trapping focus">
+    </testcase>
+    <testcase name="Accessibility - Keyboard 1 - moves through every link and button on a book&apos;s page with Tab, in order, without trapping focus" time="0.114" classname="1 - moves through every link and button on a book&apos;s page with Tab, in order, without trapping focus">
+    </testcase>
+    <testcase name="Accessibility - Keyboard 1 - moves through every link and button on My loans with Tab, in order, without trapping focus" time="0.119" classname="1 - moves through every link and button on My loans with Tab, in order, without trapping focus">
+    </testcase>
+    <testcase name="Accessibility - Keyboard 2 - borrows, renews, returns and pays fines with Space, reaching each button with Tab" time="0.381" classname="2 - borrows, renews, returns and pays fines with Space, reaching each button with Tab">
+    </testcase>
+  </testsuite>
+</testsuites>

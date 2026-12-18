@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="1.043" tests="3" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:12:39" tests="0" file="cypress/api/loans/02-availability.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Availability API" timestamp="2026-12-18T22:12:39" tests="3" time="1.042" failures="0">
+    <testcase name="Loans - Availability API 1 - takes a copy off the shelf on a borrow and puts it back on the return, in the book and in the catalog search alike" time="0.561" classname="1 - takes a copy off the shelf on a borrow and puts it back on the return, in the book and in the catalog search alike">
+    </testcase>
+    <testcase name="Loans - Availability API 2 - gives the last copy to only one of two members borrowing it at the same time: one 201, one NO_COPIES_AVAILABLE, 0 on the shelf" time="0.134" classname="2 - gives the last copy to only one of two members borrowing it at the same time: one 201, one NO_COPIES_AVAILABLE, 0 on the shelf">
+    </testcase>
+    <testcase name="Loans - Availability API 3 - leaves a book out of available=true and lists it in available=false while its only copy is on loan, then lists it again after the return" time="0.060" classname="3 - leaves a book out of available=true and lists it in available=false while its only copy is on loan, then lists it again after the return">
+    </testcase>
+  </testsuite>
+</testsuites>

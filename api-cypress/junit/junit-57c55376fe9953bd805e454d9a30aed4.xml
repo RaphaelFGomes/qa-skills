@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="1.861" tests="7" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:12:47" tests="0" file="cypress/api/loans/05-fines-block.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Fines block API" timestamp="2026-12-18T22:12:47" tests="7" time="1.860" failures="0">
+    <testcase name="Loans - Fines block API 1 - lifts the block as soon as a member who owes 5.00 pays: paid 5.00, nothing owed, not blocked, and the next borrow succeeds" time="0.902" classname="1 - lifts the block as soon as a member who owes 5.00 pays: paid 5.00, nothing owed, not blocked, and the next borrow succeeds">
+    </testcase>
+    <testcase name="Loans - Fines block API 2 - refuses a borrow with FINES_UNPAID to a member who owes exactly 5.00, says how much, and saves no loan" time="0.046" classname="2 - refuses a borrow with FINES_UNPAID to a member who owes exactly 5.00, says how much, and saves no loan">
+    </testcase>
+    <testcase name="Loans - Fines block API 2 - refuses a borrow with FINES_UNPAID to a member who owes 7.50, says how much, and saves no loan" time="0.044" classname="2 - refuses a borrow with FINES_UNPAID to a member who owes 7.50, says how much, and saves no loan">
+    </testcase>
+    <testcase name="Loans - Fines block API 3 - refuses a renewal with FINES_UNPAID to a member who owes 5.00: due date and renewals left unchanged" time="0.052" classname="3 - refuses a renewal with FINES_UNPAID to a member who owes 5.00: due date and renewals left unchanged">
+    </testcase>
+    <testcase name="Loans - Fines block API 4 - still lets a member who owes 4.50 borrow and renew" time="0.058" classname="4 - still lets a member who owes 4.50 borrow and renew">
+    </testcase>
+    <testcase name="Loans - Fines block API 5 - adds up the fines of two returns 5 days late each to 5.00, which blocks the next borrow" time="0.059" classname="5 - adds up the fines of two returns 5 days late each to 5.00, which blocks the next borrow">
+    </testcase>
+    <testcase name="Loans - Fines block API 6 - still lets a member who owes 5.00 return a book: its copy goes back on the shelf" time="0.062" classname="6 - still lets a member who owes 5.00 return a book: its copy goes back on the shelf">
+    </testcase>
+  </testsuite>
+</testsuites>

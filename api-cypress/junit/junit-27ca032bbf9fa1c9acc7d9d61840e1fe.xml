@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.597" tests="1" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-18T22:12:52" tests="0" file="cypress/api/loans/07-loan-access.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Another member&apos;s loan API" timestamp="2026-12-18T22:12:52" tests="1" time="0.593" failures="0">
+    <testcase name="Loans - Another member&apos;s loan API 1 - hides another member&apos;s loan: seeing, renewing and returning it answer 404 LOAN_NOT_FOUND, and the loan stays as it was" time="0.376" classname="1 - hides another member&apos;s loan: seeing, renewing and returning it answer 404 LOAN_NOT_FOUND, and the loan stays as it was">
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,435 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: tests/load/k6/api-load.ts
+        output: json (/home/runner/work/_temp/perf-k6.hSISDL/load-r6.points.json.gz)
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 2m30s max duration (incl. graceful stop):
+              * api: Up to 6.00 iterations/s for 2m0s over 2 stages (maxVUs: 50, gracefulStop: 30s)
+
+
+running (0m00.9s), 00/50 VUs, 0 complete and 0 interrupted iterations
+api    [   1% ] 00/50 VUs  0m00.9s/2m0s  0.55 iters/s
+
+running (0m01.9s), 00/50 VUs, 1 complete and 0 interrupted iterations
+api    [   2% ] 00/50 VUs  0m01.9s/2m0s  1.32 iters/s
+
+running (0m02.9s), 00/50 VUs, 2 complete and 0 interrupted iterations
+api    [   2% ] 00/50 VUs  0m02.9s/2m0s  1.72 iters/s
+
+running (0m03.9s), 00/50 VUs, 4 complete and 0 interrupted iterations
+api    [   3% ] 00/50 VUs  0m03.9s/2m0s  2.32 iters/s
+
+running (0m04.9s), 00/50 VUs, 7 complete and 0 interrupted iterations
+api    [   4% ] 00/50 VUs  0m04.9s/2m0s  3.00 iters/s
+
+running (0m05.9s), 00/50 VUs, 10 complete and 0 interrupted iterations
+api    [   5% ] 00/50 VUs  0m05.9s/2m0s  3.55 iters/s
+
+running (0m06.9s), 00/50 VUs, 14 complete and 0 interrupted iterations
+api    [   6% ] 00/50 VUs  0m06.9s/2m0s  4.17 iters/s
+
+running (0m07.9s), 00/50 VUs, 18 complete and 0 interrupted iterations
+api    [   7% ] 00/50 VUs  0m07.9s/2m0s  4.71 iters/s
+
+running (0m08.9s), 00/50 VUs, 23 complete and 0 interrupted iterations
+api    [   7% ] 00/50 VUs  0m08.9s/2m0s  5.31 iters/s
+
+running (0m09.9s), 00/50 VUs, 29 complete and 0 interrupted iterations
+api    [   8% ] 00/50 VUs  0m09.9s/2m0s  5.95 iters/s
+
+running (0m10.9s), 00/50 VUs, 35 complete and 0 interrupted iterations
+api    [   9% ] 00/50 VUs  0m10.9s/2m0s  6.00 iters/s
+
+running (0m11.9s), 00/50 VUs, 41 complete and 0 interrupted iterations
+api    [  10% ] 00/50 VUs  0m11.9s/2m0s  6.00 iters/s
+
+running (0m12.9s), 00/50 VUs, 47 complete and 0 interrupted iterations
+api    [  11% ] 00/50 VUs  0m12.9s/2m0s  6.00 iters/s
+
+running (0m13.9s), 00/50 VUs, 53 complete and 0 interrupted iterations
+api    [  12% ] 00/50 VUs  0m13.9s/2m0s  6.00 iters/s
+
+running (0m14.9s), 00/50 VUs, 59 complete and 0 interrupted iterations
+api    [  12% ] 00/50 VUs  0m14.9s/2m0s  6.00 iters/s
+
+running (0m15.9s), 00/50 VUs, 65 complete and 0 interrupted iterations
+api    [  13% ] 00/50 VUs  0m15.9s/2m0s  6.00 iters/s
+
+running (0m16.9s), 00/50 VUs, 71 complete and 0 interrupted iterations
+api    [  14% ] 00/50 VUs  0m16.9s/2m0s  6.00 iters/s
+
+running (0m17.9s), 00/50 VUs, 77 complete and 0 interrupted iterations
+api    [  15% ] 00/50 VUs  0m17.9s/2m0s  6.00 iters/s
+
+running (0m18.9s), 00/50 VUs, 83 complete and 0 interrupted iterations
+api    [  16% ] 00/50 VUs  0m18.9s/2m0s  6.00 iters/s
+
+running (0m19.9s), 00/50 VUs, 89 complete and 0 interrupted iterations
+api    [  17% ] 00/50 VUs  0m19.9s/2m0s  6.00 iters/s
+
+running (0m20.9s), 00/50 VUs, 95 complete and 0 interrupted iterations
+api    [  17% ] 00/50 VUs  0m20.9s/2m0s  6.00 iters/s
+
+running (0m21.9s), 00/50 VUs, 101 complete and 0 interrupted iterations
+api    [  18% ] 00/50 VUs  0m21.9s/2m0s  6.00 iters/s
+
+running (0m22.9s), 00/50 VUs, 107 complete and 0 interrupted iterations
+api    [  19% ] 00/50 VUs  0m22.9s/2m0s  6.00 iters/s
+
+running (0m23.9s), 00/50 VUs, 113 complete and 0 interrupted iterations
+api    [  20% ] 00/50 VUs  0m23.9s/2m0s  6.00 iters/s
+
+running (0m24.9s), 00/50 VUs, 119 complete and 0 interrupted iterations
+api    [  21% ] 00/50 VUs  0m24.9s/2m0s  6.00 iters/s
+
+running (0m25.9s), 00/50 VUs, 125 complete and 0 interrupted iterations
+api    [  22% ] 00/50 VUs  0m25.9s/2m0s  6.00 iters/s
+
+running (0m26.9s), 00/50 VUs, 131 complete and 0 interrupted iterations
+api    [  22% ] 00/50 VUs  0m26.9s/2m0s  6.00 iters/s
+
+running (0m27.9s), 00/50 VUs, 137 complete and 0 interrupted iterations
+api    [  23% ] 00/50 VUs  0m27.9s/2m0s  6.00 iters/s
+
+running (0m28.9s), 00/50 VUs, 143 complete and 0 interrupted iterations
+api    [  24% ] 00/50 VUs  0m28.9s/2m0s  6.00 iters/s
+
+running (0m29.9s), 00/50 VUs, 149 complete and 0 interrupted iterations
+api    [  25% ] 00/50 VUs  0m29.9s/2m0s  6.00 iters/s
+
+running (0m30.9s), 00/50 VUs, 155 complete and 0 interrupted iterations
+api    [  26% ] 00/50 VUs  0m30.9s/2m0s  6.00 iters/s
+
+running (0m31.9s), 00/50 VUs, 161 complete and 0 interrupted iterations
+api    [  27% ] 00/50 VUs  0m31.9s/2m0s  6.00 iters/s
+
+running (0m32.9s), 00/50 VUs, 167 complete and 0 interrupted iterations
+api    [  27% ] 00/50 VUs  0m32.9s/2m0s  6.00 iters/s
+
+running (0m33.9s), 00/50 VUs, 173 complete and 0 interrupted iterations
+api    [  28% ] 00/50 VUs  0m33.9s/2m0s  6.00 iters/s
+
+running (0m34.9s), 00/50 VUs, 179 complete and 0 interrupted iterations
+api    [  29% ] 00/50 VUs  0m34.9s/2m0s  6.00 iters/s
+
+running (0m35.9s), 00/50 VUs, 185 complete and 0 interrupted iterations
+api    [  30% ] 00/50 VUs  0m35.9s/2m0s  6.00 iters/s
+
+running (0m36.9s), 00/50 VUs, 191 complete and 0 interrupted iterations
+api    [  31% ] 00/50 VUs  0m36.9s/2m0s  6.00 iters/s
+
+running (0m37.9s), 00/50 VUs, 197 complete and 0 interrupted iterations
+api    [  32% ] 00/50 VUs  0m37.9s/2m0s  6.00 iters/s
+
+running (0m38.9s), 00/50 VUs, 203 complete and 0 interrupted iterations
+api    [  32% ] 00/50 VUs  0m38.9s/2m0s  6.00 iters/s
+
+running (0m39.9s), 00/50 VUs, 209 complete and 0 interrupted iterations
+api    [  33% ] 00/50 VUs  0m39.9s/2m0s  6.00 iters/s
+
+running (0m40.9s), 00/50 VUs, 215 complete and 0 interrupted iterations
+api    [  34% ] 00/50 VUs  0m40.9s/2m0s  6.00 iters/s
+
+running (0m41.9s), 00/50 VUs, 221 complete and 0 interrupted iterations
+api    [  35% ] 00/50 VUs  0m41.9s/2m0s  6.00 iters/s
+
+running (0m42.9s), 00/50 VUs, 227 complete and 0 interrupted iterations
+api    [  36% ] 00/50 VUs  0m42.9s/2m0s  6.00 iters/s
+
+running (0m43.9s), 00/50 VUs, 233 complete and 0 interrupted iterations
+api    [  37% ] 00/50 VUs  0m43.9s/2m0s  6.00 iters/s
+
+running (0m44.9s), 00/50 VUs, 239 complete and 0 interrupted iterations
+api    [  37% ] 00/50 VUs  0m44.9s/2m0s  6.00 iters/s
+
+running (0m45.9s), 00/50 VUs, 245 complete and 0 interrupted iterations
+api    [  38% ] 00/50 VUs  0m45.9s/2m0s  6.00 iters/s
+
+running (0m46.9s), 00/50 VUs, 251 complete and 0 interrupted iterations
+api    [  39% ] 00/50 VUs  0m46.9s/2m0s  6.00 iters/s
+
+running (0m47.9s), 00/50 VUs, 257 complete and 0 interrupted iterations
+api    [  40% ] 00/50 VUs  0m47.9s/2m0s  6.00 iters/s
+
+running (0m48.9s), 00/50 VUs, 263 complete and 0 interrupted iterations
+api    [  41% ] 00/50 VUs  0m48.9s/2m0s  6.00 iters/s
+
+running (0m49.9s), 00/50 VUs, 269 complete and 0 interrupted iterations
+api    [  42% ] 00/50 VUs  0m49.9s/2m0s  6.00 iters/s
+
+running (0m50.9s), 00/50 VUs, 275 complete and 0 interrupted iterations
+api    [  42% ] 00/50 VUs  0m50.9s/2m0s  6.00 iters/s
+
+running (0m51.9s), 00/50 VUs, 281 complete and 0 interrupted iterations
+api    [  43% ] 00/50 VUs  0m51.9s/2m0s  6.00 iters/s
+
+running (0m52.9s), 00/50 VUs, 287 complete and 0 interrupted iterations
+api    [  44% ] 00/50 VUs  0m52.9s/2m0s  6.00 iters/s
+
+running (0m53.9s), 00/50 VUs, 293 complete and 0 interrupted iterations
+api    [  45% ] 00/50 VUs  0m53.9s/2m0s  6.00 iters/s
+
+running (0m54.9s), 00/50 VUs, 299 complete and 0 interrupted iterations
+api    [  46% ] 00/50 VUs  0m54.9s/2m0s  6.00 iters/s
+
+running (0m55.9s), 00/50 VUs, 305 complete and 0 interrupted iterations
+api    [  47% ] 00/50 VUs  0m55.9s/2m0s  6.00 iters/s
+
+running (0m56.9s), 00/50 VUs, 311 complete and 0 interrupted iterations
+api    [  47% ] 00/50 VUs  0m56.9s/2m0s  6.00 iters/s
+
+running (0m57.9s), 00/50 VUs, 317 complete and 0 interrupted iterations
+api    [  48% ] 00/50 VUs  0m57.9s/2m0s  6.00 iters/s
+
+running (0m58.9s), 00/50 VUs, 323 complete and 0 interrupted iterations
+api    [  49% ] 00/50 VUs  0m58.9s/2m0s  6.00 iters/s
+
+running (0m59.9s), 00/50 VUs, 329 complete and 0 interrupted iterations
+api    [  50% ] 00/50 VUs  0m59.9s/2m0s  6.00 iters/s
+
+running (1m00.9s), 00/50 VUs, 335 complete and 0 interrupted iterations
+api    [  51% ] 00/50 VUs  1m00.9s/2m0s  6.00 iters/s
+
+running (1m01.9s), 00/50 VUs, 341 complete and 0 interrupted iterations
+api    [  52% ] 00/50 VUs  1m01.9s/2m0s  6.00 iters/s
+
+running (1m02.9s), 00/50 VUs, 347 complete and 0 interrupted iterations
+api    [  52% ] 00/50 VUs  1m02.9s/2m0s  6.00 iters/s
+
+running (1m03.9s), 00/50 VUs, 353 complete and 0 interrupted iterations
+api    [  53% ] 00/50 VUs  1m03.9s/2m0s  6.00 iters/s
+
+running (1m04.9s), 00/50 VUs, 359 complete and 0 interrupted iterations
+api    [  54% ] 00/50 VUs  1m04.9s/2m0s  6.00 iters/s
+
+running (1m05.9s), 00/50 VUs, 365 complete and 0 interrupted iterations
+api    [  55% ] 00/50 VUs  1m05.9s/2m0s  6.00 iters/s
+
+running (1m06.9s), 00/50 VUs, 371 complete and 0 interrupted iterations
+api    [  56% ] 00/50 VUs  1m06.9s/2m0s  6.00 iters/s
+
+running (1m07.9s), 00/50 VUs, 377 complete and 0 interrupted iterations
+api    [  57% ] 00/50 VUs  1m07.9s/2m0s  6.00 iters/s
+
+running (1m08.9s), 00/50 VUs, 383 complete and 0 interrupted iterations
+api    [  57% ] 00/50 VUs  1m08.9s/2m0s  6.00 iters/s
+
+running (1m09.9s), 00/50 VUs, 389 complete and 0 interrupted iterations
+api    [  58% ] 00/50 VUs  1m09.9s/2m0s  6.00 iters/s
+
+running (1m10.9s), 00/50 VUs, 395 complete and 0 interrupted iterations
+api    [  59% ] 00/50 VUs  1m10.9s/2m0s  6.00 iters/s
+
+running (1m11.9s), 00/50 VUs, 401 complete and 0 interrupted iterations
+api    [  60% ] 00/50 VUs  1m11.9s/2m0s  6.00 iters/s
+
+running (1m12.9s), 00/50 VUs, 407 complete and 0 interrupted iterations
+api    [  61% ] 00/50 VUs  1m12.9s/2m0s  6.00 iters/s
+
+running (1m13.9s), 00/50 VUs, 413 complete and 0 interrupted iterations
+api    [  62% ] 00/50 VUs  1m13.9s/2m0s  6.00 iters/s
+
+running (1m14.9s), 00/50 VUs, 419 complete and 0 interrupted iterations
+api    [  62% ] 00/50 VUs  1m14.9s/2m0s  6.00 iters/s
+
+running (1m15.9s), 00/50 VUs, 425 complete and 0 interrupted iterations
+api    [  63% ] 00/50 VUs  1m15.9s/2m0s  6.00 iters/s
+
+running (1m16.9s), 00/50 VUs, 431 complete and 0 interrupted iterations
+api    [  64% ] 00/50 VUs  1m16.9s/2m0s  6.00 iters/s
+
+running (1m17.9s), 00/50 VUs, 437 complete and 0 interrupted iterations
+api    [  65% ] 00/50 VUs  1m17.9s/2m0s  6.00 iters/s
+
+running (1m18.9s), 00/50 VUs, 443 complete and 0 interrupted iterations
+api    [  66% ] 00/50 VUs  1m18.9s/2m0s  6.00 iters/s
+
+running (1m19.9s), 00/50 VUs, 449 complete and 0 interrupted iterations
+api    [  67% ] 00/50 VUs  1m19.9s/2m0s  6.00 iters/s
+
+running (1m20.9s), 00/50 VUs, 455 complete and 0 interrupted iterations
+api    [  67% ] 00/50 VUs  1m20.9s/2m0s  6.00 iters/s
+
+running (1m21.9s), 00/50 VUs, 461 complete and 0 interrupted iterations
+api    [  68% ] 00/50 VUs  1m21.9s/2m0s  6.00 iters/s
+
+running (1m22.9s), 00/50 VUs, 467 complete and 0 interrupted iterations
+api    [  69% ] 00/50 VUs  1m22.9s/2m0s  6.00 iters/s
+
+running (1m23.9s), 00/50 VUs, 473 complete and 0 interrupted iterations
+api    [  70% ] 00/50 VUs  1m23.9s/2m0s  6.00 iters/s
+
+running (1m24.9s), 00/50 VUs, 479 complete and 0 interrupted iterations
+api    [  71% ] 00/50 VUs  1m24.9s/2m0s  6.00 iters/s
+
+running (1m25.9s), 00/50 VUs, 485 complete and 0 interrupted iterations
+api    [  72% ] 00/50 VUs  1m25.9s/2m0s  6.00 iters/s
+
+running (1m26.9s), 00/50 VUs, 491 complete and 0 interrupted iterations
+api    [  72% ] 00/50 VUs  1m26.9s/2m0s  6.00 iters/s
+
+running (1m27.9s), 00/50 VUs, 497 complete and 0 interrupted iterations
+api    [  73% ] 00/50 VUs  1m27.9s/2m0s  6.00 iters/s
+
+running (1m28.9s), 00/50 VUs, 503 complete and 0 interrupted iterations
+api    [  74% ] 00/50 VUs  1m28.9s/2m0s  6.00 iters/s
+
+running (1m29.9s), 00/50 VUs, 509 complete and 0 interrupted iterations
+api    [  75% ] 00/50 VUs  1m29.9s/2m0s  6.00 iters/s
+
+running (1m30.9s), 00/50 VUs, 515 complete and 0 interrupted iterations
+api    [  76% ] 00/50 VUs  1m30.9s/2m0s  6.00 iters/s
+
+running (1m31.9s), 00/50 VUs, 521 complete and 0 interrupted iterations
+api    [  77% ] 00/50 VUs  1m31.9s/2m0s  6.00 iters/s
+
+running (1m32.9s), 00/50 VUs, 527 complete and 0 interrupted iterations
+api    [  77% ] 00/50 VUs  1m32.9s/2m0s  6.00 iters/s
+
+running (1m33.9s), 00/50 VUs, 533 complete and 0 interrupted iterations
+api    [  78% ] 00/50 VUs  1m33.9s/2m0s  6.00 iters/s
+
+running (1m34.9s), 00/50 VUs, 539 complete and 0 interrupted iterations
+api    [  79% ] 00/50 VUs  1m34.9s/2m0s  6.00 iters/s
+
+running (1m35.9s), 00/50 VUs, 545 complete and 0 interrupted iterations
+api    [  80% ] 00/50 VUs  1m35.9s/2m0s  6.00 iters/s
+
+running (1m36.9s), 00/50 VUs, 551 complete and 0 interrupted iterations
+api    [  81% ] 00/50 VUs  1m36.9s/2m0s  6.00 iters/s
+
+running (1m37.9s), 00/50 VUs, 557 complete and 0 interrupted iterations
+api    [  82% ] 00/50 VUs  1m37.9s/2m0s  6.00 iters/s
+
+running (1m38.9s), 00/50 VUs, 563 complete and 0 interrupted iterations
+api    [  82% ] 00/50 VUs  1m38.9s/2m0s  6.00 iters/s
+
+running (1m39.9s), 00/50 VUs, 569 complete and 0 interrupted iterations
+api    [  83% ] 00/50 VUs  1m39.9s/2m0s  6.00 iters/s
+
+running (1m40.9s), 00/50 VUs, 575 complete and 0 interrupted iterations
+api    [  84% ] 00/50 VUs  1m40.9s/2m0s  6.00 iters/s
+
+running (1m41.9s), 00/50 VUs, 581 complete and 0 interrupted iterations
+api    [  85% ] 00/50 VUs  1m41.9s/2m0s  6.00 iters/s
+
+running (1m42.9s), 00/50 VUs, 587 complete and 0 interrupted iterations
+api    [  86% ] 00/50 VUs  1m42.9s/2m0s  6.00 iters/s
+
+running (1m43.9s), 00/50 VUs, 593 complete and 0 interrupted iterations
+api    [  87% ] 00/50 VUs  1m43.9s/2m0s  6.00 iters/s
+
+running (1m44.9s), 00/50 VUs, 599 complete and 0 interrupted iterations
+api    [  87% ] 00/50 VUs  1m44.9s/2m0s  6.00 iters/s
+
+running (1m45.9s), 00/50 VUs, 605 complete and 0 interrupted iterations
+api    [  88% ] 00/50 VUs  1m45.9s/2m0s  6.00 iters/s
+
+running (1m46.9s), 00/50 VUs, 611 complete and 0 interrupted iterations
+api    [  89% ] 00/50 VUs  1m46.9s/2m0s  6.00 iters/s
+
+running (1m47.9s), 00/50 VUs, 617 complete and 0 interrupted iterations
+api    [  90% ] 00/50 VUs  1m47.9s/2m0s  6.00 iters/s
+
+running (1m48.9s), 00/50 VUs, 623 complete and 0 interrupted iterations
+api    [  91% ] 00/50 VUs  1m48.9s/2m0s  6.00 iters/s
+
+running (1m49.9s), 00/50 VUs, 629 complete and 0 interrupted iterations
+api    [  92% ] 00/50 VUs  1m49.9s/2m0s  6.00 iters/s
+
+running (1m50.9s), 00/50 VUs, 635 complete and 0 interrupted iterations
+api    [  92% ] 00/50 VUs  1m50.9s/2m0s  6.00 iters/s
+
+running (1m51.9s), 00/50 VUs, 641 complete and 0 interrupted iterations
+api    [  93% ] 00/50 VUs  1m51.9s/2m0s  6.00 iters/s
+
+running (1m52.9s), 00/50 VUs, 647 complete and 0 interrupted iterations
+api    [  94% ] 00/50 VUs  1m52.9s/2m0s  6.00 iters/s
+
+running (1m53.9s), 00/50 VUs, 653 complete and 0 interrupted iterations
+api    [  95% ] 00/50 VUs  1m53.9s/2m0s  6.00 iters/s
+
+running (1m54.9s), 00/50 VUs, 659 complete and 0 interrupted iterations
+api    [  96% ] 00/50 VUs  1m54.9s/2m0s  6.00 iters/s
+
+running (1m55.9s), 00/50 VUs, 665 complete and 0 interrupted iterations
+api    [  97% ] 00/50 VUs  1m55.9s/2m0s  6.00 iters/s
+
+running (1m56.9s), 00/50 VUs, 671 complete and 0 interrupted iterations
+api    [  97% ] 00/50 VUs  1m56.9s/2m0s  6.00 iters/s
+
+running (1m57.9s), 00/50 VUs, 677 complete and 0 interrupted iterations
+api    [  98% ] 00/50 VUs  1m57.9s/2m0s  6.00 iters/s
+
+running (1m58.9s), 00/50 VUs, 683 complete and 0 interrupted iterations
+api    [  99% ] 00/50 VUs  1m58.9s/2m0s  6.00 iters/s
+
+running (1m59.9s), 00/50 VUs, 689 complete and 0 interrupted iterations
+api    [ 100% ] 00/50 VUs  1m59.9s/2m0s  6.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>=1' rate=100.00%
+
+    http_req_duration{name:GET /api/books}
+    ✓ 'p(95)<300' p(95)=2.79ms
+
+    http_req_duration{name:POST /api/loans}
+    ✓ 'p(95)<500' p(95)=462.22µs
+
+    http_req_duration{name:POST /api/loans/{id}/renew}
+    ✓ 'p(95)<500' p(95)=304.02µs
+
+    http_req_duration{name:POST /api/loans/{id}/return}
+    ✓ 'p(95)<500' p(95)=286.69µs
+
+    http_req_failed
+    ✓ 'rate<=0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4873    40.607166/s
+    checks_succeeded...: 100.00% 4873 out of 4873
+    checks_failed......: 0.00%   0 out of 4873
+
+    ✓ POST /api/auth/login returns 200 with a token
+    ✓ GET /api/books returns 200 with a page of books
+    ✓ POST /api/loans returns 201 with a loan, or 409 NO_COPIES_AVAILABLE
+    ✓ POST /api/loans/{id}/renew returns 200
+    ✓ POST /api/loans/{id}/return returns 200
+
+    HTTP
+    http_req_duration........................: avg=856.28µs min=80.1µs   med=353.22µs max=10.14ms p(90)=2.55ms   p(95)=2.73ms   p(99)=9.3ms   
+      { expected_response:true }.............: avg=856.28µs min=80.1µs   med=353.22µs max=10.14ms p(90)=2.55ms   p(95)=2.73ms   p(99)=9.3ms   
+      { name:GET /api/books }................: avg=1.14ms   min=132.34µs med=481.54µs max=7.37ms  p(90)=2.63ms   p(95)=2.79ms   p(99)=3.94ms  
+      { name:POST /api/loans }...............: avg=392.04µs min=252.01µs med=339.73µs max=4.2ms   p(90)=413.76µs p(95)=462.22µs p(99)=2.36ms  
+      { name:POST /api/loans/{id}/renew }....: avg=210.02µs min=115.22µs med=186.75µs max=3.68ms  p(90)=275.1µs  p(95)=304.02µs p(99)=491.44µs
+      { name:POST /api/loans/{id}/return }...: avg=188.37µs min=80.1µs   med=158.77µs max=2.77ms  p(90)=254.35µs p(95)=286.69µs p(99)=588.81µs
+    http_req_failed..........................: 0.00%  0 out of 4873
+    http_reqs................................: 4873   40.607166/s
+
+    EXECUTION
+    iteration_duration.......................: avg=7.5ms    min=2.86ms   med=6.31ms   max=23.92ms p(90)=11.79ms  p(95)=16.07ms  p(99)=18.56ms 
+    iterations...............................: 689    5.741502/s
+    vus......................................: 0      min=0         max=0 
+    vus_max..................................: 50     min=50        max=50
+
+    NETWORK
+    data_received............................: 9.0 MB 75 kB/s
+    data_sent................................: 958 kB 8.0 kB/s
+
+
+
+
+running (2m00.0s), 00/50 VUs, 689 complete and 0 interrupted iterations
+api  ✓ [ 100% ] 00/50 VUs  2m0s  6.00 iters/s

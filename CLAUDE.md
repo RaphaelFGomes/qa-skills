@@ -14,9 +14,10 @@ creating or changing a skill: it's the contract every skill follows.
   Values come from the user, `.qa-skills.yml`, discovery, or a question.
 - **Neutral examples only**: generic domains (checkout, password reset, library loans). Never a
   real company, product, customer, person or internal system name.
-- **English** for everything in the repo: skills, docs, code, examples, commit messages. The only
-  exception is `skill-security-auditor`, whose reports, README and check texts are bilingual
-  (English and Brazilian Portuguese) by design.
+- **English** for everything in the repo: skills, docs, code, examples, commit messages. Two
+  exceptions are bilingual (English and Brazilian Portuguese) by design: `skill-security-auditor`,
+  whose reports, README and check texts come in both languages, and the README of the
+  `e2e-playwright` scaffold (`skills/e2e-playwright/assets/scaffold/README.pt-BR.md`).
 - **SKILL.md** stays under 500 lines, with a description of at most 1024 characters. `allowed-tools`
   pre-approves only read-only tools and the skill's own scripts.
 - **Bundled scripts**: Python 3.9+ standard library only, with tests in `tests/`.

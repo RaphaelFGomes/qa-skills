@@ -1,0 +1,72 @@
+# The E2E suite in GitHub Actions: sharded, with one merged HTML report.
+# Copy to .github/workflows/e2e.yml only when the repo uses GitHub Actions and the team wants it.
+# URLs come from repository variables and credentials from secrets: never commit them.
+name: e2e
+
+on:
+  pull_request:
+  push:
+    branches: [main] # PLACEHOLDER: the repo's default branch
+
+permissions:
+  contents: read
+
+# Runs against one shared environment wait for each other, so seeded ids never collide.
+concurrency:
+  group: e2e-staging # PLACEHOLDER: one group per environment
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/2, 2/2] # add shards as the suite grows
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      API_URL: ${{ vars.API_URL }}
+      API_TOKEN: ${{ secrets.API_TOKEN }}
+      E2E_SHOPPER_EMAIL: ${{ secrets.E2E_SHOPPER_EMAIL }}
+      E2E_SHOPPER_PASSWORD: ${{ secrets.E2E_SHOPPER_PASSWORD }}
+      E2E_RUN_ID: S${{ strategy.job-index }} # shards run at the same time: one id suffix each
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npx --no-install tsc --noEmit
+      - run: npx --no-install playwright test --shard=${{ matrix.shard }} --reporter=blob,failures
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-report-${{ strategy.job-index }}
+          path: blob-report
+          retention-days: 7
+
+  report:
+    if: ${{ !cancelled() }}
+    needs: [e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+      - run: npx --no-install playwright merge-reports --reporter html ./all-blob-reports
+      - uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14

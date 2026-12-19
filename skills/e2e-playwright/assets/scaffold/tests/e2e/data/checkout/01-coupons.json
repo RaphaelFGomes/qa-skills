@@ -1,0 +1,23 @@
+{
+  "data": {
+    "scope": {
+      "originalTotal": "$100.00"
+    },
+    "seed": {
+      "cart": {
+        "items": [{ "sku": "E2E_COUPONS_01_MUG", "quantity": 4 }]
+      },
+      "coupons": [
+        { "code": "E2E_COUPONS_01_TEN", "type": "percent", "value": 10, "active": true },
+        { "code": "E2E_COUPONS_01_OLD", "type": "percent", "value": 10, "active": false }
+      ]
+    },
+    "scenarios": {
+      "it1": { "coupon": "E2E_COUPONS_01_TEN", "expectedTotal": "$90.00" },
+      "it2": [
+        { "case": "an expired coupon", "coupon": "E2E_COUPONS_01_OLD", "expectedError": "This coupon has expired" },
+        { "case": "an unknown coupon", "coupon": "E2E_COUPONS_01_NOPE", "expectedError": "This coupon does not exist" }
+      ]
+    }
+  }
+}

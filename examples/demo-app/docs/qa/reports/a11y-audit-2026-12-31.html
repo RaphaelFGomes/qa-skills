@@ -80,7 +80,7 @@ footer { color: var(--muted); font-size: 11.5px; margin: 28px 0 0 0; }
 const DATA = {
  "title": "REQ-001 accessibility: the catalog, a book's page, My loans and the sign-in page",
  "subtitle": "CI (http://127.0.0.1:3000), signed in as a member with an overdue loan, a loan on time and a fine",
- "generated_at": "2026-12-31 12:31:09",
+ "generated_at": "2026-12-31 13:18:16",
  "adapter": "Playwright MCP",
  "browser": "Chrome (headless) 160",
  "level": "AA",
@@ -1136,7 +1136,7 @@ const DATA = {
    "page_title": "Catalog · Demo Library",
    "checks": 480,
    "reflow": "no sideways scrolling at 320 px",
-   "keyboard": "50 Tab presses, stopped before the end",
+   "keyboard": "52 Tab presses, went all the way round",
    "lighthouse_score": null,
    "truncated": false,
    "focus_checked": true,
@@ -1222,7 +1222,7 @@ const DATA = {
   "Audited in Chrome (headless) 160 through Playwright MCP, viewport 1280x800. Results can differ in other browsers, screen sizes and assistive technologies.",
   "Only the pages and states listed were audited. Other states (hover, error messages, other roles, signed-out pages) were not.",
   "The checks do not look inside iframes or shadow DOM.",
-  "No MCP session drove this browser. In GitHub Actions run 52964965139 (https://github.com/RaphaelFGomes/qa-skills/actions/runs/52964965139, commit b99004c, ubuntu-latest), the script examples/ci/a11y-collect.mjs drove Chromium 160.0.8195.19 (headless) with Playwright 1.66.0. It evaluated the skill's three collectors unchanged, set the viewport to 320 px wide for the reflow check, and pressed the Tab key for real during the keyboard walks. “Playwright MCP” in the header is the adapter label for a Playwright-driven browser.",
+  "No MCP session drove this browser. In GitHub Actions run 52971608014 (https://github.com/RaphaelFGomes/qa-skills/actions/runs/52971608014, commit dcfc375, ubuntu-latest), the script examples/ci/a11y-collect.mjs drove Chromium 160.0.8195.19 (headless) with Playwright 1.66.0. It evaluated the skill's three collectors unchanged, set the viewport to 320 px wide for the reflow check, and pressed the Tab key for real during the keyboard walks. “Playwright MCP” in the header is the adapter label for a Playwright-driven browser.",
   "Signed in as a member before the first scan: the CI script created a member through the API, gave it three loans (one overdue, one on time, and one returned late, which left a fine) and gave the browser its session cookie, standing in for the user's own sign-in. The sign-in page was scanned signed out. Every scan stayed on its target URL.",
   "The state's step clicks Renew on the overdue loan. The app refuses the renewal (“Overdue loans cannot be renewed. Return the book instead.”), so the step changed no data."
  ],

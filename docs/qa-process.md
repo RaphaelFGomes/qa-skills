@@ -30,7 +30,8 @@ exists" to "it is tested, automated and signed off".
    - [Step 3 — Test suite](#step-3--test-suite)
    - [Step 4 — Automated tests](#step-4--automated-tests)
    - [Step 5 — Test execution and bugs](#step-5--test-execution-and-bugs)
-   - [Step 6 — Performance](#step-6--performance)
+   - [Step 6 — Performance and accessibility](#step-6--performance-and-accessibility)
+   - [Step 7 — Release readiness](#step-7--release-readiness)
 6. [Anytime: the health of the suite](#6-anytime-the-health-of-the-suite)
 7. [Definition of Ready / Done](#7-definition-of-ready--done)
 8. [Teach the skills what you learn](#8-teach-the-skills-what-you-learn)
@@ -140,8 +141,11 @@ flowchart TD
     E2E["🖥️ <b>e2e-cypress</b><br/><b>e2e-playwright</b><br/><b>e2e-selenium</b>"]
     API["🔌 <b>api-cypress</b><br/><b>api-playwright</b>"]
     PERF["⏱️ <b>perf-locust</b><br/><b>perf-k6</b><br/><b>perf-ui</b>"]
+    A11Y["♿ <b>a11y-audit</b><br/>WCAG 2.2 in a browser"]
     RUN["▶️ <b>Test execution</b><br/>manual cycle + CI"]
+    TRIAGE["🔎 <b>test-failure-triage</b><br/>why did CI fail?"]
     BUG["🐞 <b>bug-report</b><br/>filed in the tracker"]
+    READY["✅ <b>release-readiness</b><br/>Definition of Done check"]
 
     REQ --> MM --> GATE
     GATE -- "every case, by tag" --> AC
@@ -149,11 +153,16 @@ flowchart TD
     GATE -- "[E2E] cases" --> E2E
     GATE -- "[API] cases" --> API
     GATE -- "Non-functional" --> PERF
+    GATE -- "Non-functional" --> A11Y
     TS --> RUN
     E2E --> RUN
     API --> RUN
+    RUN -- "CI is red" --> TRIAGE
+    TRIAGE -- "app bug" --> BUG
     RUN -- "defect found" --> BUG
     BUG -. "fixed, re-tested" .-> RUN
+    RUN -- "before closing" --> READY
+    PERF -. "reports" .-> READY
 
     classDef src fill:#0b4a7a,stroke:#0b4a7a,color:#ffffff
     classDef skill fill:#3d348b,stroke:#3d348b,color:#ffffff
@@ -161,7 +170,7 @@ flowchart TD
     classDef exec fill:#0a5240,stroke:#0a5240,color:#ffffff
     classDef bug fill:#7a2e14,stroke:#7a2e14,color:#ffffff
     class REQ src
-    class MM,AC,TS,E2E,API,PERF skill
+    class MM,AC,TS,E2E,API,PERF,A11Y,TRIAGE,READY skill
     class GATE gate
     class RUN exec
     class BUG bug
@@ -174,8 +183,9 @@ flowchart TD
 | 2   | [Acceptance criteria](#step-2--acceptance-criteria)   | After sign-off, before refinement          | `acceptance-criteria`                                    | `<slug>-acceptance-criteria.md` + `.txt`              |
 | 3   | [Test suite](#step-3--test-suite)                     | After sign-off                             | `test-suite-export`                                      | Step-by-step cases as CSV and Markdown, or in your tool |
 | 4   | [Automated tests](#step-4--automated-tests)           | While the feature is being built           | `e2e-*`, `api-*`                                         | Specs, test data, helpers, in the repo's own style    |
-| 5   | [Execution and bugs](#step-5--test-execution-and-bugs) | Test cycle, and whenever CI fails         | `bug-report`                                             | A complete bug, filed or ready to paste               |
-| 6   | [Performance](#step-6--performance)                   | Non-functional items, before a release     | `perf-locust`, `perf-k6`, `perf-ui`                      | HTML report with SLO and budget verdicts              |
+| 5   | [Execution and bugs](#step-5--test-execution-and-bugs) | Test cycle, and whenever CI fails         | `test-failure-triage`, `bug-report`                      | A decision per failure, then a complete bug, filed or ready to paste |
+| 6   | [Performance and accessibility](#step-6--performance-and-accessibility) | Non-functional items, before a release | `perf-locust`, `perf-k6`, `perf-ui`, `a11y-audit` | HTML report with SLO, budget or WCAG verdicts |
+| 7   | [Release readiness](#step-7--release-readiness)       | Before closing a requirement or a release  | `release-readiness`                                      | Readiness report with a traceability matrix           |
 | —   | [Suite health](#6-anytime-the-health-of-the-suite)    | End of sprint, before a release, on demand | `coverage-report`, `risk-prioritization`, `test-pyramid` | Manager and developer HTML reports                    |
 | —   | [Explaining a rule](#explaining-a-business-rule)      | Refinement, walkthroughs, documentation    | `business-rule-slide`                                    | A 1280×720 slide (HTML, PNG, SVG)                     |
 
@@ -192,8 +202,11 @@ decisions that need a human.
 | Acceptance criteria | Drafts Gherkin from the mindmap           | Reviews the wording, takes it to refinement         | Discusses it in refinement  | Agrees on it                       |
 | Test suite          | Writes the steps, exports after confirm   | Reviews, **executes**, records the results          | —                           | —                                  |
 | Automated tests     | Writes specs that match the house style   | Reviews, runs, maintains                            | Reviews the PR              | —                                  |
+| Failed CI runs      | Groups the failures, reads the evidence, proposes a decision | Reviews each decision, sends bugs on, fixes tests | Fixes the app bugs | —                                  |
 | Bugs                | Writes and files after confirm            | Describes, attaches evidence, **re-tests**          | Fixes                       | Prioritises                        |
 | Performance         | Plans, runs and reports                   | Agrees the SLOs up front, reads the verdict         | Fixes regressions           | Accepts the SLO                    |
+| Accessibility       | Scans the pages and walks them with the keyboard | Agrees the pages and the level, does the checks a person must do | Fixes the issues | Accepts any exception, with a date |
+| Release readiness   | Gathers the evidence, traces every case   | Chases what is missing                              | —                           | **Decides** the release            |
 | Suite health        | Measures and ranks                        | Reviews and shares                                  | Writes the missing tests    | Reads the one-page summary         |
 
 ---
@@ -481,12 +494,33 @@ order, pagination is checked end to end, and permissions are tested from both si
 
 ### Step 5 — Test execution and bugs
 
-The QA executes the manual suite, and CI runs the automated suites. When something fails because of
-the application and not because of the test, the skill turns it into a complete bug report. You can
-describe the problem in plain words or hand over the failing Cypress, Playwright, Selenium or API
-test as evidence.
+The QA executes the manual suite, and CI runs the automated suites. When a CI run goes red,
+`test-failure-triage` works out why. When something fails because of the application and not
+because of the test, `bug-report` turns it into a complete bug report.
 
-**Run it**
+**When CI is red, triage first**
+
+```text
+/qa:test-failure-triage ci
+```
+
+It reads the result files your runners already write (Playwright JSON, JUnit XML, Jest or Vitest
+JSON, `go test -json`, .NET TRX), from a local run or from the run's GitHub Actions artifacts. It
+groups the failures that share a cause, and compares runs to tell a new failure from a flaky test.
+Then it reads the failing test, the requirement and the recent changes, and decides each group:
+**app bug**, **test problem**, **environment** or **unknown**, with the evidence behind it. App bugs
+go on to `bug-report`, one per group. Test problems go back to the test, with the exact fix. Use
+`flaky` instead of `ci` to rank tests by stability over the last runs.
+
+REQ-001's example triaged two red CI runs. They had one failure between them, the WCAG scan of My
+loans, and it was an app bug: the "On time" badge's text is 4.47:1 against its background, under the
+4.5:1 that WCAG 2.2 AA asks for ([triage
+report](../examples/demo-app/docs/qa/reports/test-failure-triage-2026-12-30.html)).
+
+**Then report the bug**
+
+You can describe the problem in plain words or hand over the failing Cypress, Playwright, Selenium
+or API test as evidence.
 
 ```text
 /qa:bug-report the "On time" badge on My loans fails the WCAG contrast check in the Playwright axe scan
@@ -532,7 +566,8 @@ stateDiagram-v2
 **What the QA does**
 
 - Before filing, check that it really is the application's fault. A flaky selector or stale test
-  data is a test bug, and you fix it in the test.
+  data is a test bug, and you fix it in the test. For a red CI run, `test-failure-triage` makes
+  that check for every failure; review its decisions.
 - Attach the evidence: a screenshot, a video, a trace, the failing test and its command.
 - **Re-test in the environment where the bug was found.** Close it if it passes, reopen it if it
   doesn't.
@@ -541,10 +576,12 @@ stateDiagram-v2
 
 ---
 
-### Step 6 — Performance
+### Step 6 — Performance and accessibility
 
-**When.** Run it when the mindmap's **Non-functional** branch has a performance item, before a
-release, or after a change that could slow a page or an endpoint down. We measure on two fronts.
+**When.** Run it when the mindmap's **Non-functional** branch has a performance or accessibility
+item, before a release, or after a change that could slow a page or an endpoint down, or change what
+a page shows. Performance is measured on two fronts, the APIs and the UI; accessibility is checked
+in a browser.
 
 #### APIs — `perf-locust` or `perf-k6`
 
@@ -586,9 +623,53 @@ run, splits flow time between the API and the browser, and can compare two envir
 [catalog page report](../examples/demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog.html) for
 REQ-001.
 
-**What the QA does.** Agree the SLOs and budgets **before** the run, not after you have seen the
-numbers. Then read the verdict and share the HTML report. A failed budget becomes a bug or a
-decision for the team, never a silent note.
+#### Accessibility — `a11y-audit`
+
+```text
+/qa:a11y-audit the catalog, a book's page, My loans and the sign-in page on STAGING --keyboard
+```
+
+It audits pages and UI states (a dialog open, a form showing errors) against WCAG 2.2 level A or
+AA, in a **real browser**, through the same MCP servers as `perf-ui`. It runs automated checks in
+the page (accessible names, contrast, ARIA, target size, focus), a reflow check at 320 px wide, an
+optional **keyboard walk** with real Tab presses and, with Chrome, Lighthouse. The report ranks the
+issues by impact, lists an issue repeated across pages once, maps each one to the WCAG success
+criteria it breaks, and lists what a person still has to check, such as a session with a screen
+reader. It never claims conformance.
+
+**What the QA does.** Agree the SLOs, budgets, pages and WCAG level **before** the run, not after
+you have seen the results. Then read the verdict and share the HTML report. A failed budget or an
+accessibility issue becomes a bug or a decision for the team, never a silent note. An issue the team
+accepts for now goes into the settings as an exception, with a reason and an end date.
+
+---
+
+### Step 7 — Release readiness
+
+**When.** Before you close a requirement, and before a release made of several.
+
+```text
+/qa:release-readiness REQ-001
+/qa:release-readiness release 2.4 REQ-001 REQ-002
+```
+
+It checks the requirement against the QA Definition of Done in
+[section 7](#7-definition-of-ready--done), using the evidence the other skills already left: the
+mindmap, the automated results from CI and local runs, the manual results from your test-management
+tool, the bugs in your tracker, and the performance and coverage reports. It traces **every mindmap
+case** to the automated tests that prove it, or to its manual result. Each checklist item comes out
+*met*, *not met*, *no evidence*, *not applicable* or *waived*, and the one-page report (HTML and
+Markdown) ends with a traceability matrix. Missing evidence is shown as missing, never assumed met,
+and the release decision stays with the stakeholder.
+
+For REQ-001 the check came out **Not ready**: every [E2E] and [API] case is traced, all 59 traced
+tests pass in CI, the tracker has no bug and performance passed, but 5 cases have no recorded
+result, coverage is under its 80% bar, 8 open questions remain and no sign-off is recorded ([the
+report](../examples/demo-app/docs/qa/req-001/req-001-readiness.html)).
+
+**What the QA does.** Chase what is missing, not what is green: record the manual results, answer
+the open questions, get the sign-off. Waive an item only with a reason the team agrees on. Then hand
+the report to the stakeholder, who makes the call.
 
 ---
 
@@ -664,6 +745,9 @@ checks. They are a starting point, so adapt them to your team.
 - [ ] The performance SLOs and budgets were checked, if the mindmap has a non-functional item.
 - [ ] Coverage did not drop below the threshold (`/qa:coverage-report diff`).
 
+`/qa:release-readiness` checks both lists against the evidence and shows what is behind each item
+([Step 7](#step-7--release-readiness)).
+
 ---
 
 ## 8. Teach the skills what you learn
@@ -719,9 +803,12 @@ This document is generic on purpose. To adopt it, **copy it into your project** 
 | Create the manual test suite                    | `/qa:test-suite-export <mindmap or requirement ID> [suite name]` |
 | Automate the UI cases                           | `/qa:e2e-playwright`, `/qa:e2e-cypress` or `/qa:e2e-selenium` `<mindmap or ACs>` |
 | Automate the API cases                          | `/qa:api-playwright` or `/qa:api-cypress` `<mindmap, ACs or OpenAPI file>` |
+| Find out why tests failed, or which are flaky   | `/qa:test-failure-triage [<results file or folder> \| ci [<run>] \| flaky]` |
 | Report a bug                                    | `/qa:bug-report <what happened, or the failing test>`        |
 | Load-test the API                               | `/qa:perf-locust` or `/qa:perf-k6` `<type, environment, endpoints, SLOs>` |
 | Time a page or a flow in a browser              | `/qa:perf-ui <page or flow> [vs <second target>]`            |
+| Audit pages for accessibility                   | `/qa:a11y-audit <page, URL or flow> [on <environment>] [--keyboard]` |
+| Check a requirement or a release against the DoD | `/qa:release-readiness <requirement ID> \| release <name> <requirement IDs>` |
 | See coverage against thresholds                 | `/qa:coverage-report [repo \| <package> \| feature <id> \| diff] [--static]` |
 | Rank coverage gaps by risk                      | `/qa:risk-prioritization`                                    |
 | Check the test pyramid of each feature          | `/qa:test-pyramid [repo \| <feature> \| diff]`               |

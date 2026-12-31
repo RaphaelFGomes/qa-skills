@@ -33,7 +33,7 @@ widen it, or add that bug after reading it directly.
 | Field | Where it comes from |
 |---|---|
 | `id`, `title`, `url` | The issue itself |
-| `state` | `open` or `closed`, as the tracker says. A resolved-but-not-closed state ("Resolved", "Done", "Fixed") is closed only if the team's workflow treats it as done: ask once |
+| `state` | `open` or `closed`, as the tracker says. A resolved-but-not-closed state ("Resolved", "Done", "Fixed") is closed only if the team's workflow treats it as done: ask once. `unfiled` for a bug that is not in the tracker (below) |
 | `severity` | In order: the `SEVERITY` section of the body (bug-report writes one), a severity label, a severity field. Copy it as written. Nothing says: leave it out, and the report asks for it |
 | `retested` | `true` only when something records a re-test after the fix: a comment saying it was verified, a test result on the fixed build (a passing traced test in a CI run after the fix, a manual result dated after it), or the user's own statement (say who and when in the evidence's `notes`). `false` when a record says it was not re-tested or failed again. Otherwise leave it out |
 
@@ -41,6 +41,14 @@ widen it, or add that bug after reading it directly.
 was not fixed. Never set `retested: true` for it. Ask the user: a duplicate points to the bug that
 was fixed (record that one); a decision not to fix a blocking bug is a waiver of `defects-closed`,
 approved by whoever decided, with the date.
+
+**Saved but never filed.** On its manual path, bug-report can save a bug to
+`<paths.artifacts>/bugs/<short-kebab-title>-bug.md` without filing it: the file says `Not filed
+yet`. The query cannot find such a bug. Grep that folder for the requirement ID, and add each bug
+that is still not in the tracker with `state: unfiled`, the file's path as `id`, its title and its
+`SEVERITY`. Set `retested: true` only when something records a re-test after its fix (a commit that
+names the file, then a passing traced test or a manual result after it), and say what in the
+evidence's `notes`.
 
 **Severity names.** `blocking_severities` must use the tracker's own words. When the tracker's
 scale differs from `bug_report.severity` (for example numbered severities), ask which values block

@@ -77,7 +77,7 @@ paths:
 test_results:
   paths: [test-results/results.json, "**/junit*.xml"]   # result files or folders (globs)
   ci_workflow: e2e.yml            # GitHub Actions workflow whose runs hold the results
-  ci_artifact: test-results       # the artifact that contains the result files
+  ci_artifact: test-results       # the artifacts holding the result files: a name, a glob or a list
 triage:
   history: 10                     # past CI runs to read when checking flakiness (1-50)
 e2e:

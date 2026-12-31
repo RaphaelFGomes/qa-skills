@@ -72,7 +72,7 @@ Use the mapping in [references/keys.md](references/keys.md#from-discovery-to-key
 | `base_url` in a framework config | A candidate `environments[].url` |
 | Git remote on GitHub, GitLab or Azure DevOps | A candidate `tracker` (name, project) |
 | Result files in `test_results.files` | `test_results.paths`, for custom locations or when several runners write results |
-| One upload step with `holds_results: true` | `test_results.ci_workflow` and `test_results.ci_artifact`. Several: list them in the report instead |
+| Upload steps with `holds_results: true`, in one workflow | `test_results.ci_workflow` and `test_results.ci_artifact` (one name, or a list). Steps in several workflows: list them in the report instead |
 | Docs folders | `paths.requirements`; `paths.artifacts` defaults to `docs/qa` |
 
 ## Step 3 — Ask what cannot be discovered

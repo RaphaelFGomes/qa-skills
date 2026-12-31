@@ -100,7 +100,7 @@ pyramid:                          # test-pyramid
 test_results:                     # test-failure-triage, release-readiness
   paths: [test-results/results.json, "**/junit*.xml"]   # result files or folders (globs)
   ci_workflow: e2e.yml            # GitHub Actions workflow whose runs hold the results
-  ci_artifact: test-results       # the artifact that holds the result files
+  ci_artifact: test-results       # the artifacts holding the result files: a name, a glob or a list
 
 triage:                           # test-failure-triage
   history: 10                     # past CI runs to read when checking flakiness (1-50)

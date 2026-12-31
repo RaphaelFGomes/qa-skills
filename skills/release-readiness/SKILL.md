@@ -65,7 +65,7 @@ paths:
 test_results:                     # shared with test-failure-triage
   paths: [test-results/results.json, "**/junit*.xml"]   # local result files
   ci_workflow: e2e.yml            # the GitHub Actions workflow that runs the suite
-  ci_artifact: test-results       # the artifact of that workflow holding the result files
+  ci_artifact: test-results       # its artifacts holding the result files: a name, a glob or a list
 readiness:
   dod:                            # replaces the default checklist, in this order
     - cases-executed
@@ -126,12 +126,15 @@ Do this per requirement, and note where each piece came from: the report cites i
 
      ```bash
      gh run list --workflow <ci_workflow> --branch <branch> --status completed --limit 5 --json databaseId,number,headSha,conclusion,createdAt,url
-     gh run download <databaseId> --name <ci_artifact> --dir <tmpdir>/ci-<databaseId>
+     gh run download <databaseId> --name <name> --pattern "<glob>" --dir <tmpdir>/ci-<databaseId>
      python3 "${CLAUDE_SKILL_DIR}/scripts/parse_results.py" <tmpdir>/ci-<databaseId> --source ci --label "CI #<number>" --commit <headSha> --branch <branch> --url <url> --started-at <createdAt> --out <tmpdir>/runs.json
      ```
 
-     A failed pipeline still has results: parse them. Other CI systems: ask the user for the run's
-     result files (or its link and artifact name); never guess them.
+     Give `--name` once per artifact name in `ci_artifact`, and `--pattern` once per glob
+     (`test-results-*` for one artifact per shard). Several artifacts land in a subfolder each,
+     and the parser reads the folder recursively, so they are one run. A failed pipeline still has
+     results: parse them. Other CI systems: ask the user for the run's result files (or its link
+     and artifact names); never guess them.
    - **Local runs.** The files in `test_results.paths`, or the ones the user names, added to the
      same file with `--source local --label local --append --out <tmpdir>/runs.json`.
    - Only runs parsed with `--source ci` count as "passes in CI": use it for real CI runs only.
@@ -148,12 +151,13 @@ Do this per requirement, and note where each piece came from: the report cites i
    [references/tracker-queries.md](references/tracker-queries.md) explains. Propose the query, run
    it after the user confirms, and record it verbatim with the date. Per bug: id, title, link,
    open or closed, severity (from the `SEVERITY` section bug-report writes, a label or a field;
-   unknown when nothing says), and `retested` only when something records the re-test.
+   unknown when nothing says), and `retested` only when something records the re-test. A bug that
+   bug-report saved but nobody filed (`Not filed yet`) goes in too, as `unfiled`.
 5. **Performance.** The newest perf-k6, perf-locust or perf-ui report in `<paths.reports>` that
    covers this requirement. Quote its verdict and headline as written, and map the verdict to
    `pass`, `warn` or `fail` as [references/dod-checks.md](references/dod-checks.md#perf-checked)
-   explains. A report that judged nothing (no SLO, no budget) is not evidence: leave it out and
-   say why.
+   explains. List the cases it measured in `cases`: its verdict is their recorded result. A report
+   that judged nothing (no SLO, no budget) is not evidence: leave it out and say why.
 6. **Coverage.** The coverage-report for the change, ideally its `diff` scope, which compares the
    changed files with the threshold. A gate below its bar ("At risk") is `fail`; a passing gate
    is `pass`; "Not measured" is no coverage evidence.
@@ -232,11 +236,13 @@ The release decision belongs to the stakeholder.
 | 1 | The test suite exists, and every case has a recorded result. | Met | Manual results; CI #812 | all 8 cases in scope have a recorded result |
 
 Traceability: <n> cases in scope, <n> with a recorded result; <n> automated, <n> listed as not
-automated. Cases without a result: <#n, ...>.
-Defects: <open blocking bugs>, <closed bugs and their re-test>, <bugs without severity>.
+automated, <n> measured by a performance report. Cases without a result: <#n, ...>.
+Defects: <open blocking bugs>, <closed bugs and their re-test>, <bugs not filed>, <bugs without
+severity>.
 
 Needs your review:
-- <low-confidence traces, unknown statuses, bugs without severity, stale evidence, REVIEW items>
+- <medium- and low-confidence traces, unknown statuses, bugs without severity, stale evidence,
+  REVIEW items>
 
 Warnings: <the script's warnings>
 ````
@@ -289,9 +295,11 @@ Then ask with `AskUserQuestion`:
 - [ ] Mindmap read from its `.txt`; cases numbered by the script
 - [ ] Results normalised with the parser; only real CI runs marked `ci`; every run dated
 - [ ] Manual results matched by title, statuses kept as the tool writes them
-- [ ] Defect query proposed, confirmed and recorded verbatim with its date
+- [ ] Defect query proposed, confirmed and recorded verbatim with its date; bugs saved but never
+      filed recorded as `unfiled`
 - [ ] Severity and re-test taken from the tracker or a record, never guessed
-- [ ] Performance and coverage verdicts quoted from their reports, with their dates
+- [ ] Performance and coverage verdicts quoted from their reports, with their dates; the cases each
+      performance report measured listed in its `cases`
 - [ ] Sign-off, manual items, waivers and "does not apply" recorded with who and when
 - [ ] Every `[E2E]` and `[API]` case traced after reading its spec, or listed as not automated
       with the user's reason

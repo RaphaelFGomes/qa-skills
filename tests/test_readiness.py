@@ -2,6 +2,7 @@
 
 import copy
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -219,6 +220,24 @@ class CasesExecutedTest(Base):
         req["manual_results"][2] = {"title": "  verify the reservation flow works with a SCREEN reader. ", "status": "Pass"}
         self.assertEqual(self.status(req, "cases-executed"), "met")
 
+    def test_a_performance_report_is_the_result_of_the_cases_it_measured(self):
+        req = ready_requirement()
+        req["manual_results"] = [m for m in req["manual_results"] if m["case"] != 8]
+        self.assertEqual(self.status(req, "cases-executed"), "not_met")
+        req["perf"][0]["cases"] = [8]
+        model, _, _ = self.build(evidence(req))
+        item = self.item(model, "cases-executed")
+        self.assertEqual(item["status"], "met")
+        self.assertIn(("perf-k6: docs/qa/reports/perf-k6-2026-12-15.html", "result of #8"),
+                      [(e["label"], e["detail"]) for e in item["evidence"]])
+        req_model = model["requirements"][0]
+        self.assertEqual([p["verdict"] for p in req_model["cases"][7]["perf"]], ["pass"])
+        self.assertEqual(req_model["case_counts"]["measured"], 1)
+        req["perf"][0]["verdict"] = "fail"  # still executed: the failure counts against perf-checked
+        model, _, _ = self.build(evidence(req))
+        self.assertEqual(self.item(model, "cases-executed")["status"], "met")
+        self.assertEqual(self.item(model, "perf-checked")["status"], "not_met")
+
     def test_no_evidence_without_any_result(self):
         req = ready_requirement()
         for key in ("manual_results", "results", "trace"):
@@ -368,6 +387,35 @@ class DefectsTest(Base):
         _, warnings, _ = self.build(evidence(req))
         self.assertTrue(any("#99" in w for w in warnings))
 
+    def test_an_unfiled_bug_counts_as_open_until_its_fix_is_retested(self):
+        req = ready_requirement()
+        bug = {"id": "docs/qa/bugs/queue-skips-bug.md", "title": "Queue skips a member", "state": "unfiled",
+               "severity": "Major"}
+        req["defects"]["items"].append(bug)
+        model, _, _ = self.build(evidence(req))
+        item = self.item(model, "defects-closed")
+        self.assertEqual(item["status"], "not_met")
+        self.assertIn("not filed in the tracker, at a blocking severity", item["reason"])
+        bug["retested"] = True
+        model, _, _ = self.build(evidence(req))
+        item = self.item(model, "defects-closed")
+        self.assertEqual(item["status"], "met")
+        self.assertIn("not filed in the tracker, its fix re-tested: docs/qa/bugs/queue-skips-bug.md (Major)", item["details"])
+        bug.update(severity="Minor", retested=False)
+        model, _, _ = self.build(evidence(req))
+        item = self.item(model, "defects-closed")
+        self.assertEqual(item["status"], "met")
+        self.assertIn("not filed in the tracker, not blocking: docs/qa/bugs/queue-skips-bug.md (Minor)", item["details"])
+        del bug["severity"]
+        model, _, review = self.build(evidence(req))
+        self.assertEqual(self.item(model, "defects-closed")["status"], "no_evidence")
+        self.assertTrue(any("queue-skips-bug.md has no known severity" in r for r in review))
+
+    def test_a_defect_is_open_closed_or_unfiled(self):
+        req = ready_requirement()
+        req["defects"]["items"][0]["state"] = "resolved"
+        self.assertTrue(any("open, closed or unfiled" in e for e in self.errors_of(evidence(req))))
+
 
 class PerfAndCoverageTest(Base):
     def test_perf_verdicts(self):
@@ -385,6 +433,17 @@ class PerfAndCoverageTest(Base):
         req = ready_requirement()
         del req["perf"]
         self.assertEqual(self.status(req, "perf-checked"), "no_evidence")
+
+    def test_perf_cases_must_be_case_numbers_of_the_mindmap(self):
+        for bad in ([99], "8", [], [True]):
+            req = ready_requirement()
+            req["perf"][0]["cases"] = bad
+            self.assertTrue(any("perf[0]: case" in e for e in self.errors_of(evidence(req))), bad)
+        req = ready_requirement()
+        for key in ("mindmap", "trace", "manual_results"):
+            del req[key]
+        req["perf"][0]["cases"] = [8]
+        self.assertTrue(any("cases need the mindmap" in e for e in self.errors_of(evidence(req))))
 
     def test_perf_not_applicable_without_a_performance_item(self):
         self.ws.write("legacy.txt", read("legacy-mindmap.txt"))
@@ -550,6 +609,14 @@ class StaleTest(Base):
         self.assertFalse(self.item(model, "signoff")["evidence"][0]["stale"])
         self.assertEqual(model["requirements"][0]["stale"], [])
 
+    def test_a_report_cited_by_two_items_is_listed_once(self):
+        req = ready_requirement()
+        req["perf"][0].update(date="2026-11-20", cases=[8])
+        model, _, review = self.build(evidence(req))
+        self.assertTrue(self.item(model, "cases-executed")["evidence"][-1]["stale"])
+        self.assertEqual(len([s for s in model["requirements"][0]["stale"] if "perf-k6" in s]), 1)
+        self.assertEqual(len([r for r in review if "perf-k6" in r]), 1)
+
 
 class TraceTest(Base):
     def rows(self, req):
@@ -603,6 +670,20 @@ class TraceTest(Base):
             req = ready_requirement()
             req["trace"] = [bad]
             self.assertTrue(self.errors_of(evidence(req)), bad)
+
+    def test_medium_and_low_confidence_go_to_review_with_the_basis(self):
+        req = ready_requirement()
+        req["trace"][3].update(confidence="medium", basis="asserts the notification, not who receives it")
+        model, _, review = self.build(evidence(req))
+        self.assertEqual([r for r in review if "confidence" in r],
+                         ["requirement LIB-12: case #4 is mapped to its tests with medium confidence: "
+                          "asserts the notification, not who receives it"])
+        self.assertEqual(model["requirements"][0]["cases"][3]["basis"], ["asserts the notification, not who receives it"])
+        req["trace"].append({"case": 4, "tests": [API_QUEUE], "basis": "shares the queue set-up", "confidence": "low"})
+        _, _, review = self.build(evidence(req))
+        self.assertEqual([r for r in review if "confidence" in r],  # one line per case, at its lowest confidence
+                         ["requirement LIB-12: case #4 is mapped to its tests with low confidence: "
+                          "asserts the notification, not who receives it; shares the queue set-up"])
 
 
 class SuggestTest(unittest.TestCase):
@@ -670,6 +751,29 @@ class RenderTest(Base):
         self.assertIn("## Requirements", text)
         self.assertIn("## LIB-12 — Reserve a book that is on loan", text)
         self.assertIn("## LIB-13 — Cancel a reservation", text)
+
+    def test_markdown_matrix_says_how_each_trace_was_confirmed(self):
+        model, _, _ = self.build(evidence(ready_requirement()))
+        text = rd.render_md(model)
+        self.assertIn(E2E_RESERVE + " — mapping confidence high; basis: title match confirmed by reading the spec", text)
+        self.assertNotIn("Performance |", text)  # no case is measured by a performance report
+
+    def test_markdown_shows_performance_results_and_unfiled_bugs(self):
+        req = ready_requirement()
+        req["perf"][0]["cases"] = [8]
+        req["defects"]["items"].append({"id": "docs/qa/bugs/label-bug.md", "title": "Label", "state": "unfiled",
+                                        "severity": "Minor"})
+        model, _, _ = self.build(evidence(req))
+        text = rd.render_md(model)
+        self.assertIn("1 measured by a performance report.", text)
+        self.assertIn("| Pass (perf-k6, 2026-12-15) |", text)
+        self.assertIn("| docs/qa/bugs/label-bug.md | Label | Not filed | Minor | No | Not recorded |", text)
+        lines = text.splitlines()
+        start = lines.index("| Case | Tag | Title | Automated tests | Latest automated | Latest CI | Manual result | "
+                            "Performance | Bugs |")
+        table = lines[start:lines.index("", start)]
+        self.assertEqual(len(table), 11)  # header, separator and the 9 cases
+        self.assertEqual({len(re.findall(r"(?<!\\)\|", line)) for line in table}, {10})
 
 
 class ReportHygieneTest(Base):

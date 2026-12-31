@@ -59,9 +59,10 @@ rule stays the same.
 
 **Cases in scope** are the mindmap cases whose tag is in `settings.include_tags` (default: every
 tag except `UNIT`, as `test_management.include`); an untagged case is always in scope. A case has a
-**recorded result** when its manual result is passed, failed, blocked or not applicable, or when
-the latest run that executed one of its traced tests (CI or local) passed, failed or passed on
-retry. Not run, untested and skipped are not results.
+**recorded result** when its manual result is passed, failed, blocked or not applicable, when the
+latest run that executed one of its traced tests (CI or local) passed, failed or passed on retry,
+or when a performance report lists it in `cases` (its verdict is the result). Not run, untested
+and skipped are not results.
 
 ### `cases-executed`
 
@@ -73,7 +74,7 @@ retry. Not run, untested and skipped are not results.
 | Met | Every case in scope has a recorded result |
 
 A failed result is a recorded result: this item is about execution. Failures count against
-`specs-green` and `defects-closed`.
+`specs-green` and `defects-closed`, and a performance report's `fail` against `perf-checked`.
 
 ### `automation-traced`
 
@@ -110,13 +111,17 @@ severity recorded for each bug.
 | Status | When |
 |---|---|
 | No evidence | No `defects` in the evidence (the tracker was not queried) |
-| Not met | An open bug at a blocking severity; a closed bug at a blocking or unknown severity recorded as not re-tested (`retested: false`); or a case whose manual result, or latest automated outcome, failed with no bug linked to it |
-| No evidence | Nothing above, but an open bug has no known severity, or a closed bug at a blocking or unknown severity has no re-test record |
+| Not met | An open bug at a blocking severity; a closed bug at a blocking or unknown severity recorded as not re-tested (`retested: false`); an unfiled bug at a blocking severity without `retested: true`; or a case whose manual result, or latest automated outcome, failed with no bug linked to it |
+| No evidence | Nothing above, but an open or unfiled bug has no known severity, or a closed bug at a blocking or unknown severity has no re-test record |
 | Met | Otherwise: no open blocking bug, every closed blocking bug re-tested, every failure linked to a bug. An empty defect list is met when no case failed |
 
 Open bugs below the blocking severities are listed in the details, not counted against the item.
 A bug linked from a case but absent from the defect list raises a warning: the query probably
 missed it.
+
+An **unfiled** bug was saved by bug-report but never filed, so nothing in the tracker says it was
+closed. It counts as an open bug until something records a re-test of its fix (`retested: true`).
+The reason or the details name every unfiled bug as not filed in the tracker.
 
 ### `perf-checked`
 
@@ -141,7 +146,8 @@ Map each report's own verdict, as it is written, to `pass`, `warn` or `fail`:
 | perf-ui | Every budgeted metric good (within budget) | The worst metric needs improvement | A metric is poor | No budgeted metric could be measured |
 | Another tool | Within every SLO or budget it states | Within, with a stated warning | Over an SLO or budget | No SLO or budget stated |
 
-Quote the report's headline in `headline`, and give its date.
+Quote the report's headline in `headline`, and give its date. List the cases the report measured in
+`cases`: its verdict becomes their recorded result for `cases-executed`.
 
 ### `coverage-threshold`
 

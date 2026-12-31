@@ -104,6 +104,8 @@ RECORDED_AUTO = {"passed", "failed", "flaky"}
 OUTCOMES = ("passed", "failed", "flaky", "skipped")
 WORST = {"failed": 3, "flaky": 2, "skipped": 1, "passed": 0}
 CONFIDENCE = ("high", "medium", "low")
+# A bug's state: open or closed in the tracker, or unfiled (bug-report saved it, nobody filed it).
+DEFECT_STATES = ("open", "closed", "unfiled")
 
 STOP_WORDS = {
     "a", "an", "the", "to", "of", "in", "on", "at", "by", "for", "from", "with", "and", "or", "is",
@@ -570,8 +572,6 @@ def normalize_trace(raw, case_numbers, where, errors, warnings, review):
             warnings.append(f"{at}: case #{n} has no confidence; set high, medium or low")
         if tests and not is_text(e.get("basis")):
             warnings.append(f"{at}: case #{n} has no basis; say how the match was confirmed")
-        if conf == "low":
-            review.append(f"{where}: case #{n} is mapped to its tests with low confidence")
         if n in out:
             warnings.append(f"{at}: case #{n} is traced more than once; the entries were merged")
         entry = out.setdefault(n, {"tests": [], "not_automated": None, "basis": [], "confidence": None, "bug": None})
@@ -588,9 +588,13 @@ def normalize_trace(raw, case_numbers, where, errors, warnings, review):
                 entry["confidence"] = conf
         if is_text(e.get("bug")):
             entry["bug"] = e["bug"].strip()
-    for n, entry in out.items():
+    for n, entry in sorted(out.items()):
         if entry["tests"] and entry["not_automated"]:
             errors.append(f"{where}: case #{n} has both tests and a not_automated reason")
+        # One line per case, after merging: a merged case keeps its lowest confidence.
+        if entry["tests"] and entry["confidence"] in ("medium", "low"):
+            review.append(f"{where}: case #{n} is mapped to its tests with {entry['confidence']} confidence"
+                          + (f": {'; '.join(entry['basis'])}" if entry["basis"] else ""))
     return out
 
 
@@ -661,8 +665,8 @@ def normalize_defects(raw, where, errors, warnings):
             errors.append(f"{at} needs an id")
             continue
         state = str(b.get("state", "")).strip().lower()
-        if state not in ("open", "closed"):
-            errors.append(f"{at}: state must be open or closed, not {b.get('state')!r}")
+        if state not in DEFECT_STATES:
+            errors.append(f"{at}: state must be open, closed or unfiled, not {b.get('state')!r}")
             continue
         retested = b.get("retested")
         if retested is not None and not isinstance(retested, bool):
@@ -675,7 +679,9 @@ def normalize_defects(raw, where, errors, warnings):
     return {"query": raw.get("query"), "source": raw.get("source"), "date": raw.get("date"), "items": items}
 
 
-def normalize_verdicts(raw, where, kind, allowed, errors, warnings):
+def normalize_verdicts(raw, where, kind, allowed, errors, warnings, case_numbers=None):
+    """Perf or coverage entries. A perf entry may list the cases it measured: case_numbers holds the
+    mindmap's case numbers, None when there is no mindmap."""
     entries = raw if isinstance(raw, list) else [raw]
     out = []
     for i, p in enumerate(entries):
@@ -690,12 +696,27 @@ def normalize_verdicts(raw, where, kind, allowed, errors, warnings):
         if not is_text(p.get("report")):
             errors.append(f"{at}: needs the report it was read from")
             continue
+        cases = p.get("cases") if kind == "perf" else None
+        if cases is not None:
+            if not isinstance(cases, list) or not cases or \
+                    not all(isinstance(n, int) and not isinstance(n, bool) for n in cases):
+                errors.append(f"{at}: cases must be a list of the case numbers the report measured")
+                continue
+            if case_numbers is None:
+                errors.append(f"{at}: cases need the mindmap, which gives the case numbers")
+                continue
+            bad = [n for n in cases if n not in case_numbers]
+            if bad:
+                errors.append(f"{at}: case {bad[0]!r} is not a case number of the mindmap")
+                continue
         if not is_text(p.get("date")):
             warnings.append(f"{at}: no date; its age cannot be checked")
         if kind == "perf" and not is_text(p.get("headline")):
             warnings.append(f"{at}: no headline; quote the report's own headline")
         item = dict(p)
         item["verdict"] = verdict
+        if kind == "perf":
+            item["cases"] = sorted(set(cases or []))
         out.append(item)
     return out
 
@@ -754,7 +775,8 @@ class Requirement:
             errors.append(f"{where}: manual_results need the mindmap, which gives the cases")
         self.manual = normalize_manual(raw.get("manual_results"), self.cases, where, errors, warnings, review) if self.mindmap else None
         self.defects = normalize_defects(raw.get("defects"), where, errors, warnings)
-        self.perf = normalize_verdicts(raw["perf"], where, "perf", ("pass", "warn", "fail"), errors, warnings) \
+        self.perf = normalize_verdicts(raw["perf"], where, "perf", ("pass", "warn", "fail"), errors, warnings,
+                                       numbers if self.mindmap else None) \
             if raw.get("perf") is not None else None
         cov = []
         if isinstance(raw.get("coverage"), list):
@@ -794,20 +816,25 @@ class Requirement:
                 if is_text(b) and b.strip() not in bugs:
                     bugs.append(b.strip())
             automated = worst([t["latest"] for t in tests])
+            # A performance report that lists the case: its verdict is the case's result.
+            perf = [{"tool": p.get("tool"), "report": p["report"], "date": p.get("date"), "verdict": p["verdict"]}
+                    for p in (self.perf or []) if case["case"] in p["cases"]]
             rows.append({
                 **case,
                 "in_scope": case["tag"] in include or case["tag"] == "",
                 "tests": tests,
                 "not_automated": tr["not_automated"] if tr else None,
                 "confidence": tr["confidence"] if tr else None,
+                "basis": tr["basis"] if tr and tr["tests"] else [],
                 "automated": automated,
                 "ci": worst([t["ci"] for t in tests]),
                 "manual": m["status"] if m else None,
                 "manual_raw": m["raw"] if m else None,
                 "manual_date": m["date"] if m else None,
                 "manual_source": m["source"] if m else None,
+                "perf": perf,
                 "bugs": bugs,
-                "recorded": bool((m and m["status"] in RECORDED_MANUAL) or automated in RECORDED_AUTO),
+                "recorded": bool((m and m["status"] in RECORDED_MANUAL) or automated in RECORDED_AUTO or perf),
             })
         if unknown and self.runs is not None:
             if not found_any:
@@ -842,6 +869,11 @@ class Requirement:
         return [ev("Manual results", (", ".join(sources) or "source not recorded") +
                    f" ({plural(len(self.manual), 'case')})", days[0].isoformat() if days else None)]
 
+    def perf_case_evidence(self):
+        """Evidence lines for the performance reports that give cases their result."""
+        return [ev(f"{p.get('tool') or 'performance report'}: {p['report']}", f"result of {case_list(p['cases'])}",
+                   p.get("date")) for p in self.perf or [] if p["cases"]]
+
     # -- built-in checks --
     def check(self, check_id, item_id):
         return getattr(self, "check_" + check_id.replace("-", "_"))(item_id)
@@ -852,9 +884,9 @@ class Requirement:
         scope = [r for r in self.rows if r["in_scope"]]
         if not scope:
             return result("not_applicable", "the mindmap has no test case in scope")
-        evidence = self.manual_evidence() + self.runs_evidence("latest_run")
-        if not self.manual and not any(r["automated"] for r in self.rows):
-            return result("no_evidence", "no manual or automated results were found", evidence=evidence)
+        evidence = self.manual_evidence() + self.runs_evidence("latest_run") + self.perf_case_evidence()
+        if not self.manual and not any(r["automated"] or r["perf"] for r in self.rows):
+            return result("no_evidence", "no manual, automated or performance results were found", evidence=evidence)
         missing = [r["case"] for r in scope if not r["recorded"]]
         if missing:
             return result("not_met", f"{len(scope) - len(missing)} of {plural(len(scope), 'case')} in scope have "
@@ -932,7 +964,20 @@ class Requirement:
         problems, unknowns, notes = [], [], []
         for b in d["items"]:
             label = f"{b['id']} ({b['severity'] or 'severity unknown'})"
-            if b["state"] == "open":
+            if b["state"] == "unfiled":
+                # Not in the tracker, so nothing there says it was closed: only a recorded re-test of
+                # its fix counts it as fixed. Until then it counts like an open bug.
+                if b["retested"] is True:
+                    notes.append(f"not filed in the tracker, its fix re-tested: {label}")
+                elif is_blocking(b):
+                    problems.append(f"not filed in the tracker, at a blocking severity, with no re-tested fix "
+                                    f"on record: {label}")
+                elif b["severity"] is None:
+                    unknowns.append(f"not filed in the tracker, with no known severity: {b['id']}")
+                    self.review.append(f"{self.where}: bug {b['id']} has no known severity")
+                else:
+                    notes.append(f"not filed in the tracker, not blocking: {label}")
+            elif b["state"] == "open":
                 if is_blocking(b):
                     problems.append(f"open at a blocking severity: {label}")
                 elif b["severity"] is None:
@@ -1106,8 +1151,10 @@ def evaluate(req, dod, applicability, waivers, settings, ref_day):
             age = (ref_day - day).days if day else None
             e["age_days"] = age
             e["stale"] = bool(e.pop("can_stale") and age is not None and age > settings["max_evidence_age_days"])
-            if e["stale"]:
-                stale.append(f"{e['label']} ({e['date']}, {age} days old)")
+            # Several items can cite the same report or run: list it once.
+            line = f"{e['label']} ({e['date']}, {age} days old)"
+            if e["stale"] and line not in stale:
+                stale.append(line)
         status, underlying = res["status"], None
         waiver = waivers.get(item["id"])
         if waiver:
@@ -1167,6 +1214,7 @@ def requirement_model(raw, req, items, stale, waivers, where):
         "trace_targets": sum(1 for r in req.rows if r["tag"] in TRACE_TAGS),
         "automated": sum(1 for r in req.rows if r["tests"]),
         "not_automated": sum(1 for r in req.rows if r["not_automated"]),
+        "measured": sum(1 for r in req.rows if r["perf"]),
     }
     defects = None
     if req.defects is not None:
@@ -1326,6 +1374,8 @@ def md(text):
 OUTCOME_LABEL = {"passed": "Passed", "failed": "Failed", "flaky": "Flaky (passed on retry)", "skipped": "Skipped"}
 MANUAL_LABEL = {"passed": "Passed", "failed": "Failed", "blocked": "Blocked", "not_run": "Not run",
                 "not_applicable": "Not applicable"}
+REPORT_LABEL = {"pass": "Pass", "warn": "Warn", "fail": "Fail"}
+DEFECT_STATE_LABEL = {"open": "Open", "closed": "Closed", "unfiled": "Not filed"}
 
 
 def evidence_text(item):
@@ -1374,19 +1424,29 @@ def render_requirement_md(m, out, level):
         out.append(f"{h} Traceability")
         out.append("")
         out.append(f"{c['in_scope']} cases in scope, {c['recorded']} with a recorded result; "
-                   f"{c['automated']} automated, {c['not_automated']} listed as not automated.")
+                   f"{c['automated']} automated, {c['not_automated']} listed as not automated"
+                   + (f", {c['measured']} measured by a performance report" if c["measured"] else "") + ".")
         out.append("")
-        out.append("| Case | Tag | Title | Automated tests | Latest automated | Latest CI | Manual result | Bugs |")
-        out.append("|---|---|---|---|---|---|---|---|")
+        has_perf = c["measured"] > 0
+        out.append("| Case | Tag | Title | Automated tests | Latest automated | Latest CI | Manual result | "
+                   + ("Performance | " if has_perf else "") + "Bugs |")
+        out.append("|---|---|---|---|---|---|---|" + ("---|" if has_perf else "") + "---|")
         for r in m["cases"]:
             tests = "; ".join(t["id"] + ("" if t["found"] or not m["inputs"]["results"] else " (not in results)")
                               for t in r["tests"])
+            how = ([f"mapping confidence {r['confidence']}"] if r["confidence"] else []) + \
+                  ([f"basis: {'; '.join(r['basis'])}"] if r["basis"] else [])
+            if tests and how:
+                tests += " — " + "; ".join(how)
             if r["not_automated"]:
                 tests = f"Not automated: {r['not_automated']}"
             title = r["title"] + ("" if r["in_scope"] else " (out of scope)")
+            perf = "; ".join(f"{REPORT_LABEL[p['verdict']]} ({p['tool'] or p['report']}"
+                             + (f", {p['date']}" if p["date"] else "") + ")" for p in r["perf"])
             out.append(f"| #{r['case']} | {md(r['tag'] or '—')} | {md(title)} | {md(tests or '—')} | "
                        f"{OUTCOME_LABEL.get(r['automated'], '—')} | {OUTCOME_LABEL.get(r['ci'], '—')} | "
-                       f"{MANUAL_LABEL.get(r['manual'], '—')} | {md(', '.join(r['bugs']) or '—')} |")
+                       f"{MANUAL_LABEL.get(r['manual'], '—')} | " + (f"{md(perf or '—')} | " if has_perf else "")
+                       + f"{md(', '.join(r['bugs']) or '—')} |")
         out.append("")
     if m["defects"] is not None:
         out.append(f"{h} Defects")
@@ -1401,7 +1461,7 @@ def render_requirement_md(m, out, level):
             for b in d["items"]:
                 ident = f"[{md(b['id'])}]({b['url']})" if b["url"] else md(b["id"])
                 retest = {True: "Yes", False: "No"}.get(b["retested"], "Not recorded")
-                out.append(f"| {ident} | {md(b['title'])} | {b['state'].capitalize()} | {md(b['severity'] or 'Unknown')} | "
+                out.append(f"| {ident} | {md(b['title'])} | {DEFECT_STATE_LABEL[b['state']]} | {md(b['severity'] or 'Unknown')} | "
                            f"{'Yes' if b['blocking'] else 'No'} | {retest} |")
         else:
             out.append("The query found no bug.")

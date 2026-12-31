@@ -72,7 +72,7 @@ paths:
 test_results:
   paths: [test-results/results.json, "**/junit*.xml"]
   ci_workflow: e2e.yml            # GitHub Actions workflow that uploads the results
-  ci_artifact: test-results       # the artifact's name
+  ci_artifact: test-results       # a name, a glob ("test-results-*") or a list of them
 triage:
   history: 10                     # past CI runs to read for flakiness
 ```

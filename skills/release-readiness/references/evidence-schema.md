@@ -51,7 +51,8 @@ contract. Paths inside it are relative to `--root` (the repo root).
       },
       "perf": [
         { "tool": "perf-k6", "report": "docs/qa/reports/perf-k6-2026-12-15.html", "date": "2026-12-15",
-          "verdict": "pass", "headline": "Holds 50 members within the SLOs: p95 310 ms, no errors" }
+          "verdict": "pass", "headline": "Holds 50 members within the SLOs: p95 310 ms, no errors",
+          "cases": [8] }
       ],
       "coverage": { "report": "docs/qa/reports/coverage-report-2026-12-14.html", "date": "2026-12-14",
                     "verdict": "pass", "detail": "Lines 86% on the changed files (threshold 80%)" },
@@ -119,8 +120,8 @@ evidence**. `trace` and `manual_results` need the mindmap, which gives the case 
 | `case` | The case number printed by `readiness.py cases` |
 | `tests` | Test ids as `runs.json` writes them. Without the ` [project]` suffix, an id matches the test in every project |
 | `not_automated` | Instead of `tests`: why the case is not automated, in the team's words |
-| `basis` | How the match was confirmed (a warning when missing) |
-| `confidence` | `high`, `medium` or `low` (a warning when missing; `low` goes to "Needs your review") |
+| `basis` | How the match was confirmed, shown in the traceability matrix (a warning when missing) |
+| `confidence` | `high`, `medium` or `low` (a warning when missing). `medium` and `low` go to "Needs your review", with the basis |
 | `bug` | Optional: the bug that a failure of these tests is linked to |
 
 Two entries for one case are merged, with a warning. A case with both `tests` and
@@ -147,16 +148,18 @@ not run means "no recorded result".
 | `query` | The exact query that was run (a warning when missing) |
 | `source` | The tool: `gh CLI`, `Jira MCP`, `the user` |
 | `date` | When the query was run (a warning when missing) |
-| `items` | The bugs found; an empty list when the query found none |
+| `items` | The bugs found; an empty list when the query found none. A bug bug-report saved but nobody filed goes here too, with `state: unfiled` |
 
 Each item: `id` (required), `title`, `url` (kept only when it starts with `http://` or
-`https://`), `state` (`open` or `closed`, any case), `severity` (as the tracker writes it; leave it
+`https://`), `state` (`open` or `closed`, any case; `unfiled` for a bug that is not in the tracker,
+with its file's path as `id`), `severity` (as the tracker or the bug's file writes it; leave it
 out when nothing says), `retested` (`true` or `false` only when something records it; otherwise
 leave it out).
 
 **`perf` entries**: `report` (required: the report it was read from), `verdict` (`pass`, `warn` or
 `fail`, mapped from the report as [dod-checks.md](dod-checks.md#perf-checked) explains), `tool`,
-`date` and `headline` (the report's own sentence).
+`date`, `headline` (the report's own sentence) and `cases` (optional: the numbers of the cases the
+report measured; its verdict is their recorded result).
 
 **`coverage`**: one object with `report` (required), `verdict` (`pass` or `fail`), `date` and
 `detail` (the report's own sentence: metric, value, threshold).
@@ -173,8 +176,8 @@ The script stops with exit 1 on an error, and lists warnings without stopping.
 | A results file that is not `test-results/1` | A manual status the script does not know (counted as not run) |
 | `trace` or `manual_results` without a mindmap; a case number that is not in the mindmap; a trace with neither tests nor a reason, or with both | A bug linked from a case but missing from the defect list |
 | No traced test id at all matches the results | A defect list without `query` or `date` |
-| `defects` without an `items` list; a defect without `id`, with a `state` other than open or closed, or a non-boolean `retested` | A perf or coverage entry without `date`; a perf entry without `headline` |
-| A perf or coverage `verdict` outside its values, or without `report`; `coverage` given as a list | A waiver on an item that is already met or not applicable (not applied) |
+| `defects` without an `items` list; a defect without `id`, with a `state` other than open, closed or unfiled, or a non-boolean `retested` | A perf or coverage entry without `date`; a perf entry without `headline` |
+| A perf or coverage `verdict` outside its values, or without `report`; `coverage` given as a list; perf `cases` that are not case numbers of the mindmap, or given without a mindmap | A waiver on an item that is already met or not applicable (not applied) |
 | A `dod` entry that is unknown, duplicated, or a manual item without text | `manual_items` naming an item that is not a manual item of the checklist |
 | `applicability` or `waivers` naming an item that is not in the checklist; `manual_items`, `applicability` or `waivers` missing a required field | |
 

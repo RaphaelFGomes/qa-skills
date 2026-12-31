@@ -87,7 +87,7 @@ pyramid:                          # test-pyramid
 test_results:                     # test-failure-triage, release-readiness
   paths: [test-results/results.json, "**/junit*.xml"]   # result files or folders (globs)
   ci_workflow: e2e.yml            # GitHub Actions workflow whose runs hold the results
-  ci_artifact: test-results       # the artifact that holds the result files
+  ci_artifact: test-results       # the artifacts holding the result files: a name, a glob or a list
 
 triage:                           # test-failure-triage
   history: 10                     # past CI runs to read when checking flakiness (1-50)
@@ -223,7 +223,7 @@ skill would otherwise ask for or could get wrong.
 | `base_url` literals in framework configs | Offer them as `environments[].url` | Loopback URLs as a shared environment's URL |
 | `tracker_hint` | `tracker.name`, `tracker.project`; `tracker.how` from what is installed or connected | — |
 | `test_results.files` | `test_results.paths`: the custom locations (an `outputFile`, a `mochaFile`, a `--junitxml` path), or every location when several runners write results | A build tool's default folder (`target/surefire-reports/`, `build/test-results/`) when it is the only one: the skills find it |
-| `test_results.ci_artifacts`: one entry with `holds_results: true` | `test_results.ci_workflow` (the file name) and `test_results.ci_artifact` (the artifact name) | Several such entries: list them in the report and let the skills ask at run time. A name built with `${{ }}` (one artifact per shard, shown as `pattern`): the skills match the shards at run time |
+| `test_results.ci_artifacts`: entries with `holds_results: true`, all in one workflow | `test_results.ci_workflow` (the file name) and `test_results.ci_artifact`: the artifact name, or a list of the names. A name built with `${{ }}` (one artifact per shard): its `pattern`, a glob the skills match at run time | Entries in several workflows: list them in the report and let the skills ask at run time |
 | `docs_dirs` containing requirements | `paths.requirements` | `paths.artifacts` and `paths.reports` when the defaults `docs/qa` and `docs/qa/reports` are fine |
 | `env_files` | Nothing. Mention them in the report as the place secrets belong, if git-ignored | Their contents, always |
 | Browser MCP tools in the session | `perf_ui.adapter` and `a11y.adapter`, only if several are available and the user picks one | — |

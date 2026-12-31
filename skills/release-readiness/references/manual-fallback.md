@@ -30,7 +30,8 @@ Go through the checklist in order and apply each rule exactly as
 naming the cases, tests or bugs involved, and the evidence with its date. Then:
 
 1. Mark evidence dated more than `max_evidence_age_days` before today as stale (never the
-   mindmap, the traceability or the sign-off). Staleness does not change a status.
+   mindmap, the traceability or the sign-off). Staleness does not change a status. List each
+   stale report or run once, even when several items cite it.
 2. Apply waivers: a not-met or no-evidence item becomes Waived, keeping its underlying status. A
    waiver on a met or not-applicable item is ignored, with a note.
 3. Verdict: **Not ready** if any item is not met; else **Incomplete evidence** if any has no
@@ -81,6 +82,10 @@ Query: <query> (<source>, <date>).
 
 - Computed by hand: Python 3 was not available. <review items and warnings>
 ```
+
+In Automated tests, follow the test ids with the trace's mapping confidence and its basis. When a
+performance report lists cases, add a Performance column before Bugs: the report's verdict and
+date for each case it measured. A bug that was never filed has the State `Not filed`.
 
 For a release, put a `## Requirements` table first (requirement, verdict, met, not met, no
 evidence, waived, first blocker), then one `## <ID> — <title>: <verdict>` section per requirement

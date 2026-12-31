@@ -59,6 +59,7 @@ td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: t
 .ev { margin: 0 0 4px; }
 .ev:last-child { margin-bottom: 0; }
 .small { color: var(--ink2); font-size: 12px; }
+.nowrap { white-space: nowrap; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; word-break: break-word; }
 ul.tight { margin: 4px 0 0; padding-left: 18px; }
 ul.tight li { margin: 2px 0; }
@@ -278,21 +279,25 @@ function outcomePill(o) { return o ? pill(OUTCOME[o]) : h('span', { class: 'mute
 function matrix(r) {
   if (!r.cases.length) return card('Traceability matrix', h('p', { class: 'muted' }, r.inputs.mindmap ? 'The mindmap has no test case.' : 'No mindmap was given, so the test cases are unknown.'));
   const c = r.case_counts;
-  const caption = h('p', { class: 'caption' }, `${c.in_scope} of ${c.total} cases in scope (${DATA.settings.include_tags.join(', ')}), ${c.recorded} with a recorded result. ${c.automated} automated, ${c.not_automated} listed as not automated.`);
+  const caption = h('p', { class: 'caption' }, `${c.in_scope} of ${c.total} cases in scope (${DATA.settings.include_tags.join(', ')}), ${c.recorded} with a recorded result. ${c.automated} automated, ${c.not_automated} listed as not automated${c.measured ? `, ${c.measured} measured by a performance report` : ''}.`);
+  const hasPerf = c.measured > 0;
   const rows = r.cases.map(x => [
     '#' + x.case,
     x.tag ? h('span', { class: 'tag' }, x.tag) : h('span', { class: 'muted' }, 'untagged'),
     h('div', {}, x.title, h('div', { class: 'small' }, [x.group, x.area].filter(Boolean).join(' › ')), x.in_scope ? null : h('div', { class: 'small' }, 'Out of scope')),
     x.not_automated ? h('div', { class: 'small' }, 'Not automated: ' + x.not_automated)
       : x.tests.length ? h('div', {}, ...x.tests.map(t => h('div', { class: 'mono' }, t.id, (!t.found && r.inputs.results) ? h('span', { class: 'stale' }, 'not in results') : null)),
-          x.confidence ? h('div', { class: 'small' }, 'Mapping confidence: ' + x.confidence) : null)
+          x.confidence ? h('div', { class: 'small' }, 'Mapping confidence: ' + x.confidence) : null,
+          x.basis.length ? h('div', { class: 'small' }, 'Basis: ' + x.basis.join('; ')) : null)
       : h('span', { class: 'muted' }, '—'),
     outcomePill(x.automated), outcomePill(x.ci),
     x.manual ? h('div', {}, pill(MANUAL[x.manual], MANUAL[x.manual].label), x.manual_raw && x.manual_raw.toLowerCase() !== MANUAL[x.manual].label.toLowerCase() ? h('div', { class: 'small' }, 'as recorded: ' + x.manual_raw) : null) : h('span', { class: 'muted' }, '—'),
+    ...(hasPerf ? [x.perf.length ? h('div', {}, ...x.perf.map(p => h('div', { class: 'ev' }, pill(REPORT_VERDICT[p.verdict]), h('div', { class: 'small nowrap' }, [p.tool || p.report, p.date].filter(Boolean).join(', '))))) : h('span', { class: 'muted' }, '—')] : []),
     x.bugs.length ? x.bugs.join(', ') : '—'
   ]);
+  const headers = ['Case', 'Tag', 'Title', 'Automated tests', 'Latest automated', 'Latest CI', 'Manual result', ...(hasPerf ? ['Performance'] : []), 'Bugs'];
   return card('Traceability matrix', caption,
-    table(['Case', 'Tag', 'Title', 'Automated tests', 'Latest automated', 'Latest CI', 'Manual result', 'Bugs'], rows, i => r.cases[i].in_scope ? '' : 'out-of-scope'));
+    table(headers, rows, i => r.cases[i].in_scope ? '' : 'out-of-scope'));
 }
 function defects(r) {
   const d = r.defects;
@@ -300,7 +305,8 @@ function defects(r) {
   const caption = h('p', { class: 'caption' }, 'Query: ', h('span', { class: 'mono' }, d.query || 'not recorded'), ' · ' + (d.source || 'source not recorded') + (d.date ? ' · ' + d.date : ''));
   if (!d.items.length) return card('Defects', caption, h('p', {}, 'The query found no bug.'));
   return card('Defects', caption, table(['Bug', 'Title', 'State', 'Severity', 'Re-tested'], d.items.map(b => [
-    h('td', {}, link(b.id, b.url)), b.title || '—', b.state === 'open' ? 'Open' : 'Closed',
+    h('td', {}, b.url ? link(b.id, b.url) : b.state === 'unfiled' ? h('span', { class: 'mono' }, b.id) : b.id), b.title || '—',
+    h('td', { class: 'nowrap' }, { open: 'Open', closed: 'Closed', unfiled: 'Not filed' }[b.state]),
     h('td', {}, b.severity || 'Unknown', b.blocking ? h('span', { class: 'blocking' }, 'blocking') : null),
     b.retested === true ? 'Yes' : b.retested === false ? 'No' : 'Not recorded'
   ])));

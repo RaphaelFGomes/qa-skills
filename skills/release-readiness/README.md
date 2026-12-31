@@ -25,8 +25,9 @@ The HTML opens offline from an email attachment. It shows:
   a plain summary of what blocks it and what is missing;
 - a chart of the checklist statuses, with Download PNG and Download SVG;
 - the checklist: each item's status, the evidence behind it (with its date) and why;
-- the traceability matrix: every mindmap case, the automated tests that prove it, their latest
-  result locally and in CI, the manual result and the linked bugs;
+- the traceability matrix: every mindmap case, the automated tests that prove it and how that was
+  confirmed, their latest result locally and in CI, the manual result, the verdict of a
+  performance report that measured it, and the linked bugs;
 - the defects, the performance and coverage verdicts, and the open questions;
 - an appendix with the settings, what needs your review, and the warnings.
 
@@ -38,10 +39,10 @@ By default, the QA Definition of Done of the process plus two Definition of Read
 
 | Item | Met when |
 |---|---|
-| Every case has a recorded result | Each case in scope has a manual result or an automated result |
+| Every case has a recorded result | Each case in scope has a manual result, an automated result, or the verdict of a performance report that measured it |
 | `[E2E]` and `[API]` cases are automated | Each has traced tests, or a reason it is not automated |
 | The specs pass in CI | Every traced test passed in the latest CI run that has it |
-| Defects are reported, fixed and re-tested | No open blocking bug; every closed blocking bug re-tested; every failure has a bug |
+| Defects are reported, fixed and re-tested | No open blocking bug; every closed blocking bug re-tested; a blocking bug that was never filed has a re-tested fix; every failure has a bug |
 | Performance was checked | The performance reports pass, when the mindmap has a performance item |
 | Coverage did not drop below the threshold | The coverage report passes |
 | Open questions are answered | The mindmap has no open question left |
@@ -85,7 +86,7 @@ paths:
 test_results:
   paths: [test-results/results.json, "**/junit*.xml"]
   ci_workflow: e2e.yml
-  ci_artifact: test-results
+  ci_artifact: test-results       # a name, a glob ("test-results-*") or a list of them
 readiness:
   dod:
     - cases-executed

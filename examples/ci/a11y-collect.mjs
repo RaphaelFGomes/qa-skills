@@ -19,7 +19,9 @@ const base = process.argv[2] ?? 'http://127.0.0.1:3000';
 const out = process.argv[3] ?? 'a11y-raw.json';
 const VIEWPORT = { width: 1280, height: 800 };
 const REFLOW = { width: 320, height: 800 };
-const MAX_TAB_STOPS = 50;
+// Tab presses per page or state. The catalog's walk takes 52 (51 controls, then the end of the page),
+// more than the skill's default a11y.max_tab_stops of 50.
+const MAX_TAB_STOPS = 60;
 const collector = (name) => readFile(new URL(`../../skills/a11y-audit/assets/collectors/${name}.js`, import.meta.url), 'utf8');
 const [scanJs, reflowJs, focusJs] = await Promise.all(['a11y-scan', 'reflow-probe', 'focus-probe'].map(collector));
 const evaluate = (page, source) => page.evaluate(`(${source})()`);

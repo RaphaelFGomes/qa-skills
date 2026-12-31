@@ -1,11 +1,13 @@
 """Tests for the shared parse_results.py (test-failure-triage and release-readiness; stdlib only)."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "skills" / "test-failure-triage" / "scripts" / "parse_results.py"
@@ -28,6 +30,11 @@ class RepoTestCase(unittest.TestCase):
     """A fake checkout holding the files the fixtures name, so CI paths can be localized."""
 
     def setUp(self):
+        # The parser shortens paths under the home folder to "~". The fixtures hold CI paths under
+        # /home/runner, the home folder on GitHub's runners, so the tests set a home of their own.
+        home = mock.patch.dict(os.environ, {"HOME": "/nonexistent-home"})
+        home.start()
+        self.addCleanup(home.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.repo = Path(self.tmp.name) / "repo"
         for rel in CI_FILES:

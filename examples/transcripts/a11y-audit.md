@@ -5,9 +5,9 @@ project (`examples/demo-app/` is the project root, so paths below are relative t
 the skill ran in has no browser and no browser MCP server. So the browser part was handed to the
 examples workflow on GitHub Actions, where a script plays the adapter: it drives Chromium with
 Playwright, evaluates the skill's three collectors unchanged and presses real Tab keys
-([run 52872794549](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52872794549)). Steps 6
-and 7 ran here, on the raw results. One keyboard walk was left out because of a defect in this
-version of the skill: see [The state's keyboard walk](#the-states-keyboard-walk). The report, with
+([run 52964965139](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52964965139)). Steps 6
+and 7 ran here, on the raw results. An earlier run found a defect in the skill's keyboard walk,
+fixed before this one: see [The state's keyboard walk](#the-states-keyboard-walk). The report, with
 the audit next to it (same name, `.json`):
 
 - [docs/qa/reports/a11y-audit-2026-12-31.html](../demo-app/docs/qa/reports/a11y-audit-2026-12-31.html)
@@ -107,11 +107,11 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
 ## How the browser was driven
 
 - **Where**: GitHub Actions
-  [run 52872794549](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52872794549), job
-  `a11y-audit`, on `main` at commit `4b46c00`, `ubuntu-latest`. The job installed the project's dev
+  [run 52964965139](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52964965139), job
+  `a11y-audit`, on `main` at commit `b99004c`, `ubuntu-latest`. The job installed the project's dev
   dependencies (`@playwright/test` 1.66.0) and Playwright's Chromium, started the app with
   `node server.js` (test mode) at http://127.0.0.1:3000, then ran `examples/ci/a11y-collect.mjs` on
-  the same runner. The scanning step ran from 00:44:37 to 00:44:40 UTC on 2026-12-31, and every
+  the same runner. The scanning step ran from 12:31:09 to 12:31:13 UTC on 2026-12-31, and every
   job of the run passed.
 - **No MCP session**: the script plays the adapter. It drives Chromium 160.0.8195.19, headless,
   with Playwright 1.66.0, in a 1280x800 viewport.
@@ -122,8 +122,9 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
 - **Keyboard walk**: a fresh page for each target, reached again the same way (the state's step
   done again), with nothing else clicked. The focus probe was installed, then each Tab was a real
   key press, `page.keyboard.press('Tab')`, followed by `window.__a11yFocus.info()`. The script
-  follows Step 5's rules: complete when the walk is back at the page itself or at its first
-  element, Escape tried on a trap, and a cap of 50 presses.
+  follows Step 5's rules: complete when the walk is back at its first element, or at the page
+  itself for a walk that began at the top of the page; stopped if focus stays out of the page;
+  Escape tried on a trap; and a cap of 50 presses.
 - **Sign-in, in place of the user's own**: before the first scan, the script created a member
   through the API (`POST /api/members`, with the librarian's fixed API token) and signed it in
   (`POST /api/auth/login`). It gave the member three loans: `bk-0109`, aged 15 days through the
@@ -132,18 +133,18 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
   scanned in a separate browser context without it. The token and the member password are
   demo-only values the workflow sets for an app that lives in memory for one job. Nothing was
   typed into a page.
-- **Timestamp**: `2026-12-31 00:44:38`, from the page (`new Date().toLocaleString('sv')`), on the
+- **Timestamp**: `2026-12-31 12:31:09`, from the page (`new Date().toLocaleString('sv')`), on the
   runner's clock in UTC. That date names the report.
 - **Results**: `a11y-raw.json`, `a11y.log` and `app.log`, uploaded as the job's `a11y-audit`
   artifact. This machine can't download artifacts, so the copies used here come from the
-  `examples-data` branch, where the run published them (commit `5c54f3f`). The script's log:
+  `examples-data` branch, where the run published them (commit `81c573d`). The script's log:
 
   ```
   Catalog: 0 failing elements, 50 Tab stops (walk stopped), reflow overflow: false
   A book's page: 0 failing elements, 8 Tab stops (walk completed), reflow overflow: false
   My loans: 0 failing elements, 13 Tab stops (walk completed), reflow overflow: true
   Sign-in page: 0 failing elements, 9 Tab stops (walk completed), reflow overflow: false
-  My loans, renewal refused: 0 failing elements, 4 Tab stops (walk completed), reflow overflow: true
+  My loans, renewal refused: 0 failing elements, 14 Tab stops (walk completed), reflow overflow: true
   wrote /home/runner/work/_temp/a11y-raw.json: 5 targets (Chromium 160.0.8195.19)
   ```
 
@@ -153,7 +154,7 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
 
 - Step 3: every result reported `hidden: false` and a 1280x800 viewport.
 - Step 4: each scan ran on its target URL: none landed on the sign-in page or an error page. All 23
-  rules ran on every target, with no collector errors, in 5 to 16 ms per scan. The contrast check
+  rules ran on every target, with no collector errors, in 7 to 34 ms per scan. The contrast check
   passed on every page, including the 34 elements of My loans, where the loan badges are: the
   badge colours that failed on 2026-12-14 (see the [bug-report example](bug-report.md)) were fixed
   in commit `58a4862`. At 320 px, the catalog, the book's page and the sign-in page fit. On My
@@ -162,40 +163,33 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
   kept.
 - Step 5: the catalog walk reached the cap: 50 Tab presses, with 51 controls in the page's Tab
   order, so it stopped before the end. A book's page took 8 presses, My loans 13 and the sign-in
-  page 9, each starting at the skip link and ending at the page itself. The state took 4 presses:
-  see the next section.
+  page 9, each starting at the skip link and ending at the page itself. The state took 14
+  presses: see the next section.
 
 ## The state's keyboard walk
 
 The app shows a refusal without loading a new page, so after the step, the Tab key went on from
 the Renew button the step had clicked. The walk started there, not at the top of the page:
-Return (row 1), the book link of row 2, Renew (row 2), Return (row 2).
+Return (row 1), the book link of row 2, Renew (row 2), Return (row 2), then the page itself at
+press 5, the end of the page. Its first stop was not the page's first focusable element, so the
+walk went on, as Step 5 says: the skip link, the 3 header links, Sign out, Pay fines, then row 1's
+book link, Renew and Return. Back at its first stop after 14 presses, it went all the way round
+and reached all 12 controls, as the My loans walk did.
 
-The collectors build selectors from `data-testid` attributes, and every row of the loans table has
-the same ones. So row 2's Return button got the same selector as row 1's,
-`section:nth-of-type(2) > table[data-testid="loans-table"] > tbody > tr[data-testid="loan-row"] > td:nth-of-type(6) > button[data-testid="return-button"]`,
-and the rule "the first element again after others" ended the walk as complete after 4 presses.
-The report script agreed. It then listed the 6 controls above the table as "Controls the Tab key
-never reached": the skip link, the 3 header links, Sign out and Pay fines. The My loans walk
-reached every one of them.
-
-That walk is a failed collection, not a finding (ground rule 8). The skill offered to run it again
-or to leave it out. Running it again would have repeated the same walk. Answer used: leave it out,
-with a note in the report. Nothing else in the audit depends on it: the state keeps its scan and
-its reflow result, and the other four walks started at the top of the page.
-
-Both causes were fixed in the skill after this run, as
-[examples/README.md](../README.md#what-the-runs-found) says: selectors now stay unique on repeated
-rows and cards (the catalog's 20 book cards shared theirs too), and a walk that starts in the
-middle of a page goes on past its end, back to its first stop. This report predates the fix.
+An earlier run of this audit,
+[run 52872794549](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52872794549), ended this
+walk after 4 presses. The collectors then gave every row of the loans table the same selectors, so
+row 2's Return button looked like row 1's, and the walk counted as complete, with the 6 controls
+above the table never reached. That run's report left the walk out, with a note. The skill was
+fixed in commit `b99004c`, and this run collected the walk again; the bullet in
+[examples/README.md](../README.md#what-the-runs-found) tells the story.
 
 ## Step 6: audit and preview
 
 The skill wrote `<tmpdir>/a11y-audit-2026-12-31/audit.json`: the title, the subtitle, the
 timestamp from the page, adapter `playwright`, level `AA`, conditions (environment CI, viewport
-1280x800), four notes (the CI stand-in, the sign-in, the state's step, the walk left out), no
-exceptions, and the five targets. Their scans, reflow results and walks are inline, as the browser
-returned them, without the state's walk.
+1280x800), three notes (the CI stand-in, the sign-in, the state's step), no exceptions, and the
+five targets. Their scans, reflow results and walks are inline, as the browser returned them.
 
 ```
 $ python3 "${CLAUDE_SKILL_DIR}/scripts/render_a11y_report.py" "<tmpdir>/a11y-audit-2026-12-31/audit.json" --check
@@ -207,7 +201,7 @@ Exit 0, no warnings. The preview, from the script's output:
 ## Accessibility audit — REQ-001 accessibility: the catalog, a book's page, My loans and the sign-in page
 
 Level: WCAG 2.2 AA   Adapter: Playwright MCP   Browser: Chrome (headless) 160
-Pages and states: 5   Viewport: 1280x800   Keyboard walk: yes (4 of 5)   Lighthouse: no
+Pages and states: 5   Viewport: 1280x800   Keyboard walk: yes   Lighthouse: no
 
 No automated check failed on 5 pages and states, but 1 finding needs a person to decide.
 
@@ -228,12 +222,11 @@ Top issues: none.
 | A book's page | 0 | 0 | no sideways scrolling at 320 px | 8 Tab presses, went all the way round |
 | My loans | 0 | 1 | scrolls sideways at 320 px (tables, code or diagrams only) | 13 Tab presses, went all the way round |
 | Sign-in page | 0 | 0 | no sideways scrolling at 320 px | 9 Tab presses, went all the way round |
-| My loans, renewal refused | 0 | 1 | scrolls sideways at 320 px (tables, code or diagrams only) | not walked |
+| My loans, renewal refused | 0 | 1 | scrolls sideways at 320 px (tables, code or diagrams only) | 14 Tab presses, went all the way round |
 
 WCAG criteria: 0 with issues, 1 to review, 18 with no issues found by the checks, 36 for a person to check
 
 Needs your review:
-- My loans, renewal refused: its keyboard walk is left out (see above).
 - The catalog walk stopped at the cap, so controls it did not reach are not judged.
 
 Caveats: automated checks only, not a conformance claim. One browser, headless Chromium 160, at 1280x800. No Lighthouse. Not covered: the librarian's pages, hover and error states other than the refusal, the signed-out catalog.
@@ -243,7 +236,9 @@ Answer used: `Looks good`.
 
 ## Step 7: write the report
 
-No file had the name, so the report took the date from the timestamp:
+The report took its date from the timestamp. A file already had that name: the report of the run
+before the fix. The skill asked whether to overwrite it or write `-v2`. Answer used: overwrite, so
+the new report replaces the one without the state's walk:
 
 ```
 $ python3 "${CLAUDE_SKILL_DIR}/scripts/render_a11y_report.py" "<tmpdir>/a11y-audit-2026-12-31/audit.json" --out "docs/qa/reports/a11y-audit-2026-12-31.html"
@@ -264,7 +259,7 @@ No automated check failed on 5 pages and states, but 1 finding needs a person to
 Issues by impact: none.
 To review: the loans table on My loans is 645 px wide at a 320 px viewport (WCAG 1.4.10 Reflow). Tables may scroll sideways when they need two dimensions; decide whether this one does, or let its rows stack on narrow screens.
 A person still has to check 36 success criteria, listed in the report; the 18 with no issues found by the checks still need a person to confirm them.
-Caveats: the state's keyboard walk is left out; the catalog walk stopped at its cap of 50 Tab presses; one browser and one viewport; no Lighthouse.
+Caveats: the catalog walk stopped at its cap of 50 Tab presses; one browser and one viewport; no Lighthouse.
 
 Next steps:
 - No bug to file from this run. The badge contrast bug of 2026-12-14 is fixed: the contrast check passes on My loans.
@@ -283,7 +278,7 @@ The scratch files stayed in the system temp directory.
 - No Lighthouse: the Playwright adapter has none.
 - No screen reader, and no person checked the 36 criteria the report lists. The report claims no
   conformance.
-- The state's keyboard walk was left out (above). The catalog walk stopped at its cap.
+- The catalog walk stopped at its cap of 50 Tab presses, with 51 controls in the page's Tab order.
 - One browser (headless Chromium 160) and one viewport. The reflow check sets a 320 px viewport; it
   is not a phone.
 - The librarian's pages, hover states, error messages other than the refusal, and the catalog

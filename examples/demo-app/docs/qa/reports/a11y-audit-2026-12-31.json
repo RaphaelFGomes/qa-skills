@@ -1,7 +1,7 @@
 {
  "title": "REQ-001 accessibility: the catalog, a book's page, My loans and the sign-in page",
  "subtitle": "CI (http://127.0.0.1:3000), signed in as a member with an overdue loan, a loan on time and a fine",
- "generated_at": "2026-12-31 00:44:38",
+ "generated_at": "2026-12-31 12:31:09",
  "adapter": "playwright",
  "level": "AA",
  "conditions": {
@@ -9,10 +9,9 @@
   "viewport": "1280x800"
  },
  "notes": [
-  "No MCP session drove this browser. In GitHub Actions run 52872794549 (https://github.com/RaphaelFGomes/qa-skills/actions/runs/52872794549, commit 4b46c00, ubuntu-latest), the script examples/ci/a11y-collect.mjs drove Chromium 160.0.8195.19 (headless) with Playwright 1.66.0. It evaluated the skill's three collectors unchanged, set the viewport to 320 px wide for the reflow check, and pressed the Tab key for real during the keyboard walks. “Playwright MCP” in the header is the adapter label for a Playwright-driven browser.",
+  "No MCP session drove this browser. In GitHub Actions run 52964965139 (https://github.com/RaphaelFGomes/qa-skills/actions/runs/52964965139, commit b99004c, ubuntu-latest), the script examples/ci/a11y-collect.mjs drove Chromium 160.0.8195.19 (headless) with Playwright 1.66.0. It evaluated the skill's three collectors unchanged, set the viewport to 320 px wide for the reflow check, and pressed the Tab key for real during the keyboard walks. “Playwright MCP” in the header is the adapter label for a Playwright-driven browser.",
   "Signed in as a member before the first scan: the CI script created a member through the API, gave it three loans (one overdue, one on time, and one returned late, which left a fine) and gave the browser its session cookie, standing in for the user's own sign-in. The sign-in page was scanned signed out. Every scan stayed on its target URL.",
-  "The state's step clicks Renew on the overdue loan. The app refuses the renewal (“Overdue loans cannot be renewed. Return the book instead.”), so the step changed no data.",
-  "My loans, renewal refused: its keyboard walk is not used. The walk started at the Renew button the step had clicked, not at the top of the page, and the collectors gave every row of the loans table the same selectors, so the walk looked complete after 4 Tab presses while the controls above the table were never reached. This is a defect of this version of the skill. The other four walks started at the top of the page."
+  "The state's step clicks Renew on the overdue loan. The app refuses the renewal (“Overdue loans cannot be renewed. Return the book instead.”), so the step changed no data."
  ],
  "exceptions": [],
  "targets": [
@@ -34,7 +33,7 @@
     "hidden": false,
     "truncated": false,
     "focus_checked": true,
-    "elapsed_ms": 16,
+    "elapsed_ms": 34,
     "errors": [],
     "results": [
      {
@@ -208,46 +207,46 @@
       "input[data-testid=\"available-only\"]",
       "select[data-testid=\"sort-select\"]",
       "button[data-testid=\"search-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
-      "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(1) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(1) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(2) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(2) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(3) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(3) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(4) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(4) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(5) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(5) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(6) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(6) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(7) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(7) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(8) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(8) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(9) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(9) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(10) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(10) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(11) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(11) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(12) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(12) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(13) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(13) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(14) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(14) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(15) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(15) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(16) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(16) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(17) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(17) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(18) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(18) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(19) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(19) > button[data-testid=\"borrow-button\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(20) > h2 > a[data-testid=\"book-title\"]",
+      "li[data-testid=\"book-card\"]:nth-of-type(20) > button[data-testid=\"borrow-button\"]",
       "a[data-testid=\"pagination-next\"]"
      ]
     },
@@ -444,7 +443,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(1) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0041\" data-testid=\"book-title\">A Archive of Borrowed Things</a>",
       "role": "link",
       "name": "A Archive of Borrowed Things",
@@ -463,7 +462,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(1) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0041\" data-book-title=\"A Archive of Borrowed Things\" aria-label=\"Borrow A Archive of Borrowed Things\" data-testid=\"borrow-button\">Borrow</bu",
       "role": "button",
       "name": "Borrow A Archive of Borrowed Things",
@@ -482,7 +481,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(2) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0075\" data-testid=\"book-title\">A Atlas of Distant Things</a>",
       "role": "link",
       "name": "A Atlas of Distant Things",
@@ -501,7 +500,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(2) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0075\" data-book-title=\"A Atlas of Distant Things\" aria-label=\"Borrow A Atlas of Distant Things\" data-testid=\"borrow-button\">Borrow</button>",
       "role": "button",
       "name": "Borrow A Atlas of Distant Things",
@@ -520,7 +519,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(3) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0078\" data-testid=\"book-title\">A Garden of Salt Things</a>",
       "role": "link",
       "name": "A Garden of Salt Things",
@@ -539,7 +538,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(3) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0078\" data-book-title=\"A Garden of Salt Things\" aria-label=\"Borrow A Garden of Salt Things\" data-testid=\"borrow-button\">Borrow</button>",
       "role": "button",
       "name": "Borrow A Garden of Salt Things",
@@ -558,7 +557,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(4) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0104\" data-testid=\"book-title\">A Harbor of Second Things</a>",
       "role": "link",
       "name": "A Harbor of Second Things",
@@ -577,7 +576,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(4) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0104\" data-book-title=\"A Harbor of Second Things\" aria-label=\"Borrow A Harbor of Second Things\" data-testid=\"borrow-button\">Borrow</button>",
       "role": "button",
       "name": "Borrow A Harbor of Second Things",
@@ -596,7 +595,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(5) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0113\" data-testid=\"book-title\">A Island of Painted Things</a>",
       "role": "link",
       "name": "A Island of Painted Things",
@@ -615,7 +614,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(5) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0113\" data-book-title=\"A Island of Painted Things\" aria-label=\"Borrow A Island of Painted Things\" data-testid=\"borrow-button\">Borrow</button",
       "role": "button",
       "name": "Borrow A Island of Painted Things",
@@ -634,7 +633,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(6) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0001\" data-testid=\"book-title\">A Kitchen of Golden Things</a>",
       "role": "link",
       "name": "A Kitchen of Golden Things",
@@ -653,7 +652,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(6) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0001\" data-book-title=\"A Kitchen of Golden Things\" aria-label=\"Borrow A Kitchen of Golden Things\" data-testid=\"borrow-button\">Borrow</button",
       "role": "button",
       "name": "Borrow A Kitchen of Golden Things",
@@ -672,7 +671,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(7) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0059\" data-testid=\"book-title\">A Kitchen of Lantern Things</a>",
       "role": "link",
       "name": "A Kitchen of Lantern Things",
@@ -691,7 +690,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(7) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0059\" data-book-title=\"A Kitchen of Lantern Things\" aria-label=\"Borrow A Kitchen of Lantern Things\" data-testid=\"borrow-button\">Borrow</butt",
       "role": "button",
       "name": "Borrow A Kitchen of Lantern Things",
@@ -710,7 +709,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(8) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0071\" data-testid=\"book-title\">A Map of Salt Things</a>",
       "role": "link",
       "name": "A Map of Salt Things",
@@ -729,7 +728,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(8) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0071\" data-book-title=\"A Map of Salt Things\" aria-label=\"Borrow A Map of Salt Things\" data-testid=\"borrow-button\">Borrow</button>",
       "role": "button",
       "name": "Borrow A Map of Salt Things",
@@ -748,7 +747,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(9) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0114\" data-testid=\"book-title\">A Orchard of Copper Things</a>",
       "role": "link",
       "name": "A Orchard of Copper Things",
@@ -767,7 +766,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(9) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0114\" data-book-title=\"A Orchard of Copper Things\" aria-label=\"Borrow A Orchard of Copper Things\" data-testid=\"borrow-button\">Borrow</button",
       "role": "button",
       "name": "Borrow A Orchard of Copper Things",
@@ -786,7 +785,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(10) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0073\" data-testid=\"book-title\">A Orchard of Quiet Things</a>",
       "role": "link",
       "name": "A Orchard of Quiet Things",
@@ -805,7 +804,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(10) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0073\" data-book-title=\"A Orchard of Quiet Things\" aria-label=\"Borrow A Orchard of Quiet Things\" data-testid=\"borrow-button\">Borrow</button>",
       "role": "button",
       "name": "Borrow A Orchard of Quiet Things",
@@ -824,7 +823,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(11) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0007\" data-testid=\"book-title\">A Orchard of Second Things</a>",
       "role": "link",
       "name": "A Orchard of Second Things",
@@ -843,7 +842,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(11) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0007\" data-book-title=\"A Orchard of Second Things\" aria-label=\"Borrow A Orchard of Second Things\" data-testid=\"borrow-button\">Borrow</button",
       "role": "button",
       "name": "Borrow A Orchard of Second Things",
@@ -862,7 +861,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(12) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0094\" data-testid=\"book-title\">A Season of Painted Things</a>",
       "role": "link",
       "name": "A Season of Painted Things",
@@ -881,7 +880,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(12) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0094\" data-book-title=\"A Season of Painted Things\" aria-label=\"Borrow A Season of Painted Things\" data-testid=\"borrow-button\">Borrow</button",
       "role": "button",
       "name": "Borrow A Season of Painted Things",
@@ -900,7 +899,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(13) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0117\" data-testid=\"book-title\">A Season of Winter Things</a>",
       "role": "link",
       "name": "A Season of Winter Things",
@@ -919,7 +918,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(13) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0117\" data-book-title=\"A Season of Winter Things\" aria-label=\"Borrow A Season of Winter Things\" data-testid=\"borrow-button\">Borrow</button>",
       "role": "button",
       "name": "Borrow A Season of Winter Things",
@@ -938,7 +937,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(14) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0068\" data-testid=\"book-title\">A Short History of the Bridge</a>",
       "role": "link",
       "name": "A Short History of the Bridge",
@@ -957,7 +956,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(14) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0068\" data-book-title=\"A Short History of the Bridge\" aria-label=\"Borrow A Short History of the Bridge\" data-testid=\"borrow-button\">Borrow</",
       "role": "button",
       "name": "Borrow A Short History of the Bridge",
@@ -976,7 +975,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(15) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0044\" data-testid=\"book-title\">A Short History of the Compass</a>",
       "role": "link",
       "name": "A Short History of the Compass",
@@ -995,7 +994,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(15) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0044\" data-book-title=\"A Short History of the Compass\" aria-label=\"Borrow A Short History of the Compass\" data-testid=\"borrow-button\">Borrow",
       "role": "button",
       "name": "Borrow A Short History of the Compass",
@@ -1014,7 +1013,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(16) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0092\" data-testid=\"book-title\">A Short History of the Garden</a>",
       "role": "link",
       "name": "A Short History of the Garden",
@@ -1033,7 +1032,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(16) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0092\" data-book-title=\"A Short History of the Garden\" aria-label=\"Borrow A Short History of the Garden\" data-testid=\"borrow-button\">Borrow</",
       "role": "button",
       "name": "Borrow A Short History of the Garden",
@@ -1052,7 +1051,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(17) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0052\" data-testid=\"book-title\">A Short History of the Meadow</a>",
       "role": "link",
       "name": "A Short History of the Meadow",
@@ -1071,7 +1070,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(17) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0052\" data-book-title=\"A Short History of the Meadow\" aria-label=\"Borrow A Short History of the Meadow\" data-testid=\"borrow-button\">Borrow</",
       "role": "button",
       "name": "Borrow A Short History of the Meadow",
@@ -1090,7 +1089,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(18) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0108\" data-testid=\"book-title\">A Short History of the Observatory</a>",
       "role": "link",
       "name": "A Short History of the Observatory",
@@ -1109,7 +1108,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(18) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0108\" data-book-title=\"A Short History of the Observatory\" aria-label=\"Borrow A Short History of the Observatory\" data-testid=\"borrow-button",
       "role": "button",
       "name": "Borrow A Short History of the Observatory",
@@ -1128,7 +1127,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(19) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0084\" data-testid=\"book-title\">A Short History of the River</a>",
       "role": "link",
       "name": "A Short History of the River",
@@ -1147,7 +1146,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(19) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0084\" data-book-title=\"A Short History of the River\" aria-label=\"Borrow A Short History of the River\" data-testid=\"borrow-button\">Borrow</bu",
       "role": "button",
       "name": "Borrow A Short History of the River",
@@ -1166,7 +1165,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > h2 > a[data-testid=\"book-title\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(20) > h2 > a[data-testid=\"book-title\"]",
       "snippet": "<a href=\"/books/bk-0012\" data-testid=\"book-title\">A Short History of the Workshop</a>",
       "role": "link",
       "name": "A Short History of the Workshop",
@@ -1185,7 +1184,7 @@
      },
      {
       "is_body": false,
-      "selector": "#main > ul[data-testid=\"book-list\"] > li[data-testid=\"book-card\"] > button[data-testid=\"borrow-button\"]",
+      "selector": "li[data-testid=\"book-card\"]:nth-of-type(20) > button[data-testid=\"borrow-button\"]",
       "snippet": "<button type=\"button\" data-action=\"borrow\" data-book-id=\"bk-0012\" data-book-title=\"A Short History of the Workshop\" aria-label=\"Borrow A Short History of the Workshop\" data-testid=\"borrow-button\">Borr",
       "role": "button",
       "name": "Borrow A Short History of the Workshop",
@@ -1225,7 +1224,7 @@
     "hidden": false,
     "truncated": false,
     "focus_checked": true,
-    "elapsed_ms": 5,
+    "elapsed_ms": 8,
     "errors": [],
     "results": [
      {
@@ -1559,7 +1558,7 @@
     "hidden": false,
     "truncated": false,
     "focus_checked": true,
-    "elapsed_ms": 6,
+    "elapsed_ms": 9,
     "errors": [],
     "results": [
      {
@@ -1737,12 +1736,12 @@
       "body > header > nav > a:nth-of-type(2)",
       "button[data-testid=\"logout-button\"]",
       "button[data-testid=\"pay-fines-button\"]",
-      "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td[data-testid=\"loan-title\"] > a",
-      "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
-      "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
-      "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td[data-testid=\"loan-title\"] > a",
-      "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
-      "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td:nth-of-type(6) > button[data-testid=\"return-button\"]"
+      "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td[data-testid=\"loan-title\"] > a",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td[data-testid=\"loan-title\"] > a",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td:nth-of-type(6) > button[data-testid=\"return-button\"]"
      ]
     },
     "stops": [
@@ -1862,7 +1861,7 @@
      },
      {
       "is_body": false,
-      "selector": "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td[data-testid=\"loan-title\"] > a",
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td[data-testid=\"loan-title\"] > a",
       "snippet": "<a href=\"/books/bk-0109\">Notes from the Last Kitchen</a>",
       "role": "link",
       "name": "Notes from the Last Kitchen",
@@ -1881,7 +1880,7 @@
      },
      {
       "is_body": false,
-      "selector": "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
       "snippet": "<button type=\"button\" data-action=\"renew\" data-loan-id=\"ln-0001\" data-book-title=\"Notes from the Last Kitchen\" aria-label=\"Renew Notes from the Last Kitchen\" data-testid=\"renew-button\">Renew</button>",
       "role": "button",
       "name": "Renew Notes from the Last Kitchen",
@@ -1900,7 +1899,7 @@
      },
      {
       "is_body": false,
-      "selector": "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
       "snippet": "<button type=\"button\" data-action=\"return\" data-loan-id=\"ln-0001\" data-book-title=\"Notes from the Last Kitchen\" aria-label=\"Return Notes from the Last Kitchen\" data-testid=\"return-button\">Return</butt",
       "role": "button",
       "name": "Return Notes from the Last Kitchen",
@@ -1919,7 +1918,7 @@
      },
      {
       "is_body": false,
-      "selector": "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td[data-testid=\"loan-title\"] > a",
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td[data-testid=\"loan-title\"] > a",
       "snippet": "<a href=\"/books/bk-0111\">Under the Borrowed Workshop</a>",
       "role": "link",
       "name": "Under the Borrowed Workshop",
@@ -1938,7 +1937,7 @@
      },
      {
       "is_body": false,
-      "selector": "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
       "snippet": "<button type=\"button\" data-action=\"renew\" data-loan-id=\"ln-0002\" data-book-title=\"Under the Borrowed Workshop\" aria-label=\"Renew Under the Borrowed Workshop\" data-testid=\"renew-button\">Renew</button>",
       "role": "button",
       "name": "Renew Under the Borrowed Workshop",
@@ -1957,7 +1956,7 @@
      },
      {
       "is_body": false,
-      "selector": "section:nth-of-type(2) > table[data-testid=\"loans-table\"] > tbody > tr[data-testid=\"loan-row\"] > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
       "snippet": "<button type=\"button\" data-action=\"return\" data-loan-id=\"ln-0002\" data-book-title=\"Under the Borrowed Workshop\" aria-label=\"Return Under the Borrowed Workshop\" data-testid=\"return-button\">Return</butt",
       "role": "button",
       "name": "Return Under the Borrowed Workshop",
@@ -2001,7 +2000,7 @@
     "hidden": false,
     "truncated": false,
     "focus_checked": true,
-    "elapsed_ms": 11,
+    "elapsed_ms": 7,
     "errors": [],
     "results": [
      {
@@ -2365,7 +2364,7 @@
     "hidden": false,
     "truncated": false,
     "focus_checked": true,
-    "elapsed_ms": 6,
+    "elapsed_ms": 8,
     "errors": [],
     "results": [
      {
@@ -2525,6 +2524,287 @@
       "two_d": true
      }
     ]
+   },
+   "keyboard": {
+    "install": {
+     "probe": "focus",
+     "installed": true,
+     "url": "http://127.0.0.1:3000/loans",
+     "hidden": false,
+     "viewport": {
+      "w": 1280,
+      "h": 800
+     },
+     "focusables": [
+      "body > a",
+      "body > header > a",
+      "body > header > nav > a:nth-of-type(1)",
+      "body > header > nav > a:nth-of-type(2)",
+      "button[data-testid=\"logout-button\"]",
+      "button[data-testid=\"pay-fines-button\"]",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td[data-testid=\"loan-title\"] > a",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td[data-testid=\"loan-title\"] > a",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
+      "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td:nth-of-type(6) > button[data-testid=\"return-button\"]"
+     ]
+    },
+    "stops": [
+     {
+      "is_body": false,
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
+      "snippet": "<button type=\"button\" data-action=\"return\" data-loan-id=\"ln-0001\" data-book-title=\"Notes from the Last Kitchen\" aria-label=\"Return Notes from the Last Kitchen\" data-testid=\"return-button\">Return</butt",
+      "role": "button",
+      "name": "Return Notes from the Last Kitchen",
+      "rect": {
+       "x": 1024,
+       "y": 530,
+       "w": 84,
+       "h": 39
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td[data-testid=\"loan-title\"] > a",
+      "snippet": "<a href=\"/books/bk-0111\">Under the Borrowed Workshop</a>",
+      "role": "link",
+      "name": "Under the Borrowed Workshop",
+      "rect": {
+       "x": 172,
+       "y": 597,
+       "w": 161,
+       "h": 43
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
+      "snippet": "<button type=\"button\" data-action=\"renew\" data-loan-id=\"ln-0002\" data-book-title=\"Under the Borrowed Workshop\" aria-label=\"Renew Under the Borrowed Workshop\" data-testid=\"renew-button\">Renew</button>",
+      "role": "button",
+      "name": "Renew Under the Borrowed Workshop",
+      "rect": {
+       "x": 932,
+       "y": 594,
+       "w": 84,
+       "h": 39
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(2) > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
+      "snippet": "<button type=\"button\" data-action=\"return\" data-loan-id=\"ln-0002\" data-book-title=\"Under the Borrowed Workshop\" aria-label=\"Return Under the Borrowed Workshop\" data-testid=\"return-button\">Return</butt",
+      "role": "button",
+      "name": "Return Under the Borrowed Workshop",
+      "rect": {
+       "x": 1024,
+       "y": 594,
+       "w": 84,
+       "h": 39
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": true,
+      "selector": null
+     },
+     {
+      "is_body": false,
+      "selector": "body > a",
+      "snippet": "<a class=\"skip\" href=\"#main\">Skip to content</a>",
+      "role": "link",
+      "name": "Skip to content",
+      "rect": {
+       "x": 16,
+       "y": 16,
+       "w": 138,
+       "h": 40
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "body > header > a",
+      "snippet": "<a class=\"brand\" href=\"/\">Demo Library</a>",
+      "role": "link",
+      "name": "Demo Library",
+      "rect": {
+       "x": 20,
+       "y": 12,
+       "w": 140,
+       "h": 28
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "body > header > nav > a:nth-of-type(1)",
+      "snippet": "<a href=\"/\">Catalog</a>",
+      "role": "link",
+      "name": "Catalog",
+      "rect": {
+       "x": 192,
+       "y": 14,
+       "w": 61,
+       "h": 24
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "body > header > nav > a:nth-of-type(2)",
+      "snippet": "<a href=\"/loans\" aria-current=\"page\">My loans</a>",
+      "role": "link",
+      "name": "My loans",
+      "rect": {
+       "x": 269,
+       "y": 14,
+       "w": 80,
+       "h": 24
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "button[data-testid=\"logout-button\"]",
+      "snippet": "<button type=\"button\" class=\"link\" data-action=\"logout\" data-testid=\"logout-button\">Sign out</button>",
+      "role": "button",
+      "name": "Sign out",
+      "rect": {
+       "x": 1194,
+       "y": 14,
+       "w": 66,
+       "h": 24
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "button[data-testid=\"pay-fines-button\"]",
+      "snippet": "<button type=\"button\" data-action=\"pay-fines\" data-testid=\"pay-fines-button\">Pay fines</button>",
+      "role": "button",
+      "name": "Pay fines",
+      "rect": {
+       "x": 181,
+       "y": 325,
+       "w": 102,
+       "h": 39
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td[data-testid=\"loan-title\"] > a",
+      "snippet": "<a href=\"/books/bk-0109\">Notes from the Last Kitchen</a>",
+      "role": "link",
+      "name": "Notes from the Last Kitchen",
+      "rect": {
+       "x": 172,
+       "y": 544,
+       "w": 224,
+       "h": 19
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"renew-button\"]",
+      "snippet": "<button type=\"button\" data-action=\"renew\" data-loan-id=\"ln-0001\" data-book-title=\"Notes from the Last Kitchen\" aria-label=\"Renew Notes from the Last Kitchen\" data-testid=\"renew-button\">Renew</button>",
+      "role": "button",
+      "name": "Renew Notes from the Last Kitchen",
+      "rect": {
+       "x": 932,
+       "y": 530,
+       "w": 84,
+       "h": 39
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "tr[data-testid=\"loan-row\"]:nth-of-type(1) > td:nth-of-type(6) > button[data-testid=\"return-button\"]",
+      "snippet": "<button type=\"button\" data-action=\"return\" data-loan-id=\"ln-0001\" data-book-title=\"Notes from the Last Kitchen\" aria-label=\"Return Notes from the Last Kitchen\" data-testid=\"return-button\">Return</butt",
+      "role": "button",
+      "name": "Return Notes from the Last Kitchen",
+      "rect": {
+       "x": 1024,
+       "y": 530,
+       "w": 84,
+       "h": 39
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     }
+    ],
+    "completed": true,
+    "escape_released": []
    }
   }
  ]

@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "qa",
-      "description": "Project-agnostic QA skills for the whole testing workflow: plan what to test, write the automated tests, report coverage, risk and suite shape, measure performance, and file results in your tracker.",
+      "description": "Project-agnostic QA skills for the whole testing workflow: plan what to test, write the automated tests, triage failed and flaky tests, report coverage, risk, suite shape and release readiness, measure performance and accessibility, and file results in your tracker.",
       "source": "./",
       "category": "testing",
       "homepage": "https://github.com/RaphaelFGomes/qa-skills"

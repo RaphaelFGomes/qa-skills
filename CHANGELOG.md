@@ -42,6 +42,7 @@ All notable changes to this project are documented here. The format follows
   there (reports folder, stricter policy, checks of your own).
 - README and the examples gallery: links to a short overview video of the skills, in English and
   Brazilian Portuguese, attached to the v0.2.0 release.
+- Plugin description and keywords: failure triage, release readiness and accessibility.
 - `qa-setup` discovers where the runners write test results (Playwright, Cypress and Vitest
   reporters, `package.json` scripts, pytest options, Maven and Gradle defaults, CI commands) and
   which GitHub Actions artifacts keep them, for the `test_results` keys. Browser MCP tools also

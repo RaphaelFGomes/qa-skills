@@ -10,8 +10,10 @@ Exit codes: 0 ok, 2 usage or IO error.
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import os
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -204,6 +206,296 @@ def first_literal_url(text: str, key: str) -> str | None:
     return m.group(1) if m else None
 
 
+# --- test results --------------------------------------------------------------------------------
+# Where the runners are set up to write machine-readable results (the formats test-failure-triage
+# reads), and the GitHub Actions artifacts that keep them. Workflows are read line by line: the
+# standard library has no YAML parser, and the usual workflow layout is all this needs.
+
+MAX_RESULTS = 30
+_PATH = r"""["']?([^\s"'`;|&<>(),]+)"""  # a path as written in a command
+_JSON = r"""["']?([^\s"'`;|&<>(),]+\.json)\b"""
+_XML = r"""["']?([^\s"'`;|&<>(),]+\.xml)\b"""
+RESULT_FLAGS = [  # (pattern in a command or config, format of the file it writes)
+    (re.compile(r"--junit-?xml[= ]" + _PATH), "junit-xml"),  # pytest
+    (re.compile(r"--junitfile[= ]" + _PATH), "junit-xml"),  # gotestsum
+    (re.compile(r"--log-junit[= ]" + _PATH), "junit-xml"),  # PHPUnit
+    (re.compile(r"mochaFile=" + _PATH), "junit-xml"),  # Cypress, Mocha
+    (re.compile(r"--outputFile\.junit[= ]" + _PATH), "junit-xml"),  # Vitest
+    (re.compile(r"--outputFile(?:\.json)?[= ]" + _JSON), "jest-json"),  # Jest, Vitest
+    (re.compile(r"--outputFile[= ]" + _XML), "junit-xml"),
+    (re.compile(r"PLAYWRIGHT_JSON_OUTPUT_(?:NAME|FILE)\s*[=:]\s*" + _PATH), "playwright-json"),
+    (re.compile(r"PLAYWRIGHT_JUNIT_OUTPUT_(?:NAME|FILE)\s*[=:]\s*" + _PATH), "junit-xml"),
+    (re.compile(r"\bgo test\b[^\n]*?\s-json\b[^\n]*?(?:>>?|\btee(?:\s+-a)?)\s*" + _PATH), "go-test-json"),
+]
+TRX_RE = re.compile(r"""--logger[= ]\s*["']?trx\b""")
+TRX_DIR_RE = re.compile(r"--results-directory[= ]" + _PATH)
+PW_REPORTER_RE = re.compile(r"""\[\s*['"`](json|junit)['"`]\s*,\s*\{[^}]*?\boutputFile\s*:\s*['"`]([^'"`]+)['"`]""")
+MOCHA_FILE_RE = re.compile(r"""\bmochaFile['"]?\s*:\s*['"`]([^'"`]+)['"`]""")
+VITEST_FILE_RE = re.compile(r"""\boutputFile\s*:\s*['"`]([^'"`]+)['"`]""")
+VITEST_FILES_RE = re.compile(r"""\boutputFile\s*:\s*\{([^}]*)\}""")
+VITEST_KIND_RE = re.compile(r"""\b(junit|json)['"]?\s*:\s*['"`]([^'"`]+)['"`]""")
+RESULT_PATH_RE = re.compile(
+    r"(^|/)(test-results|test-reports|surefire-reports|failsafe-reports|TestResults|junit[\w.*-]*|results\.json)(/|$)"
+    r"|\.(xml|trx)$",
+    re.I,
+)
+NOT_RESULTS_RE = re.compile(
+    r"coverage|cobertura|jacoco|lcov|playwright-report|screenshots?|videos?|traces?|(^|/)logs?(/|$)|\.log$", re.I
+)
+GENERIC_DIRS = {"results", "result", "reports", "report", "out", "output", "build", "target", "tmp", "temp", "artifacts", "logs"}
+TEST_COMMANDS = [
+    (re.compile(r"\bplaywright test\b"), "playwright test"),
+    (re.compile(r"\bcypress run\b"), "cypress run"),
+    (re.compile(r"\bpytest\b"), "pytest"),
+    (re.compile(r"\bmvnw?\b[^\n]*\b(test|verify)\b"), "mvn"),
+    (re.compile(r"\bgradlew?\b[^\n]*\b(test|check)\b"), "gradle"),
+    (re.compile(r"\bdotnet test\b"), "dotnet test"),
+    (re.compile(r"\bgo test\b"), "go test"),
+    (re.compile(r"\b(jest|vitest)\b"), "jest or vitest"),
+    (re.compile(r"\b(npm|pnpm|yarn|bun)( run)? test\b"), "the package's test script"),
+]
+
+
+def result_path(base: str, written: str) -> str | None:
+    """A result path written in a config or a command run from `base`, made repo-relative. None for
+    absolute paths and paths built from variables: those cannot be pinned."""
+    w = written.strip().replace("\\", "/")
+    if not w or w.startswith(("/", "~")) or re.match(r"^[A-Za-z]:/", w):
+        return None
+    joined = posixpath.normpath(posixpath.join(base, w))
+    if "$" in joined or "{{" in joined or joined in (".", "..") or joined.startswith("../"):
+        return None
+    return joined + "/" if w.endswith("/") else joined
+
+
+def result_mark(written: str) -> str | None:
+    """What a CI job mentions when it handles a result path: the path's folder, or the path itself when
+    the folder alone is too generic to tell (`results`)."""
+    w = written[2:] if written.startswith("./") else written
+    segments = [s for s in w.strip("/").split("/") if s and s != "."]
+    if not w.endswith("/") and len(segments) > 1:
+        segments = segments[:-1]  # the folder of a file
+    segments = [s for s in segments if not re.search(r"[*?\[]", s)]
+    if not segments:
+        return None
+    mark = "/".join(segments)
+    if mark.lower() in GENERIC_DIRS:
+        return None if re.search(r"[*?\[]", w) else w.strip("/")
+    return mark
+
+
+def _indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
+
+
+def _scalar(text: str) -> str:
+    """A YAML scalar written after `key:`, without quotes or a trailing comment ('' for `|` and `>`)."""
+    v = text.strip()
+    if v[:1] in ("'", '"'):
+        end = v.find(v[0], 1)
+        return v[1:end] if end > 0 else v[1:]
+    v = re.split(r"\s+#", v, maxsplit=1)[0].strip()
+    return "" if re.match(r"^[|>][-+0-9]*$", v) else v
+
+
+def _mapping(lines: list[str]) -> dict[str, tuple[str, list[str]]]:
+    """key -> (inline value, the lines under it), for the keys at the block's own indentation."""
+    out: dict[str, tuple[str, list[str]]] = {}
+    body = [line for line in lines if line.strip() and not line.lstrip().startswith("#")]
+    if not body:
+        return out
+    level, key = _indent(body[0]), None
+    for line in body:
+        ind = _indent(line)
+        m = re.match(r"\s*([A-Za-z_][\w.-]*)\s*:(?:\s|$)(.*)", line) if ind == level else None
+        if m:
+            key = m.group(1)
+            out[key] = (_scalar(m.group(2)), [])
+        elif key and (ind > level or line.lstrip().startswith("-")):
+            out[key][1].append(line)
+        else:
+            key = None
+    return out
+
+
+def _items(lines: list[str]) -> list[list[str]]:
+    """The entries of a YAML list, each re-indented so that its keys line up (the `- ` becomes spaces)."""
+    body = [line for line in lines if line.strip() and not line.lstrip().startswith("#")]
+    if not body:
+        return []
+    level, items = _indent(body[0]), []
+    for line in body:
+        if _indent(line) == level and line.lstrip().startswith("-"):
+            dash = re.match(r"\s*-\s*", line).group(0)
+            items.append([" " * len(dash) + line[len(dash):]])
+        elif items and _indent(line) > level:
+            items[-1].append(line)
+    return items
+
+
+def _working_dir(block: dict[str, tuple[str, list[str]]]) -> str:
+    """`defaults.run.working-directory` of a workflow or a job ('' when unset)."""
+    run = _mapping(block.get("defaults", ("", []))[1]).get("run", ("", []))
+    return _mapping(run[1]).get("working-directory", ("", []))[0]
+
+
+def workflow_jobs(text: str) -> list[dict]:
+    """The jobs of a GitHub Actions workflow: each step's text and folder, and the artifact name and
+    paths of each step that uses an action."""
+    top = _mapping(text.splitlines())
+    top_dir, top_env = _working_dir(top), top.get("env", ("", []))[1]
+    jobs = []
+    for job_id, (_, job_lines) in _mapping(top.get("jobs", ("", []))[1]).items():
+        job = _mapping(job_lines)
+        job_dir = _working_dir(job) or top_dir
+        steps = []
+        for item in _items(job.get("steps", ("", []))[1]):
+            step = _mapping(item)
+            inline, children = step.get("with", ("", []))
+            if inline.startswith("{"):  # with: { name: x, path: y }
+                pairs = dict(re.findall(r"([\w-]+)\s*:\s*([^,}]+)", inline))
+                name, paths = _scalar(pairs.get("name", "")), [_scalar(pairs.get("path", ""))]
+            else:
+                args = _mapping(children)
+                name = args.get("name", ("", []))[0]
+                path_inline, path_lines = args.get("path", ("", []))
+                paths = [path_inline] if path_inline else [_scalar(line.strip().lstrip("-")) for line in path_lines]
+            steps.append({
+                "uses": step.get("uses", ("", []))[0],
+                "name": name,
+                "paths": [p for p in paths if p and not p.startswith("!")],
+                "dir": step.get("working-directory", ("", []))[0] or job_dir,
+                "text": "\n".join(item),
+            })
+        env = "\n".join(top_env + job.get("env", ("", []))[1])
+        jobs.append({"id": job_id, "dir": job_dir, "env": env, "text": "\n".join(job_lines), "steps": steps})
+    return jobs
+
+
+def find_test_results(names: dict[str, Path]) -> dict:
+    """Result files the runners are set up to write, and the GitHub Actions artifacts that keep them."""
+    files: list[dict] = []
+    marks: set[str] = set()
+
+    def add(base: str, written: str, fmt: str, source: str) -> str | None:
+        written = re.sub(r"\[[A-Za-z]+\]", "*", written.strip())  # mochaFile's [hash] and the like
+        path = result_path(base, written)
+        if not path:
+            return None
+        if len(files) < MAX_RESULTS and not any(f["path"] == path and f["format"] == fmt for f in files):
+            files.append({"path": path, "format": fmt, "source": source})
+        mark = result_mark(written)
+        if mark:
+            marks.add(mark)
+        return path
+
+    def scan(text: str, base: str, source: str) -> list[str]:
+        written = [add(base, m.group(1), fmt, source) for rx, fmt in RESULT_FLAGS for m in rx.finditer(text)]
+        if TRX_RE.search(text):
+            folder = TRX_DIR_RE.search(text)
+            written.append(add(base, folder.group(1).rstrip("/") + "/*.trx" if folder else "**/TestResults/*.trx", "trx", source))
+        return [p for p in written if p]
+
+    def has_tests(folder: str) -> bool:
+        prefix = folder + "/src/test/" if folder else "src/test/"
+        return any(p.startswith(prefix) for p in names)
+
+    for path, f in names.items():
+        folder, name = posixpath.dirname(path), f.name
+        if re.match(r"playwright(\.[\w-]+)*\.config\.(ts|js|mjs|cjs|mts|cts)$", name):
+            for kind, out in PW_REPORTER_RE.findall(read(f)):
+                add(folder, out, "playwright-json" if kind == "json" else "junit-xml", path)
+        elif re.match(r"cypress(\.[\w-]+)*\.config\.(ts|js|mjs|cjs|mts|cts)$|cypress\.json$", name) or (
+            name.endswith(".json") and "reporter" in name.lower()
+        ):
+            for out in MOCHA_FILE_RE.findall(read(f)):
+                add(folder, out, "junit-xml", path)
+        elif re.match(r"(vitest|vite)(\.[\w-]+)*\.config\.(ts|js|mjs|cjs|mts|cts)$", name):
+            text = read(f)
+            for out in VITEST_FILE_RE.findall(text):
+                if out.endswith((".xml", ".json")):
+                    add(folder, out, "junit-xml" if out.endswith(".xml") else "jest-json", path)
+            for block in VITEST_FILES_RE.findall(text):
+                for kind, out in VITEST_KIND_RE.findall(block):
+                    add(folder, out, "junit-xml" if kind == "junit" else "jest-json", path)
+        elif name == "package.json":
+            try:
+                scripts = json.loads(read(f) or "{}").get("scripts") or {}
+            except (ValueError, AttributeError):
+                scripts = {}
+            for script, command in scripts.items() if isinstance(scripts, dict) else ():
+                if isinstance(command, str):
+                    scan(command, folder, f"{path} (script {script})")
+        elif name in ("pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml"):
+            scan(read(f), folder, path)
+        elif name == "pom.xml":
+            text = read(f)
+            if "<packaging>pom</packaging>" not in text and (
+                re.search(r"<artifactId>(junit[\w.-]*|testng)</artifactId>", text) or has_tests(folder)
+            ):
+                add(folder, "target/surefire-reports/", "junit-xml", f"{path} (Surefire default)")
+                if "maven-failsafe-plugin" in text:
+                    add(folder, "target/failsafe-reports/", "junit-xml", f"{path} (Failsafe default)")
+        elif name in ("build.gradle", "build.gradle.kts"):
+            if has_tests(folder) or re.search(r"\b(junit|testng)\b", read(f), re.I):
+                add(folder, "build/test-results/", "junit-xml", f"{path} (Gradle default)")
+        elif path in CI_FILES:
+            scan(read(f), "", path)
+
+    jobs = []  # every workflow is scanned first, so that each job is judged against all the result paths
+    for path in sorted(p for p in names if p.startswith(".github/workflows/") and p.endswith((".yml", ".yaml"))):
+        for job in workflow_jobs(read(names[path])):
+            written = scan(job["env"], job["dir"], path)
+            for step in job["steps"]:
+                written += scan(step["text"], step["dir"], path)
+            jobs.append((path, job, written))
+
+    def uploads_results(step: dict) -> list[str]:
+        evidence = []
+        for written_path in step["paths"]:
+            uploaded = posixpath.normpath(written_path).rstrip("/")
+            for f in files:
+                target = f["path"].rstrip("/")
+                if target == uploaded or target.startswith(uploaded + "/") or fnmatch.fnmatchcase(target, uploaded):
+                    evidence.append(f"uploads {f['path']}")
+            if RESULT_PATH_RE.search(uploaded) and not NOT_RESULTS_RE.search(uploaded):
+                evidence.append(f"uploads {written_path}")
+        return evidence
+
+    artifacts: list[dict] = []
+    for path, job, written in jobs:
+        uploads = [s for s in job["steps"] if s["uses"].startswith("actions/upload-artifact@")]
+        direct = [uploads_results(s) for s in uploads]
+        indirect: list[str] = []
+        if not any(direct):  # results copied into a folder of other files first (`results/`)
+            other = "\n".join([job["env"]] + [s["text"] for s in job["steps"] if s not in uploads])
+            indirect = [f"the job writes {p}" for p in written] + [
+                f"the job mentions {mark}" for mark in sorted(marks)
+                if re.search(r"(?<![\w.-])" + re.escape(mark) + r"(?![\w-])", other)
+            ]
+        runs = [label for rx, label in TEST_COMMANDS if rx.search(job["text"])]
+        for step, evidence in zip(uploads, direct):
+            if not evidence and not all(NOT_RESULTS_RE.search(p) for p in step["paths"] or [""]):
+                evidence = indirect
+            artifact = step["name"] or "artifact"  # upload-artifact's default name
+            entry = {
+                "workflow": path[len(".github/workflows/"):],
+                "job": job["id"],
+                "artifact": artifact,
+                "paths": step["paths"],
+                "holds_results": bool(evidence),
+            }
+            if "${{" in artifact:
+                entry["pattern"] = re.sub(r"\$\{\{[^}]*\}\}", "*", artifact)
+            if evidence:
+                entry["evidence"] = list(dict.fromkeys(evidence))
+            if runs:
+                entry["runs"] = runs
+            if len(artifacts) < MAX_RESULTS:
+                artifacts.append(entry)
+    return {"files": files, "ci_artifacts": artifacts}
+
+
 def detect(root: Path) -> dict:
     files, truncated = walk(root)
     names = {rel(root, f): f for f in files}
@@ -376,6 +668,7 @@ def detect(root: Path) -> dict:
         "coverage_tools": coverage,
         "extras": extras,
         "ci": sorted(ci),
+        "test_results": find_test_results(names),
         "tracker_hint": tracker_hint(root),
         "env_files": env_files,
         "docs_dirs": [d for d in DOC_DIRS if (root / d).is_dir()],

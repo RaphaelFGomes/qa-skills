@@ -146,5 +146,141 @@ class SafetyAndHintsTest(RepoTest):
         self.assertEqual(bad.returncode, 2)
 
 
+WORKFLOW = """\
+name: e2e
+on: [push]
+defaults:
+  run:
+    working-directory: web
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run the tests
+        run: npx playwright test --shard=${{ matrix.shard }}/2
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: results-${{ matrix.shard }}
+          path: |
+            web/test-results/
+            !web/test-results/**/*.webm
+      - uses: actions/upload-artifact@v5
+        with: { name: screenshots, path: web/screenshots }
+  api:
+    runs-on: ubuntu-latest
+    steps:
+    # steps at the same indentation as the key are valid YAML too
+    - name: API tests
+      working-directory: api
+      run: |
+        pytest \\
+          --junitxml=reports/junit.xml
+    - uses: actions/upload-artifact@v5
+      with:
+        name: api-results
+        path: api/reports
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run and collect
+        run: |
+          npx playwright test
+          mkdir -p out && cp -r test-results out/
+      - uses: actions/upload-artifact@v5
+        with:
+          name: everything
+          path: out
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npx eslint .
+      - uses: actions/upload-artifact@v5
+        with:
+          name: lint-log
+          path: lint.txt
+"""
+
+
+class TestResultsTest(RepoTest):
+    def found(self):
+        return {(f["path"], f["format"]) for f in ds.detect(self.root)["test_results"]["files"]}
+
+    def test_result_files_from_runner_configs_scripts_and_build_defaults(self):
+        self.write("web/playwright.config.ts", """export default defineConfig({
+  reporter: [['html'], ['json', { outputFile: 'test-results/results.json' }], ['junit', { outputFile: 'junit.xml' }]],
+});""")
+        self.write("cypress.config.ts", "export default defineConfig({ reporter: 'junit', reporterOptions: { mochaFile: 'results/junit-[hash].xml' } })")
+        self.write("vitest.config.ts", "export default { test: { reporters: ['junit', 'json'], outputFile: { junit: './reports/junit.xml', json: './reports/unit.json' } } }")
+        self.write("package.json", json.dumps({"scripts": {
+            "test:unit": "jest --json --outputFile=jest-results.json",
+            "test:net": 'dotnet test --logger "trx;LogFileName=results.trx"',
+        }}))
+        self.write("api/pyproject.toml", '[tool.pytest.ini_options]\naddopts = "-ra --junitxml=out/junit.xml"\n')
+        self.write("pom.xml", "<project><artifactId>parent</artifactId><packaging>pom</packaging></project>")
+        self.write("service/pom.xml", """<project><artifactId>service</artifactId>
+  <dependencies><dependency><artifactId>junit-jupiter</artifactId></dependency></dependencies>
+  <build><plugins><plugin><artifactId>maven-failsafe-plugin</artifactId></plugin></plugins></build>
+</project>""")
+        self.write("lib/build.gradle.kts", "plugins { kotlin(\"jvm\") }\n")
+        self.write("lib/src/test/kotlin/LoanTest.kt")
+        self.assertEqual(self.found(), {
+            ("web/test-results/results.json", "playwright-json"),
+            ("web/junit.xml", "junit-xml"),
+            ("results/junit-*.xml", "junit-xml"),
+            ("reports/junit.xml", "junit-xml"),
+            ("reports/unit.json", "jest-json"),
+            ("jest-results.json", "jest-json"),
+            ("**/TestResults/*.trx", "trx"),
+            ("api/out/junit.xml", "junit-xml"),
+            ("service/target/surefire-reports/", "junit-xml"),
+            ("service/target/failsafe-reports/", "junit-xml"),
+            ("lib/build/test-results/", "junit-xml"),
+        })
+
+    def test_paths_built_from_variables_or_outside_the_repo_are_left_out(self):
+        self.write("package.json", json.dumps({"scripts": {
+            "a": "pytest --junitxml=$RESULTS/junit.xml",
+            "b": "pytest --junitxml=/tmp/junit.xml",
+            "c": "pytest --junitxml=../elsewhere/junit.xml",
+            "d": "go test -json ./... 2>&1 | tee go-test.json",
+        }}))
+        self.assertEqual(self.found(), {("go-test.json", "go-test-json")})
+
+    def test_github_actions_artifacts_that_keep_the_results(self):
+        self.write("web/playwright.config.ts", "export default { reporter: [['json', { outputFile: 'test-results/results.json' }]] }")
+        self.write(".github/workflows/e2e.yml", WORKFLOW)
+        facts = ds.detect(self.root)["test_results"]
+        # The step's own working-directory wins over the workflow default (web).
+        self.assertIn({"path": "api/reports/junit.xml", "format": "junit-xml", "source": ".github/workflows/e2e.yml"}, facts["files"])
+        artifacts = {a["artifact"]: a for a in facts["ci_artifacts"]}
+        self.assertEqual(list(artifacts), ["results-${{ matrix.shard }}", "screenshots", "api-results", "everything", "lint-log"])
+
+        shards = artifacts["results-${{ matrix.shard }}"]
+        self.assertEqual((shards["workflow"], shards["job"]), ("e2e.yml", "e2e"))
+        self.assertEqual(shards["pattern"], "results-*")
+        self.assertEqual(shards["paths"], ["web/test-results/"])  # the ! exclusion is not a path
+        self.assertTrue(shards["holds_results"])
+        self.assertIn("uploads web/test-results/results.json", shards["evidence"])
+        self.assertEqual(shards["runs"], ["playwright test"])
+
+        self.assertFalse(artifacts["screenshots"]["holds_results"])  # flow mapping read; not results
+        self.assertIn("uploads api/reports/junit.xml", artifacts["api-results"]["evidence"])
+        # Results copied into a folder of other files: known from what the job does, not from the path.
+        self.assertTrue(artifacts["everything"]["holds_results"])
+        self.assertIn("the job mentions test-results", artifacts["everything"]["evidence"])
+        self.assertFalse(artifacts["lint-log"]["holds_results"])
+        self.assertNotIn("runs", artifacts["lint-log"])
+
+    def test_a_workflow_without_jobs_or_uploads_gives_nothing(self):
+        self.write(".github/workflows/odd.yml", "name: odd\non: push\n")
+        self.write(".github/workflows/plain.yml", "jobs:\n  build:\n    steps:\n      - run: make\n")
+        self.assertEqual(ds.detect(self.root)["test_results"], {"files": [], "ci_artifacts": []})
+
+
 if __name__ == "__main__":
     unittest.main()

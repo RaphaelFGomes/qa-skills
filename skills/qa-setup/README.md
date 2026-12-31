@@ -12,9 +12,9 @@ get a commented `.qa-skills.yml` that every other skill reads.
 ## What it does
 
 1. **Discovers your stack** with a bundled script: UI, API, unit and load-test frameworks with the
-   versions your lockfiles actually resolve, coverage tools, CI files, the tracker behind your git
-   remote, OpenAPI files and docs folders. Env files are listed by name only; their contents are
-   never read.
+   versions your lockfiles actually resolve, coverage tools, CI files, where your runners write test
+   results and which CI artifact keeps them, the tracker behind your git remote, OpenAPI files and
+   docs folders. Env files are listed by name only; their contents are never read.
 2. **Asks only what it can't find**: environment names and URLs, roles, the tracker, and folders,
    in one round of at most four questions, with what it found offered first.
 3. **Shows the file** before writing it, with a comment on each value saying where it came from

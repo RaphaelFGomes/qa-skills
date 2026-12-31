@@ -1,6 +1,6 @@
 ---
 name: qa-setup
-description: Sets up the qa skills for a repository. Discovers the stack - UI, API, unit and load-test frameworks with their installed versions, coverage tools, CI, the tracker behind the git remote, OpenAPI files and docs folders - and writes a commented .qa-skills.yml so every other qa skill stops asking the same questions. Asks only for what cannot be discovered, such as environment names and URLs, roles and the tracker. Never reads or writes secrets, and updates an existing file without dropping keys. Use when the user wants to set up or configure the QA skills, create or update .qa-skills.yml, onboard a repo to the qa plugin, or asks which settings the skills use.
+description: Sets up the qa skills for a repository. Discovers the stack - UI, API, unit and load-test frameworks with their installed versions, coverage tools, CI, where test results are written and which CI artifact keeps them, the tracker behind the git remote, OpenAPI files and docs folders - and writes a commented .qa-skills.yml so every other qa skill stops asking the same questions. Asks only for what cannot be discovered, such as environment names and URLs, roles and the tracker. Never reads or writes secrets, and updates an existing file without dropping keys. Use when the user wants to set up or configure the QA skills, create or update .qa-skills.yml, onboard a repo to the qa plugin, or asks which settings the skills use.
 argument-hint: "[repo path]"
 allowed-tools: Read, Glob, Grep, Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/discover_stack.py *)
 ---
@@ -42,7 +42,10 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/discover_stack.py" "<repo root>"
 It prints JSON: project name, languages, package managers, frameworks (Cypress, Playwright,
 Selenium bindings, Locust, k6) with resolved versions and config files, unit runners, coverage
 tools, BDD and API extras, CI files, a tracker hint from the git remote, env file names, docs
-folders and OpenAPI files.
+folders and OpenAPI files. Under `test_results`: the result files the runners are set up to write
+(`files`, from the runner configs, scripts, build defaults and CI commands), and each GitHub
+Actions upload step (`ci_artifacts`), with `holds_results` and the evidence when it seems to keep
+result files.
 
 - If `${CLAUDE_SKILL_DIR}` was not substituted, find the script with Glob
   `**/qa-setup/scripts/discover_stack.py`.
@@ -52,8 +55,8 @@ folders and OpenAPI files.
   folders matter.
 
 Then look at what the session itself offers: MCP tools whose names point to a tracker, a
-test-management tool or a browser (for `perf_ui.adapter`). Report what you find; do not configure an
-MCP server.
+test-management tool or a browser (for `perf_ui.adapter` and `a11y.adapter`). Report what you find;
+do not configure an MCP server.
 
 ## Step 2 — Map facts to keys
 
@@ -68,6 +71,8 @@ Use the mapping in [references/keys.md](references/keys.md#from-discovery-to-key
 | Coverage tools, workspaces | `coverage.packages` with the repo's own coverage scripts |
 | `base_url` in a framework config | A candidate `environments[].url` |
 | Git remote on GitHub, GitLab or Azure DevOps | A candidate `tracker` (name, project) |
+| Result files in `test_results.files` | `test_results.paths`, for custom locations or when several runners write results |
+| One upload step with `holds_results: true` | `test_results.ci_workflow` and `test_results.ci_artifact`. Several: list them in the report instead |
 | Docs folders | `paths.requirements`; `paths.artifacts` defaults to `docs/qa` |
 
 ## Step 3 — Ask what cannot be discovered

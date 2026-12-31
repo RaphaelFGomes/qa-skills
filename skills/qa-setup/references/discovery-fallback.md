@@ -12,6 +12,8 @@ and Grep, skipping `node_modules`, `.git`, `.venv`, `dist`, `build`, `target` an
 | Load tests | Grep `from locust import` in `*.py`; Grep `from 'k6` in `*.js` / `*.ts` | `load.tool`, `load.scripts_dir` |
 | Coverage | `@vitest/coverage-*`, `nyc`, `c8`, `pytest-cov`, `jacoco`, `coverlet.collector`; coverage scripts in `package.json` | `coverage.packages[]` |
 | CI | `.github/workflows/*.yml`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Jenkinsfile` | Which commands CI runs |
+| Test result files | In the runner configs: Playwright `reporter` entries `['json', { outputFile }]` and `['junit', { outputFile }]`, Cypress `mochaFile` (`[hash]` becomes `*`), Vitest `outputFile`; in `package.json` scripts, pytest `addopts` and CI commands: `--junitxml`, `--outputFile`, `--log-junit`, `--logger trx`, `go test -json > <file>`. Build defaults: `target/surefire-reports/`, `build/test-results/`. Paths are relative to the config's folder, or the step's `working-directory` | `test_results.paths` |
+| CI artifacts | `uses: actions/upload-artifact` steps in `.github/workflows/*.yml`: the `name` and `path` under `with`, and whether the path, or what the job copies, holds those result files | `test_results.ci_workflow`, `test_results.ci_artifact` |
 | Tracker | `url` under `[remote "origin"]` in `.git/config`: github.com, gitlab.com, dev.azure.com | `tracker.name`, `tracker.project` |
 | Base URLs | `baseUrl` / `baseURL` string literals in the framework configs | Candidate `environments[].url` |
 | Env files | File names only: `.env*`, `cypress.env*.json`. Never open them | Where secrets live |

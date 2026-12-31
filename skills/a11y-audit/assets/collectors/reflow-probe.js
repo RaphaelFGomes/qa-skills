@@ -6,18 +6,20 @@
   const TWO_D = 'table, pre, canvas, svg, video, iframe, object, embed, map, [role=grid], [role=treegrid], [role=application], [role=img]';
   const esc = s => (window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/[^\w-]/g, '\\$&'));
   const uniq = s => { try { return D.querySelectorAll(s).length === 1; } catch (x) { return false; } };
-  const sel = e => {
+  const sel = e => {  // the same in all three collectors, so an element has one selector across the report
     if (e.id && uniq('#' + esc(e.id))) return '#' + esc(e.id);
     const parts = [];
-    for (let el = e, i = 0; el && el.nodeType === 1 && i < 6; el = el.parentElement, i++) {
+    for (let el = e; el && el.nodeType === 1; el = el.parentElement) {
       if (el !== e && el.id && uniq('#' + esc(el.id))) { parts.unshift('#' + esc(el.id)); break; }
+      const tid = el.getAttribute('data-testid'), par = el.parentElement;
       let p = el.localName;
-      if (el.parentElement) {
-        const sib = [...el.parentElement.children].filter(c => c.localName === el.localName);
-        if (sib.length > 1) p += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')';
+      if (tid) p += '[data-testid="' + tid.replace(/"/g, '\\"') + '"]';
+      if (par) {  // its position too, unless its tag or its test id already tells it from its siblings
+        const sib = [...par.children].filter(c => c.localName === el.localName);
+        if (sib.length > 1 && (!tid || sib.some(c => c !== el && c.getAttribute('data-testid') === tid))) p += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')';
       }
       parts.unshift(p);
-      if (el.localName === 'body') break;
+      if (el.localName === 'body' || ((tid || parts.length >= 6) && uniq(parts.join(' > ')))) break;
     }
     return parts.join(' > ');
   };

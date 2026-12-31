@@ -356,13 +356,15 @@ class CollectorTest(unittest.TestCase):
             self.assertRegex(focus, rf"\b{key}\b", key)
         self.assertIn("window.__a11yFocus", focus)
 
-    def test_scan_and_focus_probe_build_selectors_the_same_way(self):
-        # the report matches the scan's findings and the walk's by selector, so both need the same function
+    def test_collectors_build_selectors_the_same_way(self):
+        # one element, one selector across the report: it matches the scan's findings and the walk's by selector
         def sel_function(name):
             m = re.search(r"^( *)const sel = e => \{.*?^\1\};$", self.src(name), re.M | re.S)
             self.assertIsNotNone(m, name)
             return [line.strip() for line in m.group(0).splitlines()]
-        self.assertEqual(sel_function("a11y-scan.js"), sel_function("focus-probe.js"))
+        first = sel_function(self.NAMES[0])
+        for name in self.NAMES[1:]:
+            self.assertEqual(sel_function(name), first, name)
 
 
 class HtmlTest(unittest.TestCase):

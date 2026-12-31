@@ -9,7 +9,7 @@
     const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
     const esc = s => (window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/[^\w-]/g, '\\$&'));
     const uniq = s => { try { return D.querySelectorAll(s).length === 1; } catch (x) { return false; } };
-    const sel = e => {  // the same in a11y-scan.js and focus-probe.js: the report matches their selectors
+    const sel = e => {  // the same in all three collectors, so an element has one selector across the report
       if (e.id && uniq('#' + esc(e.id))) return '#' + esc(e.id);
       const parts = [];
       for (let el = e; el && el.nodeType === 1; el = el.parentElement) {

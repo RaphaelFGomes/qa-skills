@@ -5,7 +5,7 @@ project (`examples/demo-app/` is the project root, so paths below are relative t
 the skill ran in has no browser and no browser MCP server. So the browser part was handed to the
 examples workflow on GitHub Actions, where a script plays the adapter: it drives Chromium with
 Playwright, evaluates the skill's three collectors unchanged and presses real Tab keys
-([run 52971608014](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52971608014)). Steps 6
+([run 52990379785](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52990379785)). Steps 6
 and 7 ran here, on the raw results. An earlier run found a defect in the skill's keyboard walk,
 fixed before this one: see [The state's keyboard walk](#the-states-keyboard-walk). The report, with
 the audit next to it (same name, `.json`):
@@ -108,12 +108,12 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
 ## How the browser was driven
 
 - **Where**: GitHub Actions
-  [run 52971608014](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52971608014), job
-  `a11y-audit`, on `main` at commit `dcfc375`, `ubuntu-latest`. The job installed the project's dev
-  dependencies (`@playwright/test` 1.66.0) and Playwright's Chromium, started the app with
-  `node server.js` (test mode) at http://127.0.0.1:3000, then ran `examples/ci/a11y-collect.mjs` on
-  the same runner. The scanning step ran from 13:18:15 to 13:18:18 UTC on 2026-12-31, and every
-  job of the run passed.
+  [run 52990379785](https://github.com/RaphaelFGomes/qa-skills/actions/runs/52990379785), job
+  `a11y-audit`, started by hand on `main` at commit `e0773ff`, `ubuntu-latest`. The job installed
+  the project's dev dependencies (`@playwright/test` 1.66.0) and Playwright's Chromium, started the
+  app with `node server.js` (test mode) at http://127.0.0.1:3000, then ran
+  `examples/ci/a11y-collect.mjs` on the same runner. The scanning step ran from 15:26:38 to
+  15:26:41 UTC on 2026-12-31, and every job of the run passed.
 - **No MCP session**: the script plays the adapter. It drives Chromium 160.0.8195.19, headless,
   with Playwright 1.66.0, in a 1280x800 viewport.
 - **Collectors**: `skills/a11y-audit/assets/collectors/a11y-scan.js`, `reflow-probe.js` and
@@ -134,11 +134,11 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
   scanned in a separate browser context without it. The token and the member password are
   demo-only values the workflow sets for an app that lives in memory for one job. Nothing was
   typed into a page.
-- **Timestamp**: `2026-12-31 13:18:16`, from the page (`new Date().toLocaleString('sv')`), on the
+- **Timestamp**: `2026-12-31 15:26:38`, from the page (`new Date().toLocaleString('sv')`), on the
   runner's clock in UTC. That date names the report.
 - **Results**: `a11y-raw.json`, `a11y.log` and `app.log`, uploaded as the job's `a11y-audit`
   artifact. This machine can't download artifacts, so the copies used here come from the
-  `examples-data` branch, where the run published them (commit `040e69a`). The script's log:
+  `examples-data` branch, where the run published them (commit `cc27400`). The script's log:
 
   ```
   Catalog: 0 failing elements, 52 Tab stops (walk completed), reflow overflow: false
@@ -155,7 +155,7 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
 
 - Step 3: every result reported `hidden: false` and a 1280x800 viewport.
 - Step 4: each scan ran on its target URL: none landed on the sign-in page or an error page. All 23
-  rules ran on every target, with no collector errors, in 5 to 24 ms per scan. The contrast check
+  rules ran on every target, with no collector errors, in 4 to 16 ms per scan. The contrast check
   passed on every page, including the 34 elements of My loans, where the loan badges are: the
   badge colours that failed on 2026-12-14 (see the [bug-report example](bug-report.md)) were fixed
   in commit `58a4862`. At 320 px, the catalog, the book's page and the sign-in page fit. On My
@@ -235,9 +235,9 @@ Answer used: `Looks good`.
 
 ## Step 7: write the report
 
-The report took its date from the timestamp. A file already had that name: the report of the run
-before, whose catalog walk stopped at the default cap of 50 presses. The skill asked whether to
-overwrite it or write `-v2`. Answer used: overwrite:
+The report took its date from the timestamp. A file already had that name: the report of an earlier
+run of this audit the same day. The skill asked whether to overwrite it or write `-v2`. Answer
+used: overwrite:
 
 ```
 $ python3 "${CLAUDE_SKILL_DIR}/scripts/render_a11y_report.py" "<tmpdir>/a11y-audit-2026-12-31/audit.json" --out "docs/qa/reports/a11y-audit-2026-12-31.html"

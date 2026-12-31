@@ -1,0 +1,183 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/library/library/playwright.config.ts",
+    "rootDir": "/home/runner/work/library/library/test/e2e",
+    "projects": [
+      { "id": "chromium", "name": "chromium", "testDir": "/home/runner/work/library/library/test/e2e", "retries": 2 }
+    ],
+    "version": "1.66.0"
+  },
+  "suites": [
+    {
+      "title": "loans/01-borrow.spec.ts",
+      "file": "loans/01-borrow.spec.ts",
+      "line": 0,
+      "column": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Borrow",
+          "file": "loans/01-borrow.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "borrows a book from the catalog",
+              "ok": false,
+              "tags": [],
+              "id": "a1",
+              "file": "loans/01-borrow.spec.ts",
+              "line": 11,
+              "column": 3,
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "status": "unexpected",
+                  "results": [
+                    {
+                      "workerIndex": 0, "parallelIndex": 0, "retry": 0, "status": "timedOut", "duration": 30012,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m\n\nError: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Borrow' })\u001b[22m\n",
+                        "stack": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Borrow' })\n\n    at /home/runner/work/library/library/test/e2e/loans/01-borrow.spec.ts:14:52",
+                        "location": { "file": "/home/runner/work/library/library/test/e2e/loans/01-borrow.spec.ts", "line": 14, "column": 52 }
+                      },
+                      "errors": [],
+                      "stdout": [], "stderr": [],
+                      "startTime": "2026-12-14T10:00:01.000Z",
+                      "attachments": [
+                        { "name": "trace", "contentType": "application/zip", "path": "/home/runner/work/library/library/test-results/loans-01-borrow-borrows-a-book-chromium/trace.zip" },
+                        { "name": "inline-note", "contentType": "text/plain", "body": "aGVsbG8=" }
+                      ],
+                      "annotations": []
+                    },
+                    {
+                      "workerIndex": 1, "parallelIndex": 0, "retry": 1, "status": "timedOut", "duration": 30008,
+                      "error": {
+                        "message": "Test timeout of 30000ms exceeded.\n\nError: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Borrow' })\n",
+                        "location": { "file": "/home/runner/work/library/library/test/e2e/loans/01-borrow.spec.ts", "line": 14, "column": 52 }
+                      },
+                      "errors": [], "stdout": [], "stderr": [], "startTime": "2026-12-14T10:00:32.000Z", "attachments": [], "annotations": []
+                    },
+                    {
+                      "workerIndex": 2, "parallelIndex": 0, "retry": 2, "status": "timedOut", "duration": 30010,
+                      "error": {
+                        "message": "Test timeout of 30000ms exceeded.\n\nError: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Borrow' })\n",
+                        "location": { "file": "/home/runner/work/library/library/test/e2e/loans/01-borrow.spec.ts", "line": 14, "column": 52 }
+                      },
+                      "errors": [], "stdout": [], "stderr": [], "startTime": "2026-12-14T10:01:03.000Z", "attachments": [], "annotations": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "refuses a sixth loan and says why",
+              "ok": true,
+              "tags": [],
+              "id": "a2",
+              "file": "loans/01-borrow.spec.ts",
+              "line": 40,
+              "column": 3,
+              "tests": [
+                {
+                  "timeout": 30000, "annotations": [], "expectedStatus": "passed",
+                  "projectId": "chromium", "projectName": "chromium", "status": "flaky",
+                  "results": [
+                    {
+                      "workerIndex": 0, "parallelIndex": 1, "retry": 0, "status": "failed", "duration": 2100,
+                      "error": {
+                        "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('alert')\nExpected: \"You already have 5 loans\"\nReceived: \"\"\nTimeout:  5000ms\n",
+                        "location": { "file": "/home/runner/work/library/library/test/e2e/loans/01-borrow.spec.ts", "line": 47, "column": 40 }
+                      },
+                      "errors": [], "stdout": [], "stderr": [], "startTime": "2026-12-14T10:00:01.000Z", "attachments": [], "annotations": []
+                    },
+                    {
+                      "workerIndex": 3, "parallelIndex": 1, "retry": 1, "status": "passed", "duration": 1800,
+                      "errors": [], "stdout": [], "stderr": [], "startTime": "2026-12-14T10:00:04.000Z", "attachments": [], "annotations": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "shows the due date on My loans",
+              "ok": true, "tags": [], "id": "a3", "file": "loans/01-borrow.spec.ts", "line": 60, "column": 3,
+              "tests": [
+                {
+                  "timeout": 30000, "annotations": [], "expectedStatus": "passed",
+                  "projectId": "chromium", "projectName": "chromium", "status": "expected",
+                  "results": [
+                    { "workerIndex": 0, "parallelIndex": 2, "retry": 0, "status": "passed", "duration": 1500, "errors": [], "stdout": [], "stderr": [], "startTime": "2026-12-14T10:00:01.000Z", "attachments": [], "annotations": [] }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "borrows with a library card scan",
+              "ok": true, "tags": [], "id": "a4", "file": "loans/01-borrow.spec.ts", "line": 75, "column": 8,
+              "tests": [
+                {
+                  "timeout": 30000, "annotations": [{ "type": "skip", "description": "needs a card reader" }], "expectedStatus": "skipped",
+                  "projectId": "chromium", "projectName": "chromium", "status": "skipped",
+                  "results": [
+                    { "workerIndex": -1, "parallelIndex": -1, "retry": 0, "status": "skipped", "duration": 0, "errors": [], "stdout": [], "stderr": [], "startTime": "2026-12-14T10:00:01.000Z", "attachments": [], "annotations": [] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "loans/03-renew.spec.ts",
+      "file": "loans/03-renew.spec.ts",
+      "line": 0,
+      "column": 0,
+      "specs": [
+        {
+          "title": "renews a loan from My loans",
+          "ok": false, "tags": [], "id": "b1", "file": "loans/03-renew.spec.ts", "line": 11, "column": 3,
+          "tests": [
+            {
+              "timeout": 30000, "annotations": [], "expectedStatus": "passed",
+              "projectId": "chromium", "projectName": "chromium", "status": "unexpected",
+              "results": [
+                {
+                  "workerIndex": 0, "parallelIndex": 3, "retry": 0, "status": "failed", "duration": 2600,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('due-date')\nExpected: \"Due in 14 days\"\nReceived: \"Due in 7 days\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveText\" with timeout 5000ms\n  - waiting for getByTestId('due-date')\n    9 × locator resolved to <span data-testid=\"due-date\">Due in 7 days</span>\n      - unexpected value \"Due in 7 days\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\n    at /home/runner/work/library/library/test/e2e/loans/03-renew.spec.ts:22:44",
+                    "location": { "file": "/home/runner/work/library/library/test/e2e/loans/03-renew.spec.ts", "line": 22, "column": 44 }
+                  },
+                  "errors": [], "stdout": [], "stderr": [], "startTime": "2026-12-14T10:00:01.000Z", "attachments": [], "annotations": []
+                },
+                {
+                  "workerIndex": 4, "parallelIndex": 3, "retry": 1, "status": "failed", "duration": 2550,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('due-date')\nExpected: \"Due in 14 days\"\nReceived: \"Due in 7 days\"\nTimeout:  5000ms\n",
+                    "location": { "file": "/home/runner/work/library/library/test/e2e/loans/03-renew.spec.ts", "line": 22, "column": 44 }
+                  },
+                  "errors": [], "stdout": [], "stderr": [], "startTime": "2026-12-14T10:00:05.000Z", "attachments": [], "annotations": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T10:00:00.000Z",
+    "duration": 95000,
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 2,
+    "flaky": 1
+  }
+}

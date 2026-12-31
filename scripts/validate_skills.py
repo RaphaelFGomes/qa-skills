@@ -39,6 +39,8 @@ SHARED_FILES = [
     ("scripts/render_report.py", ("perf-locust", "perf-k6")),
     ("assets/report-template.html", ("perf-locust", "perf-k6")),
     ("references/report-format.md", ("perf-locust", "perf-k6")),
+    ("scripts/parse_results.py", ("test-failure-triage", "release-readiness")),
+    ("references/results-schema.md", ("test-failure-triage", "release-readiness")),
 ]
 
 errors = []

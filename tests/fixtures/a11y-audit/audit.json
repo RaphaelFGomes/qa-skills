@@ -1,0 +1,749 @@
+{
+ "title": "Accessibility audit: library loans",
+ "subtitle": "Test fixture",
+ "generated_at": "2026-12-30 10:15:00",
+ "adapter": "chrome-devtools",
+ "level": "AA",
+ "conditions": {
+  "environment": "STAGING",
+  "viewport": "1280x800"
+ },
+ "notes": [
+  "The renew dialog closes at 320 px, so it has no reflow result."
+ ],
+ "exceptions": [
+  {
+   "rule": "target-size",
+   "selector": "#page-2",
+   "page": "Catalogue",
+   "reason": "Pager redesign scheduled",
+   "until": "2027-06-30"
+  },
+  {
+   "rule": "color-contrast",
+   "selector": "#hero-title",
+   "reason": "Hero image replaced next release",
+   "until": "2026-12-01"
+  },
+  {
+   "rule": "link-name",
+   "page": "Catalogue",
+   "reason": "Legacy widget"
+  }
+ ],
+ "targets": [
+  {
+   "name": "Catalogue",
+   "url": "https://library.example.com/catalogue",
+   "scan": "scan-catalogue.json",
+   "reflow": {
+    "probe": "reflow",
+    "url": "https://library.example.com/catalogue",
+    "width": 320,
+    "viewport_width": 320,
+    "scroll_width": 700,
+    "overflow": true,
+    "hidden": false,
+    "offenders": [
+     {
+      "selector": "#results-table",
+      "snippet": "<table id=\"results-table\">",
+      "right": 700,
+      "width": 680,
+      "two_d": true
+     }
+    ]
+   },
+   "lighthouse": {
+    "mode": "navigation",
+    "score": 0.82,
+    "audits": [
+     {
+      "id": "image-alt",
+      "title": "Image elements do not have [alt] attributes",
+      "nodes": [
+       {
+        "selector": "div.covers > img",
+        "snippet": "<img src=\"cover-1.jpg\" id=\"cover-1\">"
+       }
+      ]
+     },
+     {
+      "id": "list",
+      "title": "Lists do not contain only <li> elements and script supporting elements.",
+      "nodes": [
+       {
+        "selector": "ul.facets",
+        "snippet": "<ul class=\"facets\">"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Loan details",
+   "url": "https://library.example.com/loans/details",
+   "scan": {
+    "collector": "a11y-scan",
+    "version": 1,
+    "url": "https://library.example.com/loans/details",
+    "title": "Loan details",
+    "lang": "en",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "hidden": false,
+    "truncated": false,
+    "focus_checked": true,
+    "elapsed_ms": 41,
+    "errors": [],
+    "results": [
+     {
+      "rule": "image-alt",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "label",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "button-name",
+      "outcome": "fail",
+      "count": 1,
+      "nodes": [
+       {
+        "selector": "body > header > button",
+        "snippet": "<button class=\"menu\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\"></svg></button>",
+        "why": "no-name"
+       }
+      ]
+     },
+     {
+      "rule": "button-name",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "link-name",
+      "outcome": "fail",
+      "count": 1,
+      "nodes": [
+       {
+        "selector": "#renew-icon",
+        "snippet": "<a href=\"#renew\" id=\"renew-icon\"><i class=\"icon-renew\"></i></a>",
+        "why": "no-name"
+       }
+      ]
+     },
+     {
+      "rule": "link-name",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "frame-title",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "color-contrast",
+      "outcome": "fail",
+      "count": 1,
+      "nodes": [
+       {
+        "selector": "body > footer > p",
+        "snippet": "<p>Opening hours: Monday to Friday, 9 to 17</p>",
+        "data": {
+         "ratio": 3.9,
+         "required": 4.5,
+         "fg": "#8a8a8a",
+         "bg": "#ffffff",
+         "font_px": 14,
+         "bold": false,
+         "large": false
+        }
+       }
+      ]
+     },
+     {
+      "rule": "color-contrast",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "document-title",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "html-has-lang",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "html-lang-valid",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "meta-viewport",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "aria-hidden-focus",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "aria-roles",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "aria-valid-attr",
+      "outcome": "fail",
+      "count": 1,
+      "nodes": [
+       {
+        "selector": "#due",
+        "snippet": "<span id=\"due\" aria-labeledby=\"due-label\">12 March</span>",
+        "data": {
+         "attribute": "aria-labeledby"
+        }
+       }
+      ]
+     },
+     {
+      "rule": "aria-valid-attr",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "aria-reference",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "label-content-name-mismatch",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "bypass",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "target-size",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "tabindex",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "heading-order",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "autoplay-media",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "pointer-only",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "focus-visible",
+      "outcome": "review",
+      "count": 1,
+      "nodes": [
+       {
+        "selector": "#renew",
+        "snippet": "<button id=\"renew\">#renew</button>",
+        "why": "no-focus-change"
+       }
+      ]
+     },
+     {
+      "rule": "focus-visible",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "focus-obscured",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     }
+    ]
+   },
+   "reflow": {
+    "probe": "reflow",
+    "url": "https://library.example.com/loans/details",
+    "width": 320,
+    "viewport_width": 320,
+    "scroll_width": 410,
+    "overflow": true,
+    "hidden": false,
+    "offenders": [
+     {
+      "selector": "#loan-card",
+      "snippet": "<div id=\"loan-card\" class=\"card\">",
+      "right": 410,
+      "width": 380,
+      "two_d": false
+     }
+    ]
+   },
+   "keyboard": {
+    "install": {
+     "probe": "focus",
+     "installed": true,
+     "url": "https://library.example.com/loans/details",
+     "hidden": false,
+     "viewport": {
+      "w": 1280,
+      "h": 700
+     },
+     "focusables": [
+      "body > header > button",
+      "#renew",
+      "#return",
+      "body > footer > a"
+     ]
+    },
+    "stops": [
+     {
+      "is_body": false,
+      "selector": "body > header > button",
+      "snippet": "<button id=\"body > header > button\">body > header > button</button>",
+      "role": "button",
+      "name": "body > header > button",
+      "rect": {
+       "x": 40,
+       "y": 10,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "#renew",
+      "snippet": "<button id=\"renew\">#renew</button>",
+      "role": "button",
+      "name": "renew",
+      "rect": {
+       "x": 40,
+       "y": 900,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": false,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "#return",
+      "snippet": "<button id=\"return\">#return</button>",
+      "role": "button",
+      "name": "return",
+      "rect": {
+       "x": 40,
+       "y": 100,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": true,
+      "selector": null
+     }
+    ],
+    "completed": true,
+    "escape_released": []
+   }
+  },
+  {
+   "name": "Loan details, renew dialog open",
+   "kind": "state",
+   "url": "https://library.example.com/loans/details",
+   "steps": [
+    {
+     "label": "Open the renew dialog",
+     "do": "click the button named 'Renew'",
+     "done": {
+      "selector": "#renew-dialog"
+     }
+    }
+   ],
+   "scan": {
+    "collector": "a11y-scan",
+    "version": 1,
+    "url": "https://library.example.com/loans/details",
+    "title": "Loan details",
+    "lang": "en",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "hidden": false,
+    "truncated": false,
+    "focus_checked": true,
+    "elapsed_ms": 41,
+    "errors": [],
+    "results": [
+     {
+      "rule": "image-alt",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "label",
+      "outcome": "fail",
+      "count": 1,
+      "nodes": [
+       {
+        "selector": "#new-date",
+        "snippet": "<input id=\"new-date\" type=\"date\">",
+        "why": "no-name"
+       }
+      ]
+     },
+     {
+      "rule": "label",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "button-name",
+      "outcome": "fail",
+      "count": 1,
+      "nodes": [
+       {
+        "selector": "body > header > button",
+        "snippet": "<button class=\"menu\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\"></svg></button>",
+        "why": "no-name"
+       }
+      ]
+     },
+     {
+      "rule": "button-name",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "link-name",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "frame-title",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "color-contrast",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "document-title",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "html-has-lang",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "html-lang-valid",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "meta-viewport",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "aria-hidden-focus",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "aria-roles",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "aria-valid-attr",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "aria-reference",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "label-content-name-mismatch",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "bypass",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "target-size",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "tabindex",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "heading-order",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "autoplay-media",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "pointer-only",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "focus-visible",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     },
+     {
+      "rule": "focus-obscured",
+      "outcome": "pass",
+      "count": 7,
+      "nodes": []
+     }
+    ]
+   },
+   "keyboard": {
+    "install": {
+     "probe": "focus",
+     "installed": true,
+     "url": "https://library.example.com/loans/details",
+     "hidden": false,
+     "viewport": {
+      "w": 1280,
+      "h": 700
+     },
+     "focusables": [
+      "#new-date",
+      "#confirm",
+      "#cancel"
+     ]
+    },
+    "stops": [
+     {
+      "is_body": false,
+      "selector": "#new-date",
+      "snippet": "<button id=\"new-date\">#new-date</button>",
+      "role": "button",
+      "name": "new-date",
+      "rect": {
+       "x": 40,
+       "y": 200,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "#confirm",
+      "snippet": "<button id=\"confirm\">#confirm</button>",
+      "role": "button",
+      "name": "confirm",
+      "rect": {
+       "x": 40,
+       "y": 260,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "#confirm",
+      "snippet": "<button id=\"confirm\">#confirm</button>",
+      "role": "button",
+      "name": "confirm",
+      "rect": {
+       "x": 40,
+       "y": 260,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "#confirm",
+      "snippet": "<button id=\"confirm\">#confirm</button>",
+      "role": "button",
+      "name": "confirm",
+      "rect": {
+       "x": 40,
+       "y": 260,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "#cancel",
+      "snippet": "<button id=\"cancel\">#cancel</button>",
+      "role": "button",
+      "name": "cancel",
+      "rect": {
+       "x": 40,
+       "y": 260,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     },
+     {
+      "is_body": false,
+      "selector": "#new-date",
+      "snippet": "<button id=\"new-date\">#new-date</button>",
+      "role": "button",
+      "name": "new-date",
+      "rect": {
+       "x": 40,
+       "y": 200,
+       "w": 120,
+       "h": 32
+      },
+      "indicator": true,
+      "focus_visible": true,
+      "obscured": false,
+      "obscured_by": null,
+      "in_viewport": true,
+      "tabindex": null
+     }
+    ],
+    "completed": true,
+    "escape_released": [
+     "#confirm"
+    ]
+   }
+  }
+ ]
+}

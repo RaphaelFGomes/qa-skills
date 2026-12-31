@@ -1,0 +1,278 @@
+{
+ "collector": "a11y-scan",
+ "version": 1,
+ "url": "https://library.example.com/catalogue",
+ "title": "Catalogue",
+ "lang": "en",
+ "viewport": {
+  "w": 1280,
+  "h": 800
+ },
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ "hidden": false,
+ "truncated": false,
+ "focus_checked": true,
+ "elapsed_ms": 41,
+ "errors": [
+  {
+   "rule": "pointer-only",
+   "message": "Cannot read properties of null (reading 'matches')"
+  }
+ ],
+ "results": [
+  {
+   "rule": "image-alt",
+   "outcome": "fail",
+   "count": 1,
+   "nodes": [
+    {
+     "selector": "#cover-1",
+     "snippet": "<img src=\"cover-1.jpg\" id=\"cover-1\">",
+     "why": "no-alt"
+    }
+   ]
+  },
+  {
+   "rule": "image-alt",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "label",
+   "outcome": "review",
+   "count": 1,
+   "nodes": [
+    {
+     "selector": "#search",
+     "snippet": "<input id=\"search\" placeholder=\"Search the catalogue\">",
+     "why": "placeholder-only"
+    }
+   ]
+  },
+  {
+   "rule": "label",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "button-name",
+   "outcome": "fail",
+   "count": 1,
+   "nodes": [
+    {
+     "selector": "body > header > button",
+     "snippet": "<button class=\"menu\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\"></svg></button>",
+     "why": "no-name"
+    }
+   ]
+  },
+  {
+   "rule": "button-name",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "link-name",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "frame-title",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "color-contrast",
+   "outcome": "fail",
+   "count": 2,
+   "nodes": [
+    {
+     "selector": "body > footer > p",
+     "snippet": "<p>Opening hours: Monday to Friday, 9 to 17</p>",
+     "data": {
+      "ratio": 3.9,
+      "required": 4.5,
+      "fg": "#8a8a8a",
+      "bg": "#ffffff",
+      "font_px": 14,
+      "bold": false,
+      "large": false
+     }
+    },
+    {
+     "selector": "#hint",
+     "snippet": "<p id=\"hint\">Use quotes</script><script>alert(1)</script> for exact titles</p>",
+     "data": {
+      "ratio": 4.12,
+      "required": 4.5,
+      "fg": "#7a7a7a",
+      "bg": "#ffffff",
+      "font_px": 13,
+      "bold": false,
+      "large": false
+     }
+    }
+   ]
+  },
+  {
+   "rule": "color-contrast",
+   "outcome": "review",
+   "count": 1,
+   "nodes": [
+    {
+     "selector": "#hero-title",
+     "snippet": "<h2 id=\"hero-title\">New this month</h2>",
+     "data": {
+      "ratio": 2.1,
+      "required": 3,
+      "fg": "#ffffff",
+      "bg": "#d8d8d8",
+      "font_px": 28,
+      "bold": true,
+      "large": true
+     },
+     "why": "bg-image"
+    }
+   ]
+  },
+  {
+   "rule": "color-contrast",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "document-title",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "html-has-lang",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "html-lang-valid",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "meta-viewport",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "aria-hidden-focus",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "aria-roles",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "aria-valid-attr",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "aria-reference",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "label-content-name-mismatch",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "bypass",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "target-size",
+   "outcome": "fail",
+   "count": 1,
+   "nodes": [
+    {
+     "selector": "#page-2",
+     "snippet": "<a href=\"?page=2\" id=\"page-2\">2</a>",
+     "data": {
+      "width": 18,
+      "height": 18,
+      "near": "#page-3"
+     },
+     "why": "too-close"
+    }
+   ]
+  },
+  {
+   "rule": "target-size",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "tabindex",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "heading-order",
+   "outcome": "review",
+   "count": 1,
+   "nodes": [
+    {
+     "selector": "main > h3",
+     "snippet": "<h3>Results</h3>",
+     "data": {
+      "level": 3
+     },
+     "why": "no-h1"
+    }
+   ]
+  },
+  {
+   "rule": "heading-order",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "autoplay-media",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "focus-visible",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  },
+  {
+   "rule": "focus-obscured",
+   "outcome": "pass",
+   "count": 7,
+   "nodes": []
+  }
+ ]
+}

@@ -8,6 +8,21 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `test-failure-triage`: reads the result files a test runner already wrote (JUnit XML, Playwright
+  JSON, Jest or Vitest JSON, `go test -json`, .NET TRX), locally or from GitHub Actions runs,
+  groups failures that share a cause, measures which tests are flaky across runs, and decides each
+  group's cause (probable app bug, test problem, environment, needs investigation) from evidence.
+  Writes an offline HTML report with what to do next, and never files bugs or edits tests itself.
+- `release-readiness`: checks a requirement, or a release, against the QA Definition of Done,
+  using the mindmap, automated and manual results, defects, performance and coverage reports and
+  the sign-off, and writes an offline HTML and Markdown report with a traceability matrix. It
+  reports the evidence and leaves the release decision to the stakeholder.
+- `a11y-audit`: audits pages and UI states for WCAG 2.2 accessibility in a real browser (Chrome
+  DevTools, Playwright or Safari MCP), with automated checks, a reflow check at 320 px, an optional
+  keyboard walk with real Tab presses and, with Chrome, Lighthouse. Writes an offline HTML report
+  that maps every finding to WCAG criteria and lists what a person still has to check, without
+  claiming conformance.
+- New `.qa-skills.yml` keys: `test_results`, `triage`, `readiness` and `a11y`.
 - `docs/qa-process.md`: the end-to-end QA process the skills support, from the requirement to
   sign-off, automation, bugs and performance, with who does what, a QA Definition of Ready and Done,
   and links to the REQ-001 example output of each step.

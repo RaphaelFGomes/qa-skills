@@ -1,0 +1,18 @@
+LIB-3 - Renew a loan
+	Strategy
+		1- Cover the renewal rule with API tests.
+	Data mass
+		1- One loan due today.
+	Environment
+		DEV
+	Scenarios
+		Happy path
+			[API] Verify a loan can be renewed on its due date
+				Expected results:
+					1- The due date moves 14 days later.
+		Outlines
+			[E2E] Verify the Renew button is hidden for a loan renewed once
+				Expected results:
+					1- No 'Renew' button is shown.
+		Non function requirements
+			N/A

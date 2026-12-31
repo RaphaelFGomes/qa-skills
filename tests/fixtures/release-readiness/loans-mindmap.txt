@@ -1,0 +1,47 @@
+LIB-12 - Reserve a book that is on loan
+	Strategy
+		1- Cover the reservation queue rules with API tests;
+		2- Cover reserving and cancelling on a book's page and My reservations with E2E tests.
+	Risks
+		1- A queue in the wrong order would give the returned copy to the wrong member.
+	Test data
+		1- One member with no reservation and one book with every copy on loan.
+	Environments
+		STAGING
+	Scenarios
+		Happy path
+			Book page
+				[E2E] Verify a member can reserve a book that has no copy on the shelf
+					Expected results:
+						1- The 'Reserve' button changes to 'Reserved';
+						2- My reservations lists the book.
+				[E2E] Verify a member can cancel a reservation from My reservations
+					Expected results:
+						1- The reservation disappears from My reservations.
+			Reservations API
+				[API] Verify a new reservation joins the end of the queue
+					Expected results:
+						1- The new reservation has the last position in the queue.
+				[API] Verify the first member in the queue is notified when a copy is returned
+					Expected results:
+						1- A notification is created for the first member in the queue.
+		Edge cases
+			[API] Verify a member cannot reserve a book with a copy on the shelf
+				Expected results:
+					1- The API answers 409 with 'A copy is on the shelf: borrow it instead'.
+			[E2E-COSTLY] Verify a reservation expires after 3 days without pickup
+				Expected results:
+					1- The reservation is removed and the next member is notified.
+			[UNIT] Verify the queue position label reads 1st, 2nd and 3rd
+				Expected results:
+					1- Positions 1, 2 and 3 are labelled 1st, 2nd and 3rd.
+		Non-functional
+			[API] Verify a reservation answers in under 500 ms at the 95th percentile with 50 members
+				Expected results:
+					1- POST /api/reservations answers in under 500 ms at the 95th percentile.
+			[MANUAL] Verify the reservation flow works with a screen reader
+				Expected results:
+					1- The queue position is read out when the reservation is made.
+	Open questions
+		1- Can a member hold more than 3 reservations at once?
+		2- Who is notified when a reserved book is withdrawn from the catalog?

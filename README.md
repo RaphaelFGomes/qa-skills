@@ -32,9 +32,12 @@ how they fit together:
 | **Report** | [`coverage-report`](skills/coverage-report) | Runs or reads coverage for any stack; manager summary, developer worklist and technical appendix in one HTML report. | ✅ |
 | | [`risk-prioritization`](skills/risk-prioritization) | Re-ranks coverage gaps by risk (criticality, churn, blast radius, defect history) into manager and developer HTML reports. | ✅ |
 | | [`test-pyramid`](skills/test-pyramid) | The shape of your suite, per feature: healthy, inverted, hollow, redundant. Flags rules tested only through the UI. | ✅ |
+| | [`test-failure-triage`](skills/test-failure-triage) | Failed tests from CI or a local run, grouped by cause: probable app bug, test problem, environment, or needs investigation, each with its evidence. Finds flaky tests across runs and lists what to do next. | ✅ |
+| | [`release-readiness`](skills/release-readiness) | A requirement or a release checked against the QA Definition of Done, with a traceability matrix from each case to its tests and latest result. The release decision stays with the stakeholder. | ✅ |
 | **Measure** | [`perf-ui`](skills/perf-ui) | Page-load and flow performance in a real browser (Chrome DevTools, Playwright or Safari MCP) against Core Web Vitals budgets. | ✅ |
 | | [`perf-locust`](skills/perf-locust) | Load, stress, spike, soak and scalability tests with Locust, and an HTML report with a plain-language diagnosis. | ✅ |
 | | [`perf-k6`](skills/perf-k6) | The same, with k6. | ✅ |
+| | [`a11y-audit`](skills/a11y-audit) | WCAG 2.2 accessibility audit of pages and UI states in a real browser (Chrome DevTools, Playwright or Safari MCP): automated checks, a 320 px reflow check, an optional keyboard walk, and the checks a person still has to make. | ✅ |
 | **File** | [`bug-report`](skills/bug-report) | A strict, greppable bug report, filed in your tracker (MCP, CLI or copy-paste) after you confirm. | ✅ |
 | | [`test-suite-export`](skills/test-suite-export) | Mindmap → step-by-step test cases as CSV and Markdown, or a suite created in your test-management tool. | ✅ |
 | **Setup** | [`qa-setup`](skills/qa-setup) | Discovers your stack and writes `.qa-skills.yml` for every other skill. | ✅ |
@@ -48,9 +51,11 @@ requirement ─► test-strategy-mindmap ─┬─► acceptance-criteria
                                       ├─► api-cypress | api-playwright                  ([API] cases)
                                       └─► test-suite-export
 
-coverage-report ─► risk-prioritization     test-pyramid · perf-ui · perf-locust · perf-k6
+coverage-report ─► risk-prioritization     test-pyramid · perf-ui · perf-locust · perf-k6 · a11y-audit
 
-failing test ─► bug-report                 business-rule-slide · qa-setup
+failing tests ─► test-failure-triage ─► bug-report        business-rule-slide · qa-setup
+
+mindmap + test results + bugs + reports ─► release-readiness
 
 any third-party skill ─► skill-security-auditor ─► APPROVED / REJECTED
 ```

@@ -1,0 +1,26 @@
+{"Time":"2026-12-14T10:07:00.123456789Z","Action":"start","Package":"example.com/library/fines"}
+{"Time":"2026-12-14T10:07:00.200000000Z","Action":"run","Package":"example.com/library/fines","Test":"TestFine"}
+{"Time":"2026-12-14T10:07:00.200100000Z","Action":"output","Package":"example.com/library/fines","Test":"TestFine","Output":"=== RUN   TestFine\n"}
+{"Time":"2026-12-14T10:07:00.200200000Z","Action":"run","Package":"example.com/library/fines","Test":"TestFine/nine_days_late"}
+{"Time":"2026-12-14T10:07:00.200300000Z","Action":"output","Package":"example.com/library/fines","Test":"TestFine/nine_days_late","Output":"=== RUN   TestFine/nine_days_late\n"}
+{"Time":"2026-12-14T10:07:00.200400000Z","Action":"output","Package":"example.com/library/fines","Test":"TestFine/nine_days_late","Output":"    fine_test.go:21: fine(9) = 4.00, want 4.50\n"}
+{"Time":"2026-12-14T10:07:00.200500000Z","Action":"output","Package":"example.com/library/fines","Test":"TestFine/nine_days_late","Output":"--- FAIL: TestFine/nine_days_late (0.00s)\n"}
+{"Time":"2026-12-14T10:07:00.200600000Z","Action":"fail","Package":"example.com/library/fines","Test":"TestFine/nine_days_late","Elapsed":0}
+{"Time":"2026-12-14T10:07:00.200700000Z","Action":"run","Package":"example.com/library/fines","Test":"TestFine/capped_at_twenty"}
+{"Time":"2026-12-14T10:07:00.200800000Z","Action":"output","Package":"example.com/library/fines","Test":"TestFine/capped_at_twenty","Output":"=== RUN   TestFine/capped_at_twenty\n"}
+{"Time":"2026-12-14T10:07:00.200900000Z","Action":"output","Package":"example.com/library/fines","Test":"TestFine/capped_at_twenty","Output":"--- PASS: TestFine/capped_at_twenty (0.00s)\n"}
+{"Time":"2026-12-14T10:07:00.201000000Z","Action":"pass","Package":"example.com/library/fines","Test":"TestFine/capped_at_twenty","Elapsed":0}
+{"Time":"2026-12-14T10:07:00.201100000Z","Action":"output","Package":"example.com/library/fines","Test":"TestFine","Output":"--- FAIL: TestFine (0.00s)\n"}
+{"Time":"2026-12-14T10:07:00.201200000Z","Action":"fail","Package":"example.com/library/fines","Test":"TestFine","Elapsed":0.01}
+{"Time":"2026-12-14T10:07:00.201300000Z","Action":"run","Package":"example.com/library/fines","Test":"TestFineNeedsDatabase"}
+{"Time":"2026-12-14T10:07:00.201400000Z","Action":"output","Package":"example.com/library/fines","Test":"TestFineNeedsDatabase","Output":"    fine_test.go:40: needs a database\n"}
+{"Time":"2026-12-14T10:07:00.201500000Z","Action":"skip","Package":"example.com/library/fines","Test":"TestFineNeedsDatabase","Elapsed":0}
+{"Time":"2026-12-14T10:07:00.201600000Z","Action":"output","Package":"example.com/library/fines","Output":"FAIL\n"}
+{"Time":"2026-12-14T10:07:00.201700000Z","Action":"output","Package":"example.com/library/fines","Output":"FAIL\texample.com/library/fines\t0.020s\n"}
+{"Time":"2026-12-14T10:07:00.201800000Z","Action":"fail","Package":"example.com/library/fines","Elapsed":0.02}
+{"ImportPath":"example.com/library/loans [example.com/library/loans.test]","Action":"build-output","Output":"# example.com/library/loans\n"}
+{"ImportPath":"example.com/library/loans [example.com/library/loans.test]","Action":"build-output","Output":"loans/loan.go:14:2: undefined: rules\n"}
+{"ImportPath":"example.com/library/loans [example.com/library/loans.test]","Action":"build-fail"}
+{"Time":"2026-12-14T10:07:00.300000000Z","Action":"start","Package":"example.com/library/loans"}
+{"Time":"2026-12-14T10:07:00.300100000Z","Action":"output","Package":"example.com/library/loans","Output":"FAIL\texample.com/library/loans [build failed]\n"}
+{"Time":"2026-12-14T10:07:00.300200000Z","Action":"fail","Package":"example.com/library/loans","Elapsed":0,"FailedBuild":"example.com/library/loans [example.com/library/loans.test]"}

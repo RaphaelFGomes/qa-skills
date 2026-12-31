@@ -1,0 +1,45 @@
+{
+  "schema": "readiness/1",
+  "title": "LIB-12 - Reserve a book that is on loan",
+  "project": "Demo Library",
+  "generated_at": "2026-12-16 14:05",
+  "scope": "requirement",
+  "settings": { "blocking_severities": ["Critical", "Major"], "max_evidence_age_days": 14 },
+  "notes": ["Manual results exported from the test-management tool on 2026-12-15."],
+  "requirements": [
+    {
+      "id": "LIB-12",
+      "title": "Reserve a book that is on loan",
+      "slug": "lib-12",
+      "mindmap": "loans-mindmap.txt",
+      "results": "runs.json",
+      "trace": [
+        { "case": 1, "tests": ["tests/e2e/reservations.spec.ts::Reservations › reserves a book that has no copy on the shelf"], "basis": "title match confirmed by reading the spec", "confidence": "high" },
+        { "case": 2, "tests": ["tests/e2e/reservations.spec.ts::Reservations › cancels a reservation from My reservations"], "basis": "title match confirmed by reading the spec", "confidence": "high" },
+        { "case": 3, "tests": ["tests/api/reservations.spec.ts::Reservations API › puts a new reservation at the end of the queue"], "basis": "title match confirmed by reading the spec", "confidence": "high" },
+        { "case": 4, "tests": ["tests/api/reservations.spec.ts::Reservations API › notifies the first member in the queue when a copy is returned"], "basis": "title match confirmed by reading the spec", "confidence": "medium" },
+        { "case": 5, "tests": ["tests/api/reservations.spec.ts::Reservations API › refuses a reservation when a copy is on the shelf"], "basis": "title match confirmed by reading the spec", "confidence": "high" },
+        { "case": 8, "not_automated": "Measured by the k6 load test; its verdict is under performance" }
+      ],
+      "manual_results": [
+        { "case": 6, "status": "Passed", "date": "2026-12-15", "source": "Test-management export, run 88" },
+        { "title": "Verify the reservation flow works with a screen reader", "status": "Failed", "date": "2026-12-15", "bug": "#44", "source": "Test-management export, run 88" },
+        { "case": 8, "status": "Passed", "date": "2026-12-15", "source": "perf-k6 report of 2026-12-15" }
+      ],
+      "defects": {
+        "query": "gh issue list --search \"LIB-12\" --state all --json number,title,state,labels,url,body,closedAt --limit 200",
+        "source": "gh CLI",
+        "date": "2026-12-16",
+        "items": [
+          { "id": "#41", "title": "[BUG][BACK][LOANS] Queue position skips a member after a cancellation", "url": "https://tracker.example.com/issues/41", "state": "closed", "severity": "Major", "retested": true },
+          { "id": "#44", "title": "[BUG][FRONT][LOANS] Queue position is not read out by a screen reader", "url": "https://tracker.example.com/issues/44", "state": "open", "severity": "Major" }
+        ]
+      },
+      "perf": [
+        { "tool": "perf-k6", "report": "docs/qa/reports/perf-k6-2026-12-15.html", "date": "2026-12-15", "verdict": "pass", "headline": "Holds 50 members within the SLOs: p95 310 ms, no errors" }
+      ],
+      "coverage": { "report": "docs/qa/reports/coverage-report-2026-12-14.html", "date": "2026-12-14", "verdict": "pass", "detail": "Lines 86% on the changed files (threshold 80%)" },
+      "signoff": { "by": "Product owner", "date": "2026-12-01", "link": "https://tracker.example.com/issues/12#sign-off" }
+    }
+  ]
+}

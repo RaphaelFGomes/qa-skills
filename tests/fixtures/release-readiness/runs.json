@@ -1,0 +1,123 @@
+{
+  "schema": "test-results/1",
+  "generated_at": "2026-12-16T13:50:00Z",
+  "runs": [
+    {
+      "label": "local",
+      "source": "local",
+      "commit": null,
+      "branch": "feature/reservations",
+      "started_at": "2026-12-14T09:00:00Z",
+      "url": null,
+      "files": [{ "path": "test-results/results.json", "format": "playwright-json", "tests": 2 }],
+      "errors": [],
+      "tests": [
+        {
+          "id": "tests/e2e/reservations.spec.ts::Reservations › reserves a book that has no copy on the shelf [chromium]",
+          "file": "tests/e2e/reservations.spec.ts", "line": 12,
+          "title": "reserves a book that has no copy on the shelf",
+          "full_title": "Reservations › reserves a book that has no copy on the shelf",
+          "project": "chromium", "outcome": "passed", "duration_ms": 4100,
+          "attempts": [{ "status": "passed", "duration_ms": 4100, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        },
+        {
+          "id": "tests/e2e/reservations.spec.ts::Reservations › cancels a reservation from My reservations [chromium]",
+          "file": "tests/e2e/reservations.spec.ts", "line": 30,
+          "title": "cancels a reservation from My reservations",
+          "full_title": "Reservations › cancels a reservation from My reservations",
+          "project": "chromium", "outcome": "failed", "duration_ms": 5100,
+          "attempts": [{ "status": "failed", "duration_ms": 5100, "message": "Error: expect(locator).toBeHidden() failed", "error_type": null, "stack": null, "location": "tests/e2e/reservations.spec.ts:41", "attachments": [] }]
+        },
+        {
+          "id": "tests/api/reservations-extra.spec.ts::Reservations API › lists reservations of a member",
+          "file": "tests/api/reservations-extra.spec.ts", "line": 5,
+          "title": "lists reservations of a member",
+          "full_title": "Reservations API › lists reservations of a member",
+          "project": null, "outcome": "passed", "duration_ms": 120,
+          "attempts": [{ "status": "passed", "duration_ms": 120, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        }
+      ]
+    },
+    {
+      "label": "CI #812",
+      "source": "ci",
+      "commit": "3f2a1c9",
+      "branch": "main",
+      "started_at": "2026-12-15T10:00:00Z",
+      "url": "https://ci.example.com/runs/812",
+      "files": [
+        { "path": "test-results/results.json", "format": "playwright-json", "tests": 4 },
+        { "path": "reports/junit-api.xml", "format": "junit-xml", "tests": 3 },
+        { "path": "reports/junit-unit.xml", "format": "junit-xml", "tests": 1 }
+      ],
+      "errors": [],
+      "tests": [
+        {
+          "id": "tests/e2e/reservations.spec.ts::Reservations › reserves a book that has no copy on the shelf [chromium]",
+          "file": "tests/e2e/reservations.spec.ts", "line": 12,
+          "title": "reserves a book that has no copy on the shelf",
+          "full_title": "Reservations › reserves a book that has no copy on the shelf",
+          "project": "chromium", "outcome": "passed", "duration_ms": 3900,
+          "attempts": [{ "status": "passed", "duration_ms": 3900, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        },
+        {
+          "id": "tests/e2e/reservations.spec.ts::Reservations › reserves a book that has no copy on the shelf [firefox]",
+          "file": "tests/e2e/reservations.spec.ts", "line": 12,
+          "title": "reserves a book that has no copy on the shelf",
+          "full_title": "Reservations › reserves a book that has no copy on the shelf",
+          "project": "firefox", "outcome": "passed", "duration_ms": 4300,
+          "attempts": [{ "status": "passed", "duration_ms": 4300, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        },
+        {
+          "id": "tests/e2e/reservations.spec.ts::Reservations › cancels a reservation from My reservations [chromium]",
+          "file": "tests/e2e/reservations.spec.ts", "line": 30,
+          "title": "cancels a reservation from My reservations",
+          "full_title": "Reservations › cancels a reservation from My reservations",
+          "project": "chromium", "outcome": "passed", "duration_ms": 2800,
+          "attempts": [{ "status": "passed", "duration_ms": 2800, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        },
+        {
+          "id": "tests/e2e/reservations.spec.ts::Reservations › cancels a reservation from My reservations [firefox]",
+          "file": "tests/e2e/reservations.spec.ts", "line": 30,
+          "title": "cancels a reservation from My reservations",
+          "full_title": "Reservations › cancels a reservation from My reservations",
+          "project": "firefox", "outcome": "passed", "duration_ms": 3000,
+          "attempts": [{ "status": "passed", "duration_ms": 3000, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        },
+        {
+          "id": "tests/api/reservations.spec.ts::Reservations API › puts a new reservation at the end of the queue",
+          "file": "tests/api/reservations.spec.ts", "line": 8,
+          "title": "puts a new reservation at the end of the queue",
+          "full_title": "Reservations API › puts a new reservation at the end of the queue",
+          "project": null, "outcome": "passed", "duration_ms": 140,
+          "attempts": [{ "status": "passed", "duration_ms": 140, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        },
+        {
+          "id": "tests/api/reservations.spec.ts::Reservations API › notifies the first member in the queue when a copy is returned",
+          "file": "tests/api/reservations.spec.ts", "line": 21,
+          "title": "notifies the first member in the queue when a copy is returned",
+          "full_title": "Reservations API › notifies the first member in the queue when a copy is returned",
+          "project": null, "outcome": "passed", "duration_ms": 210,
+          "attempts": [{ "status": "passed", "duration_ms": 210, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        },
+        {
+          "id": "tests/api/reservations.spec.ts::Reservations API › refuses a reservation when a copy is on the shelf",
+          "file": "tests/api/reservations.spec.ts", "line": 35,
+          "title": "refuses a reservation when a copy is on the shelf",
+          "full_title": "Reservations API › refuses a reservation when a copy is on the shelf",
+          "project": null, "outcome": "passed", "duration_ms": 95,
+          "attempts": [{ "status": "passed", "duration_ms": 95, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        },
+        {
+          "id": "tests/unit/queue-label.test.ts::queue label › labels positions 1st, 2nd and 3rd",
+          "file": "tests/unit/queue-label.test.ts", "line": 3,
+          "title": "labels positions 1st, 2nd and 3rd",
+          "full_title": "queue label › labels positions 1st, 2nd and 3rd",
+          "project": null, "outcome": "passed", "duration_ms": 4,
+          "attempts": [{ "status": "passed", "duration_ms": 4, "message": null, "error_type": null, "stack": null, "location": null, "attachments": [] }]
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

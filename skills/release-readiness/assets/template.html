@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_TEXT}}</title>
+<style>
+:root {
+  --ink: #0b0b0b; --ink2: #52514e; --muted: #898781; --hair: #e1e0d9; --plane: #f9f9f7; --surface: #fcfcfb;
+  --good: #0ca30c; --warn: #fab219; --crit: #d03b3b; --none: #898781; --waived: #6e56cf;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #ffffff; color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px; line-height: 1.45;
+}
+main { max-width: 1040px; margin: 0 auto; padding: 28px 24px 48px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 18px; margin: 38px 0 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+h3 { font-size: 14px; margin: 0 0 8px; }
+.meta { color: var(--ink2); font-size: 13px; margin: 0; }
+.banner { border-left: 4px solid var(--none); border-radius: 6px; padding: 14px 18px; margin: 18px 0 0; background: #f3f3f1; }
+.banner-red { border-left-color: var(--crit); background: #fbeceb; }
+.banner-amber { border-left-color: var(--warn); background: #fef6e4; }
+.banner-green { border-left-color: var(--good); background: #eaf6ea; }
+.banner .headline { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.banner p { margin: 4px 0; }
+.banner .decision { color: var(--ink2); font-size: 12.5px; margin-top: 10px; }
+.card { border: 1px solid var(--hair); border-radius: 10px; padding: 14px 16px; margin: 14px 0; background: #fff; }
+.svgwrap { overflow-x: auto; }
+.svgwrap svg { display: block; max-width: 100%; height: auto; }
+.toolbar { margin: 8px 0 0; }
+.toolbar button {
+  padding: 6px 12px; font-size: 12px; cursor: pointer; border: 1px solid #d1d0ca;
+  background: #fff; border-radius: 6px; margin-right: 6px; color: var(--ink);
+}
+.toolbar button:hover { background: var(--plane); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+th { font-size: 12px; color: var(--ink2); font-weight: 600; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  border: 1px solid; border-radius: 999px; padding: 1px 9px 1px 3px; font-size: 12px; font-weight: 600;
+}
+.pill .disc {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%; font-size: 10px; color: #fff;
+}
+.pill-red { border-color: var(--crit); background: #fbeceb; } .pill-red .disc { background: var(--crit); }
+.pill-amber { border-color: var(--warn); background: #fef6e4; } .pill-amber .disc { background: var(--warn); color: var(--ink); }
+.pill-green { border-color: var(--good); background: #eaf6ea; } .pill-green .disc { background: var(--good); color: var(--ink); }
+.pill-grey { border-color: var(--none); background: #f3f3f1; } .pill-grey .disc { background: var(--none); color: var(--ink); }
+.pill-purple { border-color: var(--waived); background: #f0edfb; } .pill-purple .disc { background: var(--waived); }
+.tag { font-size: 11px; color: var(--ink2); border: 1px solid var(--hair); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.stale { font-size: 11px; font-weight: 600; color: var(--ink); background: #fef6e4; border: 1px solid var(--warn); border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+.blocking { font-size: 11px; font-weight: 600; color: #fff; background: var(--crit); border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+.ev { margin: 0 0 4px; }
+.ev:last-child { margin-bottom: 0; }
+.small { color: var(--ink2); font-size: 12px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; word-break: break-word; }
+ul.tight { margin: 4px 0 0; padding-left: 18px; }
+ul.tight li { margin: 2px 0; }
+.muted { color: var(--muted); }
+.out-of-scope td { color: var(--muted); }
+.caption { color: var(--ink2); font-size: 12px; margin: 0 0 8px; }
+footer { color: var(--muted); font-size: 11.5px; margin: 32px 0 0; }
+a { color: #1f5fbf; }
+@media print {
+  main { padding: 0; }
+  .toolbar { display: none; }
+  .card, .banner { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main id="report"></main>
+<script>
+const DATA = {{DATA_JSON}};
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const FONT = getComputedStyle(document.body).fontFamily;
+const C = { surface: '#fcfcfb', ink: '#0b0b0b', ink2: '#52514e', muted: '#898781', hair: '#e1e0d9',
+  good: '#0ca30c', warn: '#fab219', crit: '#d03b3b', none: '#c3c2b7', waived: '#6e56cf' };
+const STATUS = {
+  met: { label: 'Met', pill: 'green', icon: '✓', color: C.good, text: C.ink },
+  not_met: { label: 'Not met', pill: 'red', icon: '✕', color: C.crit, text: '#ffffff' },
+  no_evidence: { label: 'No evidence', pill: 'amber', icon: '?', color: C.warn, text: C.ink },
+  not_applicable: { label: 'Not applicable', pill: 'grey', icon: '–', color: C.none, text: C.ink },
+  waived: { label: 'Waived', pill: 'purple', icon: '!', color: C.waived, text: '#ffffff' }
+};
+const STATUS_ORDER = ['met', 'waived', 'not_applicable', 'no_evidence', 'not_met'];
+const VERDICT = {
+  ready: { pill: 'green', icon: '✓', banner: 'banner-green' },
+  incomplete: { pill: 'amber', icon: '?', banner: 'banner-amber' },
+  not_ready: { pill: 'red', icon: '✕', banner: 'banner-red' }
+};
+const OUTCOME = {
+  passed: { label: 'Passed', pill: 'green', icon: '✓' },
+  failed: { label: 'Failed', pill: 'red', icon: '✕' },
+  flaky: { label: 'Flaky (passed on retry)', pill: 'amber', icon: '~' },
+  skipped: { label: 'Skipped', pill: 'grey', icon: '–' }
+};
+const REPORT_VERDICT = {
+  pass: { label: 'Pass', pill: 'green', icon: '✓' },
+  warn: { label: 'Warn', pill: 'amber', icon: '!' },
+  fail: { label: 'Fail', pill: 'red', icon: '✕' }
+};
+const MANUAL = {
+  passed: { label: 'Passed', pill: 'green', icon: '✓' },
+  failed: { label: 'Failed', pill: 'red', icon: '✕' },
+  blocked: { label: 'Blocked', pill: 'red', icon: '!' },
+  not_run: { label: 'Not run', pill: 'amber', icon: '?' },
+  not_applicable: { label: 'Not applicable', pill: 'grey', icon: '–' }
+};
+
+// ---------- helpers ----------
+function h(tag, attrs, ...children) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+  }
+  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  return e;
+}
+function s(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function pill(def, label) {
+  if (!def) return h('span', { class: 'muted' }, '—');
+  return h('span', { class: 'pill pill-' + def.pill }, h('span', { class: 'disc', 'aria-hidden': 'true' }, def.icon), label || def.label);
+}
+function link(text, url) {
+  return url && /^https?:\/\//.test(url) ? h('a', { href: url, rel: 'noopener noreferrer' }, text) : document.createTextNode(text);
+}
+function card(title, ...body) { return h('section', { class: 'card' }, title ? h('h3', {}, title) : null, ...body); }
+function table(headers, rows, rowClass) {
+  return h('table', {},
+    h('thead', {}, h('tr', {}, ...headers.map(x => h('th', { class: x.num ? 'num' : '' }, x.label || x)))),
+    h('tbody', {}, ...rows.map((r, i) => h('tr', { class: rowClass ? rowClass(i) : '' }, ...r.map(c => c instanceof Node ? (c.tagName === 'TD' ? c : h('td', {}, c)) : h('td', {}, c === null || c === undefined || c === '' ? '—' : String(c)))))));
+}
+function list(items) { return h('ul', { class: 'tight' }, ...items.map(x => h('li', {}, x))); }
+const ctx2d = document.createElement('canvas').getContext('2d');
+function textW(t, size, weight) { ctx2d.font = `${weight || 400} ${size}px ${FONT}`; return ctx2d.measureText(t).width; }
+function fit(t, size, max, weight) {
+  if (textW(t, size, weight) <= max) return t;
+  let out = t;
+  while (out.length > 1 && textW(out + '…', size, weight) > max) out = out.slice(0, -1);
+  return out + '…';
+}
+
+// ---------- export ----------
+function slug(t) { return String(t).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'readiness'; }
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.download = name;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportButtons(svg, name) {
+  const png = h('button', { type: 'button' }, 'Download PNG');
+  const sv = h('button', { type: 'button' }, 'Download SVG');
+  const blob = () => new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' });
+  sv.onclick = () => download(blob(), name + '.svg');
+  png.onclick = () => {
+    const url = URL.createObjectURL(blob());
+    const img = new Image();
+    img.onload = () => {
+      const w = +svg.getAttribute('width'), hh = +svg.getAttribute('height'), scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = w * scale; canvas.height = hh * scale;
+      const g = canvas.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, canvas.width, canvas.height);
+      g.scale(scale, scale); g.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(b => download(b, name + '.png'));
+    };
+    img.src = url;
+  };
+  return h('div', { class: 'toolbar' }, png, sv);
+}
+
+// ---------- the checklist status chart (everything that must be exported is drawn in the SVG) ----------
+function statusChart() {
+  const reqs = DATA.requirements;
+  const W = 900, labelW = 170, left = 20 + labelW, right = W - 24, rowH = 34, top = 96;
+  const H = top + reqs.length * rowH + 16;
+  const svg = s('svg', { xmlns: SVG_NS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': FONT, role: 'img',
+    'aria-label': 'Checklist items per status, per requirement' });
+  s('rect', { x: 0, y: 0, width: W, height: H, fill: C.surface }, svg);
+  s('text', { x: 20, y: 28, 'font-size': 14, 'font-weight': 600, fill: C.ink }, svg, 'Checklist status');
+  s('text', { x: 20, y: 46, 'font-size': 11.5, fill: C.ink2 }, svg,
+    fit(`${DATA.title} · evidence of ${DATA.generated_at} · ${DATA.verdict_label}`, 11.5, W - 40));
+  const totals = {};
+  STATUS_ORDER.forEach(k => { totals[k] = reqs.reduce((n, r) => n + (r.counts[k] || 0), 0); });
+  let x = 20;
+  STATUS_ORDER.forEach(k => {
+    const label = `${STATUS[k].label} (${totals[k]})`;
+    s('rect', { x, y: 60, width: 12, height: 12, rx: 2, fill: STATUS[k].color }, svg);
+    s('text', { x: x + 18, y: 70.5, 'font-size': 11.5, fill: C.ink2 }, svg, label);
+    x += 18 + textW(label, 11.5) + 22;
+  });
+  reqs.forEach((r, i) => {
+    const y = top + i * rowH;
+    s('text', { x: 20, y: y + 17, 'font-size': 12, 'font-weight': 600, fill: C.ink }, svg, fit(r.id || r.title, 12, labelW - 12, 600));
+    const total = r.items.length || 1;
+    let cx = left;
+    STATUS_ORDER.forEach(k => {
+      const n = r.counts[k] || 0;
+      if (!n) return;
+      const w = (right - left) * n / total;
+      s('rect', { x: cx, y: y + 2, width: Math.max(w - 2, 1), height: 22, rx: 3, fill: STATUS[k].color }, svg);
+      if (w >= 24) s('text', { x: cx + w / 2 - 1, y: y + 17, 'font-size': 11.5, 'font-weight': 600, 'text-anchor': 'middle', fill: STATUS[k].text }, svg, String(n));
+      cx += w;
+    });
+  });
+  return svg;
+}
+
+// ---------- sections ----------
+function header() {
+  const root = document.getElementById('report');
+  root.appendChild(h('h1', {}, 'Readiness — ' + DATA.title));
+  const meta = [];
+  if (DATA.project) meta.push(DATA.project);
+  meta.push(DATA.scope === 'release' ? 'Release of ' + DATA.requirements.length + ' requirement' + (DATA.requirements.length === 1 ? '' : 's') : 'One requirement');
+  if (DATA.release && DATA.release.date) meta.push('planned for ' + DATA.release.date);
+  meta.push('evidence collected ' + DATA.generated_at);
+  root.appendChild(h('p', { class: 'meta' }, meta.join(' · ')));
+  const v = VERDICT[DATA.verdict];
+  root.appendChild(h('div', { class: 'banner ' + v.banner, role: 'status' },
+    h('p', { class: 'headline' }, pill(v, DATA.verdict_label), ' ', DATA.title),
+    ...DATA.sentences.map(t => h('p', {}, t)),
+    h('p', { class: 'decision' }, DATA.decision_note)));
+  const svg = statusChart();
+  root.appendChild(h('section', { class: 'card' }, h('div', { class: 'svgwrap' }, svg), exportButtons(svg, slug(DATA.title) + '-checklist')));
+  if (DATA.scope === 'release') {
+    root.appendChild(card('Requirements',
+      table(['Requirement', 'Verdict', { label: 'Met', num: true }, { label: 'Not met', num: true }, { label: 'No evidence', num: true }, { label: 'Waived', num: true }, 'First blocker'],
+        DATA.requirements.map(r => [
+          (r.id ? r.id + ' — ' : '') + r.title, pill(VERDICT[r.verdict], r.verdict_label),
+          h('td', { class: 'num' }, String(r.counts.met)), h('td', { class: 'num' }, String(r.counts.not_met)),
+          h('td', { class: 'num' }, String(r.counts.no_evidence)), h('td', { class: 'num' }, String(r.counts.waived)),
+          (r.items.find(i => i.status === 'not_met') || {}).reason || '—'
+        ]))));
+  }
+  return root;
+}
+
+function evidenceCell(item) {
+  if (!item.evidence.length) return h('span', { class: 'muted' }, '—');
+  return h('div', {}, ...item.evidence.map(e => h('p', { class: 'ev' },
+    h('span', {}, e.label), e.detail ? h('span', { class: 'small' }, ' — ' + e.detail) : null,
+    e.date ? h('span', { class: 'small' }, ' (' + e.date + ')') : null,
+    e.stale ? h('span', { class: 'stale', title: 'Older than ' + DATA.settings.max_evidence_age_days + ' days' }, 'stale: ' + e.age_days + ' days old') : null)));
+}
+function whyCell(item) {
+  const parts = [h('div', {}, item.reason)];
+  if (item.underlying) parts.push(h('div', { class: 'small' }, 'Without the waiver: ' + STATUS[item.underlying].label + '. Waived by ' + item.waiver.approved_by + ' on ' + item.waiver.date + ': ' + item.waiver.reason));
+  if (item.details.length) parts.push(list(item.details));
+  return h('div', {}, ...parts);
+}
+function checklist(r) {
+  return card('Checklist',
+    table(['#', 'Item', 'Status', 'Evidence', 'Why'], r.items.map(i => [
+      String(i.n),
+      h('div', {}, i.text, i.group === 'dor' ? h('div', { class: 'small' }, 'From the Definition of Ready') : null, i.check === 'manual' ? h('div', { class: 'small' }, 'Confirmed by the team') : null),
+      pill(STATUS[i.status]), evidenceCell(i), whyCell(i)
+    ])));
+}
+function outcomePill(o) { return o ? pill(OUTCOME[o]) : h('span', { class: 'muted' }, '—'); }
+function matrix(r) {
+  if (!r.cases.length) return card('Traceability matrix', h('p', { class: 'muted' }, r.inputs.mindmap ? 'The mindmap has no test case.' : 'No mindmap was given, so the test cases are unknown.'));
+  const c = r.case_counts;
+  const caption = h('p', { class: 'caption' }, `${c.in_scope} of ${c.total} cases in scope (${DATA.settings.include_tags.join(', ')}), ${c.recorded} with a recorded result. ${c.automated} automated, ${c.not_automated} listed as not automated.`);
+  const rows = r.cases.map(x => [
+    '#' + x.case,
+    x.tag ? h('span', { class: 'tag' }, x.tag) : h('span', { class: 'muted' }, 'untagged'),
+    h('div', {}, x.title, h('div', { class: 'small' }, [x.group, x.area].filter(Boolean).join(' › ')), x.in_scope ? null : h('div', { class: 'small' }, 'Out of scope')),
+    x.not_automated ? h('div', { class: 'small' }, 'Not automated: ' + x.not_automated)
+      : x.tests.length ? h('div', {}, ...x.tests.map(t => h('div', { class: 'mono' }, t.id, (!t.found && r.inputs.results) ? h('span', { class: 'stale' }, 'not in results') : null)),
+          x.confidence ? h('div', { class: 'small' }, 'Mapping confidence: ' + x.confidence) : null)
+      : h('span', { class: 'muted' }, '—'),
+    outcomePill(x.automated), outcomePill(x.ci),
+    x.manual ? h('div', {}, pill(MANUAL[x.manual], MANUAL[x.manual].label), x.manual_raw && x.manual_raw.toLowerCase() !== MANUAL[x.manual].label.toLowerCase() ? h('div', { class: 'small' }, 'as recorded: ' + x.manual_raw) : null) : h('span', { class: 'muted' }, '—'),
+    x.bugs.length ? x.bugs.join(', ') : '—'
+  ]);
+  return card('Traceability matrix', caption,
+    table(['Case', 'Tag', 'Title', 'Automated tests', 'Latest automated', 'Latest CI', 'Manual result', 'Bugs'], rows, i => r.cases[i].in_scope ? '' : 'out-of-scope'));
+}
+function defects(r) {
+  const d = r.defects;
+  if (!d) return null;
+  const caption = h('p', { class: 'caption' }, 'Query: ', h('span', { class: 'mono' }, d.query || 'not recorded'), ' · ' + (d.source || 'source not recorded') + (d.date ? ' · ' + d.date : ''));
+  if (!d.items.length) return card('Defects', caption, h('p', {}, 'The query found no bug.'));
+  return card('Defects', caption, table(['Bug', 'Title', 'State', 'Severity', 'Re-tested'], d.items.map(b => [
+    h('td', {}, link(b.id, b.url)), b.title || '—', b.state === 'open' ? 'Open' : 'Closed',
+    h('td', {}, b.severity || 'Unknown', b.blocking ? h('span', { class: 'blocking' }, 'blocking') : null),
+    b.retested === true ? 'Yes' : b.retested === false ? 'No' : 'Not recorded'
+  ])));
+}
+function verdicts(r) {
+  const rows = [];
+  (r.perf || []).forEach(p => rows.push([p.tool || 'Performance', h('span', { class: 'mono' }, p.report), p.date || '—', pill(REPORT_VERDICT[p.verdict]), p.headline || '—']));
+  if (r.coverage) rows.push(['Coverage', h('span', { class: 'mono' }, r.coverage.report), r.coverage.date || '—', pill(REPORT_VERDICT[r.coverage.verdict]), r.coverage.detail || '—']);
+  if (!rows.length) return null;
+  return card('Performance and coverage (as each report states it)', table(['Evidence', 'Report', 'Date', 'Verdict', 'Headline or detail'], rows));
+}
+function requirementSection(root, r) {
+  const v = VERDICT[r.verdict];
+  root.appendChild(h('h2', {}, (r.id ? r.id + ' — ' : '') + r.title, pill(v, r.verdict_label)));
+  if (DATA.scope === 'release') root.appendChild(h('div', { class: 'banner ' + v.banner }, ...r.sentences.map(t => h('p', {}, t))));
+  root.appendChild(checklist(r));
+  if (r.blockers.length) root.appendChild(card('What blocks it', list(r.blockers)));
+  if (r.missing.length) root.appendChild(card('Missing evidence', list(r.missing)));
+  if (r.waivers.length) root.appendChild(card('Waivers (never counted as met)', list(r.waivers.map(w => `${w.item}: ${w.reason} — approved by ${w.approved_by} on ${w.date}`))));
+  if (r.stale.length) root.appendChild(card('Stale evidence (older than ' + DATA.settings.max_evidence_age_days + ' days)', list(r.stale)));
+  root.appendChild(matrix(r));
+  const d = defects(r); if (d) root.appendChild(d);
+  const pv = verdicts(r); if (pv) root.appendChild(pv);
+  if (r.open_questions.length) root.appendChild(card('Open questions still in the mindmap', h('ol', { class: 'tight' }, ...r.open_questions.map(q => h('li', {}, q)))));
+  const inputs = [h('li', {}, 'Mindmap: ', h('span', { class: 'mono' }, r.inputs.mindmap || 'not given'))];
+  if (r.inputs.runs.length) r.inputs.runs.forEach(run => inputs.push(h('li', {}, 'Run: ', link(run.label || 'unlabelled', run.url), ` (${run.source}${run.started_at ? ', ' + run.started_at : ''}${run.branch ? ', ' + run.branch : ''}${run.commit ? ' @ ' + run.commit : ''}, ${run.tests} tests${run.errors ? ', ' + run.errors + ' run errors' : ''})`)));
+  else inputs.push(h('li', {}, 'Automated results: not given'));
+  if (r.signoff) inputs.push(h('li', {}, 'Sign-off: ' + r.signoff.by + ', ' + r.signoff.date + ' ', r.signoff.link ? link('(link)', r.signoff.link) : null));
+  root.appendChild(card('Inputs', h('ul', { class: 'tight' }, ...inputs)));
+}
+function appendix(root) {
+  root.appendChild(h('h2', {}, 'Appendix'));
+  const st = DATA.settings;
+  root.appendChild(card('Settings', list([
+    'Blocking severities: ' + st.blocking_severities.join(', '),
+    'Evidence older than ' + st.max_evidence_age_days + ' days is flagged as stale',
+    'Tags in scope for "every case has a recorded result": ' + st.include_tags.join(', '),
+    'Checklist: ' + DATA.checklist.map(i => i.id).join(', ')
+  ])));
+  if (DATA.review.length) root.appendChild(card('Needs your review', list(DATA.review)));
+  if (DATA.warnings.length) root.appendChild(card('Warnings', list(DATA.warnings)));
+  if (DATA.notes.length) root.appendChild(card('Notes', list(DATA.notes)));
+}
+
+function render() {
+  const root = header();
+  DATA.requirements.forEach(r => requirementSection(root, r));
+  appendix(root);
+  root.appendChild(h('footer', {}, 'Generated by release-readiness. Every status comes from the evidence listed; missing evidence is shown as “No evidence”, never assumed met. ' + DATA.decision_note));
+}
+render();
+</script>
+</body>
+</html>

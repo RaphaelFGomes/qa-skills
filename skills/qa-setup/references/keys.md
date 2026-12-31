@@ -84,6 +84,22 @@ pyramid:                          # test-pyramid
     - { name: Checkout, critical: true, paths: ["web/src/checkout/**", "e2e/checkout/**"] }
   exclude: ["e2e/pages/**"]       # helper folders, not tests
 
+test_results:                     # test-failure-triage, release-readiness
+  paths: [test-results/results.json, "**/junit*.xml"]   # result files or folders (globs)
+  ci_workflow: e2e.yml            # GitHub Actions workflow whose runs hold the results
+  ci_artifact: test-results       # the artifact that holds the result files
+
+triage:                           # test-failure-triage
+  history: 10                     # past CI runs to read when checking flakiness (1-50)
+
+readiness:                        # release-readiness
+  dod:                            # replaces the default checklist, in this order
+    - cases-executed
+    - specs-green
+    - { id: security-review, text: "The security review is recorded", check: manual }
+  blocking_severities: [Critical, Major]   # default: the first two of bug_report.severity
+  max_evidence_age_days: 14       # older evidence is flagged stale
+
 perf_ui:                          # perf-ui
   adapter: chrome-devtools        # chrome-devtools | playwright | safari
   runs: 5                         # at least 3; the median is reported
@@ -92,6 +108,20 @@ perf_ui:                          # perf-ui
   budgets: { lcp: 2500, load: 3000, transfer_kb: [1500, 2500] }  # number = good limit; [good, poor]
   pages: [{ name: Checkout, path: /checkout }]
   flows: [{ name: Apply a coupon, path: /cart, writes_data: false, steps: [] }]
+
+a11y:                             # a11y-audit
+  adapter: chrome-devtools        # chrome-devtools | playwright | safari
+  level: AA                       # WCAG 2.2 level: A | AA
+  viewport: 1280x800
+  pages: [{ name: Checkout, path: /checkout }]
+  states:                         # a page in a given state: a dialog open, a form showing errors
+    - name: Coupon form open
+      path: /checkout
+      steps: [{ label: Open the coupon form, do: "click the button named 'Have a coupon?'", done: { selector: "#coupon-code" } }]
+  keyboard: false                 # true: also walk each page with the Tab key (slower)
+  max_tab_stops: 50               # Tab presses per page before the walk stops
+  exceptions:                     # accepted issues: shown apart, never counted as fixed
+    - { rule: color-contrast, selector: "#promo-banner", page: Checkout, reason: "Brand colours under review", until: 2027-03-31 }
 
 load:                             # perf-locust, perf-k6
   tool: locust                    # locust | k6
@@ -166,7 +196,10 @@ test_management:                  # test-suite-export
 | `coverage-report` | `project.name`, `project.glossary`, `paths.reports`, `coverage.*` |
 | `risk-prioritization` | `paths.reports`, `risk.*`, `tracker.*` |
 | `test-pyramid` | `project.name`, `project.glossary`, `paths.reports`, `pyramid.*` |
+| `test-failure-triage` | `project.name`, `project.glossary`, `paths.requirements`, `paths.reports`, `test_results.*`, `triage.*`, `e2e.run_command`, `api.run_command`, `environments[]` |
+| `release-readiness` | `project.name`, `project.glossary`, `paths.artifacts`, `paths.reports`, `test_results.*`, `readiness.*`, `tracker.*`, `bug_report.severity`, `test_management.*` |
 | `perf-ui` | `paths.reports`, `environments[]`, `default_environment`, `perf_ui.*` |
+| `a11y-audit` | `paths.reports`, `environments[]`, `default_environment`, `a11y.*` |
 | `perf-locust` | `paths.reports`, `environments[]` (`name`, `api_url`, `allow_load_tests`), `default_environment`, `load.*` |
 | `perf-k6` | `paths.reports`, `environments[]` (`name`, `api_url`, `allow_load_tests`), `default_environment`, `load.*` |
 | `bug-report` | `tracker.*`, `bug_report.*`, `environments[]`, `default_environment`, `roles`, `paths.requirements`, `paths.artifacts`, `project.glossary` |

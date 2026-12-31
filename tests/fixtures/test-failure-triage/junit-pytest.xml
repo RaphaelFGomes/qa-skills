@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="1" skipped="0" tests="3" time="0.512" timestamp="2026-12-14T10:05:00.123456+00:00" hostname="runner-1"><testcase classname="tests.test_fines" name="test_fine_is_capped" time="0.002" /><testcase classname="tests.test_fines" name="test_fine_per_day" time="0.003"><failure message="AssertionError: assert 4.0 == 4.5&#10; +  where 4.0 = fine(days_late=9)">def test_fine_per_day():
+&gt;       assert fine(days_late=9) == 4.5
+E       AssertionError: assert 4.0 == 4.5
+E        +  where 4.0 = fine(days_late=9)
+
+tests/test_fines.py:12: AssertionError</failure></testcase><testcase classname="tests.test_loans" name="test_borrow_limit" time="0.001"><error message="failed on setup with &quot;psycopg.OperationalError: connection failed: Connection refused&quot;">@pytest.fixture
+    def db():
+&gt;       return psycopg.connect(os.environ["DATABASE_URL"])
+E       psycopg.OperationalError: connection failed: Connection refused
+
+tests/conftest.py:9: OperationalError</error></testcase></testsuite></testsuites>

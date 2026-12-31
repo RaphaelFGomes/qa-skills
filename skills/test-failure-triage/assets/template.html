@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_TEXT}}</title>
+<style>
+:root {
+  --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6f6e69;
+  --grid: #e1e0d9; --border: rgba(11, 11, 11, 0.10);
+  --app: #c62f2f; --test: #9a5c00; --environment: #1f63b8; --unknown: #5f5e5a; --flaky: #6a3fc0;
+  --passed: #087a08; --failed: #c62f2f; --skipped: #b9b8b0;
+  --good: #087a08; --warning: #d99a00; --critical: #c62f2f;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 24px; background: #ffffff; color: var(--ink); line-height: 1.45;
+}
+main { max-width: 960px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px 0; letter-spacing: -0.2px; }
+h2 { font-size: 16px; margin: 32px 0 6px 0; }
+h3 { font-size: 13.5px; margin: 0; font-weight: 600; }
+.sub { color: var(--ink-2); font-size: 13px; margin: 0 0 6px 0; }
+.meta { color: var(--muted); font-size: 12px; margin: 0 0 4px 0; }
+.lead { color: var(--ink-2); font-size: 13px; margin: 0 0 10px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+.diag { border: 1px solid var(--border); border-left-width: 5px; border-radius: 10px; padding: 14px 16px; margin: 14px 0; background: var(--surface); }
+.diag.good { border-left-color: var(--good); }
+.diag.warn { border-left-color: var(--warning); }
+.diag.bad { border-left-color: var(--critical); }
+.diag-head { font-size: 15.5px; font-weight: 600; margin: 0 0 8px 0; }
+.verdict { display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; border-radius: 999px; padding: 2px 9px; margin-right: 4px; vertical-align: 2px; }
+.verdict.good { background: var(--good); } .verdict.warn { background: var(--warning); color: #1f1e1c; } .verdict.bad { background: var(--critical); }
+.diag ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+.tile { border: 1px solid var(--border); border-top: 4px solid var(--unknown); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+.tile .n { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 12.5px; color: var(--ink-2); }
+.chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #fff; white-space: nowrap; }
+.chip.app { background: var(--app); } .chip.test { background: var(--test); } .chip.environment { background: var(--environment); }
+.chip.unknown { background: var(--unknown); } .chip.flaky { background: var(--flaky); } .chip.none { background: #6f6e69; }
+.conf { font-size: 11.5px; color: var(--ink-2); margin-left: 6px; }
+.group { border: 1px solid var(--border); border-left: 5px solid var(--unknown); border-radius: 10px; padding: 12px 14px; margin: 12px 0; background: var(--surface); }
+.group.app { border-left-color: var(--app); } .group.test { border-left-color: var(--test); }
+.group.environment { border-left-color: var(--environment); } .group.unknown { border-left-color: var(--unknown); }
+.group-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.sig { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--ink); word-break: break-word; }
+.stats { font-size: 12.5px; color: var(--ink-2); margin: 4px 0 8px 0; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 600; margin: 10px 0 2px 0; }
+.label .where { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.group ul { margin: 2px 0; padding-left: 18px; font-size: 13px; }
+pre { background: #f4f3f0; border: 1px solid var(--grid); border-radius: 8px; padding: 10px; font-size: 11.5px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin: 4px 0; }
+details { margin: 6px 0; font-size: 12.5px; }
+summary { cursor: pointer; color: var(--ink-2); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; word-break: break-all; }
+.small { color: var(--muted); font-size: 11.5px; }
+.hist { display: inline-flex; gap: 2px; vertical-align: middle; }
+.hist i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: var(--skipped); }
+.hist i.passed { background: var(--passed); } .hist i.failed { background: var(--failed); } .hist i.flaky { background: var(--flaky); }
+.hist i.none { background: #ecebe6; }
+.chart { overflow-x: auto; }
+.chart svg { display: block; }
+button.action { padding: 5px 11px; font-size: 12px; cursor: pointer; border: 1px solid #c9c8c2; background: #fff; border-radius: 6px; margin-right: 6px; color: var(--ink); }
+button.action:hover { background: #f3f3f1; }
+.handoff li { margin-bottom: 6px; }
+.empty { color: var(--muted); font-size: 13px; }
+footer { color: var(--muted); font-size: 11px; margin: 28px 0 0 0; }
+@media print {
+  body { padding: 0; }
+  .chart-actions { display: none; }
+  .group, .card, .diag { break-inside: avoid; }
+  details { display: block; }
+}
+</style>
+</head>
+<body>
+<main id="report"></main>
+<script>
+const DATA = {{DATA_JSON}};
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const COLORS = { passed: '#087a08', flaky: '#6a3fc0', failed: '#c62f2f', skipped: '#b9b8b0', ink: '#0b0b0b', ink2: '#52514e', grid: '#e1e0d9' };
+const STEP_LABEL = { 'bug-report': 'File a bug (bug-report)', 'fix-test': 'Fix the test', 'rerun': 'Re-run', 'ask-owner': 'Ask the owner', 'investigate': 'Investigate' };
+
+function h(tag, attrs, ...children) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+  }
+  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  return e;
+}
+function s(tag, attrs, text) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+function when(iso) {
+  const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/.exec(iso || '');
+  return m ? m[1] + ' ' + m[2] + (m[3] ? ' ' + (m[3] === 'Z' ? 'UTC' : m[3]) : '') : (iso || '—');
+}
+function chip(cat, text) { return h('span', { class: 'chip ' + (cat || 'none') }, text || DATA.labels[cat] || 'No hint'); }
+function testName(id) {
+  const t = DATA.tests[id];
+  if (!t) return id;
+  return (t.full_title || t.title || id) + (t.project ? ' [' + t.project + ']' : '');
+}
+function testWhere(id) {
+  const t = DATA.tests[id];
+  if (!t || !t.file) return null;
+  return t.file + (t.line ? ':' + t.line : '');
+}
+function history(t) {
+  const box = h('span', { class: 'hist', title: DATA.runs.map((r, i) => r.label + ': ' + (t.history[i] || 'not run')).join('\n') });
+  t.history.forEach(o => box.appendChild(h('i', { class: o || 'none' })));
+  return box;
+}
+
+function download(svg, name, type) {
+  const src = new XMLSerializer().serializeToString(svg);
+  if (type === 'svg') {
+    const a = h('a', { href: URL.createObjectURL(new Blob([src], { type: 'image/svg+xml' })), download: name + '.svg' });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return;
+  }
+  const w = +svg.getAttribute('width'), hgt = +svg.getAttribute('height');
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = w * 2; c.height = hgt * 2;
+    const ctx = c.getContext('2d'); ctx.scale(2, 2); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, hgt); ctx.drawImage(img, 0, 0, w, hgt);
+    c.toBlob(b => { const a = h('a', { href: URL.createObjectURL(b), download: name + '.png' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
+}
+
+function runsChart() {
+  const runs = DATA.runs;
+  const font = getComputedStyle(document.body).fontFamily;
+  const W = 900, labelW = 170, rowH = 26, top = 34, gap = 8;
+  const H = top + runs.length * (rowH + gap) + 16;
+  const max = Math.max(1, ...runs.map(r => r.counts.passed + r.counts.flaky + r.counts.failed + r.counts.skipped));
+  const svg = s('svg', { xmlns: SVG_NS, width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Test outcomes per run', 'font-family': font });
+  svg.appendChild(s('rect', { x: 0, y: 0, width: W, height: H, fill: '#ffffff' }));
+  let lx = labelW;
+  [['passed', 'Passed'], ['flaky', 'Flaky (passed on retry)'], ['failed', 'Failed'], ['skipped', 'Skipped']].forEach(([k, label]) => {
+    svg.appendChild(s('rect', { x: lx, y: 10, width: 10, height: 10, rx: 2, fill: COLORS[k] }));
+    svg.appendChild(s('text', { x: lx + 15, y: 19, 'font-size': 12, fill: COLORS.ink2 }, label));
+    lx += 30 + label.length * 6.6;
+  });
+  runs.forEach((r, i) => {
+    const y = top + i * (rowH + gap);
+    svg.appendChild(s('text', { x: 0, y: y + 17, 'font-size': 12, fill: COLORS.ink }, r.label.length > 24 ? r.label.slice(0, 23) + '…' : r.label));
+    let x = labelW;
+    const usable = W - labelW - 150;  // room for the total on the right
+    ['passed', 'flaky', 'failed', 'skipped'].forEach(k => {
+      const n = r.counts[k] || 0;
+      if (!n) return;
+      const w = Math.max(2, usable * n / max);
+      const rect = s('rect', { x: x, y: y, width: w, height: rowH, fill: COLORS[k] });
+      rect.appendChild(s('title', {}, r.label + ': ' + n + ' ' + k));
+      svg.appendChild(rect);
+      if (w > 28) svg.appendChild(s('text', { x: x + 6, y: y + 17, 'font-size': 11.5, fill: k === 'skipped' ? COLORS.ink : '#ffffff', 'font-weight': 600 }, String(n)));
+      x += w;
+    });
+    const total = (r.counts.passed + r.counts.flaky + r.counts.failed + r.counts.skipped);
+    svg.appendChild(s('text', { x: x + 6, y: y + 17, 'font-size': 11.5, fill: COLORS.ink2 }, plural(total, 'test') + (r.errors ? ' · ' + plural(r.errors, 'run error') : '')));
+  });
+  const wrap = h('div', { class: 'card' },
+    h('div', { class: 'chart' }, svg),
+    h('div', { class: 'chart-actions' },
+      h('button', { class: 'action', type: 'button' }, 'Download PNG'),
+      h('button', { class: 'action', type: 'button' }, 'Download SVG')));
+  const [png, svgBtn] = wrap.querySelectorAll('button');
+  png.addEventListener('click', () => download(svg, 'test-outcomes-per-run', 'png'));
+  svgBtn.addEventListener('click', () => download(svg, 'test-outcomes-per-run', 'svg'));
+  return wrap;
+}
+
+function groupCard(g) {
+  const d = g.decision || {};
+  const cat = d.category;
+  const card = h('div', { class: 'group ' + (cat || '') , id: g.key });
+  card.appendChild(h('div', { class: 'group-head' },
+    chip(cat, cat ? DATA.labels[cat] : 'Not triaged'),
+    d.confidence ? h('span', { class: 'conf' }, d.confidence + ' confidence') : null,
+    g.kind === 'run-error' ? h('span', { class: 'chip none' }, 'Run-level error') : null,
+    h('span', { class: 'small' }, g.key)));
+  card.appendChild(h('div', { class: 'sig' }, g.signature));
+  const stab = g.tests.map(id => (DATA.tests[id] || {}).stability).filter(Boolean);
+  card.appendChild(h('div', { class: 'stats' },
+    (g.kind === 'run-error' ? 'Stopped tests before they ran · ' + plural(g.occurrences, 'occurrence')
+      : plural(g.tests.length, 'test') + ' · ' + plural(g.occurrences, 'failure')) + ' · runs: ' + g.runs.join(', ') +
+    (stab.length ? ' · ' + [...new Set(stab)].join(', ') : '')));
+  if (d.evidence && d.evidence.length) {
+    card.appendChild(h('div', { class: 'label' }, 'Why'));
+    card.appendChild(h('ul', {}, d.evidence.map(e => h('li', {}, e))));
+  }
+  if (d.next_step) {
+    card.appendChild(h('div', { class: 'label' }, 'Next step'));
+    card.appendChild(h('div', {}, h('b', {}, STEP_LABEL[d.next_step] || d.next_step), d.action ? ': ' + d.action : ''));
+  }
+  const hint = g.hint || {};
+  if (hint.reasons && hint.reasons.length) {
+    card.appendChild(h('div', { class: 'label' }, 'What the error text suggests' + (hint.category && cat && hint.category !== cat ? ' (overruled)' : '')));
+    card.appendChild(h('ul', {}, hint.reasons.map(r => h('li', {}, r))));
+    if (d.reason) card.appendChild(h('div', { class: 'small' }, 'Decision: ' + d.reason));
+  }
+  const ex = g.example || {};
+  if (ex.message || ex.location) {
+    card.appendChild(h('div', { class: 'label' }, 'Example ', h('span', { class: 'where' }, '(' + ex.run + (ex.location ? ', ' + ex.location : '') + ')')));
+    if (ex.message) card.appendChild(h('pre', {}, ex.message));
+  }
+  if (ex.attachments && ex.attachments.length) {
+    card.appendChild(h('div', { class: 'small' }, 'Attachments: ' + ex.attachments.map(a => a.name + ' (' + a.path + ')').join(' · ')));
+  }
+  if (g.tests.length) {
+    card.appendChild(h('details', {},
+      h('summary', {}, 'Tests in this group (' + g.tests.length + ')'),
+      h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Test'), h('th', {}, 'Where'), h('th', {}, 'Stability'), h('th', {}, 'History'))),
+        h('tbody', {}, g.tests.map(id => {
+          const t = DATA.tests[id] || { history: [] };
+          return h('tr', {}, h('td', {}, testName(id)), h('td', { class: 'mono' }, testWhere(id) || '—'), h('td', {}, t.stability || '—'), h('td', {}, t.history ? history(t) : '—'));
+        })))));
+  }
+  return card;
+}
+
+function handoffs() {
+  const box = h('div', { class: 'card handoff' });
+  const H = DATA.handoffs;
+  const section = (title, items, render) => {
+    if (!items.length) return;
+    box.appendChild(h('h3', {}, title));
+    box.appendChild(h('ul', {}, items.map(render)));
+  };
+  section('File as bugs, with bug-report (after a last check)', H['bug-report'], it =>
+    h('li', {}, h('a', { href: '#' + it.key }, it.key), ' · ', it.tests.map(testName).join('; ') || it.signature,
+      it.location ? h('div', { class: 'small mono' }, 'Failing line: ' + it.location) : null));
+  section('Fix in the tests', H['fix-test'], it =>
+    h('li', {}, h('a', { href: '#' + it.key }, it.key), ' · ', it.action || it.signature, it.location ? h('div', { class: 'small mono' }, it.location) : null));
+  section('Environment: re-run or ask its owner', H['environment'], it =>
+    h('li', {}, h('a', { href: '#' + it.key }, it.key), ' · ', it.action || it.signature));
+  section('Investigate', H['investigate'], it =>
+    h('li', {}, h('a', { href: '#' + it.key }, it.key), ' · ', it.action || it.signature));
+  if (!box.childNodes.length) box.appendChild(h('div', { class: 'empty' }, 'Nothing to hand off.'));
+  return box;
+}
+
+function render() {
+  const root = document.getElementById('report');
+  root.appendChild(h('h1', {}, DATA.title));
+  if (DATA.subtitle) root.appendChild(h('p', { class: 'sub' }, DATA.subtitle));
+  root.appendChild(h('p', { class: 'meta' }, 'Generated ' + DATA.generated_at + ' · latest run: ' + DATA.latest + ' · ' + plural(DATA.runs.length, 'run') + ' analysed'));
+
+  root.appendChild(h('div', { class: 'diag ' + DATA.verdict },
+    h('div', { class: 'diag-head' }, h('span', { class: 'verdict ' + DATA.verdict }, DATA.verdict_label), ' ', DATA.headline),
+    DATA.summary.length ? h('ul', {}, DATA.summary.map(x => h('li', {}, x))) : null));
+
+  const tiles = h('div', { class: 'tiles' });
+  ['app', 'test', 'environment', 'unknown'].forEach(c => {
+    const n = DATA.counts[c];
+    const t = h('div', { class: 'tile' }, h('div', { class: 'n' }, n.groups), h('div', { class: 'l' }, DATA.labels[c] + ' · ' + plural(n.tests, 'test')));
+    t.style.borderTopColor = getComputedStyle(document.documentElement).getPropertyValue('--' + c);
+    tiles.appendChild(t);
+  });
+  const ft = h('div', { class: 'tile' }, h('div', { class: 'n' }, DATA.unstable.length), h('div', { class: 'l' }, 'Flaky or intermittent tests'));
+  ft.style.borderTopColor = getComputedStyle(document.documentElement).getPropertyValue('--flaky');
+  tiles.appendChild(ft);
+  root.appendChild(tiles);
+
+  root.appendChild(h('h2', {}, 'Outcomes per run'));
+  root.appendChild(h('p', { class: 'lead' }, 'Every test of every run analysed, oldest first. A flaky test failed and then passed in the same run.'));
+  root.appendChild(runsChart());
+
+  root.appendChild(h('h2', {}, 'What to do next'));
+  root.appendChild(handoffs());
+
+  root.appendChild(h('h2', {}, 'Failures in the latest run, grouped by cause'));
+  root.appendChild(h('p', { class: 'lead' }, 'Failures with the same signature are grouped. Each group carries the decision, the evidence behind it, and what the error text alone suggested.'));
+  if (!DATA.groups.length) root.appendChild(h('div', { class: 'empty' }, 'No failures in the latest run.'));
+  DATA.groups.forEach(g => root.appendChild(groupCard(g)));
+
+  root.appendChild(h('h2', {}, 'Flaky and intermittent tests'));
+  root.appendChild(h('p', { class: 'lead' }, 'Tests that passed some of the time. The rate is the share of runs in which the test failed or needed a retry.'));
+  if (!DATA.unstable.length) root.appendChild(h('div', { class: 'empty' }, 'None found.' + (DATA.runs.length < 2 ? ' With one run, only retries can show flakiness: analyse more runs to see intermittent failures.' : '')));
+  else root.appendChild(h('table', {},
+    h('thead', {}, h('tr', {}, h('th', {}, 'Test'), h('th', {}, 'Where'), h('th', {}, 'Stability'), h('th', { class: 'num' }, 'Rate'), h('th', { class: 'num' }, 'Runs'), h('th', {}, 'History'))),
+    h('tbody', {}, DATA.unstable.map(t => h('tr', {},
+      h('td', {}, testName(t.id)), h('td', { class: 'mono' }, testWhere(t.id) || '—'), h('td', {}, t.stability),
+      h('td', { class: 'num' }, t.flake_rate === null ? '—' : t.flake_rate + '%'), h('td', { class: 'num' }, t.runs_executed), h('td', {}, history(t)))))));
+
+  if (DATA.older_groups.length) {
+    root.appendChild(h('h2', {}, 'Seen only in earlier runs'));
+    root.appendChild(h('p', { class: 'lead' }, 'Failures that did not happen in the latest run. They were not required to be triaged.'));
+    root.appendChild(h('table', {},
+      h('thead', {}, h('tr', {}, h('th', {}, 'Group'), h('th', {}, 'Signature'), h('th', { class: 'num' }, 'Tests'), h('th', {}, 'Runs'), h('th', {}, 'Category'))),
+      h('tbody', {}, DATA.older_groups.map(g => h('tr', {},
+        h('td', {}, g.key), h('td', { class: 'mono' }, g.signature), h('td', { class: 'num' }, g.tests.length), h('td', {}, g.runs.join(', ')),
+        h('td', {}, g.decision ? chip(g.decision.category) : chip(g.hint.category, g.hint.category ? 'Hint: ' + DATA.labels[g.hint.category] : 'Not triaged')))))));
+  }
+
+  root.appendChild(h('h2', {}, 'Appendix'));
+  const app = h('div', { class: 'card' });
+  app.appendChild(h('h3', {}, 'Runs and files'));
+  app.appendChild(h('table', {},
+    h('thead', {}, h('tr', {}, h('th', {}, 'Run'), h('th', {}, 'Source'), h('th', {}, 'Commit · branch'), h('th', {}, 'Started'), h('th', { class: 'num' }, 'Passed'), h('th', { class: 'num' }, 'Flaky'), h('th', { class: 'num' }, 'Failed'), h('th', { class: 'num' }, 'Skipped'), h('th', {}, 'Files'))),
+    h('tbody', {}, DATA.runs.map(r => h('tr', {},
+      h('td', {}, r.url ? h('a', { href: r.url }, r.label) : r.label), h('td', {}, r.source || '—'),
+      h('td', { class: 'mono' }, [r.commit, r.branch].filter(Boolean).join(' · ') || '—'), h('td', { class: 'num' }, when(r.started_at)),
+      h('td', { class: 'num' }, r.counts.passed), h('td', { class: 'num' }, r.counts.flaky), h('td', { class: 'num' }, r.counts.failed), h('td', { class: 'num' }, r.counts.skipped),
+      h('td', { class: 'small' }, r.files.map(f => f.path + ' (' + f.format + ', ' + f.tests + ')').join('; ')))))));
+  app.appendChild(h('h3', { style: 'margin-top:14px' }, 'How this report was built'));
+  app.appendChild(h('ul', { class: 'small' },
+    h('li', {}, 'Results were read from the runners\' own files (JUnit XML, Playwright JSON, Jest or Vitest JSON, go test -json, .NET TRX). Secrets in messages were redacted.'),
+    h('li', {}, 'A signature groups failures: an environment error by its code and host, a missing element by its locator, anything else by the error\'s first line and the failing line.'),
+    h('li', {}, 'Stability compares each test across the runs: flaky (failed then passed in one run), intermittent (passed and failed on the same commit, or flipped more than once), new failure, fixed, consistent.'),
+    h('li', {}, 'Every category is a decision made from evidence that was read (the test code, the requirement, the changes since the last passing run, traces), never from the error text alone.')));
+  if (DATA.notes.length) { app.appendChild(h('h3', { style: 'margin-top:14px' }, 'Notes')); app.appendChild(h('ul', { class: 'small' }, DATA.notes.map(n => h('li', {}, n)))); }
+  if (DATA.warnings.length) { app.appendChild(h('h3', { style: 'margin-top:14px' }, 'Warnings')); app.appendChild(h('ul', { class: 'small' }, DATA.warnings.map(n => h('li', {}, n)))); }
+  root.appendChild(app);
+  root.appendChild(h('footer', {}, 'test-failure-triage · self-contained report, no network access needed'));
+}
+render();
+</script>
+</body>
+</html>

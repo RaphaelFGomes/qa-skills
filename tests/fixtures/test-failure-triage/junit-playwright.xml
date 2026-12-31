@@ -1,0 +1,24 @@
+<testsuites id="" name="" tests="2" failures="1" skipped="0" errors="0" time="10.1">
+<testsuite name="loans/01-borrow.spec.ts" timestamp="2026-12-14T10:00:00.000Z" hostname="chromium" tests="2" failures="1" skipped="0" time="10.1" errors="0">
+<testcase name="Borrow › borrows a book from the catalog" classname="loans/01-borrow.spec.ts" time="5.2">
+<failure message="01-borrow.spec.ts:11:3 borrows a book from the catalog" type="FAILURE">
+<![CDATA[  [chromium] › loans/01-borrow.spec.ts:11:3 › Borrow › borrows a book from the catalog
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Borrow' })
+
+      at loans/01-borrow.spec.ts:14:52
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|loans-01-borrow-borrows-a-book-chromium/trace.zip]]
+[[ATTACHMENT|loans-01-borrow-borrows-a-book-chromium/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Borrow › shows the due date on My loans" classname="loans/01-borrow.spec.ts" time="4.9">
+</testcase>
+</testsuite>
+</testsuites>

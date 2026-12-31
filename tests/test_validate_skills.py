@@ -1,5 +1,7 @@
 """Tests for scripts/validate_skills.py (standard library only)."""
 
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -61,6 +63,54 @@ class SharedFilesTest(unittest.TestCase):
         vs.ROOT = self.saved_root
         vs.check_shared(self.saved_root / "skills", vs.SHARED_FILES)
         self.assertEqual(vs.errors, [])
+
+
+class IgnoredPathsTest(unittest.TestCase):
+    """Files git ignores are never committed, so the validator does not check them."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.saved_root = vs.ROOT
+        vs.ROOT = self.root
+        vs._ignored = None
+
+    def tearDown(self):
+        vs.ROOT = self.saved_root
+        vs._ignored = None
+        self.tmp.cleanup()
+
+    def write(self, rel, content="text\n"):
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    def scanned(self):
+        return {p.relative_to(self.root).as_posix() for p in vs.text_files()}
+
+    @unittest.skipUnless(shutil.which("git"), "git is not installed")
+    def test_ignored_and_excluded_paths_are_skipped_but_tracked_files_are_not(self):
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True, capture_output=True)
+        self.write(".gitignore", "local-reports/\n*.log.md\n")
+        self.write(".git/info/exclude", "private/\n")
+        for rel in ("docs/guide.md", "local-reports/other-project.md", "private/notes.md", "docs/run.log.md",
+                    "docs/kept.log.md"):
+            self.write(rel)
+        subprocess.run(["git", "-C", str(self.root), "add", "-f", "docs/kept.log.md"], check=True,
+                       capture_output=True)
+        files = self.scanned()
+        self.assertIn("docs/guide.md", files)
+        self.assertIn("docs/kept.log.md", files)  # tracked, even though a pattern matches it
+        self.assertNotIn("local-reports/other-project.md", files)
+        self.assertNotIn("private/notes.md", files)
+        self.assertNotIn("docs/run.log.md", files)
+        self.assertTrue(vs.is_ignored(self.root / "local-reports" / "other-project.md"))
+
+    def test_outside_a_git_work_tree_every_file_is_checked(self):
+        self.write("local-reports/other-project.md")
+        self.write("docs/guide.md")
+        self.assertEqual(vs.ignored_paths(), set())
+        self.assertEqual(self.scanned(), {"local-reports/other-project.md", "docs/guide.md"})
 
 
 if __name__ == "__main__":

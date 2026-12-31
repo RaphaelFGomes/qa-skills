@@ -46,6 +46,8 @@ All notable changes to this project are documented here. The format follows
   reporters, `package.json` scripts, pytest options, Maven and Gradle defaults, CI commands) and
   which GitHub Actions artifacts keep them, for the `test_results` keys. Browser MCP tools also
   suggest `a11y.adapter`.
+- `scripts/validate_skills.py` skips files git ignores (`.gitignore`, `.git/info/exclude`), so
+  local reports kept in the repo folder no longer fail the banned-terms check.
 
 ## [0.2.0] - 2026-12-12
 

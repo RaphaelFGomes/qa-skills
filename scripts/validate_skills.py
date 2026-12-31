@@ -7,11 +7,16 @@ Banned terms (names that must never be committed, such as internal project or cu
 read from two places, so the list itself never has to be committed:
   - .banned-terms.local at the repo root (git-ignored), one term per line, '#' for comments
   - the QA_SKILLS_BANNED_TERMS environment variable, terms separated by newlines or commas
+
+Files git ignores (.gitignore, .git/info/exclude, the global excludes file) are not checked: they
+are never committed, such as local reports about other projects. Outside a git work tree, or
+without git, every file is checked.
 """
 
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -184,12 +189,43 @@ def banned_terms():
     return terms
 
 
+_ignored = None
+
+
+def ignored_paths():
+    """Untracked paths that git ignores, as repo-relative POSIX paths (folders end with '/').
+
+    Empty when git is missing or ROOT is not a work tree, so a copy without git is checked in full.
+    Tracked files are never in the list, even when a pattern matches them."""
+    global _ignored
+    if _ignored is None:
+        try:
+            out = subprocess.run(
+                ["git", "-C", str(ROOT), "ls-files", "--others", "--ignored", "--exclude-standard",
+                 "--directory", "-z"],
+                capture_output=True, check=True, timeout=60,
+            ).stdout
+            _ignored = {p for p in out.decode("utf-8", "replace").split("\0") if p}
+        except (OSError, subprocess.SubprocessError):
+            _ignored = set()
+    return _ignored
+
+
+def is_ignored(path):
+    rel = path.relative_to(ROOT).as_posix()
+    ignored = ignored_paths()
+    if rel in ignored or rel + "/" in ignored:
+        return True
+    parts = rel.split("/")
+    return any("/".join(parts[:i]) + "/" in ignored for i in range(1, len(parts)))
+
+
 def text_files():
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not is_ignored(Path(dirpath) / d)]
         for f in filenames:
             p = Path(dirpath) / f
-            if p.name == ".banned-terms.local":
+            if p.name == ".banned-terms.local" or is_ignored(p):
                 continue
             if p.suffix.lower() in TEXT_SUFFIXES or p.name in {"LICENSE", ".gitignore"}:
                 yield p
@@ -239,8 +275,9 @@ def main():
     for md in sorted(ROOT.rglob("*.md")):
         rel = md.relative_to(ROOT)
         # test fixtures are data (some deliberately malicious); their links are not documentation
-        if not SKIP_DIRS.intersection(rel.parts) and rel.parts[:2] != ("tests", "fixtures"):
-            check_links(md)
+        if SKIP_DIRS.intersection(rel.parts) or rel.parts[:2] == ("tests", "fixtures") or is_ignored(md):
+            continue
+        check_links(md)
     check_manifests([d.name for d in skill_dirs])
     check_shared(SKILLS, SHARED_FILES)
     n_terms = check_banned(banned_terms())
@@ -249,9 +286,11 @@ def main():
         print(f"warning: {w}")
     for e in errors:
         print(f"error:   {e}")
+    skipped = len(ignored_paths())
     print(
         f"\n{len(skill_dirs)} skills checked, {n_terms} banned terms scanned: "
         f"{len(errors)} errors, {len(warnings)} warnings"
+        + (f" ({skipped} git-ignored paths not checked)" if skipped else "")
     )
     return 1 if errors else 0
 

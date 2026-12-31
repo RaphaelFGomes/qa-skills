@@ -50,7 +50,9 @@ are never committed:
 - the `QA_SKILLS_BANNED_TERMS` environment variable (a CI secret): terms separated by newlines or
   commas.
 
-Matching is case-insensitive and whole-word.
+Matching is case-insensitive and whole-word. Files git ignores (through `.gitignore` or
+`.git/info/exclude`) are never committed, so the validator skips them: local reports kept in the
+repo folder don't fail the check.
 
 ## Commits and pull requests
 

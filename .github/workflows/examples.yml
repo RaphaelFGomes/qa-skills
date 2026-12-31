@@ -1,7 +1,7 @@
 name: examples
 
-# Runs the demo app and every example that needs it running (smoke test today; the E2E, API, load
-# and UI performance examples join as they are generated). Each job writes results/<job>/ and
+# Runs the demo app and every example that needs it running (smoke test today; the E2E, API, load,
+# UI performance and accessibility examples join as they are generated). Each job writes results/<job>/ and
 # uploads results/; the last job merges them and pushes them to the examples-data branch, so they can
 # be read without signing in to GitHub.
 
@@ -496,6 +496,43 @@ jobs:
           name: perf-ui
           path: results
 
+  a11y-audit:
+    runs-on: ubuntu-latest
+    env:
+      CYPRESS_INSTALL_BINARY: 0   # Cypress is a devDependency, but this job doesn't run it
+    defaults:
+      run:
+        working-directory: examples/demo-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install dependencies (npm ci, from the committed lockfile)
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Start the app
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 30); do curl -sf "$BASE_URL/health" && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/app.log"; exit 1
+      - name: Scan the pages with the a11y-audit collectors
+        run: |
+          set -o pipefail
+          node ../ci/a11y-collect.mjs "$BASE_URL" "$RUNNER_TEMP/a11y-raw.json" 2>&1 | tee "$RUNNER_TEMP/a11y.log"
+      - name: Collect results
+        if: always()
+        run: |
+          R="$GITHUB_WORKSPACE/results/a11y-audit"; mkdir -p "$R"
+          echo "${{ job.status }}" > "$R/status.txt"
+          cp "$RUNNER_TEMP"/a11y-raw.json "$RUNNER_TEMP"/a11y.log "$RUNNER_TEMP"/app.log "$R/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: a11y-audit
+          path: results
+
   pages:
     # Publishes examples/ (the gallery and every report) to GitHub Pages, from main only.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -517,7 +554,7 @@ jobs:
 
   publish-results:
     if: always() && github.event_name != 'pull_request'
-    needs: [app, perf-locust, perf-k6, e2e-playwright, api-playwright, e2e-cypress, api-cypress, e2e-selenium-python, e2e-selenium-java, perf-ui]
+    needs: [app, perf-locust, perf-k6, e2e-playwright, api-playwright, e2e-cypress, api-cypress, e2e-selenium-python, e2e-selenium-java, perf-ui, a11y-audit]
     runs-on: ubuntu-latest
     permissions:
       contents: write

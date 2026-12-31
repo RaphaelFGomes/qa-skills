@@ -1,0 +1,148 @@
+{
+ "schema": "triage/1",
+ "title": "Test failure triage: Demo Library, CI #10",
+ "subtitle": "Playwright E2E and Selenium Python results of the examples workflow, branch phase-2-examples",
+ "generated_at": "2026-12-30",
+ "latest": "CI #10",
+ "runs": [
+  {
+   "label": "CI #9",
+   "source": "ci",
+   "commit": "a0f4fa1",
+   "branch": "phase-2-examples",
+   "started_at": "2026-12-14T01:02:18Z",
+   "url": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/49188964641",
+   "counts": {
+    "passed": 26,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0
+   },
+   "errors": 0,
+   "files": [
+    {
+     "path": ".../test-results/results.json",
+     "format": "playwright-json",
+     "tests": 27
+    }
+   ]
+  },
+  {
+   "label": "CI #10",
+   "source": "ci",
+   "commit": "46e4e3d",
+   "branch": "phase-2-examples",
+   "started_at": "2026-12-14T01:09:10Z",
+   "url": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/49189750825",
+   "counts": {
+    "passed": 44,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0
+   },
+   "errors": 0,
+   "files": [
+    {
+     "path": ".../test-results/results.json",
+     "format": "playwright-json",
+     "tests": 27
+    },
+    {
+     "path": ".../test-results/junit.xml",
+     "format": "junit-xml",
+     "tests": 18
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "key": "G1",
+   "kind": "test",
+   "signature": "Error: expect(received).toEqual(expected) // deep equality @ test/e2e/accessibility/02-wcag-scan.spec.ts:15",
+   "in_latest": true,
+   "runs": [
+    "CI #9",
+    "CI #10"
+   ],
+   "occurrences": 2,
+   "tests": [
+    "test/e2e/accessibility/02-wcag-scan.spec.ts::Accessibility - WCAG 2.2 AA scan › 1 - finds no WCAG 2.2 A or AA violations on My loans [chromium]"
+   ],
+   "files": [
+    "test/e2e/accessibility/02-wcag-scan.spec.ts"
+   ],
+   "hint": {
+    "category": "app",
+    "confidence": "low",
+    "reasons": [
+     "an assertion failed: the app did something else, or the expectation is outdated; check it against the requirement"
+    ]
+   },
+   "example": {
+    "run": "CI #10",
+    "test": "test/e2e/accessibility/02-wcag-scan.spec.ts::Accessibility - WCAG 2.2 AA scan › 1 - finds no WCAG 2.2 A or AA violations on My loans [chromium]",
+    "outcome": "failed",
+    "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. Elements: span[data-testid=\\\"on-time-badge\\\"]\",\n+ ]",
+    "stack": "    at /home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e/accessibility/02-wcag-scan.spec.ts:15:58",
+    "error_type": "Error",
+    "location": "test/e2e/accessibility/02-wcag-scan.spec.ts:15",
+    "attachments": [
+     {
+      "name": "error-context",
+      "path": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results/accessibility-02-wcag-scan-5a828-r-AA-violations-on-My-loans-chromium-retry2/error-context.md"
+     },
+     {
+      "name": "trace",
+      "path": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results/accessibility-02-wcag-scan-5a828-r-AA-violations-on-My-loans-chromium-retry2/trace.zip"
+     }
+    ]
+   },
+   "decision": {
+    "category": "app",
+    "confidence": "high",
+    "evidence": [
+     "The test expects no WCAG 2.2 A or AA violations on My loans (test/e2e/accessibility/02-wcag-scan.spec.ts:15, tags in test/e2e/data/accessibility/02-wcag-scan.json). REQ-001 asks for WCAG 2.2 AA on every page (docs/requirements/REQ-001-borrow-renew-return.md:53), and AC 46 expects no violations on My loans.",
+     "axe flagged one element, the \"On time\" badge (span[data-testid=\"on-time-badge\"], rendered by src/views.js:153), on all three attempts of both runs. The page snapshot shows My loans loaded with its loans, so the setup worked.",
+     "At 46e4e3d, .badge in public/styles.css:51 draws #1a7f37 (--ok, line 3) on #e6f4ea at 0.85rem. The WCAG formula gives 4.47:1, under the 4.5:1 that text of that size needs.",
+     "The colours date from the app's first commit (d6ddb3f), and nothing under src/, public/ or test/e2e/ changed between the two runs (a0f4fa1..46e4e3d): the failure is as old as the test."
+    ],
+    "next_step": "bug-report"
+   }
+  }
+ ],
+ "tests": {
+  "test/e2e/accessibility/02-wcag-scan.spec.ts::Accessibility - WCAG 2.2 AA scan › 1 - finds no WCAG 2.2 A or AA violations on My loans [chromium]": {
+   "id": "test/e2e/accessibility/02-wcag-scan.spec.ts::Accessibility - WCAG 2.2 AA scan › 1 - finds no WCAG 2.2 A or AA violations on My loans [chromium]",
+   "file": "test/e2e/accessibility/02-wcag-scan.spec.ts",
+   "line": 12,
+   "title": "1 - finds no WCAG 2.2 A or AA violations on My loans",
+   "full_title": "Accessibility - WCAG 2.2 AA scan › 1 - finds no WCAG 2.2 A or AA violations on My loans",
+   "project": "chromium",
+   "history": [
+    "failed",
+    "failed"
+   ],
+   "failing_runs": [
+    "CI #9",
+    "CI #10"
+   ],
+   "since": null,
+   "latest": "failed",
+   "stability": "consistent",
+   "runs_executed": 2,
+   "runs_failed": 2,
+   "runs_flaky": 0,
+   "flake_rate": null
+  }
+ },
+ "warnings": [],
+ "notes": [
+  "The results belong to commits a0f4fa1 (CI #9) and 46e4e3d (CI #10), both run on 2026-12-14. HEAD has moved on since: commit 58a4862 changed the badge text to #116329 (6.51:1 on the same background), and the next run, CI #11, passed. The code read for this triage is the code at 46e4e3d (git show).",
+  "Earlier runs of the workflow on this branch have no test result files: the Playwright suite was added in CI #9's commit. The history is one run.",
+  "The artifact storage host was blocked by this session's network sandbox, so the files were read from the commits the workflow's publish-results job pushed to the examples-data branch for each run (c52e245 for CI #9, b817d59 for CI #10). That job commits every artifact of the run unchanged.",
+  "The Selenium Python suite passed 18 of 18 in CI #10. It checks keyboard use, not colour contrast, so it does not contradict the scan.",
+  "A bug report for this failure already exists: docs/qa/bugs/on-time-badge-contrast-bug.md, written from CI #9.",
+  "Not re-run: every attempt in both runs failed the same way."
+ ]
+}

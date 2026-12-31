@@ -219,8 +219,17 @@ footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; border-top: 1p
 </ul>
 
 <h2>File and govern</h2>
-<p class="section-note">What happens with a failure, and with a skill you want to add to the project.</p>
+<p class="section-note">What happens with a failure, whether a requirement is ready, and a skill you want to add to the project.</p>
 <ul class="grid">
+  <li class="card">
+    <h3>test-failure-triage</h3>
+    <p class="what">Why two CI runs went red: the failures grouped by cause, compared across runs, and each group decided from the test, the requirement and the code.</p>
+    <p class="result note">One failure, in both runs: a probable app bug, the badge contrast of 4.47:1 that bug-report then filed.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/reports/test-failure-triage-2026-12-30.html">Report</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/test-failure-triage.md">Transcript</a></li>
+    </ul>
+  </li>
   <li class="card">
     <h3>bug-report</h3>
     <p class="what">A strict, greppable report of the colour-contrast failure the Playwright scan found in CI, with the axe result and a recomputed contrast ratio.</p>
@@ -228,6 +237,16 @@ footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; border-top: 1p
     <ul class="links">
       <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/demo-app/docs/qa/bugs/on-time-badge-contrast-bug.md">Bug report</a></li>
       <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/bug-report.md">Transcript</a></li>
+    </ul>
+  </li>
+  <li class="card">
+    <h3>release-readiness</h3>
+    <p class="what">Checks REQ-001 against the QA Definition of Done using the evidence the other examples left: the mindmap, CI run #23, the tracker, and the performance and coverage reports, with every case traced to its tests.</p>
+    <p class="result note">Not ready: 4 of 8 items met; 5 cases have no recorded result, coverage is under its 80% bar, 8 open questions remain, and no sign-off is recorded.</p>
+    <ul class="links">
+      <li><a href="demo-app/docs/qa/req-001/req-001-readiness.html">Report</a></li>
+      <li><a href="demo-app/docs/qa/req-001/req-001-readiness.md">Markdown</a></li>
+      <li><a href="https://github.com/RaphaelFGomes/qa-skills/blob/main/examples/transcripts/release-readiness.md">Transcript</a></li>
     </ul>
   </li>
   <li class="card">

@@ -36,7 +36,9 @@ data, books and names are fictional.
 | | perf-locust | [Load report](demo-app/docs/qa/reports/perf-locust-2026-12-14.html): pass, search p95 4 ms at 50 users |
 | | perf-k6 | [Load report](demo-app/docs/qa/reports/perf-k6-2026-12-15.html): pass, every threshold, 0 errors |
 | | perf-ui | [Catalog](demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog.html), [search](demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog-search.html) and [My loans](demo-app/docs/qa/reports/perf-ui-2026-12-14-my-loans.html) page loads: within the Core Web Vitals budgets |
-| File and govern | bug-report | [The bug the E2E scan found](demo-app/docs/qa/bugs/on-time-badge-contrast-bug.md) |
+| File and govern | test-failure-triage | [Triage of two red CI runs](demo-app/docs/qa/reports/test-failure-triage-2026-12-30.html): one failure, a probable app bug |
+| | bug-report | [The bug the E2E scan found](demo-app/docs/qa/bugs/on-time-badge-contrast-bug.md) |
+| | release-readiness | [Readiness report](demo-app/docs/qa/req-001/req-001-readiness.html) for REQ-001: not ready, 4 of 8 Definition of Done items met, with a traceability matrix |
 | | skill-security-auditor | [Audit of three skills](demo-app/docs/qa/reports/skill-audits/2026-12-13-candidate-skills/summary.en.md): two approved, one rejected |
 
 Each skill's run is recorded in [transcripts/](transcripts): the prompt, every preview and
@@ -56,7 +58,9 @@ the results. The reports were then built from those results by the skills' own s
 in them was typed by hand. Two tools played a stand-in role, and their transcripts say so: the
 perf-ui collectors ran in Chromium through a [Playwright script](ci/perf-ui-collect.mjs) instead of
 an MCP session, and the security audit's inputs are two sample skills kept in
-[skills-to-audit/](skills-to-audit/README.md).
+[skills-to-audit/](skills-to-audit/README.md). The machine couldn't download CI artifacts either, so
+test-failure-triage and release-readiness read the same result files from the commits the
+workflow's last job pushes to the `examples-data` branch for every run.
 
 ## What the runs found
 
@@ -67,6 +71,11 @@ an MCP session, and the security audit's inputs are two sample skills kept in
   including the account name. Version 1.0.1 fixed it, and the audit example was run again.
 - **A wrong measurement target.** The first perf-ui run measured a search that matched no book.
   The report said so instead of hiding it; the target was fixed and the pages measured again.
+- **Slips in the newest skills.** test-failure-triage wrote "1 test fail". release-readiness joined
+  a reason that ends in a full stop as ".;", and kept the scratch path of its results file in the
+  HTML's embedded data. All three are fixed in the scripts. The triage report was rendered again;
+  the readiness report predates its two fixes: its run worked around the first, and its embedded
+  data still names a `/tmp` path that the page never shows.
 
 ## Run it yourself
 
@@ -88,5 +97,5 @@ examples/
 ├── demo-app/           the project under test, with everything the skills wrote into it
 ├── transcripts/        one transcript per skill run
 ├── skills-to-audit/    sample skills, inputs of the security audit
-└── ci/                 the smoke test and the perf-ui measurement script used by CI
+└── ci/                 the smoke test, and the perf-ui and a11y-audit scripts used by CI
 ```

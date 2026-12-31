@@ -36,6 +36,7 @@ data, books and names are fictional.
 | | perf-locust | [Load report](demo-app/docs/qa/reports/perf-locust-2026-12-14.html): pass, search p95 4 ms at 50 users |
 | | perf-k6 | [Load report](demo-app/docs/qa/reports/perf-k6-2026-12-15.html): pass, every threshold, 0 errors |
 | | perf-ui | [Catalog](demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog.html), [search](demo-app/docs/qa/reports/perf-ui-2026-12-14-catalog-search.html) and [My loans](demo-app/docs/qa/reports/perf-ui-2026-12-14-my-loans.html) page loads: within the Core Web Vitals budgets |
+| | a11y-audit | [Accessibility audit](demo-app/docs/qa/reports/a11y-audit-2026-12-31.html) of four pages and one state: no automated check failed, 1 finding to review (the loans table at 320 px) |
 | File and govern | test-failure-triage | [Triage of two red CI runs](demo-app/docs/qa/reports/test-failure-triage-2026-12-30.html): one failure, a probable app bug |
 | | bug-report | [The bug the E2E scan found](demo-app/docs/qa/bugs/on-time-badge-contrast-bug.md) |
 | | release-readiness | [Readiness report](demo-app/docs/qa/req-001/req-001-readiness.html) for REQ-001: not ready, 4 of 8 Definition of Done items met, with a traceability matrix |
@@ -56,11 +57,12 @@ in GitHub Actions instead: the [examples workflow](../.github/workflows/examples
 fresh app for each suite, runs the E2E, API and load tests and the browser measurements, and keeps
 the results. The reports were then built from those results by the skills' own scripts; no number
 in them was typed by hand. Two tools played a stand-in role, and their transcripts say so: the
-perf-ui collectors ran in Chromium through a [Playwright script](ci/perf-ui-collect.mjs) instead of
-an MCP session, and the security audit's inputs are two sample skills kept in
+perf-ui and a11y-audit collectors ran in Chromium through Playwright scripts
+([perf-ui](ci/perf-ui-collect.mjs), [a11y-audit](ci/a11y-collect.mjs)) instead of an MCP session,
+and the security audit's inputs are two sample skills kept in
 [skills-to-audit/](skills-to-audit/README.md). The machine couldn't download CI artifacts either, so
-test-failure-triage and release-readiness read the same result files from the commits the
-workflow's last job pushes to the `examples-data` branch for every run.
+test-failure-triage, release-readiness and a11y-audit read the same result files from the commits
+the workflow's last job pushes to the `examples-data` branch for every run.
 
 ## What the runs found
 
@@ -76,6 +78,12 @@ workflow's last job pushes to the `examples-data` branch for every run.
   HTML's embedded data. All three are fixed in the scripts. The triage report was rendered again;
   the readiness report predates its two fixes: its run worked around the first, and its embedded
   data still names a `/tmp` path that the page never shows.
+- **A keyboard walk that ended too early, in a11y-audit.** In the state reached by clicking Renew,
+  the walk started at that button, and the collectors gave every row of the loans table the same
+  selectors. So the walk looked complete after 4 Tab presses, and the report listed 6 controls
+  above the table as never reached, though the My loans walk reached them all. The walk was left
+  out of the report, with a note. Still to fix in the skill: selectors that stay unique on repeated
+  rows and cards, and walks that start mid-page going on past the end, back to their first stop.
 
 ## Run it yourself
 

@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-001 accessibility: the catalog, a book&#x27;s page, My loans and the sign-in page</title>
+<style>
+:root {
+  --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6b6a66;
+  --grid: #e1e0d9; --track: #f0efec; --border: rgba(11, 11, 11, 0.12);
+  --critical: #b3261e; --serious: #d9622b; --moderate: #a67c00; --minor: #6b7a8f;
+  --good: #1e7f1e; --warning: #a67c00; --neutral: #8a8984; --focus: #1f5fbf;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 24px; background: #ffffff; color: var(--ink); line-height: 1.45;
+}
+main { max-width: 940px; margin: 0 auto; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+h1 { font-size: 22px; margin: 0 0 4px 0; letter-spacing: -0.2px; }
+h2 { font-size: 17px; margin: 34px 0 6px 0; }
+h3 { font-size: 14.5px; margin: 22px 0 6px 0; }
+h4 { font-size: 13.5px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+p { margin: 0 0 8px 0; }
+.sub { color: var(--ink-2); font-size: 13px; margin: 0 0 6px 0; }
+.meta { color: var(--muted); font-size: 12px; margin: 0 0 4px 0; }
+.lead { font-size: 13px; color: var(--ink-2); }
+.toolbar { margin: 12px 0 20px 0; }
+button.action {
+  padding: 6px 12px; font-size: 12px; cursor: pointer; border: 1px solid #8a8984;
+  background: #fff; border-radius: 6px; margin-right: 6px; color: var(--ink);
+}
+button.action:hover { background: #f3f4f6; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 12px 0; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.card-head h3 { margin: 0; }
+.chart { overflow-x: auto; }
+.chart svg { display: block; }
+.diag { border: 1px solid var(--border); border-left-width: 6px; border-radius: 10px; padding: 14px 16px; margin: 10px 0; background: var(--surface); }
+.diag.good { border-left-color: var(--good); }
+.diag.warn { border-left-color: var(--warning); }
+.diag.bad { border-left-color: var(--critical); }
+.diag-head { font-size: 15.5px; font-weight: 600; margin: 0 0 8px 0; }
+.diag ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.diag li { margin-bottom: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-top-width: 5px; border-radius: 10px; padding: 10px 12px; }
+.tile-n { font-size: 24px; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.tile-l { font-size: 13px; font-weight: 600; margin: 0; }
+.small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.badge i, .status i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.status { display: inline-flex; align-items: flex-start; gap: 6px; color: var(--ink-2); }
+.status i { margin-top: 4px; }
+.scs { font-size: 12px; color: var(--ink-2); margin: 0 0 8px 0; }
+.issue p { font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+caption { text-align: left; font-size: 12px; color: var(--muted); padding-bottom: 4px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+thead th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; background: var(--track); padding: 1px 4px; border-radius: 4px; word-break: break-all; }
+code.snip { display: block; margin-top: 4px; color: var(--ink-2); background: transparent; padding: 0; }
+.more { font-size: 12px; color: var(--muted); margin: 6px 0 0 0; }
+.checklist { padding-left: 20px; font-size: 13px; }
+.checklist li { margin-bottom: 6px; }
+.caveats { font-size: 12.5px; color: var(--ink-2); padding-left: 18px; }
+footer { color: var(--muted); font-size: 11.5px; margin: 28px 0 0 0; }
+@media print {
+  body { padding: 0; }
+  .toolbar, .chart-actions { display: none; }
+  .card, .diag, .tile { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main id="report"><noscript><p>This report needs JavaScript to display its content.</p></noscript></main>
+<script>
+const DATA = {
+ "title": "REQ-001 accessibility: the catalog, a book's page, My loans and the sign-in page",
+ "subtitle": "CI (http://127.0.0.1:3000), signed in as a member with an overdue loan, a loan on time and a fine",
+ "generated_at": "2026-12-31 00:44:38",
+ "adapter": "Playwright MCP",
+ "browser": "Chrome (headless) 160",
+ "level": "AA",
+ "levels_text": "A and AA",
+ "viewport": "1280x800",
+ "conditions": {
+  "environment": "CI",
+  "viewport": "1280x800"
+ },
+ "headline": {
+  "tone": "warn",
+  "text": "No automated check failed on 5 pages and states, but 1 finding needs a person to decide.",
+  "points": [
+   "1 finding needs a person to decide: the checks could not judge it.",
+   "36 of the 55 WCAG 2.2 success criteria at level A and AA cannot be checked automatically or were not checked in this run, and the rest still need a person to confirm them: this report is not a conformance claim."
+  ]
+ },
+ "totals": {
+  "issues": 0,
+  "instances": 0,
+  "review": 1,
+  "review_instances": 2,
+  "by_impact": {
+   "critical": 0,
+   "serious": 0,
+   "moderate": 0,
+   "minor": 0
+  },
+  "site_wide": 0,
+  "accepted": 0,
+  "lighthouse_other": 0,
+  "hidden_by_level": 0,
+  "targets": 5
+ },
+ "issues": [],
+ "reviews": [
+  {
+   "rule": "reflow",
+   "title": "Sideways scrolling at 320 px wide",
+   "impact": "serious",
+   "outcome": "review",
+   "scope": "site-wide",
+   "targets": [
+    "My loans",
+    "My loans, renewal refused"
+   ],
+   "count": 1,
+   "more": 0,
+   "nodes": [
+    {
+     "selector": "#main \u003e section:nth-of-type(2) \u003e table",
+     "snippet": "\u003ctable data-testid=\"loans-table\"\u003e \u003ccaption class=\"visually-hidden\"\u003eBooks you have on loan, earliest due date first\u003c/caption\u003e \u003cthead\u003e\u003ctr\u003e\u003cth scope=\"col\"\u003eTitle\u003c/th\u003e\u003cth scope=\"col\"\u003eBorrowed\u003c/th\u003e\u003cth scope",
+     "detail": "right edge at 665 px, viewport 320 px",
+     "why": "Scrolls sideways at 320 px, but it is a table, code, media or diagram that may need two-dimensional layout.",
+     "targets": [
+      "My loans",
+      "My loans, renewal refused"
+     ],
+     "source": "reflow"
+    }
+   ],
+   "fix": "Let content wrap at 320 px: responsive layout, max-width: 100%, long words wrapped; keep sideways scrolling for tables, maps and diagrams only.",
+   "who": "People who zoom in must scroll sideways to read each line.",
+   "best_practice": false,
+   "lighthouse": null,
+   "sc": [
+    {
+     "num": "1.4.10",
+     "name": "Reflow",
+     "level": "AA"
+    }
+   ]
+  }
+ ],
+ "lighthouse_other": [],
+ "sc": [
+  {
+   "num": "1.1.1",
+   "name": "Non-text Content",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "image-alt",
+     "title": "Images without a text alternative"
+    }
+   ],
+   "human": "Check that each image's text alternative says what the image conveys, and that decorative images are silent for screen readers."
+  },
+  {
+   "num": "1.2.1",
+   "name": "Audio-only and Video-only (Prerecorded)",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that recorded audio has a transcript and silent video has a text or audio alternative."
+  },
+  {
+   "num": "1.2.2",
+   "name": "Captions (Prerecorded)",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that recorded videos with sound have accurate, synchronised captions."
+  },
+  {
+   "num": "1.2.3",
+   "name": "Audio Description or Media Alternative (Prerecorded)",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that videos have audio description or a full text alternative of what is shown."
+  },
+  {
+   "num": "1.2.4",
+   "name": "Captions (Live)",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that live video with sound has real-time captions."
+  },
+  {
+   "num": "1.2.5",
+   "name": "Audio Description (Prerecorded)",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that recorded videos have audio description of the important visual content."
+  },
+  {
+   "num": "1.3.1",
+   "name": "Info and Relationships",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "label",
+     "title": "Form fields without a name"
+    },
+    {
+     "id": "aria-reference",
+     "title": "References to missing or duplicated ids"
+    }
+   ],
+   "human": "Check with a screen reader that headings, lists, tables, groups and labels are announced the way they look."
+  },
+  {
+   "num": "1.3.2",
+   "name": "Meaningful Sequence",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Read the page with a screen reader: the reading order must keep the meaning."
+  },
+  {
+   "num": "1.3.3",
+   "name": "Sensory Characteristics",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that instructions do not rely only on shape, colour, size, position or sound."
+  },
+  {
+   "num": "1.3.4",
+   "name": "Orientation",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Rotate the device or viewport: the content must work in portrait and landscape, unless one is essential."
+  },
+  {
+   "num": "1.3.5",
+   "name": "Identify Input Purpose",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that fields for the user's own data (name, email, address) have the right autocomplete value."
+  },
+  {
+   "num": "1.4.1",
+   "name": "Use of Color",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that colour is never the only way to convey information (errors, required fields, links in text, chart series)."
+  },
+  {
+   "num": "1.4.2",
+   "name": "Audio Control",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "autoplay-media",
+     "title": "Media that plays sound by itself"
+    }
+   ],
+   "human": "Check that any sound that plays by itself for more than 3 seconds can be paused or muted."
+  },
+  {
+   "num": "1.4.3",
+   "name": "Contrast (Minimum)",
+   "level": "AA",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "color-contrast",
+     "title": "Text with too little contrast"
+    }
+   ],
+   "human": "Check the text the scan could not judge: over images and gradients, and in states it did not see (hover, errors)."
+  },
+  {
+   "num": "1.4.4",
+   "name": "Resize Text",
+   "level": "AA",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "meta-viewport",
+     "title": "Zoom blocked by the viewport settings"
+    }
+   ],
+   "human": "Zoom the browser to 200%: all text must grow without losing content or function."
+  },
+  {
+   "num": "1.4.5",
+   "name": "Images of Text",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that text is real text, not a picture of text (logos excepted)."
+  },
+  {
+   "num": "1.4.10",
+   "name": "Reflow",
+   "level": "AA",
+   "status": "review",
+   "status_label": "Needs review",
+   "rules": [
+    {
+     "id": "reflow",
+     "title": "Sideways scrolling at 320 px wide"
+    }
+   ],
+   "human": "At 320 px wide (or 400% zoom), nothing may need sideways scrolling except tables, maps or diagrams."
+  },
+  {
+   "num": "1.4.11",
+   "name": "Non-text Contrast",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that control borders, focus indicators, icons and chart parts have 3:1 contrast against what is next to them."
+  },
+  {
+   "num": "1.4.12",
+   "name": "Text Spacing",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Apply line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 (em): nothing may be cut off or overlap."
+  },
+  {
+   "num": "1.4.13",
+   "name": "Content on Hover or Focus",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that tooltips and popovers can be dismissed with Esc, can be hovered, and stay until dismissed."
+  },
+  {
+   "num": "2.1.1",
+   "name": "Keyboard",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "pointer-only",
+     "title": "Clickable elements the keyboard cannot reach"
+    },
+    {
+     "id": "keyboard-unreachable",
+     "title": "Controls the Tab key never reached"
+    }
+   ],
+   "human": "Operate every control and flow with the keyboard alone (Tab, Shift+Tab, Enter, Space, arrow keys, Esc)."
+  },
+  {
+   "num": "2.1.2",
+   "name": "No Keyboard Trap",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "keyboard-trap",
+     "title": "Keyboard traps"
+    }
+   ],
+   "human": "Tab through the page, menus and dialogs: focus must always be able to move on, or leave with Esc."
+  },
+  {
+   "num": "2.1.4",
+   "name": "Character Key Shortcuts",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "If single-key shortcuts exist, check they can be turned off or remapped, or only work while their control has focus."
+  },
+  {
+   "num": "2.2.1",
+   "name": "Timing Adjustable",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that time limits (session expiry, timed steps) can be turned off, adjusted or extended."
+  },
+  {
+   "num": "2.2.2",
+   "name": "Pause, Stop, Hide",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that moving, blinking, scrolling or auto-updating content can be paused, stopped or hidden."
+  },
+  {
+   "num": "2.3.1",
+   "name": "Three Flashes or Below Threshold",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that nothing flashes more than three times per second."
+  },
+  {
+   "num": "2.4.1",
+   "name": "Bypass Blocks",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "bypass",
+     "title": "No way to skip repeated content"
+    }
+   ],
+   "human": "Check that a skip link, landmarks or headings let keyboard and screen reader users jump past repeated blocks."
+  },
+  {
+   "num": "2.4.2",
+   "name": "Page Titled",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "document-title",
+     "title": "Page without a title"
+    }
+   ],
+   "human": "Check that each page title says where the user is."
+  },
+  {
+   "num": "2.4.3",
+   "name": "Focus Order",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "tabindex",
+     "title": "Positive tabindex values"
+    },
+    {
+     "id": "focus-order",
+     "title": "Focus order that jumps around"
+    }
+   ],
+   "human": "Tab through the page: focus must follow an order that keeps the meaning, and dialogs must take and give back focus."
+  },
+  {
+   "num": "2.4.4",
+   "name": "Link Purpose (In Context)",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "link-name",
+     "title": "Links without a name"
+    }
+   ],
+   "human": "Check that each link's purpose is clear from its text or its sentence (no bare 'click here')."
+  },
+  {
+   "num": "2.4.5",
+   "name": "Multiple Ways",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that pages can be reached in more than one way (navigation, search, site map), except steps of a process."
+  },
+  {
+   "num": "2.4.6",
+   "name": "Headings and Labels",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that headings and labels describe their topic or purpose."
+  },
+  {
+   "num": "2.4.7",
+   "name": "Focus Visible",
+   "level": "AA",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "focus-visible",
+     "title": "No visible focus indicator"
+    }
+   ],
+   "human": "Tab through the page: the focused element must always be visibly marked."
+  },
+  {
+   "num": "2.4.11",
+   "name": "Focus Not Obscured (Minimum)",
+   "level": "AA",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "focus-obscured",
+     "title": "Focused element hidden by fixed content"
+    }
+   ],
+   "human": "Tab through the page: sticky headers, banners and chat widgets must never fully hide the focused element."
+  },
+  {
+   "num": "2.5.1",
+   "name": "Pointer Gestures",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that multi-point or path gestures (pinch, swipe) have a single-pointer alternative."
+  },
+  {
+   "num": "2.5.2",
+   "name": "Pointer Cancellation",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that actions run when the pointer is released, not pressed, or can be aborted or undone."
+  },
+  {
+   "num": "2.5.3",
+   "name": "Label in Name",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "label-content-name-mismatch",
+     "title": "Spoken name differs from the visible label"
+    }
+   ],
+   "human": "Check with speech input or a screen reader that each control's spoken name contains its visible label."
+  },
+  {
+   "num": "2.5.4",
+   "name": "Motion Actuation",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that shake or tilt features have a button alternative and can be turned off."
+  },
+  {
+   "num": "2.5.7",
+   "name": "Dragging Movements",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that anything done by dragging (sliders, sorting, maps) can also be done with single clicks or taps."
+  },
+  {
+   "num": "2.5.8",
+   "name": "Target Size (Minimum)",
+   "level": "AA",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "target-size",
+     "title": "Targets too small and too close together"
+    }
+   ],
+   "human": "Check the small controls the scan reported or could not judge: 24 by 24 px at least, or enough space around them."
+  },
+  {
+   "num": "3.1.1",
+   "name": "Language of Page",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "html-has-lang",
+     "title": "Page language not set"
+    },
+    {
+     "id": "html-lang-valid",
+     "title": "Page language not valid"
+    }
+   ],
+   "human": "Check that the language set on the html element matches the content."
+  },
+  {
+   "num": "3.1.2",
+   "name": "Language of Parts",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that passages in another language are marked with their own lang attribute."
+  },
+  {
+   "num": "3.2.1",
+   "name": "On Focus",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Tab through the page: moving focus alone must not submit, navigate or open something unexpected."
+  },
+  {
+   "num": "3.2.2",
+   "name": "On Input",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Change each field, checkbox and select: nothing unexpected may happen unless the user was told before."
+  },
+  {
+   "num": "3.2.3",
+   "name": "Consistent Navigation",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that repeated navigation appears in the same order on every page."
+  },
+  {
+   "num": "3.2.4",
+   "name": "Consistent Identification",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that components with the same function are labelled the same way on every page."
+  },
+  {
+   "num": "3.2.6",
+   "name": "Consistent Help",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that help (contact, chat, FAQ) sits in the same relative place on every page that has it."
+  },
+  {
+   "num": "3.3.1",
+   "name": "Error Identification",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Submit forms with mistakes: each error must be described in text and tied to its field."
+  },
+  {
+   "num": "3.3.2",
+   "name": "Labels or Instructions",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "label",
+     "title": "Form fields without a name"
+    }
+   ],
+   "human": "Check that fields have visible labels, and that formats and required fields are explained before input."
+  },
+  {
+   "num": "3.3.3",
+   "name": "Error Suggestion",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Submit forms with mistakes: where a correction is known, the message must suggest it."
+  },
+  {
+   "num": "3.3.4",
+   "name": "Error Prevention (Legal, Financial, Data)",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that legal, financial or data-changing submissions can be reviewed, corrected or reversed."
+  },
+  {
+   "num": "3.3.7",
+   "name": "Redundant Entry",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that information already given in the same process is filled in or selectable, not asked again."
+  },
+  {
+   "num": "3.3.8",
+   "name": "Accessible Authentication (Minimum)",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that signing in needs no memory or transcription test, or allows paste and password managers."
+  },
+  {
+   "num": "4.1.2",
+   "name": "Name, Role, Value",
+   "level": "A",
+   "status": "clean",
+   "status_label": "No issues found by automated checks",
+   "rules": [
+    {
+     "id": "label",
+     "title": "Form fields without a name"
+    },
+    {
+     "id": "button-name",
+     "title": "Buttons without a name"
+    },
+    {
+     "id": "link-name",
+     "title": "Links without a name"
+    },
+    {
+     "id": "frame-title",
+     "title": "Frames without a title"
+    },
+    {
+     "id": "aria-hidden-focus",
+     "title": "Focusable elements hidden from screen readers"
+    },
+    {
+     "id": "aria-roles",
+     "title": "Invalid ARIA roles"
+    },
+    {
+     "id": "aria-valid-attr",
+     "title": "Unknown ARIA attributes"
+    },
+    {
+     "id": "aria-reference",
+     "title": "References to missing or duplicated ids"
+    }
+   ],
+   "human": "Check with a screen reader that custom controls announce their name, role and state (expanded, checked, selected)."
+  },
+  {
+   "num": "4.1.3",
+   "name": "Status Messages",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Trigger status messages (saved, results found, errors): a screen reader must announce them without moving focus."
+  }
+ ],
+ "sc_counts": {
+  "fail": 0,
+  "accepted": 0,
+  "review": 1,
+  "clean": 18,
+  "not_run": 0,
+  "manual": 36
+ },
+ "sc_total": 55,
+ "manual": [
+  {
+   "num": "1.2.1",
+   "name": "Audio-only and Video-only (Prerecorded)",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that recorded audio has a transcript and silent video has a text or audio alternative."
+  },
+  {
+   "num": "1.2.2",
+   "name": "Captions (Prerecorded)",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that recorded videos with sound have accurate, synchronised captions."
+  },
+  {
+   "num": "1.2.3",
+   "name": "Audio Description or Media Alternative (Prerecorded)",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that videos have audio description or a full text alternative of what is shown."
+  },
+  {
+   "num": "1.2.4",
+   "name": "Captions (Live)",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that live video with sound has real-time captions."
+  },
+  {
+   "num": "1.2.5",
+   "name": "Audio Description (Prerecorded)",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that recorded videos have audio description of the important visual content."
+  },
+  {
+   "num": "1.3.2",
+   "name": "Meaningful Sequence",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Read the page with a screen reader: the reading order must keep the meaning."
+  },
+  {
+   "num": "1.3.3",
+   "name": "Sensory Characteristics",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that instructions do not rely only on shape, colour, size, position or sound."
+  },
+  {
+   "num": "1.3.4",
+   "name": "Orientation",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Rotate the device or viewport: the content must work in portrait and landscape, unless one is essential."
+  },
+  {
+   "num": "1.3.5",
+   "name": "Identify Input Purpose",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that fields for the user's own data (name, email, address) have the right autocomplete value."
+  },
+  {
+   "num": "1.4.1",
+   "name": "Use of Color",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that colour is never the only way to convey information (errors, required fields, links in text, chart series)."
+  },
+  {
+   "num": "1.4.5",
+   "name": "Images of Text",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that text is real text, not a picture of text (logos excepted)."
+  },
+  {
+   "num": "1.4.11",
+   "name": "Non-text Contrast",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that control borders, focus indicators, icons and chart parts have 3:1 contrast against what is next to them."
+  },
+  {
+   "num": "1.4.12",
+   "name": "Text Spacing",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Apply line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 (em): nothing may be cut off or overlap."
+  },
+  {
+   "num": "1.4.13",
+   "name": "Content on Hover or Focus",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that tooltips and popovers can be dismissed with Esc, can be hovered, and stay until dismissed."
+  },
+  {
+   "num": "2.1.4",
+   "name": "Character Key Shortcuts",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "If single-key shortcuts exist, check they can be turned off or remapped, or only work while their control has focus."
+  },
+  {
+   "num": "2.2.1",
+   "name": "Timing Adjustable",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that time limits (session expiry, timed steps) can be turned off, adjusted or extended."
+  },
+  {
+   "num": "2.2.2",
+   "name": "Pause, Stop, Hide",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that moving, blinking, scrolling or auto-updating content can be paused, stopped or hidden."
+  },
+  {
+   "num": "2.3.1",
+   "name": "Three Flashes or Below Threshold",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that nothing flashes more than three times per second."
+  },
+  {
+   "num": "2.4.5",
+   "name": "Multiple Ways",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that pages can be reached in more than one way (navigation, search, site map), except steps of a process."
+  },
+  {
+   "num": "2.4.6",
+   "name": "Headings and Labels",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that headings and labels describe their topic or purpose."
+  },
+  {
+   "num": "2.5.1",
+   "name": "Pointer Gestures",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that multi-point or path gestures (pinch, swipe) have a single-pointer alternative."
+  },
+  {
+   "num": "2.5.2",
+   "name": "Pointer Cancellation",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that actions run when the pointer is released, not pressed, or can be aborted or undone."
+  },
+  {
+   "num": "2.5.4",
+   "name": "Motion Actuation",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that shake or tilt features have a button alternative and can be turned off."
+  },
+  {
+   "num": "2.5.7",
+   "name": "Dragging Movements",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that anything done by dragging (sliders, sorting, maps) can also be done with single clicks or taps."
+  },
+  {
+   "num": "3.1.2",
+   "name": "Language of Parts",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that passages in another language are marked with their own lang attribute."
+  },
+  {
+   "num": "3.2.1",
+   "name": "On Focus",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Tab through the page: moving focus alone must not submit, navigate or open something unexpected."
+  },
+  {
+   "num": "3.2.2",
+   "name": "On Input",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Change each field, checkbox and select: nothing unexpected may happen unless the user was told before."
+  },
+  {
+   "num": "3.2.3",
+   "name": "Consistent Navigation",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that repeated navigation appears in the same order on every page."
+  },
+  {
+   "num": "3.2.4",
+   "name": "Consistent Identification",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that components with the same function are labelled the same way on every page."
+  },
+  {
+   "num": "3.2.6",
+   "name": "Consistent Help",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that help (contact, chat, FAQ) sits in the same relative place on every page that has it."
+  },
+  {
+   "num": "3.3.1",
+   "name": "Error Identification",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Submit forms with mistakes: each error must be described in text and tied to its field."
+  },
+  {
+   "num": "3.3.3",
+   "name": "Error Suggestion",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Submit forms with mistakes: where a correction is known, the message must suggest it."
+  },
+  {
+   "num": "3.3.4",
+   "name": "Error Prevention (Legal, Financial, Data)",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that legal, financial or data-changing submissions can be reviewed, corrected or reversed."
+  },
+  {
+   "num": "3.3.7",
+   "name": "Redundant Entry",
+   "level": "A",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that information already given in the same process is filled in or selectable, not asked again."
+  },
+  {
+   "num": "3.3.8",
+   "name": "Accessible Authentication (Minimum)",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Check that signing in needs no memory or transcription test, or allows paste and password managers."
+  },
+  {
+   "num": "4.1.3",
+   "name": "Status Messages",
+   "level": "AA",
+   "status": "manual",
+   "status_label": "Not checked automatically",
+   "rules": [],
+   "human": "Trigger status messages (saved, results found, errors): a screen reader must announce them without moving focus."
+  }
+ ],
+ "targets": [
+  {
+   "name": "Catalog",
+   "kind": "page",
+   "url": "http://127.0.0.1:3000/",
+   "landed": null,
+   "page_title": "Catalog · Demo Library",
+   "checks": 480,
+   "reflow": "no sideways scrolling at 320 px",
+   "keyboard": "50 Tab presses, stopped before the end",
+   "lighthouse_score": null,
+   "truncated": false,
+   "focus_checked": true,
+   "steps": [],
+   "issues": 0,
+   "review": 0,
+   "rules_failing": []
+  },
+  {
+   "name": "A book's page",
+   "kind": "page",
+   "url": "http://127.0.0.1:3000/books/bk-0105",
+   "landed": null,
+   "page_title": "The Station Keeper · Demo Library",
+   "checks": 68,
+   "reflow": "no sideways scrolling at 320 px",
+   "keyboard": "8 Tab presses, went all the way round",
+   "lighthouse_score": null,
+   "truncated": false,
+   "focus_checked": true,
+   "steps": [],
+   "issues": 0,
+   "review": 0,
+   "rules_failing": []
+  },
+  {
+   "name": "My loans",
+   "kind": "page",
+   "url": "http://127.0.0.1:3000/loans",
+   "landed": null,
+   "page_title": "My loans · Demo Library",
+   "checks": 119,
+   "reflow": "scrolls sideways at 320 px (tables, code or diagrams only)",
+   "keyboard": "13 Tab presses, went all the way round",
+   "lighthouse_score": null,
+   "truncated": false,
+   "focus_checked": true,
+   "steps": [],
+   "issues": 0,
+   "review": 1,
+   "rules_failing": []
+  },
+  {
+   "name": "Sign-in page",
+   "kind": "page",
+   "url": "http://127.0.0.1:3000/login",
+   "landed": null,
+   "page_title": "Sign in · Demo Library",
+   "checks": 57,
+   "reflow": "no sideways scrolling at 320 px",
+   "keyboard": "9 Tab presses, went all the way round",
+   "lighthouse_score": null,
+   "truncated": false,
+   "focus_checked": true,
+   "steps": [],
+   "issues": 0,
+   "review": 0,
+   "rules_failing": []
+  },
+  {
+   "name": "My loans, renewal refused",
+   "kind": "state",
+   "url": "http://127.0.0.1:3000/loans",
+   "landed": null,
+   "page_title": "My loans · Demo Library",
+   "checks": 120,
+   "reflow": "scrolls sideways at 320 px (tables, code or diagrams only)",
+   "keyboard": "not walked",
+   "lighthouse_score": null,
+   "truncated": false,
+   "focus_checked": true,
+   "steps": [
+    "Try to renew the overdue loan"
+   ],
+   "issues": 0,
+   "review": 1,
+   "rules_failing": []
+  }
+ ],
+ "accepted": [],
+ "caveats": [
+  "Automated checks cover only part of WCAG 2.2. Every success criterion still needs a person to confirm it; the ones marked \"Not checked automatically\" need a human check from scratch.",
+  "Audited in Chrome (headless) 160 through Playwright MCP, viewport 1280x800. Results can differ in other browsers, screen sizes and assistive technologies.",
+  "Only the pages and states listed were audited. Other states (hover, error messages, other roles, signed-out pages) were not.",
+  "The checks do not look inside iframes or shadow DOM.",
+  "No MCP session drove this browser. In GitHub Actions run 52872794549 (https://github.com/RaphaelFGomes/qa-skills/actions/runs/52872794549, commit 4b46c00, ubuntu-latest), the script examples/ci/a11y-collect.mjs drove Chromium 160.0.8195.19 (headless) with Playwright 1.66.0. It evaluated the skill's three collectors unchanged, set the viewport to 320 px wide for the reflow check, and pressed the Tab key for real during the keyboard walks. “Playwright MCP” in the header is the adapter label for a Playwright-driven browser.",
+  "Signed in as a member before the first scan: the CI script created a member through the API, gave it three loans (one overdue, one on time, and one returned late, which left a fine) and gave the browser its session cookie, standing in for the user's own sign-in. The sign-in page was scanned signed out. Every scan stayed on its target URL.",
+  "The state's step clicks Renew on the overdue loan. The app refuses the renewal (“Overdue loans cannot be renewed. Return the book instead.”), so the step changed no data.",
+  "My loans, renewal refused: its keyboard walk is not used. The walk started at the Renew button the step had clicked, not at the top of the page, and the collectors gave every row of the loans table the same selectors, so the walk looked complete after 4 Tab presses while the controls above the table were never reached. This is a defect of this version of the skill. The other four walks started at the top of the page."
+ ],
+ "chart": [
+  {
+   "critical": 0,
+   "serious": 0,
+   "moderate": 0,
+   "minor": 0,
+   "target": "Catalog",
+   "review": 0
+  },
+  {
+   "critical": 0,
+   "serious": 0,
+   "moderate": 0,
+   "minor": 0,
+   "target": "A book's page",
+   "review": 0
+  },
+  {
+   "critical": 0,
+   "serious": 0,
+   "moderate": 0,
+   "minor": 0,
+   "target": "My loans",
+   "review": 1
+  },
+  {
+   "critical": 0,
+   "serious": 0,
+   "moderate": 0,
+   "minor": 0,
+   "target": "Sign-in page",
+   "review": 0
+  },
+  {
+   "critical": 0,
+   "serious": 0,
+   "moderate": 0,
+   "minor": 0,
+   "target": "My loans, renewal refused",
+   "review": 1
+  }
+ ],
+ "impacts": [
+  "critical",
+  "serious",
+  "moderate",
+  "minor"
+ ]
+};
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const FONT = getComputedStyle(document.body).fontFamily;
+const C = {
+  surface: '#fcfcfb', ink: '#0b0b0b', ink2: '#52514e', muted: '#6b6a66', grid: '#e1e0d9', track: '#f0efec',
+  critical: '#b3261e', serious: '#d9622b', moderate: '#a67c00', minor: '#6b7a8f',
+  good: '#1e7f1e', warning: '#a67c00', neutral: '#8a8984'
+};
+const IMPACT = {
+  critical: { label: 'Critical', color: C.critical, help: 'Blocks some people from completing a task' },
+  serious: { label: 'Serious', color: C.serious, help: 'Makes a task very hard for some people' },
+  moderate: { label: 'Moderate', color: C.moderate, help: 'Makes a task harder for some people' },
+  minor: { label: 'Minor', color: C.minor, help: 'An annoyance or a best practice' }
+};
+const SCST = {
+  fail: { icon: '✕', color: C.critical },
+  accepted: { icon: '◐', color: C.moderate },
+  review: { icon: '!', color: C.warning },
+  clean: { icon: '✓', color: C.good },
+  not_run: { icon: '–', color: C.neutral },
+  manual: { icon: '○', color: C.neutral }
+};
+const COND_LABELS = { environment: 'Environment', viewport: 'Viewport', color_scheme: 'Color scheme', zoom: 'Zoom', reduced_motion: 'Reduced motion' };
+
+// ---------- helpers ----------
+function h(tag, attrs, ...children) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    if (k === 'class') e.className = attrs[k]; else if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]);
+  }
+  for (const c of children) if (c !== null && c !== undefined && c !== false) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  return e;
+}
+function s(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const ctx2d = document.createElement('canvas').getContext('2d');
+function textW(t, size, weight) { ctx2d.font = `${weight || 400} ${size}px ${FONT}`; return ctx2d.measureText(t).width; }
+function fit(t, size, max, weight) {
+  if (textW(t, size, weight) <= max) return t;
+  let out = t;
+  while (out.length > 1 && textW(out + '…', size, weight) > max) out = out.slice(0, -1);
+  return out + '…';
+}
+function plural(n, word, many) { return n + ' ' + (n === 1 ? word : (many || word + 's')); }
+function dot(color) { return h('i', { style: 'background:' + color, 'aria-hidden': 'true' }); }
+function impactBadge(imp) { const d = IMPACT[imp]; return h('span', { class: 'badge' }, dot(d.color), d.label); }
+function statusEl(st, label) { const d = SCST[st] || SCST.manual; return h('span', { class: 'status' }, dot(d.color), d.icon + ' ' + label); }
+function table(caption, head, rows, numeric) {
+  const t = h('table', {});
+  if (caption) t.appendChild(h('caption', {}, caption));
+  t.appendChild(h('thead', {}, h('tr', {}, ...head.map((c, i) => h('th', { scope: 'col', class: (numeric || []).includes(i) ? 'num' : '' }, c)))));
+  const tb = h('tbody', {});
+  rows.forEach(r => tb.appendChild(h('tr', {}, ...r.map((c, i) => i === 0
+    ? h('th', { scope: 'row', style: 'font-weight:400' }, c)
+    : h('td', { class: (numeric || []).includes(i) ? 'num' : '' }, c)))));
+  t.appendChild(tb);
+  return t;
+}
+function cell(...parts) { return h('div', {}, ...parts); }
+function placesWord(names) {
+  const kinds = new Set(DATA.targets.filter(t => names.includes(t.name)).map(t => t.kind));
+  return kinds.has('state') ? (kinds.has('page') ? 'pages and states' : 'states') : 'pages';
+}
+
+// ---------- export ----------
+function slug(t) { return String(t).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'a11y-audit'; }
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.download = name;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportButtons(svg, name) {
+  const png = h('button', { class: 'action', type: 'button' }, 'Download PNG');
+  const sv = h('button', { class: 'action', type: 'button' }, 'Download SVG');
+  sv.onclick = () => download(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' }), name + '.svg');
+  png.onclick = () => {
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' }));
+    const img = new Image();
+    img.onload = () => {
+      const w = +svg.getAttribute('width'), hh = +svg.getAttribute('height'), scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = w * scale; canvas.height = hh * scale;
+      const g = canvas.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, canvas.width, canvas.height);
+      g.scale(scale, scale); g.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(b => download(b, name + '.png'));
+    };
+    img.src = url;
+  };
+  return h('div', { class: 'chart-actions' }, png, sv);
+}
+
+// ---------- chart: issues by impact, per page ----------
+function impactChart() {
+  const rows = DATA.chart, imps = DATA.impacts;
+  const W = 880, top = 96, rowH = 34, H = top + rows.length * rowH + 36;
+  const svg = s('svg', { xmlns: SVG_NS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': FONT, role: 'img' });
+  const totals = rows.map(r => imps.reduce((a, i) => a + r[i], 0));
+  const summary = rows.map((r, k) => `${r.target}: ${plural(totals[k], 'issue')}` + (totals[k] ? ' (' + imps.filter(i => r[i]).map(i => `${r[i]} ${i}`).join(', ') + ')' : '')).join('; ');
+  svg.setAttribute('aria-label', 'Accessibility issues by impact, per page. ' + summary + '.');
+  s('title', {}, svg, 'Accessibility issues by impact, per page');
+  s('rect', { x: 0, y: 0, width: W, height: H, fill: C.surface }, svg);
+  s('text', { x: 20, y: 28, 'font-size': 14, 'font-weight': 600, fill: C.ink }, svg, 'Accessibility issues by impact, per page');
+  s('text', { x: 20, y: 46, 'font-size': 11.5, fill: C.ink2 }, svg,
+    `WCAG 2.2 level ${DATA.level} · automated checks · ${DATA.browser || 'browser unknown'}${DATA.viewport ? ' · viewport ' + DATA.viewport : ''}`);
+  let lx = 20;
+  imps.forEach(i => {
+    s('rect', { x: lx, y: 60, width: 12, height: 12, rx: 2, fill: IMPACT[i].color }, svg);
+    s('text', { x: lx + 18, y: 70, 'font-size': 11, fill: C.ink2 }, svg, IMPACT[i].label);
+    lx += 18 + textW(IMPACT[i].label, 11) + 18;
+  });
+  const X0 = 250, X1 = 690, maxV = Math.max(1, ...totals);
+  rows.forEach((r, k) => {
+    const y = top + k * rowH, mid = y + rowH / 2;
+    if (k > 0) s('line', { x1: 20, x2: W - 20, y1: y, y2: y, stroke: C.grid, 'stroke-width': 1 }, svg);
+    s('text', { x: 20, y: mid + 4, 'font-size': 12, fill: C.ink }, svg, fit(r.target, 12, X0 - 36));
+    s('rect', { x: X0, y: mid - 8, width: X1 - X0, height: 16, rx: 3, fill: C.track }, svg);
+    let x = X0;
+    imps.forEach(i => {
+      if (!r[i]) return;
+      const w = r[i] / maxV * (X1 - X0);
+      s('rect', { x, y: mid - 8, width: Math.max(w - 2, 2), height: 16, rx: 2, fill: IMPACT[i].color }, svg);
+      x += w;
+    });
+    const label = (totals[k] ? plural(totals[k], 'issue') : 'no issues found') + (r.review ? ` · ${r.review} to review` : '');
+    s('text', { x: X1 + 12, y: mid + 4, 'font-size': 11.5, 'font-weight': 600, fill: C.ink }, svg, fit(label, 11.5, W - X1 - 24, 600));
+  });
+  s('text', { x: 20, y: H - 12, 'font-size': 10.5, fill: C.muted }, svg,
+    `Counted per page: an issue repeated on several pages counts on each. ${DATA.adapter} · generated ${DATA.generated_at}.`);
+  return svg;
+}
+function chartTable() {
+  return table('Table view of the chart', ['Page or state'].concat(DATA.impacts.map(i => IMPACT[i].label), ['Issues', 'Needs review']),
+    DATA.chart.map(r => [r.target].concat(DATA.impacts.map(i => String(r[i])), [String(DATA.impacts.reduce((a, i) => a + r[i], 0)), String(r.review)])),
+    [1, 2, 3, 4, 5, 6]);
+}
+
+// ---------- issue groups ----------
+function groupCard(g, kind) {
+  const c = h('section', { class: 'card issue' });
+  const head = h('h4', {}, kind === 'issue' ? impactBadge(g.impact) : null, g.title);
+  c.appendChild(head);
+  const where = g.scope === 'site-wide' ? `on ${g.targets.length} ${placesWord(g.targets)}: ${g.targets.join('; ')}` : g.scope;
+  c.appendChild(h('p', { class: 'meta' }, `${plural(g.count, 'element')} · ${where}`));
+  c.appendChild(h('p', { class: 'scs' }, g.best_practice ? 'Best practice, not a WCAG failure'
+    : 'WCAG 2.2: ' + g.sc.map(x => `${x.num} ${x.name} (${x.level})`).join(', ')));
+  if (kind === 'issue') c.appendChild(h('p', {}, h('b', {}, 'Who is affected: '), g.who));
+  c.appendChild(h('p', {}, h('b', {}, kind === 'issue' ? 'How to fix: ' : 'If it is a problem: '), g.fix));
+  if (g.lighthouse) c.appendChild(h('p', { class: 'meta' }, `Lighthouse flagged ${plural(g.lighthouse, 'element')} for this rule on this page as well.`));
+  const site = g.scope === 'site-wide';
+  const head2 = ['Element', 'What was found'].concat(site ? ['Pages'] : []);
+  const rows = g.nodes.map(n => [
+    cell(n.selector ? h('code', {}, n.selector) : 'The whole page', n.snippet ? h('code', { class: 'snip' }, n.snippet) : null),
+    cell(n.why || '', n.detail ? h('span', { class: 'small' }, n.detail) : null, n.source !== 'scan' ? h('span', { class: 'small' }, 'Found by: ' + ({ keyboard: 'keyboard walk', reflow: 'reflow check at 320 px', lighthouse: 'Lighthouse' }[n.source] || n.source)) : null)
+  ].concat(site ? [n.targets.join('; ')] : []));
+  if (rows.length) c.appendChild(table(null, head2, rows));
+  if (g.more) c.appendChild(h('p', { class: 'more' }, `${plural(g.more, 'more element')} not listed.`));
+  return c;
+}
+function groupSection(root, groups, kind) {
+  let scope = null;
+  groups.forEach(g => {
+    if (g.scope !== scope) {
+      scope = g.scope;
+      root.appendChild(h('h3', {}, scope === 'site-wide' ? 'On several pages' : scope));
+    }
+    root.appendChild(groupCard(g, kind));
+  });
+}
+
+// ---------- page ----------
+function render() {
+  const root = document.getElementById('report');
+  root.textContent = '';
+  const T = DATA.totals;
+  root.appendChild(h('h1', {}, DATA.title));
+  if (DATA.subtitle) root.appendChild(h('p', { class: 'sub' }, DATA.subtitle));
+  root.appendChild(h('p', { class: 'meta' }, [`WCAG 2.2 level ${DATA.level}`, 'automated checks in a real browser', DATA.adapter, DATA.browser,
+    plural(T.targets, 'page or state', 'pages and states'), 'generated ' + DATA.generated_at].filter(Boolean).join(' · ')));
+  const cond = Object.entries(DATA.conditions || {}).map(([k, v]) => `${COND_LABELS[k] || k.replace(/_/g, ' ')} ${v}`).join(' · ');
+  if (cond) root.appendChild(h('p', { class: 'meta' }, 'Conditions: ' + cond));
+  const print = h('button', { class: 'action', type: 'button' }, 'Print / Save as PDF');
+  print.onclick = () => window.print();
+  root.appendChild(h('div', { class: 'toolbar' }, print));
+
+  // headline
+  const hl = DATA.headline;
+  const icon = { good: '✓', warn: '!', bad: '✕' }[hl.tone] || '';
+  root.appendChild(h('h2', {}, 'Summary'));
+  root.appendChild(h('section', { class: 'diag ' + hl.tone }, h('p', { class: 'diag-head' }, icon + ' ' + hl.text),
+    h('ul', {}, ...hl.points.map(p => h('li', {}, p)))));
+
+  const tiles = h('div', { class: 'tiles' });
+  const tile = (n, label, color, help) => h('div', { class: 'tile', style: 'border-top-color:' + color },
+    h('p', { class: 'tile-n' }, String(n)), h('p', { class: 'tile-l' }, label), h('span', { class: 'small' }, help));
+  DATA.impacts.forEach(i => tiles.appendChild(tile(T.by_impact[i], IMPACT[i].label, IMPACT[i].color, IMPACT[i].help)));
+  tiles.appendChild(tile(T.review, 'Needs review', C.warning, 'The checks could not decide'));
+  if (T.accepted) tiles.appendChild(tile(T.accepted, 'Accepted', C.neutral, 'Known issues with an accepted exception'));
+  root.appendChild(tiles);
+  if (T.issues) root.appendChild(h('p', { class: 'lead' },
+    `${plural(T.issues, 'distinct issue')}, ${plural(T.instances, 'occurrence')} across the pages` + (T.site_wide ? `; ${T.site_wide} of them repeat on several pages and are listed once.` : '.')));
+
+  if (T.issues || T.review) {
+    const svg = impactChart();
+    const c = h('section', { class: 'card' });
+    c.appendChild(h('div', { class: 'card-head' }, h('h3', {}, 'Issues by impact, per page'), exportButtons(svg, slug(DATA.title + '-issues-by-impact'))));
+    c.appendChild(h('div', { class: 'chart' }, svg));
+    c.appendChild(chartTable());
+    root.appendChild(c);
+  }
+
+  root.appendChild(h('h2', {}, 'Issues'));
+  if (DATA.issues.length) {
+    root.appendChild(h('p', { class: 'lead' }, 'Failures of an automated check, grouped by rule. Issues found on several pages come first: fixing the shared component fixes every page.'));
+    groupSection(root, DATA.issues, 'issue');
+  } else root.appendChild(h('p', { class: 'lead' }, 'No automated check failed.'));
+
+  if (DATA.reviews.length) {
+    root.appendChild(h('h2', {}, 'Needs review'));
+    root.appendChild(h('p', { class: 'lead' }, 'The checks found something they cannot judge on their own (text over images, missing references, keyboard behaviour). A person decides whether each one is a problem.'));
+    groupSection(root, DATA.reviews, 'review');
+  }
+
+  if (DATA.lighthouse_other.length) {
+    root.appendChild(h('h2', {}, 'Other Lighthouse findings'));
+    root.appendChild(h('p', { class: 'lead' }, 'Failing Lighthouse accessibility audits that this skill has no matching rule for. They are listed as Lighthouse reported them and are not part of the counts above.'));
+    root.appendChild(table(null, ['Page or state', 'Audit', 'Elements'],
+      DATA.lighthouse_other.map(o => [o.target, cell(o.title, h('span', { class: 'small' }, o.id)),
+        cell(String(o.count || '—'), ...o.selectors.slice(0, 5).map(x => h('code', { class: 'snip' }, x)))]), [2]));
+  }
+
+  root.appendChild(h('h2', {}, `WCAG 2.2 success criteria, level ${DATA.levels_text}`));
+  const sc = DATA.sc_counts;
+  root.appendChild(h('p', { class: 'lead' }, `${DATA.sc_total} success criteria: ${sc.fail} with issues, ` +
+    (sc.accepted ? `${sc.accepted} with accepted exceptions only, ` : '') +
+    `${sc.review} to review, ${sc.clean} with no issues found by the automated checks (a person still confirms them), ` +
+    `${sc.not_run} not checked in this run and ${sc.manual} that no automated check covers.`));
+  root.appendChild(table(null, ['Success criterion', 'Level', 'Result', 'Checked by'],
+    DATA.sc.map(r => [`${r.num} ${r.name}`, r.level, statusEl(r.status, r.status_label),
+      r.rules.length ? r.rules.map(x => x.title).join('; ') : '—'])));
+
+  root.appendChild(h('h2', {}, 'Pages and states'));
+  root.appendChild(table(null, ['Page or state', 'Issues', 'Needs review', 'Reflow', 'Keyboard walk', 'Lighthouse'],
+    DATA.targets.map(t => [
+      cell(t.name, h('span', { class: 'small' }, (t.kind === 'state' ? 'State · ' : '') + t.url),
+        t.landed ? h('span', { class: 'small' }, 'The scan ran on ' + t.landed) : null,
+        t.steps.length ? h('span', { class: 'small' }, 'Reached by: ' + t.steps.join(' → ')) : null,
+        t.truncated ? h('span', { class: 'small' }, 'Very large page: the scan stopped at its limits') : null),
+      String(t.issues), String(t.review), t.reflow, t.keyboard,
+      t.lighthouse_score === null ? '—' : cell(`${t.lighthouse_score} / 100`, h('span', { class: 'small' }, 'automated audits only'))
+    ]), [1, 2]));
+
+  root.appendChild(h('h2', {}, 'What a person still has to check'));
+  root.appendChild(h('p', { class: 'lead' }, 'No automated check covered these success criteria in this run. The ones marked "No issues found by automated checks" above also need a person to confirm them.'));
+  root.appendChild(h('ul', { class: 'checklist' }, ...DATA.manual.map(r => h('li', {},
+    h('b', {}, `${r.num} ${r.name} (${r.level})`), r.status === 'not_run' ? ' · not checked in this run' : '', h('br', {}), r.human))));
+
+  if (DATA.accepted.length) {
+    root.appendChild(h('h2', {}, 'Accepted exceptions'));
+    root.appendChild(h('p', { class: 'lead' }, 'Known issues the team accepted for now. They are not counted above, and their success criteria are never shown as clean.'));
+    root.appendChild(table(null, ['Rule', 'Page or state', 'Elements', 'Reason', 'Until'],
+      DATA.accepted.map(a => [cell(a.title, ...a.selectors.slice(0, 5).map(x => h('code', { class: 'snip' }, x))), a.target, String(a.count), a.reason, a.until || '—']), [2]));
+  }
+
+  root.appendChild(h('h2', {}, 'Caveats'));
+  root.appendChild(h('ul', { class: 'caveats' }, ...DATA.caveats.map(c => h('li', {}, c))));
+  root.appendChild(h('footer', {}, 'Generated by a11y-audit from automated checks run in a real browser. Every finding above was returned by the browser. This report is not a WCAG conformance claim.'));
+}
+render();
+</script>
+</body>
+</html>

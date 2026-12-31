@@ -27,9 +27,9 @@ All notable changes to this project are documented here. The format follows
   sign-off, automation, failure triage, bugs, performance, accessibility and release readiness, with
   who does what, a QA Definition of Ready and Done, and links to the REQ-001 example output of each
   step.
-- `examples/`: a demo app (Demo Library) and one requirement (REQ-001) run through 20 of the 21
-  skills, with each skill's output, a transcript of each run, a CI workflow that runs the suites,
-  load tests and browser measurements, and a gallery published on GitHub Pages.
+- `examples/`: a demo app (Demo Library) and one requirement (REQ-001) run through all 21 skills,
+  with each skill's output, a transcript of each run, a CI workflow that runs the suites, load tests,
+  browser measurements and accessibility checks, and a gallery published on GitHub Pages.
 
 ### Fixed
 

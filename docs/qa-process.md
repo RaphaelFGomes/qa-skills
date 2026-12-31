@@ -635,7 +635,9 @@ the page (accessible names, contrast, ARIA, target size, focus), a reflow check 
 optional **keyboard walk** with real Tab presses and, with Chrome, Lighthouse. The report ranks the
 issues by impact, lists an issue repeated across pages once, maps each one to the WCAG success
 criteria it breaks, and lists what a person still has to check, such as a session with a screen
-reader. It never claims conformance.
+reader. It never claims conformance. See the
+[accessibility report](../examples/demo-app/docs/qa/reports/a11y-audit-2026-12-31.html) for
+REQ-001's pages.
 
 **What the QA does.** Agree the SLOs, budgets, pages and WCAG level **before** the run, not after
 you have seen the results. Then read the verdict and share the HTML report. A failed budget or an

@@ -1,0 +1,31 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+[2026-12-31 15:34:08,290] runnervmee2he/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-31 15:34:08,290] runnervmee2he/INFO/locust.main: Run time limit set to 120 seconds
+[2026-12-31 15:34:08,291] runnervmee2he/INFO/locust.runners: Ramping to 50 users at a rate of 5.00 per second
+[2026-12-31 15:34:17,302] runnervmee2he/INFO/locust.runners: All users spawned: {"LibraryMember": 50} (50 total users)
+[2026-12-31 15:36:08,145] runnervmee2he/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-31 15:36:08,170] runnervmee2he/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login                                                                   50     0(0.00%) |     27       9      48     27 |    0.42        0.00
+GET      /api/books                                                                      2913     0(0.00%) |      1       0      32      1 |   24.31        0.00
+POST     /api/loans                                                                       732     0(0.00%) |      0       0      11      0 |    6.11        0.00
+POST     /api/loans/{id}/renew                                                            732     0(0.00%) |      0       0      31      0 |    6.11        0.00
+POST     /api/loans/{id}/return                                                           732     0(0.00%) |      0       0      15      0 |    6.11        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5159     0(0.00%) |      1       0      48      1 |   43.05        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login                                                                        27     36     37     41     46     47     48     48     48     48     48     50
+GET      /api/books                                                                              1      1      2      2      3      3      3      9     24     32     32   2913
+POST     /api/loans                                                                              0      0      0      0      1      1      2      8     11     11     11    732
+POST     /api/loans/{id}/renew                                                                   0      0      0      0      0      1      2      2     31     31     31    732
+POST     /api/loans/{id}/return                                                                  0      0      0      0      0      0      1      1     15     15     15    732
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              1      1      1      2      2      3      8     12     45     48     48   5159
+

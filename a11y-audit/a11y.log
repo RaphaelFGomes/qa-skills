@@ -1,0 +1,6 @@
+Catalog: 0 failing elements, 52 Tab stops (walk completed), reflow overflow: false
+A book's page: 0 failing elements, 8 Tab stops (walk completed), reflow overflow: false
+My loans: 0 failing elements, 13 Tab stops (walk completed), reflow overflow: true
+Sign-in page: 0 failing elements, 9 Tab stops (walk completed), reflow overflow: false
+My loans, renewal refused: 0 failing elements, 14 Tab stops (walk completed), reflow overflow: true
+wrote /home/runner/work/_temp/a11y-raw.json: 5 targets (Chromium 160.0.8195.19)

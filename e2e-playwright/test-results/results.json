@@ -1,0 +1,1454 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/26.15.0/x64/bin/node",
+      "/home/runner/work/qa-skills/qa-skills/examples/demo-app/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/playwright.config.ts",
+    "rootDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+    "failOnFlakyTests": true,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+        "commitHash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+        "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/52991491206"
+      },
+      "gitCommit": {
+        "shortHash": "8c2d266",
+        "hash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+        "subject": "Examples: a11y-audit with the reflow probe's new selector for the loans table",
+        "body": "Examples: a11y-audit with the reflow probe's new selector for the loans table\n\n- From the a11y-audit job of CI run 52990379785, started by hand on commit e0773ff because that\n  commit touched only the skill. The reflow probe now names the loans table\n  table[data-testid=\"loans-table\"], as the scan and the focus probe would, instead of\n  #main > section:nth-of-type(2) > table.\n- Everything else is as before: no issues, the table to review at 320 px, 36 criteria for a person\n  to check, and all five keyboard walks went all the way round.\n- The transcript's run details follow.\n",
+        "author": {
+          "name": "Raphael Ferreira Gomes",
+          "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+          "time": 1798731212000
+        },
+        "committer": {
+          "name": "Raphael Ferreira Gomes",
+          "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+          "time": 1798731212000
+        },
+        "branch": "main"
+      },
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "commitHash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/52991491206"
+          },
+          "gitCommit": {
+            "shortHash": "8c2d266",
+            "hash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "subject": "Examples: a11y-audit with the reflow probe's new selector for the loans table",
+            "body": "Examples: a11y-audit with the reflow probe's new selector for the loans table\n\n- From the a11y-audit job of CI run 52990379785, started by hand on commit e0773ff because that\n  commit touched only the skill. The reflow probe now names the loans table\n  table[data-testid=\"loans-table\"], as the scan and the focus probe would, instead of\n  #main > section:nth-of-type(2) > table.\n- Everything else is as before: no issues, the table to review at 320 px, 36 criteria for a person\n  to check, and all five keyboard walks went all the way round.\n- The transcript's run details follow.\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.setup\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "commitHash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/52991491206"
+          },
+          "gitCommit": {
+            "shortHash": "8c2d266",
+            "hash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "subject": "Examples: a11y-audit with the reflow probe's new selector for the loans table",
+            "body": "Examples: a11y-audit with the reflow probe's new selector for the loans table\n\n- From the a11y-audit job of CI run 52990379785, started by hand on commit e0773ff because that\n  commit touched only the skill. The reflow probe now names the loans table\n  table[data-testid=\"loans-table\"], as the scan and the focus probe would, instead of\n  #main > section:nth-of-type(2) > table.\n- Everything else is as before: no issues, the table to review at 320 px, 36 criteria for a person\n  to check, and all five keyboard walks went all the way round.\n- The transcript's run details follow.\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "commitHash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/52991491206"
+          },
+          "gitCommit": {
+            "shortHash": "8c2d266",
+            "hash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "subject": "Examples: a11y-audit with the reflow probe's new selector for the loans table",
+            "body": "Examples: a11y-audit with the reflow probe's new selector for the loans table\n\n- From the a11y-audit job of CI run 52990379785, started by hand on commit e0773ff because that\n  commit touched only the skill. The reflow probe now names the loans table\n  table[data-testid=\"loans-table\"], as the scan and the focus probe would, instead of\n  #main > section:nth-of-type(2) > table.\n- Everything else is as before: no issues, the table to review at 320 px, 36 criteria for a person\n  to check, and all five keyboard walks went all the way round.\n- The transcript's run details follow.\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "commitHash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/52991491206"
+          },
+          "gitCommit": {
+            "shortHash": "8c2d266",
+            "hash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "subject": "Examples: a11y-audit with the reflow probe's new selector for the loans table",
+            "body": "Examples: a11y-audit with the reflow probe's new selector for the loans table\n\n- From the a11y-audit job of CI run 52990379785, started by hand on commit e0773ff because that\n  commit touched only the skill. The reflow probe now names the loans table\n  table[data-testid=\"loans-table\"], as the scan and the focus probe would, instead of\n  #main > section:nth-of-type(2) > table.\n- Everything else is as before: no issues, the table to review at 320 px, 36 criteria for a person\n  to check, and all five keyboard walks went all the way round.\n- The transcript's run details follow.\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "name": "setup",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+        "snapshotDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000",
+          "testIdAttribute": "data-testid",
+          "trace": "retain-on-failure-and-retries"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "setup"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/RaphaelFGomes/qa-skills/commit/8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "commitHash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "buildHref": "https://github.com/RaphaelFGomes/qa-skills/actions/runs/52991491206"
+          },
+          "gitCommit": {
+            "shortHash": "8c2d266",
+            "hash": "8c2d2662ee2893a3a990e850cb51aefc16ecb0ea",
+            "subject": "Examples: a11y-audit with the reflow probe's new selector for the loans table",
+            "body": "Examples: a11y-audit with the reflow probe's new selector for the loans table\n\n- From the a11y-audit job of CI run 52990379785, started by hand on commit e0773ff because that\n  commit touched only the skill. The reflow probe now names the loans table\n  table[data-testid=\"loans-table\"], as the scan and the focus probe would, instead of\n  #main > section:nth-of-type(2) > table.\n- Everything else is as before: no issues, the table to review at 320 px, 36 criteria for a person\n  to check, and all five keyboard walks went all the way round.\n- The transcript's run details follow.\n",
+            "author": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "committer": {
+              "name": "Raphael Ferreira Gomes",
+              "email": "7880456+RaphaelFGomes@users.noreply.github.com",
+              "time": 1798731212000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 2
+        },
+        "name": "chromium",
+        "testDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+        "snapshotDir": "/home/runner/work/qa-skills/qa-skills/examples/demo-app/test/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000",
+          "testIdAttribute": "data-testid",
+          "trace": "retain-on-failure-and-retries",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "storageState": "playwright/.auth/member.json"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth.setup.ts",
+      "file": "auth.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "authenticate as member",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 47,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T15:34:43.069Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17e3fe6f4d9d8bd79c6b-ae6bc0e28c0228057dbf",
+          "file": "auth.setup.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "authenticate as librarian",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 41,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T15:34:43.067Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17e3fe6f4d9d8bd79c6b-570cdc95efc57af1eb95",
+          "file": "auth.setup.ts",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "accessibility/01-keyboard.spec.ts",
+      "file": "accessibility/01-keyboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Accessibility - Keyboard",
+          "file": "accessibility/01-keyboard.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - reaches every link and button on the catalog with Tab and Shift+Tab, without trapping focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1837,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Tab moves through every control in order",
+                          "duration": 835
+                        },
+                        {
+                          "title": "Shift+Tab moves back through every control",
+                          "duration": 625
+                        }
+                      ],
+                      "startTime": "2026-12-31T15:34:43.437Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed540d75455b1a52f318-9ba1cc368306021e0ee6",
+              "file": "accessibility/01-keyboard.spec.ts",
+              "line": 13,
+              "column": 5
+            },
+            {
+              "title": "1 - reaches every link and button on a book's page with Tab and Shift+Tab, without trapping focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 575,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Tab moves through every control in order",
+                          "duration": 126
+                        },
+                        {
+                          "title": "Shift+Tab moves back through every control",
+                          "duration": 62
+                        }
+                      ],
+                      "startTime": "2026-12-31T15:34:43.439Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed540d75455b1a52f318-27c13e0cae88d994466e",
+              "file": "accessibility/01-keyboard.spec.ts",
+              "line": 13,
+              "column": 5
+            },
+            {
+              "title": "1 - reaches every link and button on My loans with Tab and Shift+Tab, without trapping focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 441,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Tab moves through every control in order",
+                          "duration": 104
+                        },
+                        {
+                          "title": "Shift+Tab moves back through every control",
+                          "duration": 114
+                        }
+                      ],
+                      "startTime": "2026-12-31T15:34:44.233Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed540d75455b1a52f318-cae0825463218b1312f6",
+              "file": "accessibility/01-keyboard.spec.ts",
+              "line": 13,
+              "column": 5
+            },
+            {
+              "title": "2 - borrows, renews, returns and pays fines with Enter or Space, without a mouse",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1080,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "borrow with Enter",
+                          "duration": 407
+                        },
+                        {
+                          "title": "renew with Space",
+                          "duration": 273
+                        },
+                        {
+                          "title": "return with Enter",
+                          "duration": 162
+                        },
+                        {
+                          "title": "pay fines with Space",
+                          "duration": 141
+                        }
+                      ],
+                      "startTime": "2026-12-31T15:34:44.680Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed540d75455b1a52f318-5ddfc6aea4af1adc7321",
+              "file": "accessibility/01-keyboard.spec.ts",
+              "line": 39,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "accessibility/02-wcag-scan.spec.ts",
+      "file": "accessibility/02-wcag-scan.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Accessibility - WCAG 2.2 AA scan",
+          "file": "accessibility/02-wcag-scan.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - finds no WCAG 2.2 A or AA violations on the catalog",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 747,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:45.551Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "728f1564ad2b2c7faa1f-641747c062d2d61d40b4",
+              "file": "accessibility/02-wcag-scan.spec.ts",
+              "line": 12,
+              "column": 5
+            },
+            {
+              "title": "1 - finds no WCAG 2.2 A or AA violations on a book's page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 539,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:45.808Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "728f1564ad2b2c7faa1f-2882d5ee313e1fefc053",
+              "file": "accessibility/02-wcag-scan.spec.ts",
+              "line": 12,
+              "column": 5
+            },
+            {
+              "title": "1 - finds no WCAG 2.2 A or AA violations on My loans",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 650,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:46.303Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "728f1564ad2b2c7faa1f-49816069e8728883ba1e",
+              "file": "accessibility/02-wcag-scan.spec.ts",
+              "line": 12,
+              "column": 5
+            },
+            {
+              "title": "2 - finds no WCAG 2.2 A or AA violations on the catalog with a refusal message on screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 737,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:46.353Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "728f1564ad2b2c7faa1f-6af7d439fea70e2b48b5",
+              "file": "accessibility/02-wcag-scan.spec.ts",
+              "line": 20,
+              "column": 5
+            },
+            {
+              "title": "2 - finds no WCAG 2.2 A or AA violations on My loans with a refusal message on screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 693,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:46.959Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "728f1564ad2b2c7faa1f-7a9b53d427d7b8aabce5",
+              "file": "accessibility/02-wcag-scan.spec.ts",
+              "line": 20,
+              "column": 5
+            }
+          ],
+          "suites": [
+            {
+              "title": "signed out",
+              "file": "accessibility/02-wcag-scan.spec.ts",
+              "line": 33,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "3 - finds no WCAG 2.2 A or AA violations on the sign-in page",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 544,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-31T15:34:47.097Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "728f1564ad2b2c7faa1f-a57e6c9e8175a5fe886f",
+                  "file": "accessibility/02-wcag-scan.spec.ts",
+                  "line": 36,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "loans/01-borrow.spec.ts",
+      "file": "loans/01-borrow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Borrow",
+          "file": "loans/01-borrow.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - borrows a book from the catalog: due in 14 days with 1 renewal left, one copy fewer on the shelf",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 390,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:47.652Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-2b59c846ada9d66b2c7f",
+              "file": "loans/01-borrow.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "2 - borrows a book from its page: one copy fewer on the page, due in 14 days",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 389,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:47.664Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-b9b9fd296418143072de",
+              "file": "loans/01-borrow.spec.ts",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "3 - refuses a borrow when the member already has 3 books on loan, says why and adds no loan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:48.049Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-b339b596383b3352b7e1",
+              "file": "loans/01-borrow.spec.ts",
+              "line": 51,
+              "column": 5
+            },
+            {
+              "title": "3 - refuses a borrow when the member already has this book on loan, says why and adds no loan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 411,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:48.060Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-7dd3f3f781d5f33e5f96",
+              "file": "loans/01-borrow.spec.ts",
+              "line": 51,
+              "column": 5
+            },
+            {
+              "title": "3 - refuses a borrow when another member borrowed the last copy after the page loaded, says why and adds no loan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 362,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:48.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd9bef7d745d92db47e5-9f92c51ee676f8728716",
+              "file": "loans/01-borrow.spec.ts",
+              "line": 51,
+              "column": 5
+            }
+          ],
+          "suites": [
+            {
+              "title": "as a librarian",
+              "file": "loans/01-borrow.spec.ts",
+              "line": 72,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "4 - shows a librarian no Borrow button on the catalog or a book's page, and creates no loan",
+                  "ok": true,
+                  "tags": [
+                    "costly"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 220,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-31T15:34:48.480Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "dd9bef7d745d92db47e5-2070ffa36b5bb98c4c3e",
+                  "file": "loans/01-borrow.spec.ts",
+                  "line": 75,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "loans/02-availability.spec.ts",
+      "file": "loans/02-availability.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Availability",
+          "file": "loans/02-availability.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - shows for every book on the catalog how many copies are on the shelf out of the total",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 175,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:48.710Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "320ae10b990534de8246-2d57d1b0d9b931892edf",
+              "file": "loans/02-availability.spec.ts",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "2 - shows one copy fewer after a borrow and every copy again after the return, on the catalog and the book's page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 421,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "after a member borrows one copy",
+                          "duration": 119
+                        },
+                        {
+                          "title": "after that copy is returned",
+                          "duration": 94
+                        }
+                      ],
+                      "startTime": "2026-12-31T15:34:48.774Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "320ae10b990534de8246-3d99908fdc2e24f22afe",
+              "file": "loans/02-availability.spec.ts",
+              "line": 23,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "loans/03-renew.spec.ts",
+      "file": "loans/03-renew.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Renew",
+          "file": "loans/03-renew.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - renews a loan from My loans: due 14 days after the previous due date, no renewals left",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 313,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:48.897Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8e706e8e7e52ece66a95-7bad0e249747f69b2824",
+              "file": "loans/03-renew.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "2 - refuses to renew a loan that was already renewed, says why and keeps its due date and renewals left",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 315,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:49.207Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8e706e8e7e52ece66a95-23203211aab3bd5022df",
+              "file": "loans/03-renew.spec.ts",
+              "line": 28,
+              "column": 5
+            },
+            {
+              "title": "2 - refuses to renew a loan 1 day past its due date, says why and keeps its due date and renewals left",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:49.219Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8e706e8e7e52ece66a95-2b1775dfdcf0535b438b",
+              "file": "loans/03-renew.spec.ts",
+              "line": 28,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "loans/04-return-and-fines.spec.ts",
+      "file": "loans/04-return-and-fines.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - Return and fines",
+          "file": "loans/04-return-and-fines.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - returns a book from My loans: it leaves the list and its copy goes back on the shelf",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 403,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:49.529Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-818daf4de62eb18c54ef",
+              "file": "loans/04-return-and-fines.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "2 - lets a member who owes 5.00 borrow again right after paying the fines",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 665,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "owing 5.00, borrowing is refused",
+                          "duration": 119
+                        },
+                        {
+                          "title": "Pay fines clears what the member owes",
+                          "duration": 147
+                        },
+                        {
+                          "title": "borrowing right after succeeds",
+                          "duration": 217
+                        }
+                      ],
+                      "startTime": "2026-12-31T15:34:49.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e7da904ee6882495b70-1beff2ddcee982e6422f",
+              "file": "loans/04-return-and-fines.spec.ts",
+              "line": 32,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "loans/05-my-loans.spec.ts",
+      "file": "loans/05-my-loans.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Loans - My loans",
+          "file": "loans/05-my-loans.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1 - lists the books on loan earliest due date first, with each due date and the renewals left",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:49.943Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "33f011be7d140aaf67f9-47e0259a434c1c50fafc",
+              "file": "loans/05-my-loans.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "2 - marks a loan 3 days past its due date as overdue by 3 days, and a loan due today as on time",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 191,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T15:34:50.159Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "33f011be7d140aaf67f9-4612a7e2315e812187c1",
+              "file": "loans/05-my-loans.spec.ts",
+              "line": 23,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-31T15:34:42.665Z",
+    "duration": 7730.237,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

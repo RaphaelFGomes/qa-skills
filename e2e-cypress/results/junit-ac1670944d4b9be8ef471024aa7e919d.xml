@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.850" tests="2" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-31T15:34:44" tests="0" file="cypress/e2e/loans/04-return-and-fines.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Loans - Return and fines" timestamp="2026-12-31T15:34:44" tests="2" time="0.848" failures="0">
+    <testcase name="Loans - Return and fines 1 - returns a book from My loans: it leaves the list and its copy goes back on the shelf" time="0.368" classname="1 - returns a book from My loans: it leaves the list and its copy goes back on the shelf">
+    </testcase>
+    <testcase name="Loans - Return and fines 2 - lets a member who owes 5.00 borrow again right after paying the fines" time="0.377" classname="2 - lets a member who owes 5.00 borrow again right after paying the fines">
+    </testcase>
+  </testsuite>
+</testsuites>

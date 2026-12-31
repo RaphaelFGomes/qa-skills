@@ -1,0 +1,29 @@
+Listing tests:
+  [setup] › auth.setup.ts:10:1 › authenticate as member
+  [setup] › auth.setup.ts:17:1 › authenticate as librarian
+  [chromium] › accessibility/01-keyboard.spec.ts:13:5 › Accessibility - Keyboard › 1 - reaches every link and button on the catalog with Tab and Shift+Tab, without trapping focus
+  [chromium] › accessibility/01-keyboard.spec.ts:13:5 › Accessibility - Keyboard › 1 - reaches every link and button on a book's page with Tab and Shift+Tab, without trapping focus
+  [chromium] › accessibility/01-keyboard.spec.ts:13:5 › Accessibility - Keyboard › 1 - reaches every link and button on My loans with Tab and Shift+Tab, without trapping focus
+  [chromium] › accessibility/01-keyboard.spec.ts:39:3 › Accessibility - Keyboard › 2 - borrows, renews, returns and pays fines with Enter or Space, without a mouse
+  [chromium] › accessibility/02-wcag-scan.spec.ts:12:5 › Accessibility - WCAG 2.2 AA scan › 1 - finds no WCAG 2.2 A or AA violations on the catalog
+  [chromium] › accessibility/02-wcag-scan.spec.ts:12:5 › Accessibility - WCAG 2.2 AA scan › 1 - finds no WCAG 2.2 A or AA violations on a book's page
+  [chromium] › accessibility/02-wcag-scan.spec.ts:12:5 › Accessibility - WCAG 2.2 AA scan › 1 - finds no WCAG 2.2 A or AA violations on My loans
+  [chromium] › accessibility/02-wcag-scan.spec.ts:20:5 › Accessibility - WCAG 2.2 AA scan › 2 - finds no WCAG 2.2 A or AA violations on the catalog with a refusal message on screen
+  [chromium] › accessibility/02-wcag-scan.spec.ts:20:5 › Accessibility - WCAG 2.2 AA scan › 2 - finds no WCAG 2.2 A or AA violations on My loans with a refusal message on screen
+  [chromium] › accessibility/02-wcag-scan.spec.ts:36:5 › Accessibility - WCAG 2.2 AA scan › signed out › 3 - finds no WCAG 2.2 A or AA violations on the sign-in page
+  [chromium] › loans/01-borrow.spec.ts:11:3 › Loans - Borrow › 1 - borrows a book from the catalog: due in 14 days with 1 renewal left, one copy fewer on the shelf
+  [chromium] › loans/01-borrow.spec.ts:32:3 › Loans - Borrow › 2 - borrows a book from its page: one copy fewer on the page, due in 14 days
+  [chromium] › loans/01-borrow.spec.ts:51:5 › Loans - Borrow › 3 - refuses a borrow when the member already has 3 books on loan, says why and adds no loan
+  [chromium] › loans/01-borrow.spec.ts:51:5 › Loans - Borrow › 3 - refuses a borrow when the member already has this book on loan, says why and adds no loan
+  [chromium] › loans/01-borrow.spec.ts:51:5 › Loans - Borrow › 3 - refuses a borrow when another member borrowed the last copy after the page loaded, says why and adds no loan
+  [chromium] › loans/01-borrow.spec.ts:75:5 › Loans - Borrow › as a librarian › 4 - shows a librarian no Borrow button on the catalog or a book's page, and creates no loan
+  [chromium] › loans/02-availability.spec.ts:10:3 › Loans - Availability › 1 - shows for every book on the catalog how many copies are on the shelf out of the total
+  [chromium] › loans/02-availability.spec.ts:23:3 › Loans - Availability › 2 - shows one copy fewer after a borrow and every copy again after the return, on the catalog and the book's page
+  [chromium] › loans/03-renew.spec.ts:11:3 › Loans - Renew › 1 - renews a loan from My loans: due 14 days after the previous due date, no renewals left
+  [chromium] › loans/03-renew.spec.ts:28:5 › Loans - Renew › 2 - refuses to renew a loan that was already renewed, says why and keeps its due date and renewals left
+  [chromium] › loans/03-renew.spec.ts:28:5 › Loans - Renew › 2 - refuses to renew a loan 1 day past its due date, says why and keeps its due date and renewals left
+  [chromium] › loans/04-return-and-fines.spec.ts:11:3 › Loans - Return and fines › 1 - returns a book from My loans: it leaves the list and its copy goes back on the shelf
+  [chromium] › loans/04-return-and-fines.spec.ts:32:3 › Loans - Return and fines › 2 - lets a member who owes 5.00 borrow again right after paying the fines
+  [chromium] › loans/05-my-loans.spec.ts:11:3 › Loans - My loans › 1 - lists the books on loan earliest due date first, with each due date and the renewals left
+  [chromium] › loans/05-my-loans.spec.ts:23:3 › Loans - My loans › 2 - marks a loan 3 days past its due date as overdue by 3 days, and a loan due today as on time
+Total: 27 tests in 8 files

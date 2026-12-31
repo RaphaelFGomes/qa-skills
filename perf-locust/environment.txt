@@ -1,0 +1,9 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+locust 2.48.0 from /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust (Python 3.13.18)
+Python 3.13.18
+cpus: 4
+generatedAt: 2026-12-31T15:33:57Z
+proxy variables set: 

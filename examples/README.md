@@ -82,8 +82,9 @@ the workflow's last job pushes to the `examples-data` branch for every run.
   the walk started at that button, and the collectors gave every row of the loans table the same
   selectors. So the walk looked complete after 4 Tab presses, and the report listed 6 controls
   above the table as never reached, though the My loans walk reached them all. The walk was left
-  out of the report, with a note. Still to fix in the skill: selectors that stay unique on repeated
-  rows and cards, and walks that start mid-page going on past the end, back to their first stop.
+  out of the report, with a note. Both causes were fixed in the skill after this run, so the report
+  predates the fix: selectors now stay unique on repeated rows and cards, and a walk that starts
+  mid-page goes on past the end of the page, back to its first stop.
 
 ## Run it yourself
 

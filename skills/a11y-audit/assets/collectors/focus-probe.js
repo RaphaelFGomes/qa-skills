@@ -9,20 +9,20 @@
     const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
     const esc = s => (window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/[^\w-]/g, '\\$&'));
     const uniq = s => { try { return D.querySelectorAll(s).length === 1; } catch (x) { return false; } };
-    const sel = e => {
+    const sel = e => {  // the same in a11y-scan.js and focus-probe.js: the report matches their selectors
       if (e.id && uniq('#' + esc(e.id))) return '#' + esc(e.id);
       const parts = [];
-      for (let el = e, i = 0; el && el.nodeType === 1 && i < 6; el = el.parentElement, i++) {
+      for (let el = e; el && el.nodeType === 1; el = el.parentElement) {
         if (el !== e && el.id && uniq('#' + esc(el.id))) { parts.unshift('#' + esc(el.id)); break; }
-        const tid = el.getAttribute('data-testid');
+        const tid = el.getAttribute('data-testid'), par = el.parentElement;
         let p = el.localName;
         if (tid) p += '[data-testid="' + tid.replace(/"/g, '\\"') + '"]';
-        else if (el.parentElement) {
-          const sib = [...el.parentElement.children].filter(c => c.localName === el.localName);
-          if (sib.length > 1) p += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')';
+        if (par) {  // its position too, unless its tag or its test id already tells it from its siblings
+          const sib = [...par.children].filter(c => c.localName === el.localName);
+          if (sib.length > 1 && (!tid || sib.some(c => c !== el && c.getAttribute('data-testid') === tid))) p += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')';
         }
         parts.unshift(p);
-        if ((tid && uniq(parts.join(' > '))) || el.localName === 'body') break;
+        if (el.localName === 'body' || ((tid || parts.length >= 6) && uniq(parts.join(' > ')))) break;
       }
       return parts.join(' > ');
     };

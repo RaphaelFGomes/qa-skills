@@ -99,7 +99,7 @@ in that file (text around the object, such as a heading the tool adds, is ignore
 |---|---|
 | `install` | What `assets/collectors/focus-probe.js` returned before the first Tab (object or file path). Its `focusables` are the elements the walk should reach |
 | `stops` | One object per Tab press: what `window.__a11yFocus.info()` returned, in order, untouched |
-| `completed` | `true` only when the walk went all the way round (back to the page itself, or to the first element). The script checks it against the stops |
+| `completed` | `true` only when the walk went all the way round: back to its first element, or, for a walk that began at the top of the page (its first element is `install.focusables[0]`), back to the page itself. The script checks it against the stops |
 | `escape_released` | Selectors where Tab was stuck but Escape then let focus move on |
 
 ### `lighthouse`

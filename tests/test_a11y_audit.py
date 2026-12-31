@@ -197,6 +197,28 @@ class ComputeTest(unittest.TestCase):
         model, warnings = ra.build(doc(target("A", [], keyboard=kb)))
         self.assertEqual([n["selector"] for n in groups(model, "keyboard-unreachable", "review")[0]["nodes"]], ["#c"])
 
+    def test_walk_that_began_mid_page_goes_past_the_end_back_to_its_first_stop(self):
+        # a state's click left focus on #b, so the first Tab lands on #c: the end of the page is not the end of the walk
+        kb = {"install": {"focusables": ["#a", "#b", "#c", "#d"]}, "stops": [stop("#c"), stop("#d"), BODY], "completed": True}
+        model, warnings = ra.build(doc(target("A", [], keyboard=kb)))
+        self.assertEqual(groups(model, "keyboard-unreachable", "review"), [])  # #a and #b were never judged unreachable
+        self.assertTrue(any("never came back" in w for w in warnings))
+        kb["stops"] += [stop("#a"), stop("#b"), stop("#c")]
+        model, warnings = ra.build(doc(target("A", [], keyboard=kb)))
+        self.assertEqual(groups(model, "keyboard-unreachable", "review"), [])
+        self.assertFalse(any("never came back" in w for w in warnings))
+        kb["stops"] = [stop("#c"), BODY, stop("#a"), stop("#b"), stop("#c")]  # all the way round, without #d
+        model, _ = ra.build(doc(target("A", [], keyboard=kb)))
+        self.assertEqual([n["selector"] for n in groups(model, "keyboard-unreachable", "review")[0]["nodes"]], ["#d"])
+
+    def test_wrap_to_the_top_of_the_page_is_not_a_focus_order_jump(self):
+        # a browser that wraps without leaving the page: from the bottom back to the first focusable element
+        stops = [stop("#c", 900), stop("#d", 1800), stop("#a", 0), stop("#b", 50), stop("#c", 900)]
+        kb = {"install": {"focusables": ["#a", "#b", "#c", "#d"], "viewport": {"w": 1280, "h": 800}}, "stops": stops, "completed": True}
+        model, _ = ra.build(doc(target("A", [], keyboard=kb)))
+        self.assertEqual(groups(model, "focus-order", "review"), [])
+        self.assertEqual(groups(model, "keyboard-unreachable", "review"), [])
+
     def test_reflow_fail_review_and_wrong_width(self):
         self.assertEqual(groups(self.model, "reflow", scope="Loan details")[0]["nodes"][0]["selector"], "#loan-card")
         self.assertEqual(groups(self.model, "reflow", "review", "Catalogue")[0]["nodes"][0]["selector"], "#results-table")
@@ -333,6 +355,14 @@ class CollectorTest(unittest.TestCase):
         for key in ("focusables", "is_body", "selector", "snippet", "rect", "indicator", "obscured", "obscured_by", "role", "hidden", "viewport"):
             self.assertRegex(focus, rf"\b{key}\b", key)
         self.assertIn("window.__a11yFocus", focus)
+
+    def test_scan_and_focus_probe_build_selectors_the_same_way(self):
+        # the report matches the scan's findings and the walk's by selector, so both need the same function
+        def sel_function(name):
+            m = re.search(r"^( *)const sel = e => \{.*?^\1\};$", self.src(name), re.M | re.S)
+            self.assertIsNotNone(m, name)
+            return [line.strip() for line in m.group(0).splitlines()]
+        self.assertEqual(sel_function("a11y-scan.js"), sel_function("focus-probe.js"))
 
 
 class HtmlTest(unittest.TestCase):

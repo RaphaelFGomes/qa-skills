@@ -19,7 +19,8 @@ that it was built without the script (so it has no chart and no HTML).
    - the same `selector` on three or more stops in a row is a `keyboard-trap` fail (review if the
      selector is in `escape_released`), unless the page has a single focusable element;
    - a stop whose `rect.y` is more than one viewport height above the previous stop's is a
-     `focus-order` review (the wrap back to the first element excepted);
+     `focus-order` review (the wrap round excepted: back to the first stop, or to the first of
+     `install.focusables`);
    - a stop with `indicator: false` is a `focus-visible` review; `obscured: true` a
      `focus-obscured` review;
    - only if the walk went all the way round: each selector of `install.focusables` that no stop

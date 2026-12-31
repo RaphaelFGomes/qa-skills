@@ -195,14 +195,18 @@ For each target, in order:
 Only with a real key-press tool (Chrome DevTools MCP `press_key`, Playwright MCP
 `browser_press_key`, or a Safari MCP tool that can press Tab). For each page or state:
 
-1. Reach it fresh (navigate, or redo the state's steps) and click nothing else, so focus starts at
-   the top of the document.
+1. Reach it fresh (navigate, or redo the state's steps) and click nothing else. Focus starts at the
+   top of the document, or, in a state, wherever its steps left it.
 2. Evaluate `assets/collectors/focus-probe.js` once and keep the result as `keyboard.install`. Its
    `focusables` list tells you how long the walk will be.
 3. Repeat, at most `max_tab_stops` times: press Tab, then evaluate
    `() => window.__a11yFocus.info()` and append the object to `keyboard.stops`, untouched.
-   - **Complete**: a stop with `is_body: true` after at least one element, or the first element
-     again after others. Set `keyboard.completed: true` and stop.
+   - **Complete**: the walk's first element comes back after other stops. Set
+     `keyboard.completed: true` and stop. When that first element is `install.focusables[0]` (the
+     walk began at the top of the page), a stop with `is_body: true` (the end of the page) also
+     completes it. A walk that began further down goes on past the end of the page.
+   - **Focus left the page**: two stops in a row with `is_body: true`. Stop with
+     `completed: false`.
    - **Trap**: the last three stops have the same `selector`. Press Escape, then Tab, read
      `info()` again and append it. If focus moved on, add that selector to
      `keyboard.escape_released` and go on; if not, stop with `completed: false`.

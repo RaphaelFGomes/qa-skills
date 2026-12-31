@@ -7,19 +7,22 @@
   const cs = (e, p) => getComputedStyle(e, p), norm = s => String(s || '').replace(/\s+/g, ' ').trim();
   const esc = s => (window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/[^\w-]/g, '\\$&'));
   const uniq = s => { try { return D.querySelectorAll(s).length === 1; } catch (x) { return false; } };
-  const sel = e => {
+  const sel = e => {  // the same in a11y-scan.js and focus-probe.js: the report matches their selectors
     if (e.id && uniq('#' + esc(e.id))) return '#' + esc(e.id);
-    const ps = [];
-    for (let el = e, i = 0; el && el.nodeType === 1 && i < 6; el = el.parentElement, i++) {
-      if (el !== e && el.id && uniq('#' + esc(el.id))) { ps.unshift('#' + esc(el.id)); break; }
+    const parts = [];
+    for (let el = e; el && el.nodeType === 1; el = el.parentElement) {
+      if (el !== e && el.id && uniq('#' + esc(el.id))) { parts.unshift('#' + esc(el.id)); break; }
       const tid = el.getAttribute('data-testid'), par = el.parentElement;
       let p = el.localName;
       if (tid) p += '[data-testid="' + tid.replace(/"/g, '\\"') + '"]';
-      else if (par) { const sib = [...par.children].filter(c => c.localName === p); if (sib.length > 1) p += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')'; }
-      ps.unshift(p);
-      if ((tid && uniq(ps.join(' > '))) || el.localName === 'body') break;
+      if (par) {  // its position too, unless its tag or its test id already tells it from its siblings
+        const sib = [...par.children].filter(c => c.localName === el.localName);
+        if (sib.length > 1 && (!tid || sib.some(c => c !== el && c.getAttribute('data-testid') === tid))) p += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')';
+      }
+      parts.unshift(p);
+      if (el.localName === 'body' || ((tid || parts.length >= 6) && uniq(parts.join(' > ')))) break;
     }
-    return ps.join(' > ');
+    return parts.join(' > ');
   };
   const snip = e => (e === D.documentElement ? e.outerHTML.slice(0, e.outerHTML.indexOf('>') + 1) : norm(e.outerHTML)).slice(0, 200);
   const rule = id => R[id] || (R[id] = { f: [], r: [], nf: 0, nr: 0, p: 0 });

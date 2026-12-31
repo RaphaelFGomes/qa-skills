@@ -91,7 +91,27 @@ async function stateStillShown(page, target) {
   return true;
 }
 
-// Step 5 of the skill: Tab until focus comes back round, a trap that Escape can't release, or the cap.
+// The skill's "complete" rule (step 5.3), as render_a11y_report.py checks it: the first element comes
+// back after other stops or, for a walk that began at the top of the page, the end of the page is
+// reached. A walk that began further down, where a state's steps left focus, goes on past the end.
+function walkCompleted(install, stops) {
+  const i0 = stops.findIndex((s) => !s.is_body && s.selector);
+  if (i0 < 0) return false;
+  const first = stops[i0].selector;
+  const fromTop = install.focusables?.[0] === first;
+  let other = false;
+  for (const s of stops.slice(i0 + 1)) {
+    if (s.is_body) {
+      if (fromTop) return true;
+      other = true;
+    } else if (s.selector !== first) other = true;
+    else if (other) return true;
+  }
+  return false;
+}
+
+// Step 5 of the skill: Tab until focus comes back round, focus stays out of the page, a trap that
+// Escape can't release, or the cap.
 async function keyboardWalk(page) {
   const install = await evaluate(page, focusJs);
   const stops = [];
@@ -101,11 +121,11 @@ async function keyboardWalk(page) {
     await page.keyboard.press('Tab');
     const info = await page.evaluate(() => window.__a11yFocus.info());
     stops.push(info);
-    const elements = stops.filter((s) => !s.is_body);
-    if ((info.is_body && elements.length) || (elements.length > 1 && !info.is_body && info.selector === elements[0].selector)) {
+    if (walkCompleted(install, stops)) {
       completed = true;
       break;
     }
+    if (info.is_body && stops.length > 1 && stops[stops.length - 2].is_body) break; // focus left the page
     const lastThree = stops.slice(-3);
     if (lastThree.length === 3 && !info.is_body && lastThree.every((s) => s.selector === info.selector)) {
       await page.keyboard.press('Escape');

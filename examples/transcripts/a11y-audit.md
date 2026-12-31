@@ -167,9 +167,9 @@ Answer used: `Run it`. The app refused the renewal, as REQ-001 says. No overlays
 
 ## The state's keyboard walk
 
-The app shows a refusal without loading a new page, so after the step, focus stayed on the Renew
-button the step had clicked. The walk started there, not at the top of the page: Return (row 1),
-the book link of row 2, Renew (row 2), Return (row 2).
+The app shows a refusal without loading a new page, so after the step, the Tab key went on from
+the Renew button the step had clicked. The walk started there, not at the top of the page:
+Return (row 1), the book link of row 2, Renew (row 2), Return (row 2).
 
 The collectors build selectors from `data-testid` attributes, and every row of the loans table has
 the same ones. So row 2's Return button got the same selector as row 1's,
@@ -184,10 +184,10 @@ or to leave it out. Running it again would have repeated the same walk. Answer u
 with a note in the report. Nothing else in the audit depends on it: the state keeps its scan and
 its reflow result, and the other four walks started at the top of the page.
 
-The skill needs two fixes, listed in [examples/README.md](../README.md#what-the-runs-found):
-selectors that stay unique on repeated rows and cards (the catalog's 20 book cards share theirs
-too), and walks that start in the middle of a page going on past its end, back to their first
-stop.
+Both causes were fixed in the skill after this run, as
+[examples/README.md](../README.md#what-the-runs-found) says: selectors now stay unique on repeated
+rows and cards (the catalog's 20 book cards shared theirs too), and a walk that starts in the
+middle of a page goes on past its end, back to its first stop. This report predates the fix.
 
 ## Step 6: audit and preview
 

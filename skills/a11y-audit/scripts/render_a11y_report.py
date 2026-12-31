@@ -525,16 +525,25 @@ def first_real(stops):
 
 
 def walk_completed(kb):
-    """True when the Tab walk went all the way round: back to the page itself, or back to the first stop."""
+    """True when the Tab walk went all the way round: back to its first stop after others.
+
+    A walk that began at the top of the page (its first stop is the page's first focusable element) is
+    also round at the end of the page, when focus is back on the page itself. One that began further
+    down, where a state's steps left focus, passes the end of the page on its way back to its first stop.
+    """
     stops = kb.get("stops", [])
     i0 = first_real(stops)
     if i0 is None:
         return False
+    focusables = [f for f in ((kb.get("install") or {}).get("focusables") or []) if isinstance(f, str)]
     first, other = stops[i0]["selector"], False
+    from_top = focusables[:1] == [first]
     for s in stops[i0 + 1:]:
         if s.get("is_body"):
-            return True
-        if s.get("selector") != first:
+            if from_top:
+                return True
+            other = True
+        elif s.get("selector") != first:
             other = True
         elif other:
             return True
@@ -567,11 +576,13 @@ def keyboard_findings(kb, viewport_h):
         out.append(("keyboard-trap", "fail", traps))
     if soft:
         out.append(("keyboard-trap", "review", soft))
-    # focus order: a jump back up the page by more than one viewport height (the wrap to the first stop excepted)
+    # focus order: a jump back up the page by more than one viewport height (the wrap round excepted: back to
+    # the first stop, or to the page's first focusable element when the walk began further down)
     first = real[0]["selector"] if real else None
+    top = focusables[0] if focusables else None
     jumps = OrderedDict()
     for a, b in zip(stops, stops[1:]):
-        if a.get("is_body") or b.get("is_body") or not a.get("selector") or not b.get("selector") or b["selector"] in (first, a["selector"]):
+        if a.get("is_body") or b.get("is_body") or not a.get("selector") or not b.get("selector") or b["selector"] in (first, top, a["selector"]):
             continue
         ya, yb = (a.get("rect") or {}).get("y"), (b.get("rect") or {}).get("y")
         if is_num(ya) and is_num(yb) and yb < ya - viewport_h:
